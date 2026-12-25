@@ -1,6 +1,463 @@
 {
   "schemaVersion": 1,
   "taskId": "1.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-1.3.1-01",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is exploratory data analysis (EDA)?",
+      "back": "Studying data with charts and statistics to understand it and find problems, before you change it."
+    },
+    {
+      "id": "F-1.3.1-02",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a parameter and a hyperparameter?",
+      "back": "Parameters are learned during training. Hyperparameters are settings chosen before training."
+    },
+    {
+      "id": "F-1.3.1-03",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a validation set and a test set?",
+      "back": "The validation set helps to compare versions during tuning. The test set is kept for a final, fair check."
+    },
+    {
+      "id": "F-1.3.1-04",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A team turns \"date of birth\" into \"age\" for a model. Which pipeline stage is this?",
+      "back": "Feature engineering: creating or changing the inputs of a model."
+    },
+    {
+      "id": "F-1.3.1-05",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is drift in ML?",
+      "back": "A change in real-world data, or in how inputs relate to results, that makes a model worse over time."
+    },
+    {
+      "id": "F-1.3.2-01",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is an open source pre-trained model?",
+      "back": "An already trained model that you can download, run and often change, under the terms of its license."
+    },
+    {
+      "id": "F-1.3.2-02",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature is a hub of pre-trained models that you can deploy and often fine-tune?",
+      "back": "Amazon SageMaker JumpStart."
+    },
+    {
+      "id": "F-1.3.2-03",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between fine-tuning and training from zero?",
+      "back": "Fine-tuning continues the training of an existing model with your examples. Training from zero starts with nothing."
+    },
+    {
+      "id": "F-1.3.2-04",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A manager says: \"The model is open source, so it costs us nothing.\" What is missing?",
+      "back": "The cost of servers, updates and security, and the limits in the license."
+    },
+    {
+      "id": "F-1.3.2-05",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A common language task must be ready this week, and there is no training data. Which model source fits?",
+      "back": "A pre-trained model, used as it is."
+    },
+    {
+      "id": "F-1.3.3-01",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a self-hosted model API?",
+      "back": "An endpoint for a model that you run on infrastructure you control, such as EC2, EKS or a SageMaker AI endpoint."
+    },
+    {
+      "id": "F-1.3.3-02",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the main tradeoff between a managed API and self-hosting?",
+      "back": "A managed API means less work. Self-hosting means more control."
+    },
+    {
+      "id": "F-1.3.3-03",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service gives access to foundation models through a serverless API?",
+      "back": "Amazon Bedrock."
+    },
+    {
+      "id": "F-1.3.3-04",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Traffic to a model is low and uneven. Why is a self-hosted server often a poor choice?",
+      "back": "You pay for the server even when there are no requests."
+    },
+    {
+      "id": "F-1.3.3-05",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A team needs a special model, its own container and its own scaling rules, but no server management. Which AWS service fits?",
+      "back": "Amazon SageMaker AI endpoints."
+    },
+    {
+      "id": "F-1.3.4-01",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/documentation-overview/kiro/",
+        "https://kiro.dev/docs/specs/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service helps developers to turn a spec into code and tests with AI agents?",
+      "back": "Kiro."
+    },
+    {
+      "id": "F-1.3.4-02",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service gives business users dashboards and answers from company data, with no ML skills?",
+      "back": "Amazon Quick, renamed AWS Quick in November 2026."
+    },
+    {
+      "id": "F-1.3.4-03",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between SageMaker Model Registry and SageMaker Feature Store?",
+      "back": "Model Registry stores model versions and approvals. Feature Store keeps prepared inputs for models."
+    },
+    {
+      "id": "F-1.3.4-04",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does Amazon SageMaker Pipelines do?",
+      "back": "It connects ML steps, such as processing, training and registering, into one automatic workflow."
+    },
+    {
+      "id": "F-1.3.4-05",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A new customer reads a guide that recommends SageMaker Model Monitor. What is the problem?",
+      "back": "It is closed to new customers. AWS suggests open source monitoring with MLflow and CloudWatch."
+    },
+    {
+      "id": "F-1.3.5-01",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is MLOps?",
+      "back": "Practices that automate and standardize how ML models are built, released, monitored and updated."
+    },
+    {
+      "id": "F-1.3.5-02",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between data drift and concept drift?",
+      "back": "Data drift: the input data changes. Concept drift: the relation between input and correct answer changes."
+    },
+    {
+      "id": "F-1.3.5-03",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name four triggers for model re-training.",
+      "back": "A schedule, new training data, lower model quality, and a change in the input data (drift)."
+    },
+    {
+      "id": "F-1.3.5-04",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A team copies data scripts between projects and documents nothing. Each change takes longer. What is this called?",
+      "back": "Technical debt."
+    },
+    {
+      "id": "F-1.3.5-05",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which SageMaker AI feature can record and compare ML experiments?",
+      "back": "Managed MLflow."
+    },
+    {
+      "id": "F-1.3.6-01",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you calculate precision?",
+      "back": "True positives divided by all cases that the model marked as positive: TP / (TP + FP)."
+    },
+    {
+      "id": "F-1.3.6-02",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you calculate recall?",
+      "back": "True positives divided by all real positives: TP / (TP + FN)."
+    },
+    {
+      "id": "F-1.3.6-03",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Only 1% of emails are spam, and a model has 99% accuracy. Why can it still be useless?",
+      "back": "It may call every email \"not spam\". It is right 99% of the time and finds no spam."
+    },
+    {
+      "id": "F-1.3.6-04",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "When is precision more important, and when is recall?",
+      "back": "Precision: when false alarms are expensive. Recall: when missed cases are expensive."
+    },
+    {
+      "id": "F-1.3.6-05",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An AI project costs 40,000 euros and brings 60,000 euros. What is the ROI?",
+      "back": "50%. The net gain is 20,000 euros, divided by the cost of 40,000 euros."
+    }
+  ]
 }

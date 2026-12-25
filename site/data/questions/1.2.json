@@ -930,7 +930,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is-languages.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
