@@ -1,1 +1,3 @@
+@import url("compare.css");
 /* Styles for the beyond page only. Start every selector with .page-beyond */
+.page-beyond section .link-list { margin-top: 0; border-top: 0; }
