@@ -4,5 +4,1288 @@
   "title": "Mock exam 1",
   "minutes": 90,
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "M1-Q01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A travel portal reviews the design of its GenAI application on AWS. Which changes usually raise the cost in return for better availability or performance? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the nightly reports from on-demand to batch inference",
+          "explanation": "Batch inference costs less than on-demand for supported models. The results arrive later."
+        },
+        {
+          "id": "b",
+          "text": "Reserve model capacity that is large enough for the busiest hour",
+          "explanation": "Throughput is safe at the peak, but the portal also pays for this capacity in quiet hours."
+        },
+        {
+          "id": "c",
+          "text": "Shorten the instructions that are sent with each request",
+          "explanation": "Fewer input tokens lower the cost."
+        },
+        {
+          "id": "d",
+          "text": "Send simple questions to a smaller model than before",
+          "explanation": "A smaller model usually has a lower price per token."
+        },
+        {
+          "id": "e",
+          "text": "Keep a second copy of the application running in another Region",
+          "explanation": "This is redundancy. The portal pays for resources that mainly help when the first Region has a problem."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Look for more or idle resources. The other changes save money."
+    },
+    {
+      "id": "M1-Q04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is Amazon Nova?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A platform to run and monitor AI agents in production",
+          "explanation": "This describes Amazon Bedrock AgentCore."
+        },
+        {
+          "id": "b",
+          "text": "A development environment that turns ideas into specs and code",
+          "explanation": "This describes Kiro."
+        },
+        {
+          "id": "c",
+          "text": "A hub to deploy open models on your own SageMaker endpoint",
+          "explanation": "This describes Amazon SageMaker JumpStart."
+        },
+        {
+          "id": "d",
+          "text": "A family of foundation models that are built by Amazon",
+          "explanation": "Applications can use Nova models through Amazon Bedrock."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Nova is a name for models, not for a tool or a platform."
+    },
+    {
+      "id": "M1-Q07",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "An online pharmacy has three questions. 1: How many packs will we sell next week? 2: Will this order be returned, yes or no? 3: Which natural groups exist among our customers? Which techniques fit questions 1, 2 and 3, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Classification, regression, clustering",
+          "explanation": "The first two are reversed. A number of packs is regression, and a yes or no answer is classification."
+        },
+        {
+          "id": "b",
+          "text": "Regression, classification, clustering",
+          "explanation": "Question 1 asks for a number, question 2 for one of two known categories, and question 3 for groups that nobody has defined."
+        },
+        {
+          "id": "c",
+          "text": "Clustering, classification, regression",
+          "explanation": "The first and the last are reversed. Clustering finds groups and does not predict a number."
+        },
+        {
+          "id": "d",
+          "text": "Regression, clustering, classification",
+          "explanation": "The last two are reversed. \"Yes or no\" is a known category, and unknown groups need clustering."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Ask what the output is: a number, a known category or an unknown group."
+    },
+    {
+      "id": "M1-Q09",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An ambulance service wants a language model that turns short notes into a fixed report format on a tablet. The tablets often have no network connection during a trip. Which model is the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The largest multimodal model that is available through an API",
+          "explanation": "An API needs a network connection. The task is also simple and uses only text."
+        },
+        {
+          "id": "b",
+          "text": "A small model that can run on the tablet and passes the quality test",
+          "explanation": "It works without a connection, and a small model can be good enough for a simple, fixed task."
+        },
+        {
+          "id": "c",
+          "text": "A model with a very long context window in a nearby AWS Region",
+          "explanation": "The notes are short, so a long context window does not help. A Region still needs a connection."
+        },
+        {
+          "id": "d",
+          "text": "A custom model with reserved capacity for the hours of most trips",
+          "explanation": "Reserved capacity gives steady throughput in the cloud. The tablets cannot reach it without a network."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"No network connection\" is a hard limit. Check it before quality or size."
+    },
+    {
+      "id": "M1-Q11",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "How does a diffusion model create a new image?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It searches a collection of photos and returns the closest match",
+          "explanation": "This is image search. The result is an existing photo, not a new image."
+        },
+        {
+          "id": "b",
+          "text": "It predicts the next word again and again until a text is complete",
+          "explanation": "This describes how a large language model creates text."
+        },
+        {
+          "id": "c",
+          "text": "It lets two networks compete until one cannot find the fake image",
+          "explanation": "This describes a generative adversarial network (GAN)."
+        },
+        {
+          "id": "d",
+          "text": "It starts with random noise and removes the noise step by step",
+          "explanation": "During training the model learns to reverse the adding of noise. It then uses this skill to turn noise into an image."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Diffusion\" is about adding and removing noise."
+    },
+    {
+      "id": "M1-Q13",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which order of stages fits the lifecycle of a foundation model BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evaluation, data selection, pre-training, fine-tuning, feedback, deployment",
+          "explanation": "There is no model to evaluate at the start. Feedback from users comes after the deployment."
+        },
+        {
+          "id": "b",
+          "text": "Data selection, pre-training, fine-tuning, evaluation, deployment, feedback",
+          "explanation": "Data comes first, then the general model, then the adaptation, the check, the release and the feedback of users."
+        },
+        {
+          "id": "c",
+          "text": "Data selection, fine-tuning, pre-training, feedback, evaluation, deployment",
+          "explanation": "Fine-tuning adapts a model that already exists, so it comes after pre-training."
+        },
+        {
+          "id": "d",
+          "text": "Pre-training, data selection, deployment, fine-tuning, evaluation, feedback",
+          "explanation": "The data must be selected before pre-training, and a model is evaluated before it is deployed."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Data before training, evaluation before release, feedback after release."
+    },
+    {
+      "id": "M1-Q14",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank tests an assistant with the same prompt twice. The first answer says that a card costs $20 per year, which is true. The second answer says $35, which is false. Which weaknesses of generative AI does this test show? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data drift",
+          "explanation": "Data drift is a slow change of input data over time. Here the same prompt was sent twice."
+        },
+        {
+          "id": "b",
+          "text": "Low adaptability",
+          "explanation": "The test uses one task only, so it does not show how the model handles different tasks."
+        },
+        {
+          "id": "c",
+          "text": "High latency",
+          "explanation": "The test says nothing about how long the answers took."
+        },
+        {
+          "id": "d",
+          "text": "Inaccuracy",
+          "explanation": "The second answer contains a wrong fact."
+        },
+        {
+          "id": "e",
+          "text": "Nondeterminism",
+          "explanation": "The same prompt gave two different answers."
+        }
+      ],
+      "correct": [
+        "d",
+        "e"
+      ],
+      "clue": "Two different answers, and one of them is wrong."
+    },
+    {
+      "id": "M1-Q15",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An analyst at a hotel group wants to clean and normalize CSV files before a colleague trains a model. The analyst does not write code and wants to see the effect of each change on screen. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue DataBrew",
+          "explanation": "DataBrew is a visual tool with ready transformations to clean and normalize data without code."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "explanation": "Redshift is a data warehouse for SQL analysis. It is not a visual tool to clean files."
+        },
+        {
+          "id": "c",
+          "text": "AWS Data Exchange",
+          "explanation": "Data Exchange helps to find and use data from other companies. It does not clean data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EMR",
+          "explanation": "EMR runs big data tools such as Apache Spark on clusters. It suits teams that write code."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Does not write code\" and \"see the effect\" point to a visual data preparation tool."
+    },
+    {
+      "id": "M1-Q16",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is the main purpose of the validation dataset when a team develops an ML model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To give the final score before release",
+          "explanation": "This is the purpose of the test dataset. It must not be used for tuning."
+        },
+        {
+          "id": "b",
+          "text": "To teach the model its parameters",
+          "explanation": "This is the purpose of the training dataset."
+        },
+        {
+          "id": "c",
+          "text": "To compare versions and tune settings",
+          "explanation": "The team uses the validation data during development, for example to choose hyperparameters. The test data stays untouched until the end."
+        },
+        {
+          "id": "d",
+          "text": "To store predictions from production",
+          "explanation": "Production data can help with monitoring and re-training. It is not the validation dataset."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Validation happens during development, between training and the final test."
+    },
+    {
+      "id": "M1-Q26",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank has an assistant that works with customers in long sessions. The answers become worse as a session grows. The team wants to improve the information that reaches the model in each request. Which actions are context engineering? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace old tool results in the history with a short summary",
+          "explanation": "This keeps the important facts and frees space in the context window."
+        },
+        {
+          "id": "b",
+          "text": "Buy more throughput so that the model can serve more users",
+          "explanation": "This adds capacity. The content of each request stays the same."
+        },
+        {
+          "id": "c",
+          "text": "Fine-tune the model with examples of short conversations",
+          "explanation": "This changes the weights of the model, not the information that it receives in a request."
+        },
+        {
+          "id": "d",
+          "text": "Raise the temperature so that the answers have more variety",
+          "explanation": "Temperature changes how the next token is chosen. It does not change the information in the request."
+        },
+        {
+          "id": "e",
+          "text": "Retrieve only the policy sections that fit the current question",
+          "explanation": "This selects useful information for the request and leaves out the rest."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "clue": "\"The information that reaches the model in each request\" is the context."
+    },
+    {
+      "id": "M1-Q27",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank has one goal for this quarter: customers should wait 20% less on the phone line. It has budget for one GenAI project on AWS. Which project helps this goal MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An image generator for new campaign posters",
+          "explanation": "Posters may support marketing. They do not reduce the number or the length of calls."
+        },
+        {
+          "id": "b",
+          "text": "A tool that rewrites the internal staff newsletter",
+          "explanation": "This saves some time inside the bank. It has no clear link to the phone line."
+        },
+        {
+          "id": "c",
+          "text": "An assistant in the app for common account questions",
+          "explanation": "Customers who get an answer in the app do not need to call, so the line has fewer calls."
+        },
+        {
+          "id": "d",
+          "text": "A research project to pre-train a model of its own",
+          "explanation": "Pre-training takes much time and money, and it brings no result for customers in one quarter."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Connect the project to the goal: fewer or shorter calls."
+    },
+    {
+      "id": "M1-Q29",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel website has a search box that needs exact keywords. The company wants guests to type \"quiet beach for small children\" and receive three suitable hotels with a short comparison in clear language. Which combination of AI use cases does this need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Semantic search and text generation",
+          "explanation": "Semantic search finds hotels by meaning. Text generation then writes the short comparison."
+        },
+        {
+          "id": "b",
+          "text": "Machine translation and fraud detection",
+          "explanation": "The request is about meaning and a comparison, not about another language or about fraud."
+        },
+        {
+          "id": "c",
+          "text": "Speech recognition and image generation",
+          "explanation": "Guests type text, and the result is text. Neither audio nor new images are needed."
+        },
+        {
+          "id": "d",
+          "text": "Price forecasting and customer clustering",
+          "explanation": "These analyze numbers and groups of customers. They do not understand the request."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "First find by meaning, then write a comparison."
+    },
+    {
+      "id": "M1-Q31",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A retailer plans 1 million requests per month. Each request has 1,000 input tokens and 200 output tokens. In this example, a model costs $1 per 1 million input tokens and $5 per 1 million output tokens. What is the monthly token cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$1,200",
+          "explanation": "This uses the input price for all 1,200 million tokens. Output tokens have their own, higher price."
+        },
+        {
+          "id": "b",
+          "text": "$2,000",
+          "explanation": "Input: 1,000 million tokens at $1 are $1,000. Output: 200 million tokens at $5 are $1,000. The sum is $2,000."
+        },
+        {
+          "id": "c",
+          "text": "$6,000",
+          "explanation": "This uses the output price for all 1,200 million tokens. Input tokens are cheaper."
+        },
+        {
+          "id": "d",
+          "text": "$1,000",
+          "explanation": "This is the cost of the input tokens only. The output tokens cost another $1,000."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Calculate input and output separately, because their prices are different."
+    },
+    {
+      "id": "M1-Q34",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A bank has 60,000 business contracts, already stored as plain text files. It wants a list of the people, companies and places that each contract names. The team has no ML experience. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Transcribe",
+          "explanation": "Transcribe turns speech into text. There is no audio here."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Textract",
+          "explanation": "Textract gets text out of scanned documents and images. These contracts are text already."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Personalize",
+          "explanation": "Personalize creates recommendations from the behavior of users. It does not analyze contracts."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "explanation": "Comprehend finds entities such as people, organizations and places in text, with no model to train."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Already stored as plain text\", and the bank wants names from it."
+    },
+    {
+      "id": "M1-Q38",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Which statement correctly describes the difference between an algorithm and a model in machine learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An algorithm is the learning method, and a model is the result of training.",
+          "explanation": "The algorithm is the procedure that learns from data. The model is what you have after the training, and it makes the predictions."
+        },
+        {
+          "id": "b",
+          "text": "An algorithm works with numbers, and a model works with text or images.",
+          "explanation": "The type of data does not separate the two terms. Both can work with numbers, text or images."
+        },
+        {
+          "id": "c",
+          "text": "An algorithm is written by people, and a model contains rules from experts.",
+          "explanation": "A model learns its behavior from data. Rules written by experts are not a trained ML model."
+        },
+        {
+          "id": "d",
+          "text": "A model is the learning method, and an algorithm is the result of training.",
+          "explanation": "This reverses the two terms. The trained result is the model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at the order in time: first the method, then training with data, then the result."
+    },
+    {
+      "id": "M1-Q40",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "A shop uses a GenAI assistant that answers customers within seconds, at any hour, even when many people write at the same time. Which advantage of generative AI does this describe BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Responsiveness",
+          "explanation": "Fast answers at any time and for many users are the core of responsiveness."
+        },
+        {
+          "id": "b",
+          "text": "Nondeterminism",
+          "explanation": "This means that the same prompt can give different answers. It is a disadvantage in many cases."
+        },
+        {
+          "id": "c",
+          "text": "Adaptability",
+          "explanation": "Adaptability means that one model can do many different tasks. Here the point is the speed of the answers."
+        },
+        {
+          "id": "d",
+          "text": "Interpretability",
+          "explanation": "Interpretability is about understanding how a model reaches a result. It is usually a weak point of GenAI."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Within seconds\" and \"at any hour\"."
+    },
+    {
+      "id": "M1-Q42",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/blogs/machine-learning/multi-agent-collaboration-patterns-with-strands-agents-and-amazon-nova/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A tour operator has three AI agents. The flight agent finishes first and passes its result to the hotel agent. The hotel agent passes its result to the budget agent. The order never changes. Which multi-agent pattern is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A group of parallel agents",
+          "explanation": "Parallel agents work at the same time. Here, each agent waits for the previous one."
+        },
+        {
+          "id": "b",
+          "text": "A sequential workflow",
+          "explanation": "Each agent works after the previous one and uses its output. The order is fixed."
+        },
+        {
+          "id": "c",
+          "text": "A swarm of equal agents",
+          "explanation": "In a swarm, agents decide themselves who continues. There is no fixed order."
+        },
+        {
+          "id": "d",
+          "text": "A supervisor with specialists",
+          "explanation": "A supervisor gives out tasks and collects the results. Here, no agent leads the others."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "A fixed order, and each output is the next input."
+    },
+    {
+      "id": "M1-Q43",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html",
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online shop has a new version of its recommendation model. Test results are good, but the team wants to limit the damage if the new version behaves badly with real customers. What is the BEST way to release it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeat the offline tests with the training data, then send all traffic to it",
+          "explanation": "The training data does not show how the version behaves with real customers. A full release is still a full risk."
+        },
+        {
+          "id": "b",
+          "text": "Delete the old version first, so that the results of the two are not mixed",
+          "explanation": "Without the old version, the team cannot go back when problems appear."
+        },
+        {
+          "id": "c",
+          "text": "Send all traffic to the new version during the quietest night of the week",
+          "explanation": "A quiet night has fewer customers, but each of them gets the new version. The team also learns little."
+        },
+        {
+          "id": "d",
+          "text": "Send a small share of the traffic to it, watch the results, then increase the share",
+          "explanation": "Only a few customers are affected if something goes wrong, and the team can go back quickly."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Limit the damage\" with \"real customers\" points to a gradual release."
+    },
+    {
+      "id": "M1-Q45",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A clinic group pays for a real-time endpoint that runs all day. The endpoint is used only at 2 a.m., when one file in Amazon S3 with all appointments of the next day is scored for the risk of a no-show. Nobody waits for a single result. Which change is the MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a larger instance for the endpoint",
+          "explanation": "A larger instance finishes sooner, but it costs more for the many hours without work."
+        },
+        {
+          "id": "b",
+          "text": "Add a second endpoint in another Region",
+          "explanation": "A second endpoint improves availability, but it adds cost. Availability is not the problem here."
+        },
+        {
+          "id": "c",
+          "text": "Use a batch transform job each night",
+          "explanation": "All records are known in advance and nobody waits. A batch job uses compute only while it runs, and no endpoint stays on."
+        },
+        {
+          "id": "d",
+          "text": "Send the records to the endpoint one by one",
+          "explanation": "This changes how the records arrive. The endpoint still runs and costs money all day."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One complete file, once per night, and nobody waits for a single result."
+    },
+    {
+      "id": "M1-Q46",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A hospital group compares a traditional ML model with a foundation model for several projects. Which facts about a project favor the traditional ML model? (Choose THREE.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same tool must summarize and translate.",
+          "explanation": "One foundation model can do several language tasks. Traditional models are built for one task."
+        },
+        {
+          "id": "b",
+          "text": "Users ask questions in their own words.",
+          "explanation": "Understanding open language is a strength of foundation models."
+        },
+        {
+          "id": "c",
+          "text": "The input is a table, and the output is one number.",
+          "explanation": "A small model for tabular data is made for this task and costs little to run."
+        },
+        {
+          "id": "d",
+          "text": "Each prediction must be explained by its inputs.",
+          "explanation": "Simple models such as linear regression or decision trees show how each input influenced the result."
+        },
+        {
+          "id": "e",
+          "text": "No past examples with results are available.",
+          "explanation": "A traditional supervised model needs such examples. A foundation model can often start with a prompt."
+        },
+        {
+          "id": "f",
+          "text": "It must run on a small device without internet.",
+          "explanation": "A small traditional model needs little memory and compute. A foundation model is usually far larger."
+        }
+      ],
+      "correct": [
+        "c",
+        "d",
+        "f"
+      ],
+      "clue": "Traditional ML: one narrow task, few resources, clear reasons."
+    },
+    {
+      "id": "M1-Q50",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A health insurer has a custom model in Amazon Bedrock. Its security policy says that the company itself must control the key that encrypts the model, and must be able to disable this key. What should the insurer use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A discovery job in Amazon Macie",
+          "explanation": "Macie finds sensitive data in Amazon S3. It does not manage encryption keys."
+        },
+        {
+          "id": "b",
+          "text": "A customer managed key in AWS KMS",
+          "explanation": "The insurer creates the key, decides who may use it, and can disable it at any time."
+        },
+        {
+          "id": "c",
+          "text": "A secret in AWS Secrets Manager",
+          "explanation": "Secrets Manager stores passwords, API keys and tokens. It does not encrypt a custom model."
+        },
+        {
+          "id": "d",
+          "text": "A SOC report from AWS Artifact",
+          "explanation": "The report shows that AWS was audited. It gives the insurer no control over a key."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Control the key\" and \"disable this key\" describe a key that the customer manages."
+    },
+    {
+      "id": "M1-Q51",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A retailer has built an AI agent with an open source framework. The agent must now use the existing order API of the company as a tool. The team wants a managed way to offer the API to agents, without its own connector server. Which component fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Bedrock Knowledge Bases",
+          "explanation": "Knowledge Bases find passages in documents for RAG. The agent needs to call an order API."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Bedrock AgentCore Gateway",
+          "explanation": "Gateway turns existing APIs and AWS Lambda functions into tools that agents can use."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Bedrock Prompt Management",
+          "explanation": "Prompt Management stores and versions prompts. It does not connect an agent to an API."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Bedrock AgentCore Memory",
+          "explanation": "Memory keeps information from earlier conversations. It does not turn an API into a tool."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "An existing API must become a tool for agents."
+    },
+    {
+      "id": "M1-Q52",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A travel company describes four systems. Which one is generative AI but NOT agentic AI?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A system that estimates the chance that a flight will be more than an hour late",
+          "explanation": "It returns a prediction from past data. That is traditional ML and creates no new content."
+        },
+        {
+          "id": "b",
+          "text": "A system that divides travelers into groups with similar booking habits",
+          "explanation": "Grouping similar records is clustering, a type of unsupervised ML."
+        },
+        {
+          "id": "c",
+          "text": "A system that finds a new flight, books it and informs the guest by itself",
+          "explanation": "It works towards a goal and acts in other systems without help. That is agentic AI."
+        },
+        {
+          "id": "d",
+          "text": "A system that drafts a city guide each time an editor sends a prompt",
+          "explanation": "It creates new content on request and then stops. It does not plan steps or act in other systems."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Generative\" means that it creates content. \"Not agentic\" means that it does not act on its own."
+    },
+    {
+      "id": "M1-Q54",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which metric combines precision and recall in one number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accuracy",
+          "explanation": "Accuracy is the share of all predictions that are correct. It is not built from precision and recall."
+        },
+        {
+          "id": "b",
+          "text": "F1 score",
+          "explanation": "The F1 score is the harmonic mean of precision and recall. It is high only when both are high."
+        },
+        {
+          "id": "c",
+          "text": "Mean squared error",
+          "explanation": "This metric measures the error of predicted numbers in regression."
+        },
+        {
+          "id": "d",
+          "text": "Return on investment",
+          "explanation": "This is a business metric. It compares the gain of a project with its cost."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "One number that balances two classification metrics."
+    },
+    {
+      "id": "M1-Q56",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "Employees of a retail bank read 40,000 customer messages each month, only to decide which of 12 teams should answer. A wrong choice is easy to correct. Which benefit does the bank gain MOST from an AI model that does this sorting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New written answers to each question of a customer",
+          "explanation": "The model only sorts the messages. Writing answers is a different task."
+        },
+        {
+          "id": "b",
+          "text": "An end to the monitoring of how messages are sorted",
+          "explanation": "A model needs monitoring, because the topics and the language of customers change over time."
+        },
+        {
+          "id": "c",
+          "text": "Automation of a repetitive task at large scale",
+          "explanation": "Sorting is repetitive, the volume is high, and mistakes are easy to correct. This is a typical use of automation."
+        },
+        {
+          "id": "d",
+          "text": "A guarantee that each message reaches the right team",
+          "explanation": "A model returns likely answers, not guaranteed ones. Some messages will still go to the wrong team."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The same simple decision, 40,000 times each month."
+    },
+    {
+      "id": "M1-Q57",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is a token for a large language model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A secret key that an application sends to call the model",
+          "explanation": "This describes an access credential. The word \"token\" has this meaning in security, not in language models."
+        },
+        {
+          "id": "b",
+          "text": "A list of numbers that stands for the meaning of a text",
+          "explanation": "This is an embedding."
+        },
+        {
+          "id": "c",
+          "text": "A long passage that is cut from a document for a search",
+          "explanation": "This is a chunk. One chunk contains many tokens."
+        },
+        {
+          "id": "d",
+          "text": "A small unit of text, such as a word or a part of a word",
+          "explanation": "The model reads and writes text in tokens. On-demand prices and context limits are counted in tokens too."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The question asks about the unit that a language model reads and writes."
+    },
+    {
+      "id": "M1-Q58",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A hospital makes a list of its data for an ML project. Which statements about the data are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Notes that doctors write in their own words are structured data.",
+          "explanation": "Free text has no fixed fields, so it is unstructured data."
+        },
+        {
+          "id": "b",
+          "text": "A heart rate that is saved every second is time-series data.",
+          "explanation": "The values are recorded in order over time, and the order carries information."
+        },
+        {
+          "id": "c",
+          "text": "X-ray images become structured data when they are in one folder.",
+          "explanation": "The place where a file is stored does not change its form. Images stay unstructured data."
+        },
+        {
+          "id": "d",
+          "text": "A table with one row per patient and fixed columns is tabular data.",
+          "explanation": "Rows and fixed columns are what makes data tabular. It is a form of structured data."
+        },
+        {
+          "id": "e",
+          "text": "Patient records without a known outcome are labeled data.",
+          "explanation": "A label is the known answer for a record. Without it, the data is unlabeled."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Check the form of each data item, not where it is stored."
+    },
+    {
+      "id": "M1-Q61",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does an agent try to maximize in reinforcement learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of layers in its neural network",
+          "explanation": "The number of layers is a design choice. It is not the goal of the learning process."
+        },
+        {
+          "id": "b",
+          "text": "The total reward that it collects over time",
+          "explanation": "The agent tries actions, receives rewards or penalties, and learns which behavior brings the most reward in total."
+        },
+        {
+          "id": "c",
+          "text": "The number of labeled examples in the dataset",
+          "explanation": "Labeled examples belong to supervised learning. A reinforcement learning agent learns from feedback on its actions."
+        },
+        {
+          "id": "d",
+          "text": "The similarity of the records in each group",
+          "explanation": "This describes clustering, which is unsupervised learning."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Agent\" and \"reinforcement\" belong together with actions and rewards."
+    },
+    {
+      "id": "M1-Q62",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/apn/delivering-business-value-through-generative-ai-use-cases-and-insights-for-cxos/",
+        "https://www.appsflyer.com/glossary/arpu/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online travel agency has 50,000 active users. After it adds GenAI trip suggestions, monthly revenue rises from $400,000 to $460,000. The number of active users stays the same. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The conversion rate rose from 8.0% to 9.2%",
+          "explanation": "A conversion rate needs the number of visitors who bought something. This number is not given."
+        },
+        {
+          "id": "b",
+          "text": "The return on investment of the project is 15%",
+          "explanation": "ROI needs the cost of the project, and the cost is not given. Only the revenue grew by 15%."
+        },
+        {
+          "id": "c",
+          "text": "The customer lifetime value rose by $60,000",
+          "explanation": "Lifetime value is about one customer over the whole relationship. This is the total revenue of one month."
+        },
+        {
+          "id": "d",
+          "text": "The average revenue per user rose from $8.00 to $9.20",
+          "explanation": "$400,000 divided by 50,000 is $8.00, and $460,000 divided by 50,000 is $9.20."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Revenue and number of users are given, and nothing else."
+    }
+  ]
 }
