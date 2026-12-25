@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "2.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "L-2.1.1",
@@ -348,6 +348,1651 @@
             "a"
           ],
           "clue": "Two kinds of input arrive together: \"a photo\" and a \"typed question\"."
+        }
+      ]
+    },
+    {
+      "id": "L-2.1.2",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Use cases for GenAI models",
+      "minutes": 12,
+      "oneSentence": "GenAI fits work where the output is **new content or a flexible conversation**, such as drafting, summarizing, translating, coding, answering and searching by meaning.",
+      "whyItMatters": "Companies lose money in two ways: they miss a good use of GenAI, or they use it where a simple rule or a classic model is cheaper and safer. Matching the use case to the right kind of model is the first design decision.\n\nThe exam describes a business need in two sentences. You must name the use case, and sometimes the type of model or AWS service behind it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Look at the output",
+            "text": "New text, image, audio, video or code points to GenAI. A number or a label often points to classic ML."
+          },
+          {
+            "title": "Look at the input",
+            "text": "Text only needs a language model. Photos, audio or video need a multi-modal model."
+          },
+          {
+            "title": "Name the use case",
+            "text": "Long to short is **summarization**. One language to another is **translation**. A description to code is **code generation**. Questions to answers is an **assistant** or **search**."
+          },
+          {
+            "title": "Ask if it must act",
+            "text": "If it only replies, it is an assistant. If it also changes a booking or issues a refund, it is a **customer service agent** with tools."
+          },
+          {
+            "title": "Ask if it needs company facts",
+            "text": "Answers about your own products need your documents. Connect them with search and retrieval, so the model does not guess."
+          },
+          {
+            "title": "Decide who checks the result",
+            "text": "A first draft for staff has low risk. Text that goes straight to customers needs filters, tests and often a human check."
+          }
+        ],
+        "diagram": {
+          "alt": "Decision flow: if the output is a number or label, use classic ML. If it is new content, use GenAI. If it must also take actions, use an agent.",
+          "lines": [
+            "What must come out?",
+            " |",
+            " +- number or label --> classic ML",
+            " |",
+            " +- new content ------> GenAI",
+            " |                        |",
+            " |        must it also act?",
+            " |           no  --> assistant",
+            " |           yes --> agent + tools",
+            " |",
+            " +- exact, fixed rule --> plain code"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Image, video and audio generation",
+          "meaning": "Creating pictures, clips, speech or music from a description. Example: ad images in many styles."
+        },
+        {
+          "term": "Summarization",
+          "meaning": "Turning a long text into a short one that keeps the main points. Example: a two-line summary of a support call."
+        },
+        {
+          "term": "AI assistant",
+          "meaning": "A helper that answers questions and drafts content in a conversation. A person stays in charge."
+        },
+        {
+          "term": "Translation",
+          "meaning": "Turning text from one language into another. LLMs can also keep a tone or style that you ask for."
+        },
+        {
+          "term": "Code generation",
+          "meaning": "Writing, explaining, testing or changing code from a description."
+        },
+        {
+          "term": "Customer service agent",
+          "meaning": "A system that talks with customers and can use tools to finish a task, such as changing a delivery date."
+        },
+        {
+          "term": "Search",
+          "meaning": "Finding results by meaning, and often writing one answer from them with links to the sources."
+        },
+        {
+          "term": "Recommendation engine",
+          "meaning": "Suggesting items a person may like. GenAI can add a natural explanation or use embeddings to find similar items."
+        }
+      ],
+      "analogy": "Think of a GenAI model as a **flexible adapter** between formats: text to summary, English to Hindi, ticket to code, sketch to picture. You would not use an adapter to add two numbers. For exact and repeatable work, a plain function is cheaper, faster and always right.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Foundation models for text, images and more, through an API.",
+          "chooseWhen": "You build your own GenAI feature: summaries, chat, content or image generation."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "An AI assistant for work: chat with company data, dashboards, research and task automation. AWS documentation now also calls it AWS Quick.",
+          "chooseWhen": "Business users need a ready-made tool, not a custom app."
+        },
+        {
+          "service": "Kiro",
+          "listStatus": "in-scope",
+          "what": "An agentic development environment that plans, writes and tests code.",
+          "chooseWhen": "The use case is code generation for developers."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "Amazon's model family. Nova 2 Sonic takes speech and returns speech.",
+          "chooseWhen": "You need, for example, natural voice conversations."
+        },
+        {
+          "service": "Amazon Translate",
+          "listStatus": "in-scope",
+          "what": "Ready-made machine translation.",
+          "chooseWhen": "You only need translation at scale, with a simple API."
+        },
+        {
+          "service": "Amazon Personalize",
+          "listStatus": "in-scope",
+          "what": "Ready-made recommendations from user behaviour data.",
+          "chooseWhen": "You need classic product recommendations and no generated text."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A large model for a simple task wastes money. A rule or a small model may be enough."
+        },
+        {
+          "aspect": "speed",
+          "text": "Image and video generation take longer than short text. Plan for waiting or for background jobs."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Drafts are easy to correct. Facts, figures and legal text need sources and checks."
+        },
+        {
+          "aspect": "risk",
+          "text": "Generated content can be wrong, unsafe or close to protected work. The nearer it is to the customer, the more control you need."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"condense\", \"key points\" or \"long reports\"",
+            "pointsTo": "Summarization"
+          },
+          {
+            "clue": "\"draft\", \"create\" or \"write variations\"",
+            "pointsTo": "Content generation with GenAI"
+          },
+          {
+            "clue": "\"natural language to SQL\" or \"unit tests\"",
+            "pointsTo": "Code generation"
+          },
+          {
+            "clue": "\"finds results even with different words\"",
+            "pointsTo": "Semantic search with embeddings"
+          },
+          {
+            "clue": "\"predict next month's sales number\"",
+            "pointsTo": "Classic forecasting, not GenAI"
+          },
+          {
+            "clue": "\"checks the order and issues the refund\"",
+            "pointsTo": "An agent with tools"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing GenAI for every problem.",
+            "truth": "Predicting a number or applying a fixed rule is usually better with classic ML or plain code."
+          },
+          {
+            "trap": "Calling every chatbot an agent.",
+            "truth": "An assistant answers. An agent also takes actions with tools."
+          },
+          {
+            "trap": "Thinking an LLM is the only way to translate or recommend.",
+            "truth": "Amazon Translate and Amazon Personalize do these jobs without prompts. Read what the question asks for."
+          },
+          {
+            "trap": "Expecting the model to know your internal data.",
+            "truth": "It knows its training data. Company facts must be supplied, for example by retrieval."
+          }
+        ]
+      },
+      "memoryHook": "Remember **C-A-S-T**: **C**reate (images, text, code), **A**ssist (chat, service), **S**horten and search, **T**ranslate. If the job is in the CAST, GenAI may play the role.",
+      "rememberThis": [
+        "New content or flexible language work = GenAI.",
+        "A number, a label or a fixed rule = classic ML or plain code.",
+        "Assistant = answers. Agent = answers and acts.",
+        "Search by meaning uses embeddings.",
+        "The closer the output is to customers, the more checks you need."
+      ],
+      "altExplanation": "Imagine a new office assistant who reads and writes very fast. You give this person jobs such as: shorten this report, write three versions of this ad, translate this letter, explain this code, answer this caller. These are good GenAI jobs, because there are many acceptable answers.\n\nYou would not ask the same person to calculate payroll in their head. There is exactly one right answer, so you use payroll software. You would also not ask them to guess next month's sales. You use a forecast built on past numbers. The test is simple: **are there many good answers, or only one?** Many good answers suit GenAI.",
+      "check": [
+        {
+          "id": "C-2.1.2-01",
+          "objectiveIds": [
+            "2.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "A manager wants a tool that turns 40-page meeting transcripts into half a page of main points. Which GenAI use case is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Summarization",
+              "explanation": "The input is long and the output is a short version with the main points."
+            },
+            {
+              "id": "b",
+              "text": "Translation",
+              "explanation": "Translation changes the language. The manager wants the same language in fewer words."
+            },
+            {
+              "id": "c",
+              "text": "Code generation",
+              "explanation": "The output is a short text for people, not program code."
+            },
+            {
+              "id": "d",
+              "text": "Image generation",
+              "explanation": "No picture is requested. Input and output are both text."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"40-page\" becomes \"half a page of main points\": long to short."
+        },
+        {
+          "id": "C-2.1.2-02",
+          "objectiveIds": [
+            "2.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/generative-ai/",
+            "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company lists four ideas for AI projects. Which one is the BEST fit for generative AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write a first draft of a product description from a list of features",
+              "explanation": "The output is new text, and many versions would be acceptable. This is a typical GenAI task."
+            },
+            {
+              "id": "b",
+              "text": "Predict the number of visitors to a museum next Saturday",
+              "explanation": "The output is one number based on past data. Classic forecasting fits better."
+            },
+            {
+              "id": "c",
+              "text": "Calculate the sales tax on each order from a fixed tax table",
+              "explanation": "There is one right answer from a fixed rule. Plain code is cheaper and always correct."
+            },
+            {
+              "id": "d",
+              "text": "Mark each bank payment as normal or suspicious from past cases",
+              "explanation": "The output is a label learned from examples. That is classification with classic ML."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for the idea where something new is created: \"write a first draft\"."
+        },
+        {
+          "id": "C-2.1.2-03",
+          "objectiveIds": [
+            "2.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/agentic-ai/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "An airline has a chat tool that answers questions about baggage rules. It now wants the tool to also rebook passengers in the reservation system. What does the tool need to become?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An agent that can use tools",
+              "explanation": "It must take actions in another system. An agent plans the steps and calls tools such as the reservation system."
+            },
+            {
+              "id": "b",
+              "text": "A larger summarization model",
+              "explanation": "Shorter text does not rebook anybody. The new need is to act, not to condense."
+            },
+            {
+              "id": "c",
+              "text": "An image generation model",
+              "explanation": "No pictures are needed for answering questions or changing a booking."
+            },
+            {
+              "id": "d",
+              "text": "A semantic search engine",
+              "explanation": "Search can find the right rule, but it cannot change a reservation."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Also rebook passengers in the reservation system\" means taking an action, not only giving an answer."
+        }
+      ]
+    },
+    {
+      "id": "L-2.1.3",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "The foundation model lifecycle",
+      "minutes": 13,
+      "oneSentence": "A foundation model goes from **choosing data and a model**, through **training and tuning**, to **evaluation, deployment and feedback**, and then the loop starts again.",
+      "whyItMatters": "Most companies do not train a foundation model. They start in the middle: choose an existing model, adapt it a little, test it, release it and improve it. Knowing the stages tells you which work is yours and which work the model provider has already done.\n\nThe exam asks you to put stages in order, or describes an activity and asks which stage it belongs to.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Data selection",
+            "text": "Choose the data. For pre-training this is huge and mostly unlabeled. For fine-tuning it is a small, clean, labeled set for your task."
+          },
+          {
+            "title": "Model selection",
+            "text": "Choose an existing model that fits your quality, cost, speed and legal needs, or decide to build one. Building one is rare and very expensive."
+          },
+          {
+            "title": "Pre-training",
+            "text": "The model learns general language or image patterns from massive data. Usually the model provider does this."
+          },
+          {
+            "title": "Fine-tuning",
+            "text": "You train an existing model further on labeled examples, so it does your task or style better. This step is optional. Try prompts and retrieval first."
+          },
+          {
+            "title": "Evaluation",
+            "text": "Test the model on examples it has not seen. Use metrics, human reviewers and business goals."
+          },
+          {
+            "title": "Deployment",
+            "text": "Make the model available to users through an API or an endpoint, with monitoring and safety controls."
+          },
+          {
+            "title": "Feedback",
+            "text": "Collect ratings, corrections and errors from real use. They become new data for the next round."
+          }
+        ],
+        "diagram": {
+          "alt": "The lifecycle is a loop: data selection, model selection, pre-training, fine-tuning, evaluation, deployment and feedback, which leads back to data and model selection.",
+          "lines": [
+            " data selection <------------+",
+            "      |                      |",
+            " model selection             |",
+            "      |                      |",
+            " pre-training  (provider)    |",
+            "      |                      |",
+            " fine-tuning   (optional)    |",
+            "      |                      |",
+            " evaluation -- fail --> tune |",
+            "      | pass                 |",
+            " deployment --> feedback ----+"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Data selection",
+          "meaning": "Deciding which data to use, and checking its quality, rights and coverage."
+        },
+        {
+          "term": "Model selection",
+          "meaning": "Choosing the model that fits the task, budget, speed and rules."
+        },
+        {
+          "term": "Pre-training",
+          "meaning": "The first, large training on broad data. It creates the foundation model."
+        },
+        {
+          "term": "Fine-tuning",
+          "meaning": "More training of an existing model on a smaller, labeled set for a task."
+        },
+        {
+          "term": "Evaluation",
+          "meaning": "Measuring quality, safety and business fit before and after release."
+        },
+        {
+          "term": "Deployment",
+          "meaning": "Putting the model into use, so that applications can call it."
+        },
+        {
+          "term": "Feedback",
+          "meaning": "Information from real use that guides the next improvement."
+        }
+      ],
+      "analogy": "It is a **software release loop**. Pre-training is like a big open source framework that somebody else built. You pick a version (**model selection**), add your configuration or a small patch (**fine-tuning**), run the test suite (**evaluation**), release (**deployment**) and read the production logs and bug reports (**feedback**). As with a framework, writing your own from zero is rarely the right first step.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Lets you choose, evaluate, customize and call foundation models without managing servers.",
+          "chooseWhen": "You start from an existing model, which is the usual case."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Tools and infrastructure to train, tune and host models.",
+          "chooseWhen": "You need deep control, or you really must train a model yourself."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub of ready models that you can deploy and fine-tune.",
+          "chooseWhen": "You want an open model as your starting point."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Pre-training costs far more than fine-tuning. Prompt changes cost the least."
+        },
+        {
+          "aspect": "speed",
+          "text": "You can change a prompt in minutes. Fine-tuning needs data preparation, training and new tests."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Fine-tuning can improve one task a lot, but only if the examples are good."
+        },
+        {
+          "aspect": "risk",
+          "text": "Skipping evaluation moves the errors to your users. Skipping feedback means that you never see them."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"massive amounts of unlabeled data\"",
+            "pointsTo": "Pre-training"
+          },
+          {
+            "clue": "\"labeled examples for a specific task\"",
+            "pointsTo": "Fine-tuning"
+          },
+          {
+            "clue": "\"compare the output with a benchmark before release\"",
+            "pointsTo": "Evaluation"
+          },
+          {
+            "clue": "\"user ratings are used for the next version\"",
+            "pointsTo": "Feedback"
+          },
+          {
+            "clue": "\"choose between several available models\"",
+            "pointsTo": "Model selection"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking every project must pre-train a model.",
+            "truth": "Most projects start from a model that is already pre-trained."
+          },
+          {
+            "trap": "Thinking fine-tuning is required.",
+            "truth": "It is optional. Start with prompts, then retrieval, and fine-tune only if that is not enough."
+          },
+          {
+            "trap": "Treating deployment as the end.",
+            "truth": "Feedback and monitoring lead back to the earlier stages."
+          },
+          {
+            "trap": "Mixing up pre-training and fine-tuning data.",
+            "truth": "Pre-training uses broad, mostly unlabeled data. Fine-tuning uses a smaller, labeled set."
+          }
+        ]
+      },
+      "memoryHook": "**\"Dina Must Practise Football Every Day, Fully\"**: **D**ata, **M**odel, **P**re-train, **F**ine-tune, **E**valuate, **D**eploy, **F**eedback.",
+      "rememberThis": [
+        "Order: data, model, pre-train, fine-tune, evaluate, deploy, feedback. Then repeat.",
+        "Pre-training = broad and mostly unlabeled. Fine-tuning = small and labeled.",
+        "The provider usually does the pre-training.",
+        "Try prompts and retrieval before fine-tuning.",
+        "Evaluate before release, and keep collecting feedback after it."
+      ],
+      "altExplanation": "Compare it with hiring a doctor. Medical school gives broad knowledge over many years: **pre-training**. You did not run the school. You choose a candidate: **model selection**. You teach this doctor how your clinic writes reports, with 200 good examples: **fine-tuning**. You watch some practice cases: **evaluation**. Then the doctor sees patients: **deployment**. Patients and nurses tell you what works and what does not: **feedback**. After that you plan the next training.\n\nIf the doctor already writes good reports after you explain the format once, you can skip the extra course. A clear instruction is a **prompt**, and it is much cheaper.",
+      "check": [
+        {
+          "id": "C-2.1.3-01",
+          "objectiveIds": [
+            "2.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/foundation-models/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In which stage does a foundation model learn general patterns from massive amounts of mostly unlabeled data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pre-training",
+              "explanation": "This is the first, large training. It gives the model its broad knowledge."
+            },
+            {
+              "id": "b",
+              "text": "Fine-tuning",
+              "explanation": "Fine-tuning comes later and uses a smaller, labeled set for a specific task."
+            },
+            {
+              "id": "c",
+              "text": "Deployment",
+              "explanation": "Deployment makes a finished model available. The model does not learn general patterns there."
+            },
+            {
+              "id": "d",
+              "text": "Evaluation",
+              "explanation": "Evaluation measures how good the model is. It does not teach the model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Massive\" and \"mostly unlabeled\" describe the data for the first training."
+        },
+        {
+          "id": "C-2.1.3-02",
+          "objectiveIds": [
+            "2.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bank has chosen a foundation model and written good prompts. Before customers can use the assistant, the bank runs 500 test questions and lets experts score the answers. Which lifecycle stage is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evaluation",
+              "explanation": "The bank measures the quality of the answers before release. That is evaluation."
+            },
+            {
+              "id": "b",
+              "text": "Feedback",
+              "explanation": "Feedback comes from real use after release. Customers are not using the assistant yet."
+            },
+            {
+              "id": "c",
+              "text": "Data selection",
+              "explanation": "The bank is not choosing training data. It is testing answers."
+            },
+            {
+              "id": "d",
+              "text": "Pre-training",
+              "explanation": "No model is being trained. The bank uses a model that already exists."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Before customers can use\" and \"score the answers\" show a test before release."
+        },
+        {
+          "id": "C-2.1.3-03",
+          "objectiveIds": [
+            "2.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team's assistant uses the wrong report format. The team has not yet tried to describe the format in the prompt. What should the team do FIRST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Describe the format in the prompt and add an example",
+              "explanation": "This is the cheapest and fastest change. AWS advises starting with prompts before heavier methods."
+            },
+            {
+              "id": "b",
+              "text": "Fine-tune the model with thousands of labeled reports",
+              "explanation": "This may work, but it needs data, training and tests. A clear prompt should be tried first."
+            },
+            {
+              "id": "c",
+              "text": "Pre-train a new model on the company's own reports",
+              "explanation": "This is the most expensive option and far too large for a format problem."
+            },
+            {
+              "id": "d",
+              "text": "Deploy the assistant and wait for users to complain",
+              "explanation": "The problem is already known. Releasing it would only move the error to the users."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Has not yet tried\" the prompt, and the question asks what to do \"FIRST\"."
+        }
+      ]
+    },
+    {
+      "id": "L-2.1.4",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/bedrock/service-tiers/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Token-based pricing",
+      "minutes": 13,
+      "oneSentence": "With token-based pricing you pay for the tokens you **send** (input) and the tokens you **receive** (output), so the length of prompts and answers sets both the bill and the waiting time.",
+      "whyItMatters": "A GenAI feature that costs almost nothing in a demo can be expensive with a million users. The bill grows with every document you add to the prompt and with every extra sentence in the answer.\n\nThe exam does not ask for exact prices. It asks what makes the cost go **up or down**, and which change is the cheapest way to fix it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Count input tokens",
+            "text": "Everything you send counts: instructions, examples, chat history, retrieved documents and the question."
+          },
+          {
+            "title": "Count output tokens",
+            "text": "Everything the model writes counts. Output tokens usually cost more than input tokens, often several times more."
+          },
+          {
+            "title": "Multiply by the model's price",
+            "text": "Prices are given per 1 million tokens, and they differ a lot between models. Small models cost much less than large ones."
+          },
+          {
+            "title": "See the effect on speed",
+            "text": "The model reads the whole prompt first, then writes one token at a time. A long prompt delays the first word. A long answer delays the last word."
+          },
+          {
+            "title": "Reduce tokens",
+            "text": "Shorten the prompt, send fewer documents, and set a maximum output length."
+          },
+          {
+            "title": "Use a cheaper way to run",
+            "text": "**Prompt caching** lowers the price of repeated prompt parts. **Batch** inference costs 50% less for supported models, but results arrive later."
+          }
+        ],
+        "diagram": {
+          "alt": "Cost is input tokens times input price plus output tokens times output price. Example with invented prices: 2,000 input tokens at 1 dollar per million and 500 output tokens at 5 dollars per million cost 0.0045 dollars.",
+          "lines": [
+            "cost = input tokens  x input price",
+            "     + output tokens x output price",
+            "EXAMPLE (invented prices)",
+            "input   2,000 x $1 / 1M = $0.0020",
+            "output    500 x $5 / 1M = $0.0025",
+            "                          -------",
+            "one request               $0.0045",
+            "1 million requests        $4,500"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Token-based pricing",
+          "meaning": "You pay for the number of input and output tokens that a model processes."
+        },
+        {
+          "term": "Effect on cost",
+          "meaning": "More tokens, a bigger model or longer answers raise the bill. Shorter prompts and smaller models lower it."
+        },
+        {
+          "term": "Effect on performance",
+          "meaning": "More input tokens delay the start of the answer. More output tokens make the whole answer take longer."
+        },
+        {
+          "term": "Input tokens",
+          "meaning": "All text you send, including instructions, history and documents."
+        },
+        {
+          "term": "Output tokens",
+          "meaning": "All text the model writes. They usually have the higher price."
+        },
+        {
+          "term": "Context window",
+          "meaning": "The largest number of tokens a model can handle in one request."
+        },
+        {
+          "term": "Prompt caching",
+          "meaning": "Reusing a repeated start of a prompt, so that it is cheaper and faster to read again."
+        }
+      ],
+      "analogy": "It is like a **metered API that charges for both request size and response size**, with a higher rate for the response. You would remove unused fields from the payload, cache what repeats, page the results and move reports to a night job. The same habits work here: shorter prompts, prompt caching, an output limit and batch inference.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock on-demand",
+          "listStatus": "in-scope",
+          "what": "Pay per token, with no commitment. Text models charge for input and output tokens.",
+          "chooseWhen": "Traffic is new, small or hard to predict."
+        },
+        {
+          "service": "Amazon Bedrock batch inference",
+          "listStatus": "in-scope",
+          "what": "Runs many prompts as a job, at 50% of the on-demand price for supported models.",
+          "chooseWhen": "Nobody is waiting for the answer."
+        },
+        {
+          "service": "Amazon Bedrock prompt caching",
+          "listStatus": "in-scope",
+          "what": "Stores a repeated prompt prefix for a short time. Reading it again costs less than normal input.",
+          "chooseWhen": "Many requests start with the same long text."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Shows metrics such as input and output token counts.",
+          "chooseWhen": "You want to see and control token use."
+        },
+        {
+          "service": "AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Sends an alert when cost passes a limit you set.",
+          "chooseWhen": "You want an early warning."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A bigger model costs more per token. But if a cheap model needs many retries, the cost per finished task can be higher."
+        },
+        {
+          "aspect": "speed",
+          "text": "A limit on output tokens gives faster answers, but a limit that is too low cuts the answer off."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Removing context saves money, but the answer gets worse if you remove something the model needs."
+        },
+        {
+          "aspect": "risk",
+          "text": "Token use can grow without anyone noticing, for example when a chat resends its full history each time."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"pay for input and output\"",
+            "pointsTo": "Token-based, on-demand pricing"
+          },
+          {
+            "clue": "\"the same long document in every request\"",
+            "pointsTo": "Prompt caching"
+          },
+          {
+            "clue": "\"results are needed by tomorrow morning\" and \"lowest cost\"",
+            "pointsTo": "Batch inference"
+          },
+          {
+            "clue": "\"answers are longer than needed and costs are high\"",
+            "pointsTo": "Limit the output length and ask for short answers"
+          },
+          {
+            "clue": "\"cost rises as the conversation gets longer\"",
+            "pointsTo": "Chat history is sent again as input tokens"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking only the answer is charged.",
+            "truth": "Input tokens are charged too. In a tool that sends documents, input can be the larger part."
+          },
+          {
+            "trap": "Thinking one request has one fixed price.",
+            "truth": "The price depends on the number of tokens and on the model."
+          },
+          {
+            "trap": "Thinking that lower temperature lowers cost.",
+            "truth": "Temperature changes how random the answer is. It does not change the price per token."
+          },
+          {
+            "trap": "Thinking all models are charged by token.",
+            "truth": "Image models are often charged per image, and provisioned capacity is charged by the hour."
+          }
+        ]
+      },
+      "memoryHook": "Think of a **taxi with two meters**: a cheap meter runs while you explain the trip (input), and an expensive one runs while the driver talks (output). Explain briefly, and ask for a short answer.",
+      "rememberThis": [
+        "Cost = input tokens x input price + output tokens x output price.",
+        "Output tokens usually cost more than input tokens.",
+        "Long prompts delay the first word. Long answers delay the last word.",
+        "Repeated prompt text: use prompt caching. No hurry: use batch.",
+        "Choose the smallest model that meets the quality you need."
+      ],
+      "altExplanation": "Imagine a translator who charges by the word. You pay a little for each word they have to read, and more for each word they write. If you hand over a full folder when one page is enough, you pay for the folder. If you ask for a long essay when you need one line, you pay for the essay, and you wait longer.\n\nYou save in three ways. Hand over only the page that matters. Say \"answer in two sentences\". And if you always start with the same ten-page briefing, agree on a discount for the part they have already read. That discount is **prompt caching**.",
+      "check": [
+        {
+          "id": "C-2.1.4-01",
+          "objectiveIds": [
+            "2.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/pricing/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In on-demand, token-based pricing for a text model, what does a customer pay for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The input tokens and the output tokens",
+              "explanation": "Both directions are counted, and each one has its own price."
+            },
+            {
+              "id": "b",
+              "text": "The output tokens only",
+              "explanation": "Input tokens are charged as well, including instructions and documents."
+            },
+            {
+              "id": "c",
+              "text": "The number of users in the account",
+              "explanation": "On-demand model use is charged by tokens, not by people."
+            },
+            {
+              "id": "d",
+              "text": "The hours that the model is available",
+              "explanation": "Hourly charges belong to provisioned capacity, not to on-demand tokens."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Token-based\" covers everything that goes into the model and comes out of it."
+        },
+        {
+          "id": "C-2.1.4-02",
+          "objectiveIds": [
+            "2.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/pricing/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A news site uses an LLM to write a title for each article. The prompts are short, but the model returns five long suggestions when the editors need one. Which change lowers cost and response time MOST directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask for one title and set a low output token limit",
+              "explanation": "Fewer output tokens cost less, and the answer is finished sooner."
+            },
+            {
+              "id": "b",
+              "text": "Lower the temperature so the titles are less random",
+              "explanation": "Temperature changes the variety of the words. It does not reduce the number of tokens."
+            },
+            {
+              "id": "c",
+              "text": "Add ten more example titles to each prompt",
+              "explanation": "This adds input tokens, so each request costs more."
+            },
+            {
+              "id": "d",
+              "text": "Move to a larger model with a longer context window",
+              "explanation": "A larger model usually costs more, and the extra context is not needed."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The waste is in the output: \"five long suggestions when the editors need one\"."
+        },
+        {
+          "id": "C-2.1.4-03",
+          "objectiveIds": [
+            "2.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/pricing/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A chatbot sends the full conversation with every new message. Users report that long chats become slower, and the cost per message rises. What is the reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The input tokens grow with every message",
+              "explanation": "The history is sent again each time. The model must read more, and you pay for more input."
+            },
+            {
+              "id": "b",
+              "text": "The price per token rises during a conversation",
+              "explanation": "The price per token stays the same. The number of tokens changes."
+            },
+            {
+              "id": "c",
+              "text": "The model is trained again after every message",
+              "explanation": "Inference does not train the model. The history is only part of the prompt."
+            },
+            {
+              "id": "d",
+              "text": "The output tokens become free after some time",
+              "explanation": "Output tokens are charged in every request."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Sends the full conversation with every new message\" means that the prompt keeps growing."
+        }
+      ]
+    },
+    {
+      "id": "L-2.1.5",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Context engineering",
+      "minutes": 12,
+      "oneSentence": "Context engineering means **choosing and arranging everything the model sees** for a task: instructions, history, documents, tools and user facts, not only the wording of the prompt.",
+      "whyItMatters": "A model knows only what it learned in training and what is in the current request. If the request lacks the customer's order, the answer will be general or invented. If the request contains 300 pages, the important line can get lost and the bill grows.\n\nThis topic is in version 1.2 of the exam guide. Expect a question that compares it with prompt engineering, or a story in which the wording is fine but the **information is missing**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start from the task",
+            "text": "Ask: what would an expert need on the desk to do this job?"
+          },
+          {
+            "title": "Collect the parts",
+            "text": "Typical parts are system instructions, the user's question, the user's profile, conversation memory, tool definitions and retrieved documents."
+          },
+          {
+            "title": "Select",
+            "text": "Keep only what helps with this request. Retrieval picks the few passages that matter."
+          },
+          {
+            "title": "Shorten",
+            "text": "Summarize old turns and long tool results, so that they fit and cost less."
+          },
+          {
+            "title": "Arrange",
+            "text": "Use a clear template: rules first, then facts, then the question. Mark which text is data and which is an instruction."
+          },
+          {
+            "title": "Build it at run time and test it",
+            "text": "The application assembles the context again for each request. When an answer is poor, look for what was missing and improve the assembly."
+          }
+        ],
+        "diagram": {
+          "alt": "Instructions, user profile, memory, retrieved documents and tool definitions are selected and shortened into one context window together with the question, and then sent to the model.",
+          "lines": [
+            "instructions --+",
+            "user profile --+",
+            "memory --------+-> select, shorten",
+            "documents -----+          |",
+            "tools ---------+          v",
+            "                  +----------------+",
+            "question -------> | context window |",
+            "                  +----------------+",
+            "                          |",
+            "                          v",
+            "                   model --> answer"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Context engineering",
+          "meaning": "Designing a system that gives the model the right information, tools and instructions for each task."
+        },
+        {
+          "term": "Context window",
+          "meaning": "The largest number of tokens a model can handle in one request. It is a limit, not a goal."
+        },
+        {
+          "term": "System prompt",
+          "meaning": "Standing instructions for the model, such as its role, rules and tone."
+        },
+        {
+          "term": "Grounding",
+          "meaning": "Basing the answer on supplied facts, such as company documents."
+        },
+        {
+          "term": "Memory",
+          "meaning": "Stored facts from earlier turns or sessions that can be added to the context again."
+        }
+      ],
+      "analogy": "Context engineering is like **preparing a request object for a stateless service**. The service remembers nothing between calls, so the caller must send all the state it needs. Send too little and the service fails. Send the whole database and it is slow and expensive. A good caller queries, filters and maps the data into a small, clean payload. The model is that stateless service.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Knowledge Bases",
+          "listStatus": "in-scope",
+          "what": "Finds passages in your documents and adds them to the prompt.",
+          "chooseWhen": "The model needs facts from company documents."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore Memory",
+          "listStatus": "in-scope",
+          "what": "Keeps context within a session and useful facts across sessions.",
+          "chooseWhen": "An agent must remember users or earlier steps."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore Gateway",
+          "listStatus": "in-scope",
+          "what": "Makes APIs and AWS Lambda functions available to agents as tools.",
+          "chooseWhen": "The context needs live data from other systems."
+        },
+        {
+          "service": "Amazon Bedrock Prompt Management",
+          "listStatus": "in-scope",
+          "what": "Stores and versions prompt templates.",
+          "chooseWhen": "Several teams reuse the fixed part of the context."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Every item in the context is paid for as input tokens, on every request."
+        },
+        {
+          "aspect": "speed",
+          "text": "A larger context takes longer to read, so the first word comes later."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Missing facts lead to guesses. Too many weak facts hide the important one."
+        },
+        {
+          "aspect": "risk",
+          "text": "Text from documents or websites can contain harmful instructions. Private data in the context can also appear in the answer."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"the prompt is clear, but the answer lacks company facts\"",
+            "pointsTo": "Improve the context, for example with retrieval"
+          },
+          {
+            "clue": "\"decide which documents, history and tools the model receives\"",
+            "pointsTo": "Context engineering"
+          },
+          {
+            "clue": "\"improve the wording of the instruction\"",
+            "pointsTo": "Prompt engineering"
+          },
+          {
+            "clue": "\"long chats exceed the context window\"",
+            "pointsTo": "Summarize or remove old turns"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking context engineering is a new name for prompt engineering.",
+            "truth": "Prompt engineering improves the instruction. Context engineering covers all the information around it, and includes the prompt."
+          },
+          {
+            "trap": "Filling the whole context window because it is large.",
+            "truth": "More text costs more and can lower quality. Send what is relevant."
+          },
+          {
+            "trap": "Fine-tuning a model to teach it facts that change daily.",
+            "truth": "Changing facts belong in the context, for example through retrieval."
+          },
+          {
+            "trap": "Thinking the model remembers earlier requests by itself.",
+            "truth": "It does not. The application must send the history or memory again."
+          }
+        ]
+      },
+      "memoryHook": "A surgeon does not need the whole hospital store, only the **right tools on the tray**. Prompt engineering is what you say to the surgeon. Context engineering is what you put on the tray.",
+      "rememberThis": [
+        "Context = everything the model sees in one request.",
+        "Prompt engineering = how you ask. Context engineering = what the model knows when you ask.",
+        "Parts: instructions, question, profile, memory, documents, tools.",
+        "Relevant and short beats large and complete.",
+        "The model has no memory of its own between requests."
+      ],
+      "altExplanation": "Two managers ask the same new employee, \"Why is customer Rao angry?\" The first manager asks politely and clearly, but gives no information. The employee can only guess. The second manager uses the same words and also hands over three things: the last two emails, the delayed order and the refund rules. Now the answer is useful.\n\nThe words were good in both cases. The **desk** was different. Improving the words is prompt engineering. Deciding what lies on the desk, for every question and automatically, is context engineering. A third manager who drops 4,000 pages on the desk also gets a slow, weak answer.",
+      "check": [
+        {
+          "id": "C-2.1.5-01",
+          "objectiveIds": [
+            "2.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the main purpose of context engineering?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To give the model the right information for each task",
+              "explanation": "It selects and arranges instructions, facts, memory and tools, so the model can do the task well."
+            },
+            {
+              "id": "b",
+              "text": "To change the parameters of the model with new examples",
+              "explanation": "That is fine-tuning. Context engineering leaves the model unchanged."
+            },
+            {
+              "id": "c",
+              "text": "To reduce the number of servers that host the model",
+              "explanation": "Hosting is an infrastructure topic. Context is about what the model reads."
+            },
+            {
+              "id": "d",
+              "text": "To label a large dataset before the first training",
+              "explanation": "That is data preparation for training. Context is assembled when the model is used."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Context\" is what the model can see when it answers."
+        },
+        {
+          "id": "C-2.1.5-02",
+          "objectiveIds": [
+            "2.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A telecom assistant has clear, well-tested instructions. When a customer asks \"Why is my bill higher this month?\", it gives only general reasons. What is the BEST improvement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add the customer's plan and latest bills to the context",
+              "explanation": "The model lacks the facts about this customer. With the bills in the context it can give the real reason."
+            },
+            {
+              "id": "b",
+              "text": "Rewrite the instruction with more polite wording",
+              "explanation": "The instructions are already clear. Better words cannot supply missing facts."
+            },
+            {
+              "id": "c",
+              "text": "Increase the temperature of the model",
+              "explanation": "This makes answers more varied. It would not add knowledge about the bill."
+            },
+            {
+              "id": "d",
+              "text": "Pre-train a new model on telecom websites",
+              "explanation": "General telecom knowledge would still not include this customer's bill."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The instructions are \"clear, well-tested\", but the answer has no facts about the customer."
+        },
+        {
+          "id": "C-2.1.5-03",
+          "objectiveIds": [
+            "2.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
+            "https://aws.amazon.com/what-is/prompt-engineering/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which activity is context engineering rather than prompt engineering in the narrow sense?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deciding which past messages and documents each request includes",
+              "explanation": "This controls what information the model receives, which is the core of context engineering."
+            },
+            {
+              "id": "b",
+              "text": "Changing \"Write a summary\" to \"Write a summary in three bullets\"",
+              "explanation": "This improves the wording of one instruction, so it is prompt engineering."
+            },
+            {
+              "id": "c",
+              "text": "Adding \"You are a helpful tax expert\" at the start of a prompt",
+              "explanation": "A role sentence is a prompt engineering technique."
+            },
+            {
+              "id": "d",
+              "text": "Asking the model to explain its reasoning step by step",
+              "explanation": "This is chain-of-thought prompting, which is a prompt engineering technique."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One option selects information. The others only change how the request is worded."
+        }
+      ]
+    },
+    {
+      "id": "L-2.1.6",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/blogs/machine-learning/multi-agent-collaboration-patterns-with-strands-agents-and-amazon-nova/",
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/",
+        "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf04-bp02.html",
+        "https://aws.amazon.com/blogs/industries/building-a-production-ai-agent-on-aws-a-six-pillar-walkthrough/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Agentic AI basics",
+      "minutes": 16,
+      "oneSentence": "An AI agent uses a model to **plan steps, call tools, remember results and continue** until a goal is reached, and complex goals can be shared between several agents.",
+      "whyItMatters": "A chatbot can explain how to return a product. An agent can check the order, create the label and send the refund. That is where much of the business value is, and also the risk, because the software now acts.\n\nVersion 1.2 of the exam guide gives this topic its own line in Domain 2. Know the words **MCP**, **memory**, **tools**, **orchestration** and the **multi-agent patterns**, and what problem each one solves.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Receive a goal",
+            "text": "Example: \"Move my delivery to Friday.\" The agent gets a result to reach, not a list of steps."
+          },
+          {
+            "title": "Plan",
+            "text": "The model decides which step comes next. It may break the goal into smaller tasks."
+          },
+          {
+            "title": "Use a tool",
+            "text": "The agent calls something outside the model: an API, a database, a search or a code runner."
+          },
+          {
+            "title": "Look at the result",
+            "text": "The tool's answer goes back into the context. The agent decides if it needs another step."
+          },
+          {
+            "title": "Remember",
+            "text": "**Short-term memory** holds the current session. **Long-term memory** keeps useful facts for later sessions."
+          },
+          {
+            "title": "Work with other agents",
+            "text": "A large job can be shared. One agent can lead others, agents can work as equals, or a fixed graph can set the order."
+          },
+          {
+            "title": "Finish or ask a person",
+            "text": "The agent stops when the goal is reached. Risky actions, such as a large payment, should need approval."
+          }
+        ],
+        "diagram": {
+          "alt": "The agent loop: a goal goes to the agent, which plans, calls a tool through MCP, observes the result and repeats, with memory beside it. A second agent is reached through A2A.",
+          "lines": [
+            "goal",
+            " |",
+            " v",
+            "AGENT:  plan --> act --> observe",
+            "  ^      ^                 |",
+            "  |      +---- repeat -----+",
+            "  |",
+            "  +-- memory  (short and long term)",
+            "  +-- MCP --> tools, APIs, data",
+            "  +-- A2A --> other agents"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Multi-agent pattern",
+          "meaning": "A way to organize several agents that share a job, such as a supervisor with specialists, a swarm, a graph or a fixed workflow."
+        },
+        {
+          "term": "Agents as tools (supervisor)",
+          "meaning": "One lead agent calls specialist agents, as if they were tools, and combines their results."
+        },
+        {
+          "term": "Swarm",
+          "meaning": "Agents work as equals, share information and pass the task to each other."
+        },
+        {
+          "term": "Graph",
+          "meaning": "Connected agents with defined paths, so the order and conditions are under control."
+        },
+        {
+          "term": "Model Context Protocol (MCP)",
+          "meaning": "An open standard that connects agents to tools and data sources in the same way every time."
+        },
+        {
+          "term": "Agent communication",
+          "meaning": "How agents exchange tasks and results. **Agent2Agent (A2A)** is an open standard for this."
+        },
+        {
+          "term": "Memory management",
+          "meaning": "Deciding what an agent keeps, for how long, and what it reads again."
+        },
+        {
+          "term": "Tool usage",
+          "meaning": "Letting the model request an action or data from an outside system, which the application then runs."
+        },
+        {
+          "term": "Workflow orchestration",
+          "meaning": "Coordinating the steps, tools and agents, in the right order and with error handling."
+        }
+      ],
+      "analogy": "You already know this design from distributed systems. An **agent** is a service with a control loop, like a Kubernetes controller that works towards a desired state. **MCP** is like a standard driver interface: one connector shape for many tools. **A2A** is service-to-service communication between agents. A **supervisor** is an orchestrator, a **swarm** is closer to choreography, and a **graph** is a state machine. The big difference: a language model chooses the next step, so two runs can take different paths.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "A platform to build, deploy and run agents with any framework and model. It includes Runtime, Memory, Gateway, Identity, Policy and Observability.",
+          "chooseWhen": "You take agents to production and need security, memory and monitoring."
+        },
+        {
+          "service": "Strands Agents",
+          "listStatus": "in-scope",
+          "what": "An open source SDK from AWS for writing agents in code. It supports MCP, A2A and several multi-agent patterns.",
+          "chooseWhen": "Developers want to build the agent logic themselves."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "A ready-made workspace with agents and automation for business users.",
+          "chooseWhen": "Business teams want agents without coding."
+        },
+        {
+          "service": "Amazon Bedrock Agents Classic",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The older managed agent feature. It has been closed to new customers since 30 July 2026. AWS recommends AgentCore.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "One goal can need many model calls. Several agents multiply this."
+        },
+        {
+          "aspect": "speed",
+          "text": "Each plan, tool call and message adds waiting time. A fixed workflow is faster and easier to predict."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Specialist agents can do better on complex jobs. But an early mistake can spread to later steps."
+        },
+        {
+          "aspect": "risk",
+          "text": "An agent can act on real systems. Give it few permissions, set limits and ask a person to approve risky steps."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"connect agents to tools with one open standard\"",
+            "pointsTo": "Model Context Protocol (MCP)"
+          },
+          {
+            "clue": "\"agents from different vendors work together\"",
+            "pointsTo": "Agent2Agent (A2A)"
+          },
+          {
+            "clue": "\"remembers the customer's preference next month\"",
+            "pointsTo": "Long-term memory"
+          },
+          {
+            "clue": "\"a lead agent gives tasks to specialists\"",
+            "pointsTo": "Supervisor, also called agents as tools"
+          },
+          {
+            "clue": "\"the steps must always run in the same order\"",
+            "pointsTo": "A fixed workflow or graph, not a free agent"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up MCP and A2A.",
+            "truth": "MCP connects an agent to tools and data. A2A connects an agent to other agents."
+          },
+          {
+            "trap": "Thinking MCP is an AWS service or a model.",
+            "truth": "It is an open protocol. AWS services such as AgentCore Gateway support it."
+          },
+          {
+            "trap": "Thinking the model runs the tool itself.",
+            "truth": "The model asks for a tool call. The application or platform runs it and returns the result."
+          },
+          {
+            "trap": "Using many agents for every job.",
+            "truth": "More agents bring more cost, delay and faults. Start with one agent."
+          },
+          {
+            "trap": "Choosing Bedrock Agents for a new project.",
+            "truth": "It is now \"Classic\" and closed to new customers. AgentCore is the current choice."
+          }
+        ]
+      },
+      "memoryHook": "**M**CP = **M**y tools. **A**2A = **A**nother agent. For the parts of an agent, picture a chef: a **recipe goal**, **knives** (tools), a **notebook** (memory) and a **kitchen team** (multi-agent).",
+      "rememberThis": [
+        "Agent = model + goal + tools + memory + a loop.",
+        "MCP connects agents to tools and data. A2A connects agents to agents.",
+        "Short-term memory = this session. Long-term memory = across sessions.",
+        "Supervisor = one leader. Swarm = equals. Graph = defined paths.",
+        "Agents act, so limit permissions and add human approval."
+      ],
+      "altExplanation": "Think of planning a wedding. You tell a planner the goal: 100 guests, June, a fixed budget. The planner is a **supervisor agent**. The planner calls a florist, a cook and a photographer: **specialist agents**. The planner uses a phone and a booking system: **tools**. If every company had a different kind of phone plug, nothing would connect. One standard plug for all tools is **MCP**. One common language for talking to the florist's own planner is **A2A**.\n\nThe planner writes notes during today's call: **short-term memory**. Next year they still know that your sister cannot eat nuts: **long-term memory**. The order of the day, with a plan for rain, is **orchestration**. And the planner asks you before paying the big deposit: **human approval**.",
+      "check": [
+        {
+          "id": "C-2.1.6-01",
+          "objectiveIds": [
+            "2.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+            "https://aws.amazon.com/blogs/industries/building-a-production-ai-agent-on-aws-a-six-pillar-walkthrough/",
+            "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf04-bp02.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the role of the Model Context Protocol (MCP) in agentic AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gives agents a standard way to connect to tools and data",
+              "explanation": "MCP is an open standard. A tool that supports it can be used by many agents without a custom connector."
+            },
+            {
+              "id": "b",
+              "text": "It trains agents on labeled examples of good conversations",
+              "explanation": "Training changes a model. MCP is about connections and does not train anything."
+            },
+            {
+              "id": "c",
+              "text": "It stores embeddings and finds the most similar documents",
+              "explanation": "That is the job of a vector store. An agent could reach one through MCP."
+            },
+            {
+              "id": "d",
+              "text": "It blocks harmful content in the answers of an agent",
+              "explanation": "That is the job of a guardrail. MCP does not filter content."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Protocol\" is a rule for communication, here between agents and outside systems."
+        },
+        {
+          "id": "C-2.1.6-02",
+          "objectiveIds": [
+            "2.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+            "https://aws.amazon.com/blogs/industries/building-a-production-ai-agent-on-aws-a-six-pillar-walkthrough/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A fitness coach agent should remember in March that a user hurt a knee in January. Each month is a new session. Which capability does the agent need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Long-term memory",
+              "explanation": "It keeps important facts across sessions, so the injury is still known in March."
+            },
+            {
+              "id": "b",
+              "text": "Short-term memory",
+              "explanation": "It covers the current session only. The January session is over."
+            },
+            {
+              "id": "c",
+              "text": "A larger output limit",
+              "explanation": "This allows longer answers. It does not store facts."
+            },
+            {
+              "id": "d",
+              "text": "A swarm of agents",
+              "explanation": "Several agents do not help if none of them has stored the fact."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Each month is a new session\", and the fact must survive between them."
+        },
+        {
+          "id": "C-2.1.6-03",
+          "objectiveIds": [
+            "2.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/",
+            "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company's travel agent must work with a hotel partner's agent, which another vendor built on a different platform. Which open standard is designed for communication between the two agents?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Agent2Agent (A2A)",
+              "explanation": "A2A lets agents from different platforms find each other, exchange tasks and return results."
+            },
+            {
+              "id": "b",
+              "text": "Model Context Protocol (MCP)",
+              "explanation": "MCP is designed to connect an agent to tools and data. The need here is agent to agent."
+            },
+            {
+              "id": "c",
+              "text": "Retrieval Augmented Generation (RAG)",
+              "explanation": "RAG adds facts from documents to a prompt. It is not a communication standard."
+            },
+            {
+              "id": "d",
+              "text": "Reinforcement learning from human feedback",
+              "explanation": "This is a training method that uses human preferences. It does not connect systems."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Both sides are agents, and they come from different vendors."
         }
       ]
     }
