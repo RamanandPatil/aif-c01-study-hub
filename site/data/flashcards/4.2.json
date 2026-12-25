@@ -1,6 +1,391 @@
 {
   "schemaVersion": 1,
   "taskId": "4.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-4.2.1-01",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Transparent or explainable: what is the difference?",
+      "back": "Transparent: you can see how the system works. Explainable: you can give an understandable reason for a result."
+    },
+    {
+      "id": "F-4.2.1-02",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is an opaque model?",
+      "back": "A black box. You see input and output, but not the reason. Example: a deep neural network."
+    },
+    {
+      "id": "F-4.2.1-03",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does SHAP show?",
+      "back": "How much each input feature pushed one prediction up or down."
+    },
+    {
+      "id": "F-4.2.1-04",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A regulator wants a clear reason for each decision. Which type of model is the safest choice?",
+      "back": "An interpretable model, such as a decision tree or linear regression."
+    },
+    {
+      "id": "F-4.2.1-05",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a counterfactual explanation?",
+      "back": "The smallest change of the input that would give a different result, such as \"with less debt, the loan is approved\"."
+    },
+    {
+      "id": "F-4.2.1-06",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "How can a RAG assistant make its answers easier to check?",
+      "back": "It shows the source documents for each answer."
+    },
+    {
+      "id": "F-4.2.2-01",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature documents intended use, risk rating and evaluation results of your model?",
+      "back": "Amazon SageMaker Model Cards."
+    },
+    {
+      "id": "F-4.2.2-02",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Model Card or AI Service Card: what is the difference?",
+      "back": "You write a Model Card about your model. AWS publishes an AI Service Card about its AI service."
+    },
+    {
+      "id": "F-4.2.2-03",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/open-weight-model/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Open weight or open source model: what is the difference?",
+      "back": "Open weight: the parameters are available. Open source: also code and information about the training data."
+    },
+    {
+      "id": "F-4.2.2-04",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which risk ratings can a SageMaker model card have?",
+      "back": "Unknown, low, medium or high."
+    },
+    {
+      "id": "F-4.2.2-05",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A team wants to sell a product with an open model inside. What must it read first?",
+      "back": "The license. It sets the conditions for commercial use, changes and sharing."
+    },
+    {
+      "id": "F-4.2.2-06",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://aws.amazon.com/bedrock/evaluations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS tool gives comparable quality scores for foundation models?",
+      "back": "Amazon Bedrock Model Evaluations."
+    },
+    {
+      "id": "F-4.2.2-07",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An auditor needs a file with all details of a model. What can you do in SageMaker AI?",
+      "back": "Export the model card as a PDF."
+    },
+    {
+      "id": "F-4.2.3-01",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Interpretability or performance: what is the tradeoff?",
+      "back": "Simple models are easier to explain but can be less accurate. Complex models are often the opposite."
+    },
+    {
+      "id": "F-4.2.3-02",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A law demands reasons for each decision. A black box is 1% more accurate than a decision tree. What do you choose?",
+      "back": "The decision tree. The need for reasons is more important than a small gain."
+    },
+    {
+      "id": "F-4.2.3-03",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Why should you not publish the full system prompt of a chatbot?",
+      "back": "It can help attackers to find a way around its rules. Publish purpose and limits instead."
+    },
+    {
+      "id": "F-4.2.3-04",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is overblocking?",
+      "back": "A safety filter is too strict and also stops harmless content."
+    },
+    {
+      "id": "F-4.2.3-05",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A guardrail blocks many normal medical questions in a health app. What should you do?",
+      "back": "Lower the filter strength or define the topics better, then test again."
+    },
+    {
+      "id": "F-4.2.3-06",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you decide between explanation and accuracy?",
+      "back": "By the impact on people. High impact needs more explanation and human control."
+    },
+    {
+      "id": "F-4.2.4-01",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is human-centered design for AI?",
+      "back": "Designing the system from the needs, abilities and limits of the people who use it or are affected by it."
+    },
+    {
+      "id": "F-4.2.4-02",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Give two examples of user feedback mechanisms.",
+      "back": "Thumbs up or down, and a button to report or correct a wrong answer."
+    },
+    {
+      "id": "F-4.2.4-03",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is AI decision transparency?",
+      "back": "People know that AI was used, what it decided, and the main reasons."
+    },
+    {
+      "id": "F-4.2.4-04",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is automation bias?",
+      "back": "People accept the output of a machine without checking it, even when it is wrong."
+    },
+    {
+      "id": "F-4.2.4-05",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Staff follow every AI suggestion, also wrong ones. What helps?",
+      "back": "Show how sure the system is, explain the reason, and require a check for important cases."
+    },
+    {
+      "id": "F-4.2.4-06",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A customer does not agree with an AI decision. What should the design offer?",
+      "back": "A way to appeal and to get a new check by a person."
+    }
+  ]
 }

@@ -1,6 +1,1308 @@
 {
   "schemaVersion": 1,
   "taskId": "4.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-4.2.1",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Transparent and opaque models",
+      "minutes": 13,
+      "oneSentence": "A **transparent** model lets you see how it works, an **explainable** model lets you give a reason for one result, and an **opaque** model (a black box) gives you only the output.",
+      "whyItMatters": "A customer asks: \"Why was my loan rejected?\" An auditor asks: \"How does this model decide?\" If nobody can answer, you may not be allowed to use the model at all, even if it is very accurate.\n\nThe exam wants you to know which models are easy to explain, which are not, and what you can do when you need the complex one.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Simple models show their logic",
+            "text": "A **decision tree** is a list of yes or no questions. **Linear regression** gives each input a weight. People can read both. They are **interpretable** by design."
+          },
+          {
+            "title": "Complex models hide it",
+            "text": "A deep neural network or a large language model has millions or billions of parameters. Nobody can read a reason from them. They are **opaque**."
+          },
+          {
+            "title": "Explain one result",
+            "text": "You can add an explanation afterwards. **SHAP** shows how much each input pushed one prediction up or down. **LIME** builds a simple model around one prediction."
+          },
+          {
+            "title": "Explain the whole model",
+            "text": "**Partial dependence plots** show how the result changes when one input changes."
+          },
+          {
+            "title": "Explain GenAI in other ways",
+            "text": "Show the **sources** of a RAG answer, or the documents that were used. A written explanation from the model is useful, but it is not proof of how it really worked."
+          },
+          {
+            "title": "Agree on the level",
+            "text": "Ask business, legal and users how much explanation they need, **before** you choose the model."
+          }
+        ],
+        "diagram": {
+          "alt": "On the left, a decision tree: each step is visible. On the right, a deep network: the steps are hidden, so a tool such as SHAP explains the result afterwards.",
+          "lines": [
+            "TRANSPARENT          OPAQUE",
+            "income > 30k?        input",
+            "  | yes    | no        |",
+            "debt low?  reject    [ ? ? ? ]",
+            "  | yes                |",
+            "approve              output",
+            "                       |",
+            "you read the path    add SHAP"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Transparent model",
+          "meaning": "You can see how it works: its logic, data, limits and purpose."
+        },
+        {
+          "term": "Interpretable model",
+          "meaning": "A model that is simple enough for people to follow directly, such as a decision tree."
+        },
+        {
+          "term": "Explainable model",
+          "meaning": "You can give an understandable reason for its result, directly or with an extra tool."
+        },
+        {
+          "term": "Opaque model (black box)",
+          "meaning": "You see the input and the output, but not the reason."
+        },
+        {
+          "term": "SHAP",
+          "meaning": "A method that gives each input a share of the result for one prediction."
+        },
+        {
+          "term": "LIME",
+          "meaning": "A method that explains one prediction with a small simple model."
+        },
+        {
+          "term": "Feature attribution",
+          "meaning": "Showing how much each input influenced the result. SHAP does this."
+        },
+        {
+          "term": "Partial dependence plot",
+          "meaning": "A chart that shows how the prediction changes when one input changes."
+        },
+        {
+          "term": "Counterfactual explanation",
+          "meaning": "The smallest change that would give another result: \"with 2,000 less debt, the loan is approved\"."
+        }
+      ],
+      "analogy": "A transparent model is open code with clear logs: you follow the request step by step. An opaque model is a third-party service without source code. You see the request and the response, and nothing between. **SHAP** is like a profiler that you attach from outside. It tells you what had influence, but it does not turn the service into open code.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Trains simple and complex models. The open source SHAP library runs there for explanations.",
+          "chooseWhen": "You build your own model and must explain its predictions."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Knowledge Bases return the sources with an answer.",
+          "chooseWhen": "You need to show where a GenAI answer comes from."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Explained predictions with SHAP and partial dependence plots. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "accuracy",
+          "text": "Simple models are easier to explain and can be less accurate. Complex models are often the opposite."
+        },
+        {
+          "aspect": "cost",
+          "text": "Explanation methods such as SHAP need extra computing."
+        },
+        {
+          "aspect": "speed",
+          "text": "If each prediction needs an explanation, the answer takes longer."
+        },
+        {
+          "aspect": "risk",
+          "text": "An explanation from outside is an estimate. In strict areas, a simple model can be the safer choice."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"regulator requires a clear reason for every decision\"",
+            "pointsTo": "Interpretable model, such as a decision tree or linear regression"
+          },
+          {
+            "clue": "\"which features influenced this prediction?\"",
+            "pointsTo": "SHAP, feature attribution"
+          },
+          {
+            "clue": "\"black box\"",
+            "pointsTo": "Opaque model, such as a deep neural network"
+          },
+          {
+            "clue": "\"customers must understand why\"",
+            "pointsTo": "Explainability"
+          },
+          {
+            "clue": "\"show the documents behind the answer\"",
+            "pointsTo": "RAG with source citations"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that high accuracy means explainable.",
+            "truth": "The most accurate models are often the hardest to explain."
+          },
+          {
+            "trap": "Thinking that SHAP makes a deep network transparent.",
+            "truth": "It explains results from outside. The inside stays complex."
+          },
+          {
+            "trap": "Mixing up transparency and explainability.",
+            "truth": "Transparency: openness about the system. Explainability: a reason for its outputs."
+          },
+          {
+            "trap": "Trusting a language model that explains itself.",
+            "truth": "The explanation is also generated text. It can be wrong."
+          }
+        ]
+      },
+      "memoryHook": "**Glass box and black box.** In a glass box you watch the gears turn (decision tree). A black box only has a slot for input and a slot for output (deep network). **SHAP** is the flashlight that you hold against it.",
+      "rememberThis": [
+        "Transparent: you see how the system works. Explainable: you can give a reason for a result.",
+        "Decision trees and linear regression are easy to interpret.",
+        "Deep neural networks and LLMs are opaque.",
+        "SHAP shows how much each input influenced one prediction.",
+        "Strict rules about reasons? Prefer a simple, interpretable model."
+      ],
+      "altExplanation": "Two cooks give you a soup.\n\nThe first cook has an **open kitchen** and a written recipe. You see each step: that is a transparent model. The second cook works behind a closed door. The soup is excellent, but nobody knows why: that is an opaque model.\n\nYou can still learn something about the second soup. You taste it, leave out one ingredient at a time, and see what changes. That is what **SHAP** does. You learn which ingredients matter, but you still did not see the kitchen.",
+      "check": [
+        {
+          "id": "C-4.2.1-01",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which model is the easiest for people to interpret?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A small decision tree",
+              "explanation": "You can follow each question from the start to the result."
+            },
+            {
+              "id": "b",
+              "text": "A deep neural network",
+              "explanation": "It has many layers and parameters, so nobody can read the reason directly."
+            },
+            {
+              "id": "c",
+              "text": "A large language model",
+              "explanation": "It has a huge number of parameters and is opaque."
+            },
+            {
+              "id": "d",
+              "text": "A diffusion model for images",
+              "explanation": "It is a complex deep learning model and is opaque."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Which model could you draw on one sheet of paper?"
+        },
+        {
+          "id": "C-4.2.1-02",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A city uses a complex model to estimate building values. An owner wants to know which facts pushed the value of one house up. Which method gives this answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SHAP values for this prediction",
+              "explanation": "SHAP gives each input a share of one prediction, so you see what pushed the value up."
+            },
+            {
+              "id": "b",
+              "text": "A larger training dataset for the model",
+              "explanation": "More data may improve the model, but it gives no reason for one result."
+            },
+            {
+              "id": "c",
+              "text": "The average accuracy on the test data",
+              "explanation": "This number is about all predictions together, not about one house."
+            },
+            {
+              "id": "d",
+              "text": "Encryption of the input data with KMS",
+              "explanation": "Encryption protects the data and explains nothing."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The question is about the influence of each input on one result."
+        },
+        {
+          "id": "C-4.2.1-03",
+          "objectiveIds": [
+            "4.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between an interpretable model and an opaque model with SHAP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first shows its real logic, and the second gets an explanation from outside",
+              "explanation": "SHAP estimates the influence of the inputs. The inner logic of the opaque model stays hidden."
+            },
+            {
+              "id": "b",
+              "text": "The first needs a cloud service, and the second runs only on local computers",
+              "explanation": "The place where a model runs has no link to interpretability."
+            },
+            {
+              "id": "c",
+              "text": "The first works only with text, and the second works only with tables of numbers",
+              "explanation": "Both kinds of model can use different data types."
+            },
+            {
+              "id": "d",
+              "text": "There is no difference, because SHAP changes an opaque model into a decision tree",
+              "explanation": "SHAP does not change the model at all."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Does the reason come from inside the model, or from a tool around it?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.2",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://aws.amazon.com/bedrock/evaluations/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html",
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://aws.amazon.com/legal/bedrock/third-party-models/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Tools for transparency",
+      "minutes": 14,
+      "oneSentence": "You show how a model works and what it is for with **documents, evaluation results, open models, known data and clear licenses**.",
+      "whyItMatters": "Before you use a model, you should be able to answer five questions. What is it for? How good is it? What data did it learn from? May I use it this way? Can I look inside?\n\nEach tool in this objective answers one or two of these questions. The exam gives you the question and asks for the tool.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Document your model",
+            "text": "**Amazon SageMaker Model Cards** record intended use, risk rating, training details and evaluation results in one place. You can export a card as a PDF for an auditor."
+          },
+          {
+            "title": "Keep the history",
+            "text": "A change to a model card creates a new version, so you have a record of changes. Only an update of the approval status does not."
+          },
+          {
+            "title": "Measure the model",
+            "text": "**Amazon Bedrock Model Evaluations** give comparable scores: automatic, by people or by a judge model."
+          },
+          {
+            "title": "Read about AWS models",
+            "text": "**AWS AI Service Cards** explain the intended use, limits and design of AI services from AWS."
+          },
+          {
+            "title": "Look at open models",
+            "text": "An **open weight** model lets you download the parameters. A fully **open source** model also shares code and information about the training data. You can test both yourself."
+          },
+          {
+            "title": "Ask about the data",
+            "text": "Which sources, from which time, and with which rights? Missing information is a risk."
+          },
+          {
+            "title": "Read the license",
+            "text": "It says if you may use the model for business, change it, and share the result."
+          }
+        ],
+        "diagram": {
+          "alt": "Match the question to the tool. What is my model for: Model Card. How good is it: evaluation. What about an AWS service: AI Service Card. Can I look inside: open source. May I use it: license.",
+          "lines": [
+            "QUESTION               TOOL",
+            "what is it for?        Model Card",
+            "how good is it?        evaluation",
+            "about an AWS service?  Service Card",
+            "can I look inside?     open source",
+            "may I use it so?       license"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon SageMaker Model Cards",
+          "meaning": "A feature of SageMaker AI that documents a model: intended use, risk rating, training, evaluation."
+        },
+        {
+          "term": "Risk rating",
+          "meaning": "A field in a model card: unknown, low, medium or high."
+        },
+        {
+          "term": "Amazon Bedrock Model Evaluations",
+          "meaning": "Managed jobs that score and compare models."
+        },
+        {
+          "term": "AWS AI Service Card",
+          "meaning": "A document from AWS about an AWS AI service or model."
+        },
+        {
+          "term": "Open source model",
+          "meaning": "Weights, code and information about the training data are available under open source terms."
+        },
+        {
+          "term": "Open weight model",
+          "meaning": "The learned parameters can be downloaded. The training data can still be unknown."
+        },
+        {
+          "term": "License",
+          "meaning": "The legal terms for using, changing and sharing a model or data."
+        },
+        {
+          "term": "Data transparency",
+          "meaning": "Knowing where the training data came from and what is in it."
+        },
+        {
+          "term": "System card",
+          "meaning": "A document about a whole AI system, not only about one model."
+        }
+      ],
+      "analogy": "A **model card** is the README plus the changelog of a model. An **evaluation** is the test report. A **license** is the same as for any library: you read it before you ship. **Open source** means that you can read the repository, and **open weight** means that you only get the compiled binary.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Model Cards document a model, and the Model Dashboard gives an overview of all models in an account.",
+          "chooseWhen": "You need one place for documentation and governance of your own models."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Model evaluation jobs, and one place to use models of many providers.",
+          "chooseWhen": "You want scores that you can compare before you choose."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub with pre-trained models, including open ones, that you can deploy.",
+          "chooseWhen": "You want to test open models in your own account."
+        },
+        {
+          "service": "AWS Glue",
+          "listStatus": "in-scope",
+          "what": "Its Data Catalog describes data and can record lineage.",
+          "chooseWhen": "You need to show which data was used."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Documentation takes staff time. Without it, each audit costs much more."
+        },
+        {
+          "aspect": "speed",
+          "text": "A quick check of license and data at the start prevents a stop at the end."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A public score tells little about your case. Evaluate with your own prompts."
+        },
+        {
+          "aspect": "risk",
+          "text": "Open models give you more insight, but you must run, protect and check them yourself."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"document the intended use and risk rating of our model\"",
+            "pointsTo": "SageMaker Model Cards"
+          },
+          {
+            "clue": "\"information from AWS about the limits of Amazon Transcribe\"",
+            "pointsTo": "AWS AI Service Card"
+          },
+          {
+            "clue": "\"compare models with scores\"",
+            "pointsTo": "Amazon Bedrock Model Evaluations"
+          },
+          {
+            "clue": "\"inspect the code and the training data information\"",
+            "pointsTo": "Open source model"
+          },
+          {
+            "clue": "\"may we use it in a commercial product?\"",
+            "pointsTo": "License"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Model Cards and AI Service Cards.",
+            "truth": "You write a Model Card for your model. AWS writes a Service Card for its service."
+          },
+          {
+            "trap": "Thinking that open weight means open source.",
+            "truth": "Open weight gives you the parameters. Training code and data can stay secret."
+          },
+          {
+            "trap": "Thinking that open means free for every use.",
+            "truth": "Each license has conditions. Some limit commercial use or require a notice."
+          },
+          {
+            "trap": "Thinking that a model card tests the model.",
+            "truth": "It records results. The evaluation produces them."
+          }
+        ]
+      },
+      "memoryHook": "**\"My card, their card\"**: **M**odel Card = **my** model. **S**ervice Card = AWS's **s**ervice. And for open models: open **source** = the recipe and the cake, open **weight** = only the cake.",
+      "rememberThis": [
+        "Model Card: intended use, risk rating, training details, evaluation results.",
+        "AI Service Card: written by AWS about an AWS AI service.",
+        "Bedrock Model Evaluations: scores to compare models.",
+        "Open weight is less than open source: the training data may be unknown.",
+        "Read the license before commercial use."
+      ],
+      "altExplanation": "You want to buy a used car.\n\nThe **service book** shows the purpose, the repairs and the test results: that is the **model card**. The **technical inspection** gives you a score today: that is the **evaluation**. The **brochure** of the manufacturer explains what the car is made for: that is the **AI Service Card**.\n\nIf you may open the hood and get the building plans, it is **open source**. If you only get the engine without plans, it is **open weight**. And the **papers** say if you may use it as a taxi: that is the **license**.",
+      "check": [
+        {
+          "id": "C-4.2.2-01",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which information is part of an Amazon SageMaker model card?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The intended use and the risk rating of the model",
+              "explanation": "A card also has training details and evaluation results."
+            },
+            {
+              "id": "b",
+              "text": "The access keys of the people who built the model",
+              "explanation": "Secrets never belong in documentation."
+            },
+            {
+              "id": "c",
+              "text": "The live prompts of all users of the model today",
+              "explanation": "Invocation logs can store prompts. A card describes the model."
+            },
+            {
+              "id": "d",
+              "text": "The current price of each instance type in a Region",
+              "explanation": "Prices are on the pricing pages."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A card describes the model for people who must judge it."
+        },
+        {
+          "id": "C-4.2.2-02",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company plans to use Amazon Textract for contracts. The risk team wants to read what AWS says about intended use cases and limits of the service. Which resource fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS AI Service Card",
+              "explanation": "AWS publishes these cards about its own AI services, with intended uses, limits and design choices."
+            },
+            {
+              "id": "b",
+              "text": "Amazon SageMaker Model Card",
+              "explanation": "You write this card for your own models."
+            },
+            {
+              "id": "c",
+              "text": "AWS CloudTrail event history",
+              "explanation": "This shows API activity in your account."
+            },
+            {
+              "id": "d",
+              "text": "AWS Trusted Advisor report",
+              "explanation": "This gives recommendations about your AWS environment."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The author of the document must be AWS."
+        },
+        {
+          "id": "C-4.2.2-03",
+          "objectiveIds": [
+            "4.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/open-weight-model/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What does a fully open source model give you that an open weight model may NOT give you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The training code and information about the training data",
+              "explanation": "An open weight model shares the parameters, but code and data can stay unknown."
+            },
+            {
+              "id": "b",
+              "text": "The parameters that the model learned during its training",
+              "explanation": "Both kinds make the parameters available."
+            },
+            {
+              "id": "c",
+              "text": "A promise from AWS that covers every legal claim",
+              "explanation": "Open source has no link to such a promise."
+            },
+            {
+              "id": "d",
+              "text": "A managed endpoint that needs no servers at all",
+              "explanation": "Hosting is a separate question for both kinds."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Both give you the weights. What is the extra part?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.3",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-public-sector-organizations/bias-and-explainability.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Tradeoffs between safety and transparency",
+      "minutes": 12,
+      "oneSentence": "More openness builds trust but can help attackers, and a simpler model is easier to explain but can be less accurate: you must **choose a balance for each use case**.",
+      "whyItMatters": "You cannot maximize everything. A very accurate model may be impossible to explain. A very open system may show attackers how to break it. A very strict filter may block good answers.\n\nThe exam gives you two goals that pull against each other and asks which one matters more **in this scenario**. The scenario always contains a deciding word.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Interpretability and performance",
+            "text": "Simple models can be explained, but they may miss complex patterns. Complex models often perform better and are hard to explain."
+          },
+          {
+            "title": "Transparency and security",
+            "text": "Publishing the purpose and limits helps users. Publishing the full system prompt or the filter rules helps attackers."
+          },
+          {
+            "title": "Transparency and privacy",
+            "text": "Detailed explanations or sample data can reveal personal data."
+          },
+          {
+            "title": "Safety and usefulness",
+            "text": "Strict guardrails block more harm and more harmless questions."
+          },
+          {
+            "title": "Measure both sides",
+            "text": "Interpretability: can people predict or explain the result? Performance: accuracy, F1, latency. Safety: how many harmful outputs pass, and how many good ones are blocked."
+          },
+          {
+            "title": "Decide by impact",
+            "text": "High impact on people, such as health, credit or jobs: more explanation and more human control. Low impact, such as song tips: performance can win."
+          },
+          {
+            "title": "Write it down",
+            "text": "Record what you chose and why, for example in a model card."
+          }
+        ],
+        "diagram": {
+          "alt": "A line from a decision tree, which is easy to explain and may be less accurate, to a deep network, which is hard to explain and may be more accurate.",
+          "lines": [
+            "EASY TO EXPLAIN",
+            "  linear regression, small tree",
+            "        |",
+            "  many trees together",
+            "        |",
+            "  deep neural network, LLM",
+            "HARD TO EXPLAIN",
+            "often: further down = more accurate"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Interpretability",
+          "meaning": "How easily people can understand how a model gets its result."
+        },
+        {
+          "term": "Performance",
+          "meaning": "How well the model does its task, such as accuracy or F1. Sometimes also speed."
+        },
+        {
+          "term": "Model safety",
+          "meaning": "How well the system avoids harmful output and resists misuse."
+        },
+        {
+          "term": "Tradeoff",
+          "meaning": "You get more of one good thing and less of another."
+        },
+        {
+          "term": "Overblocking",
+          "meaning": "A filter stops harmless content because it is too strict."
+        },
+        {
+          "term": "Layered disclosure",
+          "meaning": "Different groups get different detail: a short note for users, full documents for auditors."
+        }
+      ],
+      "analogy": "You know this from APIs. Public documentation helps your clients, but you do not publish stack traces and firewall rules. Error messages are helpful to users and must not leak internals. **Transparency for AI** works the same way: be open about purpose and limits, and careful with details that help an attacker.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "You set the strength of each filter, so you can balance safety and usefulness.",
+          "chooseWhen": "You need to tune how strict the application is."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Evaluation jobs measure quality and harmful output of models side by side.",
+          "chooseWhen": "You need numbers for the tradeoff."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "You can train a simple and a complex model and compare them. Model Cards record the decision.",
+          "chooseWhen": "You choose between interpretability and performance."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "accuracy",
+          "text": "A simple model can lose some accuracy. Measure how much before you decide."
+        },
+        {
+          "aspect": "risk",
+          "text": "Full openness can expose attack paths or personal data. No openness destroys trust."
+        },
+        {
+          "aspect": "cost",
+          "text": "Explanations, reviews and separate documents for different readers need time."
+        },
+        {
+          "aspect": "speed",
+          "text": "Extra checks and explanations add delay to each answer."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"must justify each decision to a regulator\"",
+            "pointsTo": "Interpretability wins over a small gain in accuracy"
+          },
+          {
+            "clue": "\"highest accuracy, no need for reasons\"",
+            "pointsTo": "A complex model is fine"
+          },
+          {
+            "clue": "\"harmless questions are blocked\"",
+            "pointsTo": "Guardrail is too strict: lower the filter strength and test"
+          },
+          {
+            "clue": "\"publish the system prompt?\"",
+            "pointsTo": "Security risk. Share purpose and limits instead"
+          },
+          {
+            "clue": "\"explain to auditors, but protect trade secrets\"",
+            "pointsTo": "Different detail for different readers"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that the most accurate model always wins.",
+            "truth": "If a law demands reasons, a slightly weaker but clear model is better."
+          },
+          {
+            "trap": "Thinking that transparency means publishing everything.",
+            "truth": "Share purpose, limits and data sources. Protect secrets, personal data and defense rules."
+          },
+          {
+            "trap": "Thinking that stricter is always safer.",
+            "truth": "Users who are blocked too often go to other tools without any control."
+          },
+          {
+            "trap": "Thinking that a complex model is always more accurate.",
+            "truth": "On small tables of data, a simple model can be just as good. Test both."
+          }
+        ]
+      },
+      "memoryHook": "Think of a **window with a curtain**. No curtain: everybody sees everything, also the thief. Closed curtain: nobody trusts what happens inside. You choose how far to open it, for **each room**.",
+      "rememberThis": [
+        "Simple model: easy to explain, maybe less accurate.",
+        "Complex model: often more accurate, hard to explain.",
+        "Be open about purpose and limits. Protect secrets, personal data and defense rules.",
+        "Strict filters block more harm and more harmless text.",
+        "High impact on people means more explanation and human control."
+      ],
+      "altExplanation": "A hospital has two doctors.\n\nDoctor A explains every step and is right 93 times out of 100. Doctor B is right 95 times out of 100, but only says \"trust me\". For a serious operation, many patients choose A, because they must agree to it and can notice a mistake. For reading 10,000 routine images, with a second check, B may be the better choice.\n\nThe hospital also publishes its rules for patients. It does not publish the code for the medicine cabinet. That is **openness without giving up safety**.",
+      "check": [
+        {
+          "id": "C-4.2.3-01",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is the usual tradeoff between interpretability and performance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Simple models are easier to explain, but they can be less accurate",
+              "explanation": "Complex models can find more patterns, and their reasons are harder to follow."
+            },
+            {
+              "id": "b",
+              "text": "Simple models are harder to explain, but they are always more accurate",
+              "explanation": "This is the wrong way around, and \"always\" is not true either."
+            },
+            {
+              "id": "c",
+              "text": "Complex models are easier to explain, because they have more parameters",
+              "explanation": "More parameters make an explanation harder."
+            },
+            {
+              "id": "d",
+              "text": "There is no tradeoff, because all models can be explained equally well",
+              "explanation": "A decision tree and a deep network differ a lot."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of a decision tree and a deep neural network."
+        },
+        {
+          "id": "C-4.2.3-02",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bank wants to be transparent about its new AI assistant. Which information should it NOT publish on its website?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The full rules of its filter against prompt attacks",
+              "explanation": "Attackers could use the rules to find a way around the filter."
+            },
+            {
+              "id": "b",
+              "text": "The purpose of the assistant and its known limits",
+              "explanation": "This helps users to make informed choices."
+            },
+            {
+              "id": "c",
+              "text": "The note that customers are talking to an AI system",
+              "explanation": "This is basic transparency."
+            },
+            {
+              "id": "d",
+              "text": "The way to reach a person if the answer is not helpful",
+              "explanation": "This helps customers and gives nothing to attackers."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Which detail helps an attacker more than a customer?"
+        },
+        {
+          "id": "C-4.2.3-03",
+          "objectiveIds": [
+            "4.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "For which use case is a complex, hard to explain model the MOST acceptable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Suggesting background music for a workout",
+              "explanation": "A wrong suggestion has almost no impact, so performance can count more than reasons."
+            },
+            {
+              "id": "b",
+              "text": "Deciding who receives a kidney transplant first",
+              "explanation": "The impact on people is very high, so clear reasons are needed."
+            },
+            {
+              "id": "c",
+              "text": "Deciding which prisoners are released early",
+              "explanation": "This changes lives and must be justified."
+            },
+            {
+              "id": "d",
+              "text": "Deciding who gets a loan for a first home",
+              "explanation": "People have a strong interest in the reasons, and rules often require them."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare the impact of a wrong decision on a person."
+        }
+      ]
+    },
+    {
+      "id": "L-4.2.4",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Human-centered design for explainable AI",
+      "minutes": 12,
+      "oneSentence": "Design AI around **people**: tell them that AI is used, explain decisions in words they understand, and let them give feedback, correct errors and reach a human.",
+      "whyItMatters": "An explanation that only a data scientist understands does not help the customer. And a system that nobody can correct repeats its mistakes.\n\n**Human-centered design** starts with the person who uses the system or is affected by it. The exam names two parts: **user feedback mechanisms** and **transparency of AI decisions**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Know the people",
+            "text": "Who uses it, who is affected, and what do they need to decide?"
+          },
+          {
+            "title": "Say that it is AI",
+            "text": "Tell users when they talk to an AI or when an AI made a decision."
+          },
+          {
+            "title": "Explain in their language",
+            "text": "Give the main reasons in plain words, at the right moment. A doctor and a patient need different explanations."
+          },
+          {
+            "title": "Show how sure the system is",
+            "text": "A confidence score or a sentence such as \"please check this\" helps people not to trust too much. This is called **calibrated trust**."
+          },
+          {
+            "title": "Let people act",
+            "text": "Thumbs up or down, a comment field, a button to correct data, a way to **appeal** and to reach a person."
+          },
+          {
+            "title": "Use the feedback",
+            "text": "Review it regularly, repair problems, and tell users what changed."
+          },
+          {
+            "title": "Test the explanations",
+            "text": "Check with real users if they understand them and make better decisions."
+          }
+        ],
+        "diagram": {
+          "alt": "The AI gives a result with a reason and a confidence level. The person accepts it, corrects it or asks for a human. The feedback improves the system.",
+          "lines": [
+            "AI result + reason + confidence",
+            "            |",
+            "            v",
+            "         PERSON",
+            "   |        |         |",
+            "accept   correct   ask for",
+            "   |        |       a human",
+            "   +--------+---------+",
+            "            |",
+            "        feedback",
+            "            |",
+            "    system gets better"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Human-centered design",
+          "meaning": "Designing a system from the needs, abilities and limits of people."
+        },
+        {
+          "term": "User feedback mechanism",
+          "meaning": "A simple way for users to rate, correct or report an output."
+        },
+        {
+          "term": "AI decision transparency",
+          "meaning": "People know that AI was used, what it decided, and why."
+        },
+        {
+          "term": "Appeal",
+          "meaning": "A person can ask for a new check of a decision, by a human."
+        },
+        {
+          "term": "Calibrated trust",
+          "meaning": "People trust the system as much as it deserves: not too much, not too little."
+        },
+        {
+          "term": "Automation bias",
+          "meaning": "People accept the output of a machine without checking it."
+        },
+        {
+          "term": "Human-in-the-loop",
+          "meaning": "A person checks or approves results before they take effect."
+        },
+        {
+          "term": "Amplified decision-making [BEYOND EXAM]",
+          "meaning": "A design idea: AI helps people to decide well under pressure, and does not replace them."
+        }
+      ],
+      "analogy": "Compare it with good error handling. A bad API returns `500`. A good one returns a clear message, a hint how to repair the request, and a contact. **Feedback buttons** are your bug reports, and an **appeal** is the escalation path to a person on call.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Answers from Knowledge Bases include references to the sources. Evaluation jobs can include people who rate the answers.",
+          "chooseWhen": "Users must be able to check an answer, or people must judge its quality."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Hosts models that return a confidence score. SHAP values can be the base for a reason in plain words.",
+          "chooseWhen": "You need reasons for the predictions of your own model."
+        },
+        {
+          "service": "Amazon Augmented AI (A2I)",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Workflows for human review of predictions. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Human contact and user tests cost money, but they prevent complaints and wrong decisions."
+        },
+        {
+          "aspect": "speed",
+          "text": "A human check slows a process. Use it for important or uncertain cases."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Feedback improves the system over time. It can also be one-sided, because unhappy users write more often."
+        },
+        {
+          "aspect": "risk",
+          "text": "Too much detail confuses people. Too little makes them trust blindly."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"thumbs up or down\", \"report a wrong answer\"",
+            "pointsTo": "User feedback mechanism"
+          },
+          {
+            "clue": "\"tell applicants that an AI was used and why\"",
+            "pointsTo": "AI decision transparency"
+          },
+          {
+            "clue": "\"staff accept every suggestion without a check\"",
+            "pointsTo": "Automation bias: show confidence, require review"
+          },
+          {
+            "clue": "\"explain to people without technical knowledge\"",
+            "pointsTo": "Plain words for the target user"
+          },
+          {
+            "clue": "\"ask for a new decision by a person\"",
+            "pointsTo": "Appeal, human oversight"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that SHAP charts are enough for customers.",
+            "truth": "They help experts. Customers need plain words."
+          },
+          {
+            "trap": "Collecting feedback and never reading it.",
+            "truth": "A mechanism needs an owner, a review and a result."
+          },
+          {
+            "trap": "Hiding that a chatbot is an AI because it sounds human.",
+            "truth": "Tell users. It is a basic part of transparency."
+          },
+          {
+            "trap": "Thinking that more explanation is always better.",
+            "truth": "The right amount depends on the person and on the decision."
+          }
+        ]
+      },
+      "memoryHook": "**\"TELL\"**: **T**ell that it is AI. **E**xplain in plain words. **L**isten to feedback. **L**et a human take over.",
+      "rememberThis": [
+        "Start with the people who use the system or are affected by it.",
+        "Say when AI is used, and explain the decision in plain words.",
+        "Give users a way to rate, correct, appeal and reach a person.",
+        "Show confidence, so that people do not trust blindly.",
+        "Review the feedback and improve the system."
+      ],
+      "altExplanation": "Think of a good teacher who marks an essay.\n\nThe teacher does not only write \"5 out of 10\". The student gets the main reasons in words that a student understands (**decision transparency**). The teacher says \"I am not sure about this part\" when it is true (**confidence**). The student may ask questions or request a second opinion (**appeal**). At the end of the year, students rate the course, and the teacher changes it (**feedback**).\n\nA machine that prints only the number may be right, but nobody learns from it, and nobody can correct it.",
+      "check": [
+        {
+          "id": "C-4.2.4-01",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which feature is a user feedback mechanism?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A button to report a wrong answer",
+              "explanation": "Users can tell the team about a problem, and the team can improve the system."
+            },
+            {
+              "id": "b",
+              "text": "A key to encrypt all stored answers",
+              "explanation": "This is a security control."
+            },
+            {
+              "id": "c",
+              "text": "A rule to delete old answers after a year",
+              "explanation": "This is a retention rule."
+            },
+            {
+              "id": "d",
+              "text": "A chart of the server load for the operators",
+              "explanation": "This helps the operators. Users give no input there."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Feedback goes from the user to the team."
+        },
+        {
+          "id": "C-4.2.4-02",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An insurer uses AI to decide about small claims. Customers get only the word \"rejected\". Which change improves the transparency of the decision MOST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say that AI was used and give the main reasons in plain words",
+              "explanation": "Customers then know what happened and why."
+            },
+            {
+              "id": "b",
+              "text": "Send the word \"rejected\" faster and in a larger font",
+              "explanation": "The customer still does not know the reason."
+            },
+            {
+              "id": "c",
+              "text": "Send the list of all model parameters with each letter",
+              "explanation": "Nobody can understand a decision from this list."
+            },
+            {
+              "id": "d",
+              "text": "Remove the contact address, so that fewer people ask",
+              "explanation": "This makes the process less open."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "What does the customer need to understand the decision?"
+        },
+        {
+          "id": "C-4.2.4-03",
+          "objectiveIds": [
+            "4.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Two explanations describe the same loan decision. Text 1: \"Feature 14 has a SHAP value of -0.42.\" Text 2: \"Your monthly debt is high compared with your income.\" Which one is better for the customer, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Text 2, because it uses words that the customer understands",
+              "explanation": "Human-centered design fits the explanation to the reader."
+            },
+            {
+              "id": "b",
+              "text": "Text 1, because exact numbers are always the best explanation",
+              "explanation": "The numbers are exact, but they mean nothing to most customers."
+            },
+            {
+              "id": "c",
+              "text": "Text 1, because it proves that the model has no bias",
+              "explanation": "A SHAP value for one result does not prove fairness."
+            },
+            {
+              "id": "d",
+              "text": "Neither text, because customers must not see any reasons",
+              "explanation": "Customers should get understandable reasons."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think about the reader, not about the model."
+        }
+      ]
+    }
+  ]
 }
