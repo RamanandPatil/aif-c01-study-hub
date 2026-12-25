@@ -348,7 +348,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -386,6 +386,21 @@
       "kind": "scenario",
       "front": "A customer does not agree with an AI decision. What should the design offer?",
       "back": "A way to appeal and to get a new check by a person."
+    },
+    {
+      "id": "F-4.2.4-07",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/human-centered-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] Some courses name three design ideas for explainable AI. Which ones?",
+      "back": "Amplified decision-making (help people under pressure), unbiased decision-making, and human and AI learning (both improve through feedback)."
     }
   ]
 }

@@ -1,6 +1,1096 @@
 {
   "schemaVersion": 1,
   "taskId": "5.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-5.2.1",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/artifact/",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "AWS services for governance and compliance",
+      "minutes": 14,
+      "oneSentence": "Five services answer five questions. **Config**: how is it set up? **CloudTrail**: who did it? **Inspector**: where is it weak? **Artifact**: is AWS certified? **Trusted Advisor**: what could be better?",
+      "whyItMatters": "An auditor does not accept \"we are secure\". The auditor wants proof.\n\nEach AWS governance service gives a different kind of proof. The names sound similar, so the exam puts them side by side. If you learn **the one question that each service answers**, you can solve most of these items in seconds.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Governance",
+            "text": "The rules, roles and checks that keep your AI systems under control."
+          },
+          {
+            "title": "Compliance",
+            "text": "You follow laws, standards and your own rules, and you can prove it."
+          },
+          {
+            "title": "AWS Config",
+            "text": "Lists your resources and their settings, keeps a **history** of the settings, and compares them with **rules**. Example rule: \"the bucket must be encrypted\". It reports a resource that breaks the rule."
+          },
+          {
+            "title": "AWS CloudTrail",
+            "text": "Records activity in the account: who called which API, when and from where. You can see the last 90 days of management events for free. For longer, create a trail that writes to Amazon S3."
+          },
+          {
+            "title": "Amazon Inspector",
+            "text": "Scans EC2 instances, container images and Lambda functions for known software weaknesses, again and again."
+          },
+          {
+            "title": "AWS Artifact",
+            "text": "A portal to download AWS's own compliance reports, such as SOC and ISO, and to accept some agreements with AWS."
+          },
+          {
+            "title": "AWS Trusted Advisor",
+            "text": "Compares your account with best practices and recommends improvements in cost, performance, resilience, security, operational excellence and service limits."
+          }
+        ],
+        "diagram": {
+          "alt": "Each question leads to one service.",
+          "lines": [
+            "How is it set up?   --> Config",
+            "Who did it, when?   --> CloudTrail",
+            "Known weaknesses?   --> Inspector",
+            "AWS reports?        --> Artifact",
+            "Best practices?     --> Trusted",
+            "                        Advisor"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Governance",
+          "meaning": "Rules, roles and checks for how an organization uses its systems."
+        },
+        {
+          "term": "Compliance",
+          "meaning": "Following laws, standards and internal rules, with proof."
+        },
+        {
+          "term": "AWS Config",
+          "meaning": "Records resource settings over time and checks them against rules."
+        },
+        {
+          "term": "AWS CloudTrail",
+          "meaning": "Records account activity and API calls."
+        },
+        {
+          "term": "Amazon Inspector",
+          "meaning": "Finds software vulnerabilities and unwanted network exposure."
+        },
+        {
+          "term": "AWS Artifact",
+          "meaning": "Gives access to AWS compliance reports and agreements."
+        },
+        {
+          "term": "AWS Trusted Advisor",
+          "meaning": "Recommends improvements based on AWS best practices."
+        },
+        {
+          "term": "Audit",
+          "meaning": "A formal check of whether rules were followed."
+        },
+        {
+          "term": "SOC and ISO reports",
+          "meaning": "Documents by independent auditors about the controls of AWS."
+        },
+        {
+          "term": "Configuration drift",
+          "meaning": "A setting slowly moves away from the approved state."
+        }
+      ],
+      "analogy": "Compare it with your build and operations tools. **Config** is the Git history of your infrastructure plus a linter. **CloudTrail** is the access log. **Inspector** is the dependency scanner. **Artifact** is the vendor's folder with certificates. **Trusted Advisor** is the senior colleague who walks through and says: \"this is idle, that is open, here you are near a limit\".",
+      "onAws": [
+        {
+          "service": "AWS Config",
+          "listStatus": "in-scope",
+          "what": "Settings, history and rules for resources.",
+          "chooseWhen": "You must prove that resources were set up correctly, also in the past."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Record of API activity.",
+          "chooseWhen": "You must know who changed or used something."
+        },
+        {
+          "service": "Amazon Inspector",
+          "listStatus": "in-scope",
+          "what": "Vulnerability scans.",
+          "chooseWhen": "You must find software that needs a patch."
+        },
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "AWS compliance reports and agreements.",
+          "chooseWhen": "Your auditor asks about the controls of AWS."
+        },
+        {
+          "service": "AWS Trusted Advisor",
+          "listStatus": "in-scope",
+          "what": "Best practice checks and recommendations.",
+          "chooseWhen": "You want quick advice for the whole account."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Metrics, logs and alarms.",
+          "chooseWhen": "You want to see how a system performs now."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Questions and advice for one workload.",
+          "chooseWhen": "You review the design of a workload against best practices."
+        },
+        {
+          "service": "AWS Audit Manager",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Collected evidence for audits. Closed to new customers since 2026.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Config, long-term CloudTrail storage and Inspector scans cost money. Artifact is free. Trusted Advisor has basic checks for all and more checks with a higher support plan."
+        },
+        {
+          "aspect": "speed",
+          "text": "Automatic rules find problems much earlier than a yearly audit."
+        },
+        {
+          "aspect": "risk",
+          "text": "A report from Artifact proves the controls of AWS. It does not prove yours."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"was the bucket encrypted last March?\"",
+            "pointsTo": "AWS Config"
+          },
+          {
+            "clue": "\"who deleted the model?\"",
+            "pointsTo": "AWS CloudTrail"
+          },
+          {
+            "clue": "\"software vulnerabilities\"",
+            "pointsTo": "Amazon Inspector"
+          },
+          {
+            "clue": "\"SOC or ISO report of AWS\"",
+            "pointsTo": "AWS Artifact"
+          },
+          {
+            "clue": "\"recommendations for cost, security and service limits\"",
+            "pointsTo": "AWS Trusted Advisor"
+          },
+          {
+            "clue": "\"alarm if the error rate is above 5%\"",
+            "pointsTo": "Amazon CloudWatch"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Config and CloudTrail.",
+            "truth": "Config shows the **state** of a resource. CloudTrail shows the **action** of a person or service."
+          },
+          {
+            "trap": "Looking in Artifact for reports about your own application.",
+            "truth": "It has reports about AWS. You must prove your own part."
+          },
+          {
+            "trap": "Mixing up CloudWatch and CloudTrail.",
+            "truth": "CloudWatch: performance and health. CloudTrail: who did what."
+          },
+          {
+            "trap": "Mixing up Inspector and Trusted Advisor.",
+            "truth": "Inspector: weaknesses in software. Trusted Advisor: advice for the account."
+          },
+          {
+            "trap": "Thinking that a Config rule always stops a wrong change.",
+            "truth": "It evaluates resources and reports those that break the rule. You can connect an automatic repair."
+          }
+        ]
+      },
+      "memoryHook": "Say it as a short story: **\"Config remembers the room. CloudTrail remembers the visitors. Inspector looks for cracks. Artifact shows the certificate of the house. Trusted Advisor gives tips.\"**",
+      "rememberThis": [
+        "Config: state and history of settings, with rules.",
+        "CloudTrail: who did what, when, from where.",
+        "Inspector: known software weaknesses.",
+        "Artifact: compliance reports of AWS, not yours.",
+        "Trusted Advisor: best practice advice, including cost and service limits."
+      ],
+      "altExplanation": "Imagine that you run a restaurant, and an inspector from the city comes.\n\n\"How was the fridge set last month?\" You show the temperature book (**Config**). \"Who opened the back door on Sunday?\" You show the door camera (**CloudTrail**). \"Are there broken pipes?\" A technician checks them every week (**Inspector**).\n\n\"Is the building itself safe?\" This is the landlord's job, so you show the landlord's certificate (**Artifact**). And a friendly consultant says: \"You pay for an oven that nobody uses, and the fire exit is unlocked\" (**Trusted Advisor**).\n\nEach document answers one question. None of them answers all.",
+      "check": [
+        {
+          "id": "C-5.2.1-01",
+          "objectiveIds": [
+            "5.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/artifact/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Where can a company download the ISO certificates and SOC reports of AWS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Artifact",
+              "explanation": "It is the portal for AWS compliance documents and agreements."
+            },
+            {
+              "id": "b",
+              "text": "AWS CloudTrail",
+              "explanation": "It records activity in your own account."
+            },
+            {
+              "id": "c",
+              "text": "AWS Config",
+              "explanation": "It records the settings of your own resources."
+            },
+            {
+              "id": "d",
+              "text": "AWS Trusted Advisor",
+              "explanation": "It gives advice for your own account."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The documents are about AWS, not about the customer."
+        },
+        {
+          "id": "C-5.2.1-02",
+          "objectiveIds": [
+            "5.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "Yesterday, somebody deleted a SageMaker AI endpoint. The team wants to know who did it. Which service should they use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS CloudTrail",
+              "explanation": "It records which identity made which API call, and when."
+            },
+            {
+              "id": "b",
+              "text": "Amazon CloudWatch",
+              "explanation": "It shows metrics such as errors or delay, but not who did the action."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Inspector",
+              "explanation": "It searches for vulnerabilities in software."
+            },
+            {
+              "id": "d",
+              "text": "AWS Artifact",
+              "explanation": "It contains reports about the controls of AWS."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The question is \"who\"."
+        },
+        {
+          "id": "C-5.2.1-03",
+          "objectiveIds": [
+            "5.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+            "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between AWS Config and AWS CloudTrail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Config records the settings of resources, and CloudTrail records the actions",
+              "explanation": "One shows how something was set up. The other shows who did what."
+            },
+            {
+              "id": "b",
+              "text": "Config records the actions of users, and CloudTrail records the settings of resources",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "Config checks the software for known holes, and CloudTrail installs the patches",
+              "explanation": "Finding vulnerabilities is the job of Amazon Inspector."
+            },
+            {
+              "id": "d",
+              "text": "Config sends alarms about response times, and CloudTrail shows monthly costs",
+              "explanation": "These tasks belong to CloudWatch and to cost tools."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of state and action."
+        }
+      ]
+    },
+    {
+      "id": "L-5.2.2",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Data governance strategies",
+      "minutes": 14,
+      "oneSentence": "Data governance answers: **where may data be, how long do we keep it, who looks at it, and what do we record?**",
+      "whyItMatters": "A law can say: \"Health data must stay in the EU.\" Another rule says: \"Keep the records for seven years.\" A third says: \"Delete personal data when you do not need it any more.\"\n\nAn AI system touches all of these: training data, prompts, answers, logs and model versions. If nobody decided the rules before the start, the data is soon in the wrong place, or gone, or kept for too long.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Data lifecycle",
+            "text": "The stages of data: create or collect, store, use, share, archive, delete. Each stage needs a rule."
+          },
+          {
+            "title": "Residency",
+            "text": "**Where** data is stored and processed. On AWS, you choose the Region. In Amazon Bedrock, check cross-Region inference: a **geographic** profile keeps processing in an area such as the EU. A **global** profile can use Regions around the world."
+          },
+          {
+            "title": "Retention",
+            "text": "**How long** data is kept, and what happens then. **S3 Lifecycle** rules move old objects to cheaper storage or delete them. **S3 Object Lock** stops deletion for a set time."
+          },
+          {
+            "title": "Logging",
+            "text": "**Record** what happens: API calls, prompts, answers, access to data."
+          },
+          {
+            "title": "Monitoring",
+            "text": "**Measure** known values all the time and send an alarm, for example with CloudWatch."
+          },
+          {
+            "title": "Observation",
+            "text": "**Look deeper** to understand why something happens: connect logs, metrics and traces, and look at samples of real conversations."
+          },
+          {
+            "title": "Review",
+            "text": "Rules get old. Check them after each change of law, data or model."
+          }
+        ],
+        "diagram": {
+          "alt": "Data moves from collection to deletion. Residency, logging and monitoring apply in every stage. Retention decides when it ends.",
+          "lines": [
+            "collect > store > use > archive",
+            "                           |",
+            "                        delete",
+            "RESIDENCY   where?     all stages",
+            "LOGGING     what was done?",
+            "MONITORING  is it normal?",
+            "OBSERVATION why did it happen?",
+            "RETENTION   how long, then delete"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Data lifecycle",
+          "meaning": "All stages of data, from collection to deletion."
+        },
+        {
+          "term": "Logging",
+          "meaning": "Recording events, such as calls, inputs and outputs."
+        },
+        {
+          "term": "Data residency",
+          "meaning": "The rule about the place where data is stored and processed."
+        },
+        {
+          "term": "Monitoring",
+          "meaning": "Watching known metrics all the time, with alarms."
+        },
+        {
+          "term": "Observation",
+          "meaning": "Studying logs, metrics and samples to understand the behaviour of a system."
+        },
+        {
+          "term": "Data retention",
+          "meaning": "The rule about how long data is kept."
+        },
+        {
+          "term": "S3 Lifecycle",
+          "meaning": "Rules that move or delete objects automatically after a number of days."
+        },
+        {
+          "term": "S3 Object Lock",
+          "meaning": "Stops objects from being deleted or overwritten for a set time: write once, read many."
+        },
+        {
+          "term": "Legal hold [BEYOND EXAM]",
+          "meaning": "A lock without an end date, for example during a court case."
+        },
+        {
+          "term": "Cross-Region inference",
+          "meaning": "Amazon Bedrock can send a request to another Region to get more capacity."
+        }
+      ],
+      "analogy": "You know it from distributed systems. **Retention** is a TTL. **Residency** is a rule for placement, like node affinity: this data may run only in these zones. **Logging, monitoring and observation** are the usual logs, metrics and traces. The new part for AI: the prompt and the answer are data too, so they need the same rules.",
+      "onAws": [
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Storage with Lifecycle rules and Object Lock.",
+          "chooseWhen": "You must delete, archive or protect data by a time rule."
+        },
+        {
+          "service": "Amazon S3 Glacier",
+          "listStatus": "in-scope",
+          "what": "Cheap storage classes for archives.",
+          "chooseWhen": "You must keep data for years and rarely read it."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Metrics, logs and alarms.",
+          "chooseWhen": "You watch usage, errors and delay."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Record of API activity.",
+          "chooseWhen": "You must know who used the data or the model."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Model invocation logging, and geographic or global inference.",
+          "chooseWhen": "You must record prompts, or control where requests are processed."
+        },
+        {
+          "service": "AWS Config",
+          "listStatus": "in-scope",
+          "what": "Checks settings against rules.",
+          "chooseWhen": "You must show that, for example, buckets follow the retention rule."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Keeping all data for ever is expensive. Archive classes cost less, but reading can take longer."
+        },
+        {
+          "aspect": "speed",
+          "text": "A fixed Region can mean less capacity at busy times. Cross-Region inference helps."
+        },
+        {
+          "aspect": "risk",
+          "text": "Keeping data too long is a privacy risk. Deleting it too early can break a law."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Old training data can make a model worse, so the lifecycle also helps quality."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"data must stay in the EU\"",
+            "pointsTo": "Data residency, Region choice, geographic inference profile"
+          },
+          {
+            "clue": "\"delete the data automatically after 90 days\"",
+            "pointsTo": "Retention with S3 Lifecycle"
+          },
+          {
+            "clue": "\"nobody may change or delete the records for seven years\"",
+            "pointsTo": "S3 Object Lock"
+          },
+          {
+            "clue": "\"alarm when the error rate rises\"",
+            "pointsTo": "Monitoring with Amazon CloudWatch"
+          },
+          {
+            "clue": "\"keep a record of prompts and answers\"",
+            "pointsTo": "Logging, Bedrock model invocation logging"
+          },
+          {
+            "clue": "\"rules from collection to deletion\"",
+            "pointsTo": "Data lifecycle"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up residency and retention.",
+            "truth": "Residency: **where**. Retention: **how long**."
+          },
+          {
+            "trap": "Forgetting prompts and logs.",
+            "truth": "They can contain personal data, so all rules apply to them too."
+          },
+          {
+            "trap": "Using global cross-Region inference with a strict residency rule.",
+            "truth": "A request can be processed far away. Use one Region or a geographic profile."
+          },
+          {
+            "trap": "Mixing up Lifecycle and Object Lock.",
+            "truth": "Lifecycle moves or deletes objects. Object Lock stops deletion."
+          },
+          {
+            "trap": "Mixing up logging and monitoring.",
+            "truth": "Logging writes down what happened. Monitoring watches values and warns you."
+          }
+        ]
+      },
+      "memoryHook": "**Residency = address. Retention = expiry date. Logging = diary. Monitoring = smoke alarm. Observation = detective.**",
+      "rememberThis": [
+        "Lifecycle: collect, store, use, archive, delete, with a rule for each stage.",
+        "Residency = where. Retention = how long.",
+        "S3 Lifecycle moves or deletes. S3 Object Lock prevents deletion.",
+        "Geographic inference keeps processing in an area. Global does not.",
+        "Prompts, answers and logs are data and need rules too."
+      ],
+      "altExplanation": "Think of milk in a dairy.\n\nIt has an **address**: this milk is sold only in this country (residency). It has an **expiry date**: after that, it must go (retention). The driver writes a **diary** about each stop (logging). The fridge has an **alarm** that rings if it gets warm (monitoring). When the alarm rings every Monday, a **detective** compares the diary with the temperature and finds a broken door (observation).\n\nThe whole way, from the cow to the empty bottle, is the **lifecycle**. If one stage has no rule, somebody gets bad milk.",
+      "check": [
+        {
+          "id": "C-5.2.2-01",
+          "objectiveIds": [
+            "5.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+            "https://aws.amazon.com/compliance/data-privacy-faq/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does data residency describe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The place where data is stored and processed",
+              "explanation": "Laws or contracts can require a certain country or area."
+            },
+            {
+              "id": "b",
+              "text": "The time for which data must be kept",
+              "explanation": "This is data retention."
+            },
+            {
+              "id": "c",
+              "text": "The person who created the data",
+              "explanation": "This is about origin or ownership."
+            },
+            {
+              "id": "d",
+              "text": "The number of copies of the data",
+              "explanation": "This is about durability and backup."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of the word \"resident\"."
+        },
+        {
+          "id": "C-5.2.2-02",
+          "objectiveIds": [
+            "5.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+            "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A chat service stores conversations in Amazon S3. The privacy rule says that they must be deleted automatically after 60 days. What is the SIMPLEST solution?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An S3 Lifecycle rule that expires the objects",
+              "explanation": "It deletes objects automatically when they reach the age that you set."
+            },
+            {
+              "id": "b",
+              "text": "S3 Object Lock with a time of 60 days",
+              "explanation": "A lock stops deletion during this time. It does not delete anything afterwards."
+            },
+            {
+              "id": "c",
+              "text": "A reminder for an employee every two months",
+              "explanation": "This is manual work, and people forget it."
+            },
+            {
+              "id": "d",
+              "text": "An alarm in Amazon CloudWatch for storage size",
+              "explanation": "An alarm warns, but it deletes nothing."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The rule needs deletion at a certain age."
+        },
+        {
+          "id": "C-5.2.2-03",
+          "objectiveIds": [
+            "5.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between logging and monitoring?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Logging records events, and monitoring watches values and warns you",
+              "explanation": "You need logs to look back, and monitoring to react now."
+            },
+            {
+              "id": "b",
+              "text": "Logging watches values and warns you, and monitoring records events",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "Logging is only for people, and monitoring is only for AI models",
+              "explanation": "Both are used for all kinds of systems."
+            },
+            {
+              "id": "d",
+              "text": "Logging decides how long data is kept, and monitoring decides where",
+              "explanation": "These are retention and residency."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "A diary and a smoke alarm are different things."
+        }
+      ]
+    },
+    {
+      "id": "L-5.2.3",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-applying-relevant-security-controls/",
+        "https://aws.amazon.com/blogs/security/the-agentic-ai-security-scoping-matrix-a-framework-for-securing-autonomous-ai-systems/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://aws.amazon.com/blogs/machine-learning/aws-achieves-iso-iec-420012023-artificial-intelligence-management-system-accredited-certification/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/",
+        "https://aws.amazon.com/what-is/human-in-the-loop/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Governance processes",
+      "minutes": 15,
+      "oneSentence": "Tools do not govern. People do. Governance processes are **policies, regular reviews, a risk framework, openness and training**.",
+      "whyItMatters": "A company can buy every security service and still fail, because nobody knows who may approve a new chatbot.\n\nThe exam guide names one framework here: the **Generative AI Security Scoping Matrix** from AWS. It helps you to see how much of the work is yours. A public chat app and a model that you trained yourself need very different controls.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Write policies",
+            "text": "Who may use which AI tool, for which purpose, with which data? Who approves? Write it in clear words."
+          },
+          {
+            "title": "Give people roles",
+            "text": "One owner for each AI system. For high-risk cases, a group with people from law, security, business and technology."
+          },
+          {
+            "title": "Set the review cadence",
+            "text": "**Cadence** means how often. Example: quarterly for all systems, monthly for high-risk ones, and at once after an incident or a new model version."
+          },
+          {
+            "title": "Choose review strategies",
+            "text": "**How** you review: automatic checks for all, human samples, red teaming, internal audit, outside audit. More risk needs a deeper review."
+          },
+          {
+            "title": "Use the Scoping Matrix",
+            "text": "Find the scope of each system from 1 to 5. The higher the scope, the more you must do yourself."
+          },
+          {
+            "title": "Set transparency standards",
+            "text": "Tell users that they talk to an AI. Document models with model cards. Publish what the system can and cannot do."
+          },
+          {
+            "title": "Train the teams",
+            "text": "Everybody: safe use and no secrets in public tools. Builders: secure design. Reviewers: how to find mistakes and bias."
+          }
+        ],
+        "diagram": {
+          "alt": "The five scopes. From top to bottom, your own responsibility grows.",
+          "lines": [
+            "SCOPE            YOUR WORK",
+            "1 Consumer app   #",
+            "2 Enterprise app ##",
+            "3 Pre-trained    ###",
+            "4 Fine-tuned     ####",
+            "5 Self-trained   #####"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Policy",
+          "meaning": "A written rule about what is allowed and who decides."
+        },
+        {
+          "term": "Review cadence",
+          "meaning": "How often a system or a policy is reviewed."
+        },
+        {
+          "term": "Review strategy",
+          "meaning": "How a review is done, for example automatic tests, samples or an audit."
+        },
+        {
+          "term": "Generative AI Security Scoping Matrix",
+          "meaning": "An AWS framework with five scopes. It shows which security work you own."
+        },
+        {
+          "term": "Scope 1: Consumer app",
+          "meaning": "You use a public GenAI service, for example a free chat website."
+        },
+        {
+          "term": "Scope 2: Enterprise app",
+          "meaning": "You use business software with GenAI inside, under a contract."
+        },
+        {
+          "term": "Scope 3: Pre-trained models",
+          "meaning": "You build an application on an existing model through an API, for example Amazon Bedrock."
+        },
+        {
+          "term": "Scope 4: Fine-tuned models",
+          "meaning": "You change an existing model with your own data."
+        },
+        {
+          "term": "Scope 5: Self-trained models",
+          "meaning": "You train a model from the start with your data."
+        },
+        {
+          "term": "Transparency standard",
+          "meaning": "A rule about what you tell users and authorities about an AI system."
+        },
+        {
+          "term": "Team training",
+          "meaning": "Lessons for employees about safe and responsible use of AI."
+        },
+        {
+          "term": "ISO/IEC 42001 [BEYOND EXAM]",
+          "meaning": "An international standard for managing AI in an organization."
+        },
+        {
+          "term": "Agentic AI Security Scoping Matrix [BEYOND EXAM]",
+          "meaning": "A second AWS matrix, for agents. It has four scopes, from no agency to full agency."
+        }
+      ],
+      "analogy": "The scopes are like SaaS, PaaS and self-hosted. In **scope 1 and 2** you are a user: you control accounts, contracts and what you type. In **scope 3** you write the application on somebody's API. In **scope 4** your data becomes part of the artifact. In **scope 5** you own the complete supply chain. **Review cadence** is your patch cycle, and **policies** are your merge rules.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Typical for scope 3, and with fine-tuning for scope 4.",
+          "chooseWhen": "You build your own GenAI application."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Typical for scope 4 and 5. Model Cards document models.",
+          "chooseWhen": "You fine-tune or train models yourself."
+        },
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Compliance reports of AWS.",
+          "chooseWhen": "You check AWS as a provider."
+        },
+        {
+          "service": "AWS Config",
+          "listStatus": "in-scope",
+          "what": "Automatic checks of settings.",
+          "chooseWhen": "Your policy must be checked between two reviews."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Structured review of a workload.",
+          "chooseWhen": "You want a repeatable review with clear questions."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A higher scope gives more control and needs more people, tests and money."
+        },
+        {
+          "aspect": "speed",
+          "text": "Too many approvals slow everybody down. Match the review to the risk."
+        },
+        {
+          "aspect": "risk",
+          "text": "No policy leads to \"shadow AI\": employees use public tools in secret."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Regular reviews find a model that got worse since its launch."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"employees use a public chat website\"",
+            "pointsTo": "Scope 1"
+          },
+          {
+            "clue": "\"business software with built-in GenAI features\"",
+            "pointsTo": "Scope 2"
+          },
+          {
+            "clue": "\"application on a foundation model through Amazon Bedrock\"",
+            "pointsTo": "Scope 3"
+          },
+          {
+            "clue": "\"fine-tuned with company data\"",
+            "pointsTo": "Scope 4"
+          },
+          {
+            "clue": "\"trained from the start\"",
+            "pointsTo": "Scope 5, the most responsibility"
+          },
+          {
+            "clue": "\"how often do we check?\"",
+            "pointsTo": "Review cadence"
+          },
+          {
+            "clue": "\"employees paste secrets into public tools\"",
+            "pointsTo": "Policy and team training"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that scope 1 needs no rules.",
+            "truth": "Data can still leak. You need a policy and training."
+          },
+          {
+            "trap": "Mixing up scope 3 and 4.",
+            "truth": "RAG and prompts do not change the model: scope 3. Fine-tuning changes it: scope 4."
+          },
+          {
+            "trap": "Mixing up cadence and strategy.",
+            "truth": "Cadence: how **often**. Strategy: how **deep** and with which method."
+          },
+          {
+            "trap": "Reviewing a model only before launch.",
+            "truth": "Data, users and laws change. Repeat the review."
+          },
+          {
+            "trap": "Thinking that the matrix is a law or a certificate.",
+            "truth": "It is a framework that helps you to plan."
+          }
+        ]
+      },
+      "memoryHook": "**\"Chat, Contract, Connect, Customize, Create\"**: 1 public **chat**, 2 **contract** software, 3 **connect** to a model by API, 4 **customize** it, 5 **create** it.",
+      "rememberThis": [
+        "The Scoping Matrix has five scopes: consumer app, enterprise app, pre-trained, fine-tuned, self-trained.",
+        "A higher scope means more responsibility for you.",
+        "RAG on Amazon Bedrock is scope 3. Fine-tuning is scope 4.",
+        "Cadence = how often. Strategy = how you review.",
+        "Policies, transparency and training are part of governance, not only tools."
+      ],
+      "altExplanation": "Think about pizza.\n\n**Scope 1**: you eat at a street stand. You choose what to eat, and you do not shout your secrets there. **Scope 2**: your company has a contract with a canteen, and you check the contract. **Scope 3**: you buy a finished pizza base and add your own topping. **Scope 4**: you change the dough with your own recipe. **Scope 5**: you grow the wheat yourself.\n\nThe more you make yourself, the more you must check. If you only buy a slice, the kitchen is the job of the seller. If you grow the wheat, everything is your job.\n\nAnd every kitchen needs written rules, a regular inspection, a list of ingredients for the guests, and training for the cooks. This is **governance**.",
+      "check": [
+        {
+          "id": "C-5.2.3-01",
+          "objectiveIds": [
+            "5.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does the Generative AI Security Scoping Matrix help a company to understand?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which security tasks it owns for each kind of GenAI use",
+              "explanation": "The five scopes show how the responsibility grows."
+            },
+            {
+              "id": "b",
+              "text": "Which foundation model has the best score in a test",
+              "explanation": "This needs a benchmark or an evaluation."
+            },
+            {
+              "id": "c",
+              "text": "Which price each model has for one million tokens",
+              "explanation": "This is on the pricing pages."
+            },
+            {
+              "id": "d",
+              "text": "Which prompts give the shortest answers for a task",
+              "explanation": "This is prompt engineering."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The name includes \"security\" and \"scoping\"."
+        },
+        {
+          "id": "C-5.2.3-02",
+          "objectiveIds": [
+            "5.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A team builds an assistant with RAG on a foundation model in Amazon Bedrock. It does not change the model. Which scope of the Generative AI Security Scoping Matrix fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scope 3: pre-trained models",
+              "explanation": "The team builds its own application on an existing model through an API."
+            },
+            {
+              "id": "b",
+              "text": "Scope 1: consumer app",
+              "explanation": "This is the use of a public service, without an own application."
+            },
+            {
+              "id": "c",
+              "text": "Scope 4: fine-tuned models",
+              "explanation": "Fine-tuning would change the model. RAG does not."
+            },
+            {
+              "id": "d",
+              "text": "Scope 5: self-trained models",
+              "explanation": "The team does not train a model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The team has its own application, but the model is unchanged."
+        },
+        {
+          "id": "C-5.2.3-03",
+          "objectiveIds": [
+            "5.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between a review cadence and a review strategy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cadence is how often you review, and strategy is how you do it",
+              "explanation": "For example, \"every month\" and \"with human samples and automatic tests\"."
+            },
+            {
+              "id": "b",
+              "text": "Cadence is how you do a review, and strategy is how often you do it",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "Cadence is only for laws, and strategy is only for technical systems",
+              "explanation": "Both are used for all kinds of reviews."
+            },
+            {
+              "id": "d",
+              "text": "Cadence is the cost of a review, and strategy is the number of people",
+              "explanation": "Neither of these is the meaning of the terms."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Cadence comes from music: it is about rhythm."
+        }
+      ]
+    }
+  ]
 }

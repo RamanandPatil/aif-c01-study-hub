@@ -1,6 +1,1410 @@
 {
   "schemaVersion": 1,
   "taskId": "5.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-5.1.1-01",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-terminology.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does Amazon Bedrock AgentCore Identity do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It manages the identity and credentials of AI agents",
+          "explanation": "Agents get their own identity, and tokens for other services are kept in a secure vault."
+        },
+        {
+          "id": "b",
+          "text": "It checks if the answers of an agent are true",
+          "explanation": "This is grounding or evaluation, not identity."
+        },
+        {
+          "id": "c",
+          "text": "It stores the long-term memory of conversations",
+          "explanation": "This is the job of AgentCore Memory."
+        },
+        {
+          "id": "d",
+          "text": "It searches Amazon S3 for the identity cards of users",
+          "explanation": "Finding sensitive data in S3 is the job of Macie."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The name says what it manages."
+    },
+    {
+      "id": "Q-5.1.1-02",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An application on Amazon EC2 must call a model in Amazon Bedrock. The security team does not allow long-term access keys on the server. What should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An IAM role that is attached to the instance",
+          "explanation": "The role gives temporary credentials, so no keys are stored on the server."
+        },
+        {
+          "id": "b",
+          "text": "An IAM user whose access keys are saved in the code",
+          "explanation": "Long-term keys in code are exactly what the team wants to avoid."
+        },
+        {
+          "id": "c",
+          "text": "The root user of the AWS account for all of the calls",
+          "explanation": "The root user has far too many rights and must not be used for this."
+        },
+        {
+          "id": "d",
+          "text": "A public endpoint that accepts calls without a login",
+          "explanation": "This removes access control."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No long-term keys\" points to temporary credentials."
+    },
+    {
+      "id": "Q-5.1.1-03",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/secure-ai-agents-with-policy-in-amazon-bedrock-agentcore/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An AI agent can issue refunds. The company wants to block every refund above $200, even if an attacker tricks the agent with a clever message. Which solution is the MOST reliable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rule in Policy in AgentCore that is checked for each tool call",
+          "explanation": "The check runs outside the agent, so its result does not depend on what the agent was told."
+        },
+        {
+          "id": "b",
+          "text": "A sentence in the system prompt that forbids refunds above $200",
+          "explanation": "A clever message can make the model ignore the sentence."
+        },
+        {
+          "id": "c",
+          "text": "A higher number of examples in the prompt that show only small refunds",
+          "explanation": "Examples guide the model, but they are not a fixed limit."
+        },
+        {
+          "id": "d",
+          "text": "A larger model that understands the refund rules much better",
+          "explanation": "Every model can be tricked, so the limit is not certain."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The limit must hold even when the agent itself fails."
+    },
+    {
+      "id": "Q-5.1.1-04",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Need 1: find out which files in Amazon S3 contain bank account numbers. Need 2: hide bank account numbers in the live answers of a chatbot. Which services fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: Amazon Macie. 2: Amazon Bedrock Guardrails.",
+          "explanation": "Macie scans objects in S3. Guardrails can mask sensitive information in model output."
+        },
+        {
+          "id": "b",
+          "text": "1: Amazon Bedrock Guardrails. 2: Amazon Macie.",
+          "explanation": "Guardrails does not search buckets, and Macie does not check live answers."
+        },
+        {
+          "id": "c",
+          "text": "1: Amazon Inspector. 2: AWS KMS.",
+          "explanation": "Inspector finds software vulnerabilities, and KMS manages keys."
+        },
+        {
+          "id": "d",
+          "text": "1: AWS PrivateLink. 2: AWS IAM.",
+          "explanation": "These control the network path and access."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One need is about stored files, the other about live text."
+    },
+    {
+      "id": "Q-5.1.1-05",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company fine-tunes a model in Amazon Bedrock with data from Amazon S3. Which tasks are the responsibility of the company? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give access to the bucket only to the people and roles that need it",
+          "explanation": "Access rights are security in the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Check that the training data contains no forbidden personal data",
+          "explanation": "You are responsible for your content."
+        },
+        {
+          "id": "c",
+          "text": "Protect the physical servers that run the training job",
+          "explanation": "AWS protects the infrastructure."
+        },
+        {
+          "id": "d",
+          "text": "Repair the network cables inside the AWS data center",
+          "explanation": "AWS maintains the network."
+        },
+        {
+          "id": "e",
+          "text": "Update the hardware of the Amazon S3 service",
+          "explanation": "AWS runs the service."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think about data and access on one side, and buildings and hardware on the other."
+    },
+    {
+      "id": "Q-5.1.1-06",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-terminology.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-oauth.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An AI agent must read the calendar of a user in a third-party application, with the permission of this user. The token for the application must be stored securely. Which AWS feature fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Bedrock AgentCore Identity",
+          "explanation": "It handles access to other services for an agent, and it keeps tokens in a token vault."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Bedrock Guardrails",
+          "explanation": "It filters content. It does not store tokens."
+        },
+        {
+          "id": "c",
+          "text": "AWS PrivateLink with a VPC endpoint",
+          "explanation": "It gives a private path, but it does not manage the permission of the user."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Macie with a daily scan",
+          "explanation": "It finds sensitive data in Amazon S3."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The clue is the token and the permission of the user."
+    },
+    {
+      "id": "Q-5.1.1-07",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://aws.amazon.com/bedrock/faqs/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A security lead asks if the prompts that the company sends to Amazon Bedrock are used to improve the base models of the providers. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, AWS does not use them for training or share them with providers",
+          "explanation": "AWS states this for inputs and outputs in Amazon Bedrock."
+        },
+        {
+          "id": "b",
+          "text": "Yes, but only the prompts that are longer than one page",
+          "explanation": "There is no such rule about length."
+        },
+        {
+          "id": "c",
+          "text": "Yes, unless the company pays for Provisioned Throughput on each of the models",
+          "explanation": "The way to pay does not change the protection."
+        },
+        {
+          "id": "d",
+          "text": "No, because Bedrock answers without processing the prompts",
+          "explanation": "The model must process a prompt to answer it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Recall what AWS promises about customer content."
+    },
+    {
+      "id": "Q-5.1.2-01",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-lineage/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which question can data lineage answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which source tables were used to train this model?",
+          "explanation": "Lineage connects sources, processing steps and models."
+        },
+        {
+          "id": "b",
+          "text": "Which users logged in to the console last night?",
+          "explanation": "AWS CloudTrail records account activity."
+        },
+        {
+          "id": "c",
+          "text": "Which instance type is the cheapest in this Region?",
+          "explanation": "This is a pricing question."
+        },
+        {
+          "id": "d",
+          "text": "Which prompt gives the most polite answers?",
+          "explanation": "This needs evaluation of prompts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Lineage follows data from source to use."
+    },
+    {
+      "id": "Q-5.1.2-02",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://aws.amazon.com/sagemaker/catalog/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A pharma company has thousands of datasets in many places. Researchers often cannot find the right one or do not know what the columns mean. What should the company set up FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A data catalog with descriptions of each dataset",
+          "explanation": "People can then search for data and read what it means."
+        },
+        {
+          "id": "b",
+          "text": "A guardrail that blocks questions about columns",
+          "explanation": "This stops questions, but it helps nobody to find data."
+        },
+        {
+          "id": "c",
+          "text": "A larger model that is trained with all datasets",
+          "explanation": "Training does not help people to find and understand a dataset."
+        },
+        {
+          "id": "d",
+          "text": "An encryption key for each of the researchers",
+          "explanation": "Encryption protects data. It does not describe it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The problem is to find and understand data."
+    },
+    {
+      "id": "Q-5.1.2-03",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A photographer asks a company to prove that her pictures were not used to train its image model. Which record helps MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lineage of the training data",
+          "explanation": "It shows which sources went into the training dataset."
+        },
+        {
+          "id": "b",
+          "text": "The response times of the model",
+          "explanation": "These show speed, not data sources."
+        },
+        {
+          "id": "c",
+          "text": "The list of employees with access to the model",
+          "explanation": "This shows who can use it, not what it learned from."
+        },
+        {
+          "id": "d",
+          "text": "The invoices for the training servers",
+          "explanation": "They show cost, not content."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "She asks about the origin of the training data."
+    },
+    {
+      "id": "Q-5.1.2-04",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Auditor question 1: \"What is this model intended for, and how risky is it?\" Auditor question 2: \"Which processing steps changed the training data?\" Which records answer them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: model card. 2: data lineage.",
+          "explanation": "A model card has the intended use and risk rating. Lineage shows the steps between source and training."
+        },
+        {
+          "id": "b",
+          "text": "1: data lineage. 2: model card.",
+          "explanation": "This is the wrong way around. A card is not a detailed record of each data step."
+        },
+        {
+          "id": "c",
+          "text": "1: data catalog. 2: source citation.",
+          "explanation": "A catalog describes data, and a citation belongs to one generated answer."
+        },
+        {
+          "id": "d",
+          "text": "1: source citation. 2: data catalog.",
+          "explanation": "Neither of them gives the risk rating or the processing steps."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One question is about the model, the other about steps in the data path."
+    },
+    {
+      "id": "Q-5.1.2-05",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher builds an assistant for its journalists. Every statement must be traceable. Which measures support this? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use RAG and return the source passage with each answer",
+          "explanation": "Journalists can then compare the answer with the passage."
+        },
+        {
+          "id": "b",
+          "text": "Store origin and date as metadata for each document",
+          "explanation": "The metadata show where a document comes from and how old it is."
+        },
+        {
+          "id": "c",
+          "text": "Ask the model to add sources from its own memory",
+          "explanation": "Without retrieval, the model can invent sources."
+        },
+        {
+          "id": "d",
+          "text": "Remove file names to make the answers shorter",
+          "explanation": "This removes the information that is needed to trace a statement."
+        },
+        {
+          "id": "e",
+          "text": "Raise top-p so that the model chooses more freely",
+          "explanation": "This changes word choice and does not help to trace anything."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Traceable means that you can go back to the origin."
+    },
+    {
+      "id": "Q-5.1.2-06",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An assistant gives a source link with each answer. A user finds an answer that says the opposite of the linked document. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A citation shows the source, but the answer must still be checked against it",
+          "explanation": "The model can misread a correct source. A grounding check can compare the two."
+        },
+        {
+          "id": "b",
+          "text": "A citation makes sure that the answer is true, so the document must be wrong",
+          "explanation": "A citation gives no such promise."
+        },
+        {
+          "id": "c",
+          "text": "A citation is possible only for models that were trained from zero",
+          "explanation": "Citations come from retrieval, with any suitable model."
+        },
+        {
+          "id": "d",
+          "text": "A citation appears only when the answer was written by a person",
+          "explanation": "The assistant adds it automatically."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The link is there, and the answer is still wrong."
+    },
+    {
+      "id": "Q-5.1.3-01",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which technique adds calculated noise so that a result does not reveal a single person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Differential privacy",
+          "explanation": "The noise hides each person, and the overall statistics stay useful."
+        },
+        {
+          "id": "b",
+          "text": "Data masking with stars",
+          "explanation": "Masking hides a value or a part of it. It adds no noise."
+        },
+        {
+          "id": "c",
+          "text": "Encryption at rest",
+          "explanation": "Encryption makes stored data unreadable without a key."
+        },
+        {
+          "id": "d",
+          "text": "Data lineage",
+          "explanation": "Lineage records the path of data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The word \"noise\" is the clue."
+    },
+    {
+      "id": "Q-5.1.3-02",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/security-lf-enable.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A retailer has one data lake. Analysts may see sales, but not the columns with names and addresses. Data scientists may see only the rows of their own country. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Lake Formation",
+          "explanation": "It controls access to data lakes down to columns and rows."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in S3. It does not set access for columns."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It gives compliance documents about AWS."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It gives recommendations for the account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The need is access to parts of a table."
+    },
+    {
+      "id": "Q-5.1.3-03",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec04-bp03.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An attacker with a stolen login changed thousands of labels in a training dataset. The team noticed it only after the model failed. Which control would have shown the change EARLIEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Checksums and alerts for changes in the dataset",
+          "explanation": "A changed file has another checksum, and an alert reports it at once."
+        },
+        {
+          "id": "b",
+          "text": "A larger test budget for the next model version",
+          "explanation": "Tests come after training, and the budget shows no change in the data."
+        },
+        {
+          "id": "c",
+          "text": "Encryption of the network between two offices",
+          "explanation": "The attacker used a valid login, so encryption of the network does not help."
+        },
+        {
+          "id": "d",
+          "text": "A shorter system prompt for the finished model",
+          "explanation": "The prompt has no link to the training labels."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The change must be visible before training."
+    },
+    {
+      "id": "Q-5.1.3-04",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A RAG assistant for a law firm must never show a document to a lawyer who has no right to read it. Which design is the MOST secure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Filter the search by the rights of the user before text reaches the model",
+          "explanation": "The model never receives forbidden documents, so it cannot reveal them."
+        },
+        {
+          "id": "b",
+          "text": "Send all documents and tell the model to keep some of them secret",
+          "explanation": "A clever question can make the model ignore this instruction."
+        },
+        {
+          "id": "c",
+          "text": "Send all documents and delete the conversation after each day",
+          "explanation": "The lawyer has already seen the text."
+        },
+        {
+          "id": "d",
+          "text": "Send all documents and show the forbidden ones in a smaller font",
+          "explanation": "They are still visible."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What the model never receives, it cannot reveal."
+    },
+    {
+      "id": "Q-5.1.3-05",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A clinic prepares patient notes for fine-tuning. Which steps lower the privacy risk? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove or mask names and addresses before the training",
+          "explanation": "The model then cannot learn these details."
+        },
+        {
+          "id": "b",
+          "text": "Leave out all fields that the model does not need",
+          "explanation": "Data that is not used cannot leak."
+        },
+        {
+          "id": "c",
+          "text": "Copy the notes to a public bucket for faster loading",
+          "explanation": "This exposes private data."
+        },
+        {
+          "id": "d",
+          "text": "Add the same notes three times to improve the learning",
+          "explanation": "Repeated data can make the model remember details even better."
+        },
+        {
+          "id": "e",
+          "text": "Give all employees write access so that errors are found",
+          "explanation": "This breaks least privilege and puts integrity at risk."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Use less private data, and hide what is left."
+    },
+    {
+      "id": "Q-5.1.3-06",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A pipeline loads product data for a RAG assistant each night. Sometimes prices are empty or negative, and the assistant repeats the mistakes. What should the team add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data quality rules that stop bad records before loading",
+          "explanation": "Rules such as \"price is present and above zero\" find these errors automatically."
+        },
+        {
+          "id": "b",
+          "text": "Differential privacy that adds noise to all prices",
+          "explanation": "Noise would make the prices less correct."
+        },
+        {
+          "id": "c",
+          "text": "A private endpoint between the nightly pipeline and the VPC",
+          "explanation": "This protects the network path, not the correctness."
+        },
+        {
+          "id": "d",
+          "text": "A model card that lists the prices of all products",
+          "explanation": "A model card describes a model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The values are wrong, and nobody stops them."
+    },
+    {
+      "id": "Q-5.1.4-01",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does the audit data in AWS CloudTrail show about calls to Amazon Bedrock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Who made a request, when, and from which IP address",
+          "explanation": "CloudTrail records API activity with these details."
+        },
+        {
+          "id": "b",
+          "text": "How polite and helpful each generated answer was",
+          "explanation": "This needs an evaluation."
+        },
+        {
+          "id": "c",
+          "text": "Which patches are missing on the servers of a company",
+          "explanation": "Amazon Inspector finds missing patches."
+        },
+        {
+          "id": "d",
+          "text": "How much energy each request to a model needed",
+          "explanation": "CloudTrail does not measure energy."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "CloudTrail is about API activity."
+    },
+    {
+      "id": "Q-5.1.4-02",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A regulator wants a stockbroker to keep the full text of all prompts and answers of its assistant on Amazon Bedrock for two years. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on model invocation logging and store the logs in Amazon S3",
+          "explanation": "This feature collects the inputs and outputs, and it is off by default."
+        },
+        {
+          "id": "b",
+          "text": "Do nothing, because Amazon Bedrock already keeps all prompts by default",
+          "explanation": "Invocation logging is disabled until you turn it on."
+        },
+        {
+          "id": "c",
+          "text": "Turn on Amazon Inspector for the account of the assistant",
+          "explanation": "Inspector looks for software vulnerabilities."
+        },
+        {
+          "id": "d",
+          "text": "Create a word filter in a guardrail for each prompt",
+          "explanation": "A filter blocks words. It does not keep a record."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The regulator wants the full text."
+    },
+    {
+      "id": "Q-5.1.4-03",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+        "https://aws.amazon.com/blogs/machine-learning/secure-ai-agents-with-policy-in-amazon-bedrock-agentcore/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An AI agent reads customer emails and has a tool that can delete accounts. It only needs to look up orders. An email contains hidden text that makes the agent delete an account. Which change reduces the possible damage MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the delete tool and give the agent only read access",
+          "explanation": "Without the tool, even a successful attack cannot delete an account."
+        },
+        {
+          "id": "b",
+          "text": "Encrypt all of the emails while they are stored in the mailbox",
+          "explanation": "The agent reads the decrypted text, so the attack still works."
+        },
+        {
+          "id": "c",
+          "text": "Use a model that has a larger context window",
+          "explanation": "The model would read the same hidden text."
+        },
+        {
+          "id": "d",
+          "text": "Answer the emails faster so that attacks have less time",
+          "explanation": "Speed has no effect on the attack."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The agent has a power that it does not need."
+    },
+    {
+      "id": "Q-5.1.4-04",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Event 1: a container image of the chatbot uses a library with a known security hole. Event 2: somebody suddenly calls the model from an unusual place, thousands of times. Which services find these events?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: Amazon Inspector. 2: Amazon GuardDuty.",
+          "explanation": "Inspector scans images for vulnerabilities. GuardDuty reports unusual activity."
+        },
+        {
+          "id": "b",
+          "text": "1: Amazon GuardDuty. 2: Amazon Inspector.",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "1: Amazon Macie. 2: AWS Artifact.",
+          "explanation": "Macie finds sensitive data in S3, and Artifact has compliance reports."
+        },
+        {
+          "id": "d",
+          "text": "1: AWS KMS. 2: AWS PrivateLink.",
+          "explanation": "These protect data and the network path. They do not find such events."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One is a weak point, the other is suspicious behaviour."
+    },
+    {
+      "id": "Q-5.1.4-05",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A developer tool uses a model to write database commands and runs them at once. Which measures reduce the risk? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check each command against a list of allowed actions before it runs",
+          "explanation": "This is output validation. Dangerous commands are stopped."
+        },
+        {
+          "id": "b",
+          "text": "Use a database user that can only read the needed tables",
+          "explanation": "With few rights, a bad command does little damage."
+        },
+        {
+          "id": "c",
+          "text": "Hide the commands from the log so that nobody sees them",
+          "explanation": "Without a log, nobody can investigate a problem."
+        },
+        {
+          "id": "d",
+          "text": "Trust the commands, because the company trained the model",
+          "explanation": "Output of your own model can also be wrong or manipulated."
+        },
+        {
+          "id": "e",
+          "text": "Ask the model to write the commands in capital letters",
+          "explanation": "The style of the text changes nothing."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Do not trust the output, and limit the damage."
+    },
+    {
+      "id": "Q-5.1.4-06",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A game company offers a chat with an AI character. Players make it insult other players. Which control fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Content filters on the input and the output",
+          "explanation": "They find insults and other toxic text, and they can block it in both directions."
+        },
+        {
+          "id": "b",
+          "text": "Encryption of the chat in transit",
+          "explanation": "The insult arrives encrypted and is then shown to the player."
+        },
+        {
+          "id": "c",
+          "text": "A vulnerability scan of all of the game servers",
+          "explanation": "The scan finds software holes, not insults."
+        },
+        {
+          "id": "d",
+          "text": "A private endpoint for the model",
+          "explanation": "It changes the network path, not the content."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The problem is toxic language."
+    },
+    {
+      "id": "Q-5.1.4-07",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Employees found that an assistant can reveal an API key. The key is written in the system prompt. What is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the key to AWS Secrets Manager and out of the prompt",
+          "explanation": "The application can use the key, and the model never sees it, so it cannot reveal it."
+        },
+        {
+          "id": "b",
+          "text": "Add \"never show the key\" to the system prompt",
+          "explanation": "A clever question can still make the model show it."
+        },
+        {
+          "id": "c",
+          "text": "Write the key in the prompt in reverse order",
+          "explanation": "The model can turn it around again."
+        },
+        {
+          "id": "d",
+          "text": "Shorten the answers so that the key does not fit",
+          "explanation": "A key is short, and it can be revealed in parts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What the model does not know, it cannot reveal."
+    },
+    {
+      "id": "Q-5.1.5-01",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which inputs does a contextual grounding check compare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The source, the user's question and the model's answer",
+          "explanation": "It scores if the answer is supported by the source and relevant to the question."
+        },
+        {
+          "id": "b",
+          "text": "The training data, the test data and the model's size",
+          "explanation": "These belong to model training."
+        },
+        {
+          "id": "c",
+          "text": "The user's name, the user's role and the access policy",
+          "explanation": "These belong to access control."
+        },
+        {
+          "id": "d",
+          "text": "The price, the speed and the number of tokens",
+          "explanation": "These describe cost and performance."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The check needs something to compare the answer with."
+    },
+    {
+      "id": "Q-5.1.5-02",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A gym chain has a chatbot that uses only a base model. It invents class times. The real times are in a document that changes each week. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use RAG with the document as the source",
+          "explanation": "The model gets the current times with each question."
+        },
+        {
+          "id": "b",
+          "text": "Fine-tune the model again every single day",
+          "explanation": "This is expensive, and it is a poor way to teach changing facts."
+        },
+        {
+          "id": "c",
+          "text": "Raise the maximum number of output tokens",
+          "explanation": "Longer answers do not contain more truth."
+        },
+        {
+          "id": "d",
+          "text": "Add more examples of polite conversations",
+          "explanation": "Examples change the style, not the facts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The facts are in a document and change often."
+    },
+    {
+      "id": "Q-5.1.5-03",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A utility company set the grounding threshold of its assistant to 0.95. Almost no wrong answers get through, but users complain that many correct answers are blocked. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the threshold a little and test with real questions",
+          "explanation": "A very high limit blocks good answers too. Tests show the right balance."
+        },
+        {
+          "id": "b",
+          "text": "Raise the threshold to 1 so that the check becomes perfect",
+          "explanation": "This would block even more, and a value of 1 is not allowed."
+        },
+        {
+          "id": "c",
+          "text": "Remove the source documents so that nothing is compared",
+          "explanation": "Then there is no grounding at all."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the assistant's logs so that complaints stop",
+          "explanation": "This hides the problem and does not solve it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The limit is a balance between two kinds of error."
+    },
+    {
+      "id": "Q-5.1.5-04",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Step 1 gives the model the current price list. Step 2 compares the price in the answer with the database. Step 3 sends unclear cases to an employee. Which terms fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: grounding. 2: output validation. 3: human review.",
+          "explanation": "Step 1 adds facts, step 2 checks the result, and step 3 involves a person."
+        },
+        {
+          "id": "b",
+          "text": "1: output validation. 2: grounding. 3: fine-tuning.",
+          "explanation": "Step 1 happens before the answer, so it cannot validate it, and nothing is trained."
+        },
+        {
+          "id": "c",
+          "text": "1: fine-tuning. 2: human review. 3: grounding.",
+          "explanation": "A price list in the prompt does not train the model, and step 2 is automatic."
+        },
+        {
+          "id": "d",
+          "text": "1: human review. 2: fine-tuning. 3: output validation.",
+          "explanation": "No person is part of step 1, and step 2 changes no model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at when each step happens and who does it."
+    },
+    {
+      "id": "Q-5.1.5-05",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank wants to lower the number of false statements from its RAG assistant. Which actions help? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the model to say \"I do not know\" if the documents have no answer",
+          "explanation": "The model then has a way out and does not need to guess."
+        },
+        {
+          "id": "b",
+          "text": "Block answers that are not supported by the retrieved text",
+          "explanation": "A contextual grounding check does this."
+        },
+        {
+          "id": "c",
+          "text": "Raise the temperature so that the model finds more ideas",
+          "explanation": "More randomness makes false statements more likely."
+        },
+        {
+          "id": "d",
+          "text": "Remove the oldest log files at the end of each day",
+          "explanation": "Logs do not change the answers."
+        },
+        {
+          "id": "e",
+          "text": "Give the model fewer documents that fit the question",
+          "explanation": "With less of the right information, the model guesses more."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One action prevents guessing, and the other catches it."
+    },
+    {
+      "id": "Q-5.1.5-06",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel app turns the answer of a model into a booking. Sometimes the date in the answer does not exist, such as 31 June. What should the team add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Output validation that checks the date before the booking",
+          "explanation": "A simple rule finds dates that do not exist, and the app can ask again."
+        },
+        {
+          "id": "b",
+          "text": "A larger font for the date in the answer",
+          "explanation": "The date stays wrong."
+        },
+        {
+          "id": "c",
+          "text": "Encryption of the complete answer before the booking is made",
+          "explanation": "Encryption protects the data, but the date is still wrong."
+        },
+        {
+          "id": "d",
+          "text": "A model card that describes the date format",
+          "explanation": "Documentation does not check an answer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A rule can check this error before anything happens."
+    }
+  ]
 }

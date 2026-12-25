@@ -983,14 +983,16 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://aws.amazon.com/what-is/human-centered-ai/",
+        "https://aws.amazon.com/what-is/human-in-the-loop/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
-        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -1070,15 +1072,15 @@
         },
         {
           "term": "Automation bias",
-          "meaning": "People accept the output of a machine without checking it."
+          "meaning": "People accept the output of a machine without really checking it. AWS also calls this rubber-stamping."
         },
         {
           "term": "Human-in-the-loop",
           "meaning": "A person checks or approves results before they take effect."
         },
         {
-          "term": "Amplified decision-making [BEYOND EXAM]",
-          "meaning": "A design idea: AI helps people to decide well under pressure, and does not replace them."
+          "term": "Human-on-the-loop [BEYOND EXAM]",
+          "meaning": "The system acts alone, and a person watches and can step in."
         }
       ],
       "analogy": "Compare it with good error handling. A bad API returns `500`. A good one returns a clear message, a hint how to repair the request, and a contact. **Feedback buttons** are your bug reports, and an **appeal** is the escalation path to a person on call.",

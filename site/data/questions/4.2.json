@@ -843,7 +843,8 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html",
+        "https://aws.amazon.com/what-is/human-in-the-loop/"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
