@@ -1214,13 +1214,23 @@ Written by the exam monitor. `lastRun` and `lastSuccess` are `null` before the f
   "sources": [
     {
       "id": "revisions",
+      "title": "Exam guide revisions",
       "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "main": true,
       "lastSuccess": "2026-12-26T03:43:10.000Z",
       "failedRuns": 0
     }
   ]
 }
 ```
+
+| Field | Meaning |
+|---|---|
+| `lastRun`, `lastSuccess` | Time of the last run, and of the last run that read every main page. `null` before the first one |
+| `sources[].title`, `page` | Name on the Updates page, and the address for a reader. `url` is the address that the script reads |
+| `sources[].main` | `true` for the exam guide pages. Only these decide if a check was successful |
+| `sources[].failedRuns` | Failed runs in a row. `0` means that the last run read the page |
 
 ## Syllabus
 

@@ -109,7 +109,7 @@ add('services: search and category', async () => {
   const page = await open();
   await go(page, '#/services');
   await page.getByLabel('Find a service or a clue word').fill('speech');
-  await page.locator('main', { hasText: 'of 67 services.' }).waitFor();
+  await page.locator('main', { hasText: `of ${files['services.json'].items.length} services.` }).waitFor();
   assert.match(await page.locator('.page-services .service strong').allInnerTexts().then((names) => names.join()), /Polly/);
   await page.getByLabel('Category').selectOption('Security');
   await page.getByLabel('Find a service or a clue word').fill('');

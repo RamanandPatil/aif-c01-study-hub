@@ -157,7 +157,7 @@ function checkSection(lesson, { flags, syllabus, next, isCurrent, onState }) {
     });
   }
   host.append(
-    h('p', {}, doneAt ? `You completed this lesson on ${new Date(doneAt).toLocaleDateString(undefined, { dateStyle: 'long' })}. You can take the check again.`
+    h('p', {}, doneAt ? `You completed this lesson on ${new Date(doneAt).toLocaleDateString('en-GB', { dateStyle: 'long' })}. You can take the check again.`
       : 'Answer all 3 questions correctly to complete the lesson.'),
     h('button', { type: 'button', class: 'button', onclick: () => run(lesson.check) }, doneAt ? 'Take the check again' : 'Start the check'));
   return h('section', { class: 'check' }, h('h2', {}, 'Check'), host);

@@ -42,7 +42,9 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
     .map((domain) => `${name(mock)}, D${domain}: ${mock.byDomain?.[domain]?.percent ?? 0}%`));
   const untouched = objectiveIds.filter((id) =>
     !progress.lessons[id]?.completedAt || countedAttempts(progress, id).length === 0);
-  const open = Object.values(progress.mistakes).filter((mistake) => !mistake.resolvedAt).length;
+  // A mistake on an objective that AWS removed can never be retested, so it must not block.
+  const known = new Set(objectiveIds);
+  const open = Object.values(progress.mistakes).filter((mistake) => !mistake.resolvedAt && known.has(mistake.objectiveId)).length;
   const unread = blockingChanges(changes, progress.readChanges, goalOf(progress).examDate);
   const enough = recent.length === MOCKS_NEEDED;
 

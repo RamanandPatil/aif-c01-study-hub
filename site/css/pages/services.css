@@ -7,7 +7,7 @@
 .page-services .service[open] > summary::before { content: '\2212'; }
 .page-services .service > summary:hover { background: var(--tint); }
 .page-services .service > .service-body { padding: .5rem 0 1rem 1.5rem; }
-.page-services .service-body h3 { margin: 1rem 0 .25rem; }
+.page-services .service-body :is(h2, h3) { margin: 1rem 0 .25rem; font-size: 1.0625rem; }
 .page-services .service-body ul { margin: 0; padding-left: 1.25rem; }
 .page-services .service-body .sources ul { padding-left: 0; list-style: none; }
 @media (min-width: 40rem) { .page-services .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } }
