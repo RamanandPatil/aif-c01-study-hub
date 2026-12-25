@@ -1,6 +1,102 @@
-// First version. The ENGINE package builds this page.
-import { comingSoon } from '../core/ui.js';
+// Exam date, weekly hours, theme, and export, import or reset of progress.
+import { loadSyllabus } from '../core/data.js';
+import { dayString } from '../core/dates.js';
+import { backupDue } from '../core/review.js';
+import { ProgressError, store } from '../core/store.js';
+import { h, notice, pageHeader, toast } from '../core/ui.js';
+import { download } from './flashcards.js';
+import { goalForm } from './plan.js';
+import { choices, copyButton, save } from './quiz.js';
+import { progressText } from './today.js';
 
-export function render(root, { page }) {
-  comingSoon(root, page);
+const when = (time) => new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const lessonsIn = (progress) => Object.values(progress.lessons).filter((lesson) => lesson.completedAt).length;
+const summary = (progress) => `${lessonsIn(progress)} lessons done, ${progress.attempts.length} answers, ${Object.keys(progress.reviews).length} items in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
+
+function exportButton(quiet = false) {
+  return h('button', {
+    type: 'button', class: `button${quiet ? ' button-quiet' : ''}`,
+    onclick() {
+      download(`aif-c01-progress-${dayString()}.json`, store.exportText(), 'application/json');
+      toast('Backup downloaded. Keep it in a safe place.');
+    },
+  }, 'Export progress');
+}
+
+/** A question in the page with two buttons. The focus goes to it. */
+function confirmBox(title, text, label, action, close) {
+  const heading = h('h3', { tabindex: '-1' }, title);
+  const box = h('div', { class: 'state confirm', role: 'group', 'aria-label': title }, heading, text,
+    h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'button', onclick: action }, label),
+      h('button', { type: 'button', class: 'button button-quiet', onclick: close }, 'Cancel')));
+  queueMicrotask(() => heading.focus());
+  return box;
+}
+
+export async function render(root, { page }) {
+  const syllabus = await loadSyllabus();
+  const redraw = () => { root.replaceChildren(); draw(); };
+
+  function draw() {
+    const progress = store.get();
+    const place = h('div', {});
+    const problem = h('p', { class: 'form-problem', role: 'alert' });
+    const file = h('input', {
+      type: 'file', id: 'import-file', accept: '.json,application/json',
+      async onchange() {
+        problem.textContent = '';
+        place.replaceChildren();
+        const [chosen] = file.files;
+        if (!chosen) return;
+        try {
+          const text = await chosen.text();
+          const backup = store.readBackup(text);
+          place.replaceChildren(confirmBox('Replace the progress on this device?', h('div', {},
+            h('p', {}, h('strong', {}, 'In the file: '), `${summary(backup)}.`),
+            h('p', {}, h('strong', {}, 'On this device: '), `${summary(store.get())}.`),
+            h('p', {}, 'The file replaces everything. The two are not combined.')),
+          'Replace it', () => {
+            const saved = store.importText(text);
+            redraw();
+            toast(saved ? 'Progress imported.' : 'Imported, but this browser could not save it.');
+            root.querySelector('h1').focus();
+          }, () => { place.replaceChildren(); file.value = ''; file.focus(); }));
+        } catch (error) {
+          if (!(error instanceof ProgressError)) console.error(error);
+          problem.textContent = `${error instanceof ProgressError ? error.message : 'The file could not be read.'} Nothing was changed.`;
+          file.value = '';
+        }
+      },
+    });
+    const resetPlace = h('div', {});
+    const resetButton = h('button', {
+      type: 'button', class: 'button button-quiet',
+      onclick() {
+        resetPlace.replaceChildren(confirmBox('Delete all progress on this device?', h('div', {},
+          h('p', {}, `You lose: ${summary(store.get())}. Your notes and settings go too.`),
+          h('p', {}, 'You cannot undo this. Export first if you are not sure.')),
+        'Delete everything', () => { store.reset(); redraw(); toast('All progress was deleted.'); root.querySelector('h1').focus(); },
+        () => { resetPlace.replaceChildren(); resetButton.focus(); }));
+      },
+    }, 'Reset progress');
+
+    const theme = choices('Theme', 'theme', [['system', 'Same as my device'], ['light', 'Light'], ['dark', 'Dark']], progress.settings.theme, 'choices-row');
+    theme.addEventListener('change', (event) => save((next) => { next.settings.theme = event.target.value; }));
+
+    const heading = pageHeader(page.title, page.about);
+    heading.querySelector('h1').tabIndex = -1;
+    root.append(heading,
+      ...(store.problem ? [notice('warning', store.problem)] : []),
+      h('section', {}, h('h2', {}, 'Exam goal'), goalForm((saved) => { if (saved) toast('Saved. Your plan is up to date.'); })),
+      h('section', {}, h('h2', {}, 'Look'), theme),
+      h('section', {}, h('h2', {}, 'Your progress'),
+        notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
+        backupDue(progress) && notice('warning', 'It is time for a new backup.'),
+        h('p', {}, progress.lastExportAt ? `Last export: ${when(progress.lastExportAt)}.` : 'You have not exported yet.'),
+        h('div', { class: 'row' }, exportButton(), copyButton('Copy progress for Claude', () => progressText({ progress: store.get(), syllabus }))),
+        h('div', { class: 'field' }, h('label', { for: 'import-file' }, 'Import a backup file'), file), problem, place),
+      h('section', {}, h('h2', {}, 'Start again'), h('p', {}, 'Deletes your answers, reviews, mistakes, notes and settings from this browser.'), resetButton, resetPlace));
+  }
+  draw();
 }

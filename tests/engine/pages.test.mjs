@@ -1,0 +1,208 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { addDays } from '../../site/js/core/dates.js';
+import { indexSyllabus } from '../../site/js/core/data.js';
+import { emptyProgress } from '../../site/js/core/store.js';
+import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
+import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
+import { chooseRetests } from '../../site/js/pages/mistakes.js';
+import { buildPlan } from '../../site/js/pages/plan.js';
+import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { progressText, sessionSteps } from '../../site/js/pages/today.js';
+import { question, realFiles } from '../helpers.mjs';
+
+const files = realFiles();
+const syllabus = files['syllabus.json'];
+const { objectives } = indexSyllabus(syllabus);
+const today = '2026-12-25';
+const q = (n, objective = '1.1.1', extra = {}) => question(`Q-${objective}-0${n}`, objective, `Question ${objective} ${n}`, extra);
+const done = { completedAt: '2026-12-01T10:00:00.000Z' };
+
+// --- Plan ---
+const planFor = (days, weeklyHours, change = () => {}) => {
+  const progress = emptyProgress();
+  Object.assign(progress.settings, { examDate: addDays(today, days), weeklyHours });
+  change(progress);
+  return buildPlan({ objectives, progress, today });
+};
+const itemsOf = (plan) => plan.weeks.flatMap((week) => week.items);
+
+test('plan: needs a date and hours', () => {
+  assert.equal(buildPlan({ objectives, progress: emptyProgress(), today }), null);
+  assert.equal(planFor(0, 10).past, true);
+  assert.equal(planFor(-3, 10).past, true);
+});
+
+test('plan: every item is planned once, in order, inside the time', () => {
+  const plan = planFor(84, 10);
+  assert.equal(plan.realistic, true);
+  assert.equal(plan.weeks.length, 12);
+  assert.deepEqual(plan.left, []);
+  assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'lesson').map((item) => item.id), objectives.map((o) => o.id));
+  assert.equal(itemsOf(plan).filter((item) => item.type === 'mock').length, 4);
+  assert.equal(itemsOf(plan).at(-1).type, 'final');
+  assert.equal(plan.weeks.at(-1).end, addDays(today, 83), 'the last study day is the day before the exam');
+});
+
+test('plan: warns when there is not enough time, and its advice works', () => {
+  const plan = planFor(28, 5);
+  assert.equal(plan.realistic, false);
+  assert.ok(plan.left.length > 0);
+  assert.ok(plan.neededHours > plan.availableHours);
+  assert.equal(planFor(28, plan.hoursPerWeekNeeded).left.length, 0);
+  assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
+});
+
+test('plan: hours alone are not enough, mastery needs a week', () => {
+  const plan = planFor(5, 80);
+  assert.equal(plan.realistic, false);
+});
+
+test('plan: finished work is not planned again', () => {
+  const plan = planFor(84, 10, (p) => {
+    p.lessons['1.1.1'] = done;
+    p.mocks = [{ mockId: 'mock-2', submittedAt: '2026-12-20T10:00:00.000Z' }];
+    p.outsideExamPassedAt = '2026-12-20T10:00:00.000Z';
+  });
+  assert.equal(plan.lessonsLeft, 68);
+  assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'mock').map((item) => item.title[10]), ['1', '3', '4']);
+  assert.ok(!itemsOf(plan).some((item) => item.type === 'outside'));
+});
+
+test('plan: the diagnostic moves time to weak domains', () => {
+  const plan = planFor(84, 10, (p) => { p.diagnostic = { byDomain: { 1: { percent: 100 }, 2: { percent: 20 }, 3: { percent: 60 } } }; });
+  const minutes = (id) => itemsOf(plan).find((item) => item.id === id).minutes;
+  assert.deepEqual([minutes('1.1.1'), minutes('2.1.1'), minutes('3.1.1'), minutes('4.1.1')], [32, 50, 40, 40]);
+});
+
+// --- Quiz ---
+test('quiz: scopes', () => {
+  const progress = emptyProgress();
+  assert.equal(objectivesIn('all', objectives, progress).length, 69);
+  assert.equal(objectivesIn('D1', objectives, progress).length, 17);
+  assert.equal(objectivesIn('1.1', objectives, progress).length, 5);
+  assert.deepEqual(objectivesIn('1.1.1', objectives, progress), ['1.1.1']);
+  assert.deepEqual(objectivesIn('weak', objectives, progress), []);
+  assert.equal(objectivesIn('9.9', objectives, progress), null);
+  assert.equal(objectivesIn(undefined, objectives, progress), null);
+});
+
+test('quiz: difficulty, count and older topics', () => {
+  const pool = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => q(n, '1.1.1', { difficulty: n % 2 ? 'easy' : 'hard' }));
+  const older = [1, 2, 3, 4, 5].map((n) => q(n, '2.1.1'));
+  const progress = emptyProgress();
+  const quiz = (options) => buildQuiz({ pool, progress, today, ...options });
+  assert.equal(quiz({ count: 5 }).length, 5);
+  assert.ok(quiz({ count: 10, difficulty: 'hard' }).every((item) => item.difficulty === 'hard'));
+  assert.equal(quiz({ count: 10, difficulty: 'hard' }).length, 4);
+  const mixed = quiz({ count: 10, older });
+  assert.equal(mixed.filter((item) => item.objectiveIds[0] === '2.1.1').length, 3);
+  assert.equal(new Set(mixed.map((item) => item.id)).size, 10);
+});
+
+test('quiz: the option order stays the same after a refresh', () => {
+  const run = (seed) => { const random = seededRandom(seed); return [random(), random(), random()]; };
+  assert.deepEqual(run('a:Q-1.1.1-01'), run('a:Q-1.1.1-01'));
+  assert.notDeepEqual(run('a:Q-1.1.1-01'), run('b:Q-1.1.1-01'));
+  assert.ok(run('x').every((n) => n >= 0 && n < 1));
+  assert.deepEqual(newSession([q(1)], { kind: 'quiz' }).ids, ['Q-1.1.1-01']);
+});
+
+// --- Lesson check and retests ---
+const lesson = files['lessons/1.1.json'].items[0];
+const practice = files['questions/1.1.json'].items.filter((item) => item.objectiveIds[0] === '1.1.1');
+
+test('lesson check: a new try uses practice questions, and falls back when they run out', () => {
+  const progress = emptyProgress();
+  const first = redrawCheck(lesson, practice, progress, lesson.check.map((item) => item.id));
+  assert.equal(first.length, 3);
+  assert.ok(first.every((item) => item.id.startsWith('Q-')));
+  const second = redrawCheck(lesson, practice.slice(0, 5), progress, first.map((item) => item.id));
+  assert.equal(new Set(second.map((item) => item.id)).size, 3);
+  assert.deepEqual(redrawCheck(lesson, [], progress, []).map((item) => item.id), lesson.check.map((item) => item.id));
+});
+
+test('retest: a different question on the same objective, each used once', () => {
+  const progress = emptyProgress();
+  progress.mistakes = { 'Q-1.1.1-01': { objectiveId: '1.1.1' }, 'Q-1.1.1-02': { objectiveId: '1.1.1' } };
+  progress.attempts = [{ itemId: 'Q-1.1.1-03' }];
+  const pool = [1, 2, 3, 4].map((n) => q(n)).concat(q(1, '1.1.2'));
+  const mistakes = [{ id: 'Q-1.1.1-01', objectiveId: '1.1.1' }, { id: 'Q-1.1.1-02', objectiveId: '1.1.1' }];
+  const pairs = chooseRetests(mistakes, pool, new Map(), progress);
+  assert.deepEqual(pairs.map((pair) => [pair.mistakeId, pair.question.id]), [['Q-1.1.1-01', 'Q-1.1.1-04'], ['Q-1.1.1-02', 'Q-1.1.1-03']]);
+  const alone = chooseRetests([mistakes[0]], [], new Map([['Q-1.1.1-01', q(1)]]), progress);
+  assert.equal(alone[0].question.id, 'Q-1.1.1-01');
+  assert.deepEqual(chooseRetests([mistakes[0]], [], new Map([['Q-1.1.1-01', q(1, '1.1.1', { retired: true })]]), progress), []);
+});
+
+// --- Flashcards ---
+const cards = files['flashcards/1.1.json'].items.filter((item) => item.objectiveIds[0] === '1.1.1');
+
+test('cards: due ones first, then new ones up to the limit', () => {
+  const progress = emptyProgress();
+  progress.reviews = {
+    [cards[2].id]: { step: 1, due: '2026-12-20', last: '2026-12-17' }, [cards[0].id]: { step: 1, due: '2027-01-20', last: '2026-12-17' },
+    'F-1.1.1-99': { step: 0, due: '2026-12-01', last: '2026-11-30' },
+  };
+  const queue = cardQueue(cards.slice(0, 4), progress, { today, newLimit: 1 });
+  assert.deepEqual(queue.due.map((card) => card.id), [cards[2].id], 'a card that no longer exists is skipped');
+  assert.equal(queue.fresh.length, 1);
+  assert.equal(queue.newLeft, 1);
+});
+
+test('Anki export: header, quoting, HTML and tags', () => {
+  const card = { ...cards[0], front: 'What does "<b>" mean, **really**?', back: 'Use `x`, then\ny & z', status: 'needs-review' };
+  assert.equal(ankiCsv([card]), [
+    '#separator:Comma', '#html:true', '#columns:Front,Back,Tags', '#tags column:3',
+    '"What does &quot;&lt;b&gt;&quot; mean, <b>really</b>?","Use <code>x</code>, then<br>y &amp; z","AIF-C01 D1 1.1.1 F-1.1.1-01 verify"', '',
+  ].join('\n'));
+});
+
+// --- Today ---
+const steps = (change = {}, progress = emptyProgress()) => sessionSteps({
+  progress, today, recall: 0, questionsDue: 0, cardsDue: 0, cardsNew: 0, next: { id: '1.1.1', title: 'Core AI terms' }, hasDiagnostic: true, ...change,
+}).map((step) => `${step.id}${step.done ? ' done' : ''}`);
+
+test('today: a new learner starts with the diagnostic, then the first lesson', () => {
+  assert.deepEqual(steps(), ['diagnostic', 'lesson']);
+  assert.deepEqual(steps({ hasDiagnostic: false }), ['lesson']);
+  assert.deepEqual(steps({ hasDiagnostic: false, next: null }), []);
+});
+
+test('today: recall comes first, and each step can finish', () => {
+  const progress = emptyProgress();
+  progress.lessons['1.1.1'] = done;
+  assert.deepEqual(steps({ recall: 5, questionsDue: 8, cardsDue: 4 }, progress), ['recall', 'questions', 'cards', 'lesson']);
+  assert.deepEqual(steps({ recall: 5, questionsDue: 5, cardsDue: 4 }, progress), ['recall', 'cards', 'lesson']);
+  progress.daily = { day: today, done: ['recall', 'cards'] };
+  progress.lessons['1.1.2'] = { completedAt: new Date(2026, 11, 25, 9).toISOString() };
+  assert.deepEqual(steps({ recall: 5 }, progress), ['recall done', 'cards done', 'lesson done']);
+  progress.daily.day = '2026-12-24';
+  assert.deepEqual(steps({ recall: 5 }, progress), ['recall', 'lesson done']);
+});
+
+// --- Prompts ---
+test('prompts carry the topic, my text and the rules', () => {
+  assert.match(explainPrompt(lesson), /objective 1\.1\.1/);
+  assert.match(deeperPrompt(lesson), /\[BEYOND EXAM\]/);
+  assert.match(teachBackPrompt(lesson, ['AI', 'ML'], '  my words '), /My explanation:\n"""\nmy words\n"""/);
+  const text = challengePrompt(practice[0], ['b']);
+  assert.match(text, /Q-1\.1\.1-01/);
+  assert.ok(text.includes(practice[0].options[1].text));
+});
+
+test('progress text: scores, weak objectives, mistakes, reviews and mocks', () => {
+  const progress = emptyProgress();
+  Object.assign(progress.settings, { examDate: '2027-01-24', weeklyHours: 8 });
+  progress.attempts = [
+    { itemId: 'Q-1.1.1-01', objectiveId: '1.1.1', source: 'practice', correct: false, confidence: 'sure', at: '2026-12-20T10:00:00.000Z' },
+    { itemId: 'Q-1.1.1-02', objectiveId: '1.1.1', source: 'practice', correct: true, confidence: 'guess', at: '2026-12-20T10:01:00.000Z' },
+  ];
+  progress.mistakes = { 'Q-1.1.1-01': { objectiveId: '1.1.1', kind: 'wrong', resolvedAt: null } };
+  progress.mocks = [{ mockId: 'mock-1', submittedAt: '2026-12-21T10:00:00.000Z', total: 65, percent: 72.3, byDomain: { 1: { percent: 60 } } }];
+  const text = progressText({ progress, syllabus, today, reviewsDue: 3 });
+  for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
+    assert.ok(text.includes(part), part);
+  }
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /no date set/);
+});

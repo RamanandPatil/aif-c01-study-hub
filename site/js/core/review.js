@@ -1,7 +1,13 @@
 // Spaced review and mastery rules (docs/SPEC.md, "Memory system"). Pure functions.
-// First version. Owner after FOUNDATION: ENGINE.
+// Owner: ENGINE.
+//
+// Functions that start with `record` or `complete` change the progress object they
+// get, so call them inside store.update():
+//   store.update((p) => { recordAnswer(p, { question, selected, confidence, source: 'practice' }); });
 
 import { addDays, dayString, daysBetween } from './dates.js';
+import { ID_PATTERNS, mainObjective } from './ids.js';
+import { isCorrect, shuffle } from './scoring.js';
 
 /** Days to wait after each successful review. */
 export const GAPS = [1, 3, 7, 14, 30];
@@ -41,12 +47,34 @@ export function gradeFromAnswer({ correct, confidence }) {
   return confidence === 'unsure' ? 'hard' : 'good';
 }
 
+/**
+ * The day an item is due. A review saved before the exam date was set, or before it
+ * moved closer, comes forward so that it still happens before the exam.
+ */
+export function dueOn(record, examDate = null) {
+  if (!examDate) return record.due;
+  const soonest = addDays(record.last, gapBeforeExam(GAPS[record.step], record.last, examDate));
+  return soonest < record.due ? soonest : record.due;
+}
+
 /** IDs due today or earlier, oldest first. */
-export function dueItems(reviews, today = dayString()) {
+export function dueItems(reviews, today = dayString(), examDate = null) {
   return Object.entries(reviews)
-    .filter(([, record]) => record.due <= today)
-    .sort(([, a], [, b]) => a.due.localeCompare(b.due))
+    .map(([id, record]) => [id, dueOn(record, examDate)])
+    .filter(([, due]) => due <= today)
+    .sort(([, a], [, b]) => a.localeCompare(b))
     .map(([id]) => id);
+}
+
+/**
+ * The review record after a grade. Only a review that is due moves an item forward:
+ * answering it five times in one evening is not five reviews. 'again' always counts.
+ * `lapses` counts how often the item went back to day 1.
+ */
+export function applyReview(record, grade, { today = dayString(), examDate = null } = {}) {
+  if (record && grade !== 'again' && dueOn(record, examDate) > today) return record;
+  const lapses = (record?.lapses ?? 0) + (grade === 'again' ? 1 : 0);
+  return { ...nextReview(record, grade, { today, examDate }), lapses };
 }
 
 /** Sources that never count towards mastery or readiness. */
@@ -81,4 +109,131 @@ export function mastery(progress, objectiveId) {
     state: mastered ? 'full' : lessonDone || attempts.length ? 'part' : 'empty',
     lessonDone, recentOk, laterReviewOk,
   };
+}
+
+// --- Recording what the learner did ----------------------------------------------
+
+function markStudied(progress, today) {
+  if (!progress.studyDays.includes(today)) progress.studyDays.push(today);
+}
+
+const isWeak = (attempt) => !attempt.correct || attempt.confidence === 'guess';
+
+/**
+ * Saves one answer: the attempt, the mistake list and the next review.
+ * A wrong or guessed answer opens a mistake. It is fixed by a correct answer that is
+ * not a guess, given to another question (`retestOf`), or to the same question on a
+ * later day. The same question on the same day only tests short-term memory.
+ *
+ * Only practice questions come back for spaced review. Mock and diagnostic questions
+ * are never used twice.
+ * @param {{question:object, selected:string[], confidence?:string|null, source:string, retestOf?:string|null}} answer
+ */
+export function recordAnswer(progress, { question, selected, confidence = null, source, retestOf = null }, now = new Date()) {
+  const at = now.toISOString();
+  const today = dayString(now);
+  const attempt = {
+    itemId: question.id, objectiveId: mainObjective(question), source,
+    correct: isCorrect(question, selected), confidence, at,
+  };
+  progress.attempts.push(attempt);
+  markStudied(progress, today);
+  if (UNCOUNTED_SOURCES.includes(source)) return attempt;
+
+  const mistakes = progress.mistakes;
+  const open = (id) => Object.hasOwn(mistakes, id) && !mistakes[id].resolvedAt;
+  if (isWeak(attempt)) {
+    mistakes[question.id] = {
+      objectiveId: attempt.objectiveId, addedAt: at, resolvedAt: null,
+      kind: attempt.correct ? 'guess' : 'wrong', selected: [...selected],
+    };
+  } else {
+    if (open(question.id) && dayString(new Date(mistakes[question.id].addedAt)) < today) mistakes[question.id].resolvedAt = at;
+    if (retestOf && retestOf !== question.id && open(retestOf)) mistakes[retestOf].resolvedAt = at;
+  }
+  if (ID_PATTERNS.question.test(question.id)) {
+    progress.reviews[question.id] = applyReview(progress.reviews[question.id] ?? null, gradeFromAnswer(attempt),
+      { today, examDate: progress.settings.examDate });
+  }
+  return attempt;
+}
+
+/** Saves the grade of one flashcard. */
+export function recordCard(progress, cardId, grade, now = new Date()) {
+  const today = dayString(now);
+  progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: progress.settings.examDate });
+  markStudied(progress, today);
+}
+
+/** A lesson keeps its first completion date, because mastery counts 7 days from it. */
+export function completeLesson(progress, objectiveId, now = new Date()) {
+  progress.lessons[objectiveId] ??= { completedAt: now.toISOString() };
+  markStudied(progress, dayString(now));
+}
+
+// --- Choosing what to study --------------------------------------------------------
+
+/** Below this share of strong answers, an objective is weak. */
+export const WEAK_BELOW = 0.8;
+
+/** Share of the last 5 answers that were correct and not a guess, 0 to 1. null when never tested. */
+export function strength(progress, objectiveId) {
+  const recent = countedAttempts(progress, objectiveId).slice(-5);
+  return recent.length ? recent.filter((attempt) => !isWeak(attempt)).length / recent.length : null;
+}
+
+/** Tested objectives that need work, weakest first: [{ id, strength }]. */
+export function weakObjectives(progress, objectiveIds) {
+  return objectiveIds
+    .map((id) => ({ id, strength: strength(progress, id) }))
+    .filter((entry) => entry.strength !== null && entry.strength < WEAK_BELOW)
+    .sort((a, b) => a.strength - b.strength);
+}
+
+/** Objectives studied on an earlier day. The daily recall questions come from these. */
+export function olderObjectives(progress, today = dayString()) {
+  const ids = new Set();
+  const earlier = (at) => dayString(new Date(at)) < today;
+  for (const [id, lesson] of Object.entries(progress.lessons)) if (lesson.completedAt && earlier(lesson.completedAt)) ids.add(id);
+  for (const attempt of progress.attempts) {
+    if (attempt.source !== 'diagnostic' && !UNCOUNTED_SOURCES.includes(attempt.source) && earlier(attempt.at)) ids.add(attempt.objectiveId);
+  }
+  return [...ids].sort();
+}
+
+/** After the first week of study, quizzes mix in older topics. */
+export function mixingStarted(progress, today = dayString()) {
+  const first = [...progress.studyDays].sort()[0];
+  return Boolean(first) && daysBetween(first, today) >= 7;
+}
+
+/** Changes the order so that the same objective does not come twice in a row, where possible. */
+export function interleave(items) {
+  const left = [...items];
+  const result = [];
+  while (left.length) {
+    const last = result.length ? mainObjective(result.at(-1)) : null;
+    const next = left.findIndex((item) => mainObjective(item) !== last);
+    result.push(...left.splice(Math.max(next, 0), 1));
+  }
+  return result;
+}
+
+/** Picks questions: due for review first, then new ones, then the ones seen longest ago. */
+export function pickQuestions(pool, count, { progress, today = dayString(), random = Math.random }) {
+  const due = new Set(dueItems(progress.reviews, today, progress.settings.examDate));
+  const lastSeen = {};
+  for (const { itemId, at } of progress.attempts) if (!(lastSeen[itemId] > at)) lastSeen[itemId] = at;
+  const rank = ({ id }) => (due.has(id) ? 0 : lastSeen[id] ? 2 : 1);
+  const picked = shuffle(pool, random)
+    .sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? lastSeen[a.id].localeCompare(lastSeen[b.id]) : 0))
+    .slice(0, count);
+  return interleave(shuffle(picked, random));
+}
+
+/** True when there is progress to lose and the last backup is 7 or more days old. */
+export function backupDue(progress, today = dayString()) {
+  const since = progress.lastExportAt ? dayString(new Date(progress.lastExportAt)) : [...progress.studyDays].sort()[0];
+  const studiedSince = progress.studyDays.some((day) => day >= (since ?? day));
+  return Boolean(since) && studiedSince && daysBetween(since, today) >= 7;
 }
