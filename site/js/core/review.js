@@ -9,6 +9,28 @@ import { addDays, dayString, daysBetween } from './dates.js';
 import { ID_PATTERNS, mainObjective } from './ids.js';
 import { isCorrect, shuffle } from './scoring.js';
 
+/** The study goal until the learner saves another one. A test checks that the target fits the plan. */
+export const DEFAULT_GOAL = { startDate: '2027-01-01', weeklyHours: 3, examDate: '2027-07-07' };
+
+/**
+ * The study goal: { startDate, weeklyHours, examDate, autoTarget }. Read it here, not in
+ * progress.settings, because nothing is saved there until the learner changes the goal.
+ * autoTarget: the site calculates the target date. false: the learner chose it.
+ */
+export function goalOf(progress) {
+  const { examDate, weeklyHours } = progress.settings;
+  const saved = progress.plan;
+  const goal = {
+    startDate: saved?.startDate ?? DEFAULT_GOAL.startDate,
+    weeklyHours: weeklyHours ?? DEFAULT_GOAL.weeklyHours,
+    examDate: examDate ?? DEFAULT_GOAL.examDate,
+    autoTarget: saved?.autoTarget ?? !examDate,
+  };
+  // An exam date saved before start dates existed can be earlier than the default start.
+  if (!saved && goal.examDate <= goal.startDate) goal.startDate = addDays(goal.examDate, -1);
+  return goal;
+}
+
 /** Days to wait after each successful review. */
 export const GAPS = [1, 3, 7, 14, 30];
 
@@ -153,7 +175,7 @@ export function recordAnswer(progress, { question, selected, confidence = null, 
   }
   if (ID_PATTERNS.question.test(question.id)) {
     progress.reviews[question.id] = applyReview(progress.reviews[question.id] ?? null, gradeFromAnswer(attempt),
-      { today, examDate: progress.settings.examDate });
+      { today, examDate: goalOf(progress).examDate });
   }
   return attempt;
 }
@@ -161,7 +183,7 @@ export function recordAnswer(progress, { question, selected, confidence = null, 
 /** Saves the grade of one flashcard. */
 export function recordCard(progress, cardId, grade, now = new Date()) {
   const today = dayString(now);
-  progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: progress.settings.examDate });
+  progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: goalOf(progress).examDate });
   markStudied(progress, today);
 }
 
@@ -221,7 +243,7 @@ export function interleave(items) {
 
 /** Picks questions: due for review first, then new ones, then the ones seen longest ago. */
 export function pickQuestions(pool, count, { progress, today = dayString(), random = Math.random }) {
-  const due = new Set(dueItems(progress.reviews, today, progress.settings.examDate));
+  const due = new Set(dueItems(progress.reviews, today, goalOf(progress).examDate));
   const lastSeen = {};
   for (const { itemId, at } of progress.attempts) if (!(lastSeen[itemId] > at)) lastSeen[itemId] = at;
   const rank = ({ id }) => (due.has(id) ? 0 : lastSeen[id] ? 2 : 1);

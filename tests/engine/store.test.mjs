@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
+import { goalOf } from '../../site/js/core/review.js';
 import { memoryStorage } from '../helpers.mjs';
 
 // Written by version 1 of the site. Never change it.
@@ -17,12 +18,19 @@ const VERSION_1 = {
 test('version 1 progress is upgraded and nothing is lost', () => {
   const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(VERSION_1) }));
   assert.equal(store.problem, null);
-  const { version, reviews, diagnostic, sessions, daily, ...rest } = store.get();
+  const { version, reviews, diagnostic, sessions, daily, plan, ...rest } = store.get();
   assert.equal(version, VERSION);
   assert.deepEqual(reviews, { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20', lapses: 0 } });
-  assert.deepEqual([diagnostic, sessions, daily], [null, {}, null]);
+  assert.deepEqual([diagnostic, sessions, daily, plan], [null, {}, null, null]);
   const { version: _, reviews: __, ...before } = VERSION_1;
   assert.deepEqual(rest, before);
+});
+
+test('version 2 progress keeps its exam date and hours', () => {
+  const old = { ...VERSION_1, version: 2, diagnostic: null, sessions: {}, daily: null };
+  const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(old) }));
+  assert.equal(store.problem, null);
+  assert.deepEqual(goalOf(store.get()), { startDate: '2027-01-01', weeklyHours: 6, examDate: '2027-02-01', autoTarget: false });
 });
 
 test('a version 1 backup can be imported', () => {
@@ -39,6 +47,8 @@ const bad = {
   'a mistake without an objective': (p) => { p.mistakes.x = { addedAt: '2026-12-20T10:00:00.000Z' }; },
   'a note that is a number': (p) => { p.notes.x = 5; },
   'a wrong exam date': (p) => { p.settings.examDate = '2027-02-31'; },
+  'a wrong start date': (p) => { p.plan = { startDate: 'soon', autoTarget: true }; },
+  'a plan without a target choice': (p) => { p.plan = { startDate: '2027-01-01' }; },
   'wrong weekly hours': (p) => { p.settings.weeklyHours = 'many'; },
   'a wrong study day': (p) => { p.studyDays = [7]; },
   'a mock without a date': (p) => { p.mocks = [{ mockId: 'mock-1' }]; },

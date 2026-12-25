@@ -8,7 +8,7 @@ import {
 import { dayString } from '../core/dates.js';
 import { ID_PATTERNS, mainObjective, taskOf } from '../core/ids.js';
 import {
-  dueItems, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
+  dueItems, goalOf, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
 } from '../core/review.js';
 import { isCorrect, scoreQuestions, shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
@@ -363,7 +363,7 @@ export async function recallQuestions(progress, today = dayString()) {
 
 /** Practice questions that are due for review, oldest first. */
 export async function dueQuestions(progress, today = dayString()) {
-  const ids = dueItems(progress.reviews, today, progress.settings.examDate).filter((id) => ID_PATTERNS.question.test(id));
+  const ids = dueItems(progress.reviews, today, goalOf(progress).examDate).filter((id) => ID_PATTERNS.question.test(id));
   const { found, errors } = await findQuestions(ids);
   if (errors.length) throw errors[0];
   return ids.map((id) => found.get(id)).filter((question) => question && !question.retired);
