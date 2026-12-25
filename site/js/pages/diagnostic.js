@@ -1,7 +1,8 @@
 // The diagnostic: 20 questions, one time. Gives a starting score for each domain.
-import { active, loadDiagnostic, loadSyllabus } from '../core/data.js';
+import { active, indexSyllabus, loadDiagnostic, loadSyllabus } from '../core/data.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, pageHeader } from '../core/ui.js';
+import { updateTarget } from './plan.js';
 import { domainScores, findQuestions, newSession, playQuestions, resultView, reviewFlags, save } from './quiz.js';
 
 export async function render(root, { page }) {
@@ -36,6 +37,7 @@ export async function render(root, { page }) {
         progress.diagnostic = {
           completedAt: new Date().toISOString(), correct: score.correct, total: score.total, percent: score.percent, byDomain: score.byDomain,
         };
+        updateTarget(progress, indexSyllabus(syllabus).objectives);
       },
       onFinish(outcome) {
         clear(host).append(resultView(outcome, {

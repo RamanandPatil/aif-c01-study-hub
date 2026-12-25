@@ -1,6 +1,473 @@
 {
   "schemaVersion": 1,
   "taskId": "2.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.1.1-01",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a token for a language model?",
+      "back": "The unit it reads and writes: a word, part of a word or punctuation. Billing for text is usually based on tokens."
+    },
+    {
+      "id": "F-2.1.1-02",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kb-chunking-parsing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between chunking and tokenizing?",
+      "back": "Chunking splits documents into passages for search. Tokenizing splits text into tiny units that the model processes."
+    },
+    {
+      "id": "F-2.1.1-03",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does self-attention do in a transformer?",
+      "back": "It looks at all parts of a sequence together and weighs which parts matter most for each other."
+    },
+    {
+      "id": "F-2.1.1-04",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A search for \"cheap flights\" also finds a page titled \"low-cost air travel\". What makes this possible?",
+      "back": "Embeddings. Texts with similar meaning have vectors that are close together, even with different words."
+    },
+    {
+      "id": "F-2.1.1-05",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does a diffusion model create an image?",
+      "back": "It starts from noise and removes the noise step by step, because it learned to reverse the noising process."
+    },
+    {
+      "id": "F-2.1.1-06",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does a generative adversarial network (GAN) differ from a diffusion model?",
+      "back": "A GAN trains a generator against a discriminator. A diffusion model learns to remove noise step by step."
+    },
+    {
+      "id": "F-2.1.1-07",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is the context window of an LLM?",
+      "back": "The largest number of tokens the model can handle in one request."
+    },
+    {
+      "id": "F-2.1.2-01",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does the GenAI use case \"summarization\" do?",
+      "back": "It turns a long text into a shorter one that keeps the main points."
+    },
+    {
+      "id": "F-2.1.2-02",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A shop needs next month's sales as a number. Is GenAI the first choice?",
+      "back": "No. Predicting a number from past data is a forecasting task for classic ML."
+    },
+    {
+      "id": "F-2.1.2-03",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between an AI assistant and a customer service agent that uses tools?",
+      "back": "The assistant answers and drafts. The agent can also take actions, such as changing an order."
+    },
+    {
+      "id": "F-2.1.2-04",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Business users want to chat with company data and build dashboards without writing code. Which AWS service fits?",
+      "back": "Amazon Quick. It combines chat, business intelligence, research and automation."
+    },
+    {
+      "id": "F-2.1.3-01",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which training stage gives a foundation model its broad, general knowledge?",
+      "back": "Pre-training: the first, large training on broad, mostly unlabeled data."
+    },
+    {
+      "id": "F-2.1.3-02",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does the data for fine-tuning differ from the data for pre-training?",
+      "back": "Fine-tuning uses a small, labeled set for one task. Pre-training uses massive, mostly unlabeled data."
+    },
+    {
+      "id": "F-2.1.3-03",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the seven stages of the foundation model lifecycle in the exam guide.",
+      "back": "Data selection, model selection, pre-training, fine-tuning, evaluation, deployment, feedback."
+    },
+    {
+      "id": "F-2.1.3-04",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Users rate each answer with a thumb up or down, and the team uses this for the next version. Which lifecycle stage is this?",
+      "back": "Feedback. It leads back to the earlier stages and closes the loop."
+    },
+    {
+      "id": "F-2.1.4-01",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which two token counts decide the on-demand price of a text request?",
+      "back": "Input tokens (what you send) and output tokens (what the model writes). Each has its own price."
+    },
+    {
+      "id": "F-2.1.4-02",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Which usually costs more per token: input or output?",
+      "back": "Output. For text models on Amazon Bedrock, the output price is typically higher than the input price."
+    },
+    {
+      "id": "F-2.1.4-03",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Every request starts with the same 20-page policy. How can you lower cost and latency without changing the model?",
+      "back": "Use prompt caching. The repeated start of the prompt is read at a lower price and faster."
+    },
+    {
+      "id": "F-2.1.4-04",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "50,000 reviews must be summarized by tomorrow at the lowest price. Which Amazon Bedrock option fits?",
+      "back": "Batch inference. It costs 50% less than on-demand for supported models, but results are not immediate."
+    },
+    {
+      "id": "F-2.1.4-05",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How do long prompts and long answers slow a model in different ways?",
+      "back": "A long prompt delays the first token. A long answer delays the last one, because tokens are written one by one."
+    },
+    {
+      "id": "F-2.1.5-01",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is context engineering?",
+      "back": "Designing how instructions, facts, memory and tools are selected and arranged, so the model has what it needs for each task."
+    },
+    {
+      "id": "F-2.1.5-02",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does context engineering differ from prompt engineering?",
+      "back": "Prompt engineering improves how you ask. Context engineering controls all the information the model sees when you ask."
+    },
+    {
+      "id": "F-2.1.5-03",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A clear prompt returns a general answer because the model has no customer data. What should you improve?",
+      "back": "The context. Add the relevant customer facts, for example through retrieval or a tool."
+    },
+    {
+      "id": "F-2.1.5-04",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name four typical parts of a model's context besides the user's question.",
+      "back": "System instructions, conversation memory, retrieved documents and tool definitions. A user profile is another one."
+    },
+    {
+      "id": "F-2.1.6-01",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+        "https://aws.amazon.com/blogs/industries/building-a-production-ai-agent-on-aws-a-six-pillar-walkthrough/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is the Model Context Protocol (MCP)?",
+      "back": "An open standard that connects AI agents to outside tools and data in one common way."
+    },
+    {
+      "id": "F-2.1.6-02",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf04-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "An agent must reach a database, and also another agent. Which open standard fits each need?",
+      "back": "MCP for the database, because it connects agents to tools and data. A2A for the other agent."
+    },
+    {
+      "id": "F-2.1.6-03",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+        "https://aws.amazon.com/blogs/industries/building-a-production-ai-agent-on-aws-a-six-pillar-walkthrough/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between short-term and long-term agent memory?",
+      "back": "Short-term memory holds the current session. Long-term memory keeps useful facts across sessions."
+    },
+    {
+      "id": "F-2.1.6-04",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "You need to deploy agents built with any framework, with memory, identity and monitoring. Which AWS service fits?",
+      "back": "Amazon Bedrock AgentCore. It works with any framework and any model."
+    },
+    {
+      "id": "F-2.1.6-05",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/blogs/machine-learning/multi-agent-collaboration-patterns-with-strands-agents-and-amazon-nova/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "One lead agent sends subtasks to a tax agent and a legal agent, then combines the results. Which multi-agent pattern is this?",
+      "back": "Supervisor, also called agents as tools: one leader and several specialists."
+    },
+    {
+      "id": "F-2.1.6-06",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/blogs/machine-learning/multi-agent-collaboration-patterns-with-strands-agents-and-amazon-nova/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does a swarm differ from a graph in multi-agent systems?",
+      "back": "In a swarm, agents decide together who works next. In a graph, the paths between agents are defined in advance."
+    }
+  ]
 }

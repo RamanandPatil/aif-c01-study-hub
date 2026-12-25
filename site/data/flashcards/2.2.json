@@ -1,6 +1,305 @@
 {
   "schemaVersion": 1,
   "taskId": "2.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.2.1-01",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"adaptability\" mean as an advantage of GenAI?",
+      "back": "One model can do many tasks. You change the prompt instead of building a new model."
+    },
+    {
+      "id": "F-2.2.1-02",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An assistant gives useful answers at 2 a.m. within seconds. Which GenAI advantage is this?",
+      "back": "Responsiveness: quick, useful answers at any time."
+    },
+    {
+      "id": "F-2.2.1-03",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between adaptability and scale?",
+      "back": "Adaptability means many kinds of tasks. Scale means many requests or users."
+    },
+    {
+      "id": "F-2.2.1-04",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which four advantages of GenAI does the exam guide name as examples?",
+      "back": "Adaptability, responsiveness, conversational capabilities, and the ability to generate content."
+    },
+    {
+      "id": "F-2.2.2-01",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a hallucination in generative AI?",
+      "back": "False or invented content that the model presents as if it were fact."
+    },
+    {
+      "id": "F-2.2.2-02",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between nondeterminism and inaccuracy?",
+      "back": "Nondeterminism: the same input gives different outputs. Inaccuracy: the output is wrong. One can happen without the other."
+    },
+    {
+      "id": "F-2.2.2-03",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chatbot must stop inventing product facts. Which two measures help most?",
+      "back": "Ground answers in trusted documents (RAG), and check answers against the source, for example with Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "F-2.2.2-04",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Does temperature 0 guarantee identical answers from an LLM?",
+      "back": "No. It makes variation less likely, but AWS notes that identical output is not guaranteed."
+    },
+    {
+      "id": "F-2.2.2-05",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does low interpretability mean for a large model?",
+      "back": "People cannot easily understand how the model reached a certain output."
+    },
+    {
+      "id": "F-2.2.3-01",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"model complexity\" mean when you select a GenAI model?",
+      "back": "Its size, mainly the number of parameters. Larger models can do harder tasks, but usually cost more and run slower."
+    },
+    {
+      "id": "F-2.2.3-02",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Two models both pass your quality test. One is much smaller. Which one do you choose?",
+      "back": "The smaller one. It usually costs less and answers faster."
+    },
+    {
+      "id": "F-2.2.3-03",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a public benchmark and your own test set?",
+      "back": "A benchmark compares models on general tasks. Your own test set shows how they do on your real task."
+    },
+    {
+      "id": "F-2.2.3-04",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A rule says that customer data may be processed only in the EU. Which selection factor is this?",
+      "back": "Compliance. It is a hard limit, so check it before quality and cost."
+    },
+    {
+      "id": "F-2.2.3-05",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "You want to compare several foundation models on your own prompts before you choose. Which Amazon Bedrock feature helps?",
+      "back": "Amazon Bedrock Evaluations. It supports automatic metrics, human reviewers and a judging model."
+    },
+    {
+      "id": "F-2.2.4-01",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you calculate return on investment (ROI)?",
+      "back": "(Benefit - cost) / cost. A benefit of 150 and a cost of 100 give 50%."
+    },
+    {
+      "id": "F-2.2.4-02",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.appsflyer.com/glossary/arpu/",
+        "https://advertising.amazon.com/blog/marketing-metrics"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between ARPU and customer lifetime value?",
+      "back": "ARPU is average revenue per user in one period. Customer lifetime value covers the whole relationship."
+    },
+    {
+      "id": "F-2.2.4-03",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://advertising.amazon.com/blog/marketing-metrics",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A shop wants more visitors to complete a purchase after it adds a GenAI helper. Which metric fits?",
+      "back": "Conversion rate: buyers divided by visitors."
+    },
+    {
+      "id": "F-2.2.4-04",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does cross-domain performance mean for a GenAI solution?",
+      "back": "How well one solution works across different areas, such as sales, HR and support."
+    },
+    {
+      "id": "F-2.2.4-05",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Why should you record a metric before you launch a GenAI feature?",
+      "back": "It is the baseline. Without it, you cannot prove that the feature changed anything."
+    }
+  ]
 }

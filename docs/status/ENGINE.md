@@ -9,6 +9,7 @@ Last updated: 2026-12-25
 - `review.js`: spaced review, mastery, mistakes, weak objectives, recall and mixing of topics.
 - 20 diagnostic questions, 4 / 5 / 5 / 3 / 3. 16 multiple choice, 4 multiple response. Style: 5 recall, 11 scenario, 4 comparison.
 - Export and import of progress, export of cards to Anki, and the five buttons that copy a prompt for Claude.
+- Study goal: start date, weekly hours and target date, all editable on Plan and in Settings. The defaults are 1 January 2027 and 3 hours a week. The site calculates the target (7 July 2027), and it moves with the start date and the hours. Turn the calculation off to enter a booked date, which never moves. Progress format version 3 adds `plan`.
 - Tests: `tests/engine/*.test.mjs` run with `npm test`. `node tests/engine/browser.mjs [folder]` plays a learner's first days in a real browser (needs Playwright).
 
 ## Next
@@ -27,10 +28,13 @@ Nothing in this package. Waiting for review.
 | The diagnostic runs once | The answers are easy to remember, so a second score means nothing |
 | The plan keeps the order of the exam guide. Domains below 50% in the diagnostic get 25% more time, from 80% they get 20% less | Every objective must be taught anyway for the readiness gate |
 | Plan estimates: 40 minutes for a lesson with its practice, 2.5 hours for a mock with its review, 20% of the time for daily reviews | My estimates, not AWS numbers. The page says so. Change `MINUTES` in `plan.js` |
+| A calculated target date is saved, not calculated again every day | If it moved every day, the plan could never tell me that I am late |
+| A calculated target date has one spare week | One missed week is normal |
 | After the first week a quiz takes about 3 in 10 questions from older topics. A checkbox turns it off | "Mix topics in every quiz" |
 
 ## For other packages
 
+- Read the start date, weekly hours and exam date with `goalOf(progress)` from `review.js`. `progress.settings.examDate` is null until the learner saves a goal or finishes the diagnostic.
 - EXAM-UI: save each mock answer with `recordAnswer(progress, { question, selected, confidence: null, source: 'mock' })` from `review.js`, inside `store.update()`. It fills attempts and Mistakes. `progressText()` in `today.js` makes the text for "Copy progress for Claude".
 - EXTRAS-UI: `reviews[id].lapses` counts how often a card went back to day 1. Use it for "my weakest cards". For Compare questions use `recordAnswer` with source `compare`.
 

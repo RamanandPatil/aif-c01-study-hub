@@ -1,6 +1,366 @@
 {
   "schemaVersion": 1,
   "taskId": "2.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-2.3.1-01",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service offers foundation models from several providers through a serverless API?",
+      "back": "Amazon Bedrock."
+    },
+    {
+      "id": "F-2.3.1-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between Strands Agents and Amazon Bedrock AgentCore?",
+      "back": "Strands Agents is an open source SDK to write agents. AgentCore is a platform to deploy, secure and monitor them."
+    },
+    {
+      "id": "F-2.3.1-03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://kiro.dev/about/",
+        "https://kiro.dev/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A developer wants an AI tool that turns an idea into requirements, a design, tasks and code. Which one fits?",
+      "back": "Kiro. It is known for spec-driven development."
+    },
+    {
+      "id": "F-2.3.1-04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does SageMaker JumpStart relate to SageMaker AI?",
+      "back": "JumpStart is its model hub. The models you choose there are deployed on SageMaker AI endpoints."
+    },
+    {
+      "id": "F-2.3.1-05",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team must train its own model and control the instances and containers. Which AWS service fits?",
+      "back": "Amazon SageMaker AI. It gives control over training, tuning and hosting."
+    },
+    {
+      "id": "F-2.3.1-06",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An old study guide recommends Amazon Q Business for employees. What is the current AWS direction?",
+      "back": "Amazon Quick. Q Business has been closed to new customers since 31 July 2026."
+    },
+    {
+      "id": "F-2.3.1-07",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transform/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A company must modernize a large, old mainframe application with the help of AI agents. Which AWS service fits?",
+      "back": "AWS Transform. It uses AI agents to modernize and migrate older workloads."
+    },
+    {
+      "id": "F-2.3.1-08",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between Amazon Nova and Amazon Bedrock?",
+      "back": "Nova is a family of foundation models. Bedrock is the service through which you use Nova and other models."
+    },
+    {
+      "id": "F-2.3.2-01",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"lower barrier to entry\" mean for AWS GenAI services?",
+      "back": "A company can start without ML experts, its own GPUs or a large first investment."
+    },
+    {
+      "id": "F-2.3.2-02",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between speed to market and latency?",
+      "back": "Speed to market is the time from idea to product. Latency is the time a user waits for an answer."
+    },
+    {
+      "id": "F-2.3.2-03",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A GenAI feature is used only on some days. Why is on-demand Amazon Bedrock cost-effective?",
+      "back": "You pay for tokens when you use it. There is no idle server to pay for."
+    },
+    {
+      "id": "F-2.3.2-04",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "With a managed GenAI service, is testing the output still your job?",
+      "back": "Yes. AWS runs the infrastructure, but you check quality, data and access."
+    },
+    {
+      "id": "F-2.3.3-01",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In the shared responsibility model, who does what?",
+      "back": "AWS: security of the cloud (infrastructure). Customer: security in the cloud (data, access, settings)."
+    },
+    {
+      "id": "F-2.3.3-02",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Are prompts in Amazon Bedrock shared with model providers or used to train base models?",
+      "back": "No. AWS states that they are neither shared with model providers nor used to train base models."
+    },
+    {
+      "id": "F-2.3.3-03",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between security and safety in GenAI?",
+      "back": "Security protects data and systems from attackers. Safety protects people from harmful content."
+    },
+    {
+      "id": "F-2.3.3-04",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature filters harmful content and hides personal data in prompts and answers?",
+      "back": "Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "F-2.3.3-05",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ai/responsible-ai/resources/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is an AWS AI Service Card?",
+      "back": "A page that explains the intended use, limits and responsible design choices of an AWS AI service or model."
+    },
+    {
+      "id": "F-2.3.4-01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Steady, high traffic needs guaranteed throughput for a custom model. Which Amazon Bedrock option fits?",
+      "back": "Provisioned Throughput. You pay by the hour for dedicated capacity."
+    },
+    {
+      "id": "F-2.3.4-02",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/service-tiers/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between batch inference and the Flex tier?",
+      "back": "Batch is an asynchronous job with results in Amazon S3. Flex is a normal request that may take longer. Both cost less than Standard."
+    },
+    {
+      "id": "F-2.3.4-03",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between geographic and global cross-Region inference?",
+      "back": "Geographic stays in one area, such as the EU. Global can use supported commercial Regions worldwide, often at a lower price."
+    },
+    {
+      "id": "F-2.3.4-04",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Traffic is new and hard to predict. Which Amazon Bedrock pricing option do you start with?",
+      "back": "On-demand. You pay per token and nothing when idle."
+    },
+    {
+      "id": "F-2.3.4-05",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which costs does a custom model add in Amazon Bedrock?",
+      "back": "Training, monthly storage and the cost of running it. A base model used on-demand has only token cost."
+    },
+    {
+      "id": "F-2.3.4-06",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/service-tiers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What do the Priority and Flex tiers trade in Amazon Bedrock?",
+      "back": "Priority: faster answers for a higher price. Flex: a lower price for possibly slower answers."
+    }
+  ]
 }

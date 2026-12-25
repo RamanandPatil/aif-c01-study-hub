@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays } from '../../site/js/core/dates.js';
 import { indexSyllabus } from '../../site/js/core/data.js';
+import { DEFAULT_GOAL, goalOf } from '../../site/js/core/review.js';
 import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan } from '../../site/js/pages/plan.js';
+import { buildPlan, targetDate, updateTarget } from '../../site/js/pages/plan.js';
 import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -22,13 +23,60 @@ const done = { completedAt: '2026-12-01T10:00:00.000Z' };
 const planFor = (days, weeklyHours, change = () => {}) => {
   const progress = emptyProgress();
   Object.assign(progress.settings, { examDate: addDays(today, days), weeklyHours });
+  progress.plan = { startDate: today, autoTarget: false };
   change(progress);
   return buildPlan({ objectives, progress, today });
 };
 const itemsOf = (plan) => plan.weeks.flatMap((week) => week.items);
 
-test('plan: needs a date and hours', () => {
-  assert.equal(buildPlan({ objectives, progress: emptyProgress(), today }), null);
+test('plan: the default goal is what the plan calculates for it', () => {
+  const progress = emptyProgress();
+  assert.deepEqual(goalOf(progress), { startDate: '2027-01-01', weeklyHours: 3, examDate: DEFAULT_GOAL.examDate, autoTarget: true });
+  assert.equal(targetDate({ objectives, progress, ...DEFAULT_GOAL, today }), DEFAULT_GOAL.examDate);
+  const plan = buildPlan({ objectives, progress, today });
+  assert.equal(plan.realistic, true);
+  assert.equal(plan.started, false);
+  assert.equal(plan.weeks[0].start, '2027-01-01');
+});
+
+test('plan: a later start moves the target and every week by the same days', () => {
+  const at = (startDate) => {
+    const progress = emptyProgress();
+    progress.plan = { startDate, autoTarget: true };
+    updateTarget(progress, objectives, today);
+    return { exam: progress.settings.examDate, plan: buildPlan({ objectives, progress, today }) };
+  };
+  const first = at('2027-01-01');
+  const later = at('2027-01-15');
+  assert.equal(later.exam, addDays(first.exam, 14));
+  assert.deepEqual(later.plan.weeks.map((week) => week.start), first.plan.weeks.map((week) => addDays(week.start, 14)));
+  assert.deepEqual(later.plan.weeks.map((week) => week.items), first.plan.weeks.map((week) => week.items));
+});
+
+test('plan: a date I chose never moves, and more hours bring a calculated date closer', () => {
+  const progress = emptyProgress();
+  progress.settings.examDate = '2027-04-01';
+  progress.plan = { startDate: '2027-02-01', autoTarget: false };
+  updateTarget(progress, objectives, today);
+  assert.equal(progress.settings.examDate, '2027-04-01');
+  const target = (weeklyHours) => targetDate({ objectives, progress, startDate: '2027-01-01', weeklyHours, today });
+  assert.ok(target(5) < target(3));
+});
+
+test('plan: after the start date it counts from today', () => {
+  const plan = buildPlan({ objectives, progress: emptyProgress(), today: '2027-02-10' });
+  assert.equal(plan.started, true);
+  assert.equal(plan.weeks[0].start, '2027-02-10');
+  assert.equal(plan.realistic, false, 'nothing done in six weeks, so the old target is too early');
+});
+
+test('plan: an exam date saved before start dates existed still gives a plan', () => {
+  const progress = emptyProgress();
+  Object.assign(progress.settings, { examDate: '2026-12-30', weeklyHours: 20 });
+  assert.equal(buildPlan({ objectives, progress, today }).past, undefined);
+});
+
+test('plan: a target that is not after today gives no plan', () => {
   assert.equal(planFor(0, 10).past, true);
   assert.equal(planFor(-3, 10).past, true);
 });
@@ -50,7 +98,7 @@ test('plan: warns when there is not enough time, and its advice works', () => {
   assert.ok(plan.left.length > 0);
   assert.ok(plan.neededHours > plan.availableHours);
   assert.equal(planFor(28, plan.hoursPerWeekNeeded).left.length, 0);
-  assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
+  assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), plan: { startDate: today, autoTarget: false }, settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
 });
 
 test('plan: hours alone are not enough, mastery needs a week', () => {
@@ -141,7 +189,7 @@ const cards = files['flashcards/1.1.json'].items.filter((item) => item.objective
 test('cards: due ones first, then new ones up to the limit', () => {
   const progress = emptyProgress();
   progress.reviews = {
-    [cards[2].id]: { step: 1, due: '2026-12-20', last: '2026-12-17' }, [cards[0].id]: { step: 1, due: '2027-01-20', last: '2026-12-17' },
+    [cards[2].id]: { step: 1, due: '2026-12-20', last: '2026-12-17' }, [cards[0].id]: { step: 4, due: '2027-01-20', last: '2026-12-21' },
     'F-1.1.1-99': { step: 0, due: '2026-12-01', last: '2026-11-30' },
   };
   const queue = cardQueue(cards.slice(0, 4), progress, { today, newLimit: 1 });
@@ -204,5 +252,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /no date set/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2027-01-01\. Exam target: 2027-07-07 \(194 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });
