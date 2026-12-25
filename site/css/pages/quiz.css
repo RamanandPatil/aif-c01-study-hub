@@ -1,1 +1,69 @@
-/* Styles for the quiz page only. Start every selector with .page-quiz */
+/* The quiz page, and the parts it shares with learn, diagnostic, mistakes, flashcards,
+   today, plan, notes and settings. Those pages import this file. */
+
+/* --- Forms: a choice is an answer bubble that fills with pencil --- */
+.choices, .options { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.choices legend, .field label { padding: 0; margin-bottom: .25rem; font-weight: 700; }
+.choice { display: flex; align-items: center; gap: .5rem; min-height: var(--tap); padding: .25rem .75rem .25rem 0; border-radius: var(--radius); cursor: pointer; }
+.choice:hover { background: var(--tint); }
+.choice > span { min-width: 0; }
+.choice input[type] {
+  appearance: none; flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap);
+  margin: 0; border: 0; background: none; cursor: pointer;
+}
+.choice input::before {
+  content: ''; width: 30px; height: 22px; border: 1.5px solid var(--control); border-radius: 50%; background: var(--paper);
+}
+.choice input[type="checkbox"]::before { width: 24px; height: 24px; border-radius: 4px; }
+.choice input:checked::before { background: var(--pencil); border-color: var(--pencil); }
+.choice:has(input:checked) { background: var(--tint); }
+.choices-row { display: flex; flex-wrap: wrap; column-gap: .25rem; }
+.choices-row legend { float: left; width: 100%; }
+.field { display: grid; margin-bottom: 1.25rem; }
+.field select, .field input { width: 100%; max-width: 28rem; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
+.form-problem { margin: 0; color: var(--wrong); font-weight: 700; }
+.link-row { display: inline-flex; align-items: center; min-height: var(--tap); }
+.copy { max-width: 100%; }
+.copy textarea { display: block; width: 100%; margin-top: .5rem; }
+.unfinished { margin-bottom: 2rem; }
+
+/* --- Question player --- */
+.meter { display: flex; gap: 3px; margin-bottom: 1rem; }
+.meter span { flex: 1; height: 6px; border-radius: 3px; background: var(--rule); }
+.meter .done { background: var(--pencil); }
+.meter .now { background: var(--ink); }
+.question-count { font-size: 1rem; font-weight: 400; color: var(--pencil-soft); }
+.stem { padding: 0; margin-bottom: 1rem; font-size: 1.1875rem; line-height: 1.5; }
+.options .choice { align-items: flex-start; padding-block: .375rem; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.options .choice > span { padding-top: .5rem; }
+.player, .result, .marked { scroll-margin-top: 72px; }
+.player :focus, .result h2:focus { outline: none; }
+.player :focus-visible:not(h2, .marked) { outline: 3px solid var(--ink); }
+
+/* --- Marked question --- */
+.marked-options { list-style: none; padding: 0; }
+.marked-options li { display: flex; gap: .625rem; padding: .75rem; border-bottom: 1px solid var(--rule); }
+.marked-options .icon { margin-top: .2em; }
+.marked-options p { margin: 0; }
+.marked-options .is-correct { background: var(--correct-tint); }
+.marked-options .is-wrong { background: var(--wrong-tint); }
+.is-correct .icon, .is-correct .marked-tag { color: var(--correct); }
+.is-wrong .icon, .is-wrong .marked-tag { color: var(--wrong); }
+.marked-tag { font-weight: 700; font-size: .9375rem; }
+.sources summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; }
+.sources li { overflow-wrap: anywhere; }
+.sources a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* --- Result --- */
+.score { font-size: 1.3rem; }
+.score strong { font-size: 2rem; }
+.explained { border-bottom: 1px solid var(--rule); }
+.explained > summary { display: flex; gap: .625rem; min-height: var(--tap); padding: .625rem 0; cursor: pointer; }
+.explained > summary::-webkit-details-marker { display: none; }
+.explained > summary .icon { margin-top: .2em; }
+.domain-scores { list-style: none; padding: 0; }
+.domain-scores li { display: grid; grid-template-columns: 1fr auto; gap: .125rem .75rem; margin-bottom: .75rem; }
+.score-number { font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--pencil); }
