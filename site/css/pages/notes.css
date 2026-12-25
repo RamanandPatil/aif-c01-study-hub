@@ -1,1 +1,13 @@
+@import url("quiz.css");
 /* Styles for the notes page only. Start every selector with .page-notes */
+.page-notes .crumb { margin-bottom: .5rem; }
+.page-notes .crumb a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+.page-notes .domain-title { margin-top: 2rem; padding-bottom: .25rem; border-bottom: 2px solid var(--ink); }
+.page-notes .task-links { list-style: none; padding: 0; }
+.page-notes .task-links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; color: var(--pencil); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.page-notes .task-links a:hover { background: var(--tint); }
+.page-notes .note { margin: 1.5rem 0; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); }
+.page-notes .note h2 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.page-notes textarea { display: block; width: 100%; }
+.page-notes .note-status { min-height: 1.6em; color: var(--pencil-soft); }
+.page-notes .between { justify-content: space-between; }

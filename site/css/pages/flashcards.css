@@ -1,1 +1,15 @@
+@import url("quiz.css");
 /* Styles for the flashcards page only. Start every selector with .page-flashcards */
+.page-flashcards .flashcard { display: grid; align-content: center; min-height: 15rem; margin-bottom: 1rem; padding: 1.25rem; border: 1.5px solid var(--control); border-radius: var(--radius); }
+.page-flashcards .front { font-size: 1.3rem; line-height: 1.4; }
+.page-flashcards .front p { margin: 0; }
+.page-flashcards .back { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--control); font-size: 1.125rem; }
+.page-flashcards .back p, .page-flashcards .back .row { margin-bottom: 0; }
+.page-flashcards :is(.front, .back):focus { outline: none; }
+.page-flashcards .deck > .button { width: 100%; }
+.page-flashcards .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.page-flashcards .grades .button { flex-direction: column; gap: 0; padding-inline: .25rem; line-height: 1.3; }
+.page-flashcards .grades small { font-size: .875rem; font-weight: 400; }
+.page-flashcards .key { display: none; }
+.page-flashcards .deck { scroll-margin-top: 72px; }
+@media (hover: hover) and (min-width: 40rem) { .page-flashcards .key { display: inline; } }

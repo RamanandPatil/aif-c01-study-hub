@@ -1,1 +1,15 @@
+@import url("quiz.css");
 /* Styles for the plan page only. Start every selector with .page-plan */
+.page-plan .goal { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); }
+.page-plan .verdict { display: flex; gap: .625rem; }
+.page-plan .verdict .icon { margin-top: .2em; color: var(--correct); }
+.page-plan .weeks { list-style: none; padding: 0; }
+.page-plan .weeks > li { padding: 1rem 0 .25rem; border-bottom: 1px solid var(--rule); }
+.page-plan .weeks ul, .page-plan section ul { list-style: none; padding: 0; margin: 0; }
+.page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; align-items: center; min-height: var(--tap); }
+.page-plan .plan-hours { color: var(--pencil-soft); }
+@media (min-width: 40rem) {
+  .page-plan .goal { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 0 1rem; }
+  .page-plan .goal .field { margin: 0; }
+  .page-plan .goal .form-problem { grid-row: 2; grid-column: 1 / -1; }
+}
