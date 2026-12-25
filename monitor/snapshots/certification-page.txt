@@ -1,0 +1,11 @@
+AWS Certified AI Practitioner
+Certified AI Practitioner
+AWS Certified AI Practitioner validates foundational knowledge of artificial intelligence (AI), machine learning (ML), and generative AI concepts and use cases for AWS Services. This is a good starting point for individuals exploring AI/ML on AWS, whether adding AI skills to an existing cloud career or beginning to work with AI/ML technologies.
+The AWS Certified AI Practitioner exam in Italian and German will be retired after October 15, 2026.
+Who should earn AWS Certified AI Practitioner?
+How will the AWS Certified AI Practitioner help my career?
+AWS Certified AI Practitioner helps individuals demonstrate their broad foundational knowledge of AI, ML, generative AI, and AWS AI services through an industry-recognized credential.
+How is AWS Certified AI Practitioner different from AWS Certified Cloud Practitioner and AWS Certified AI Business Strategist?
+Exam content outline for Cloud Practitioner contains only one task statement related to AI. In contrast, the entire exam content outline for AWS Certified AI Practitioner focuses on AI, ML, and generative AI. You should take the exam that best aligns with your interests and needs. You also have the option to earn both certifications if you want to demonstrate a strong grasp of both AWS Cloud and AI/ML services.
+These two certifications are built for different purposes and validate different skills. AWS Certified AI Business Strategist validates business judgment for AI decisions: which AI investments to pursue, how to build the business case, how to apply governance to manage risk, and how to drive adoption from pilot to production. This certification does not assess knowledge of AWS AI services. AWS Certified AI Practitioner validates foundational knowledge of AI, ML, generative AI concepts and AWS AI services. You have the option to earn both if you want to demonstrate both technical AI knowledge and strategic AI business judgment.
+What certification(s) should I earn next after AWS Certified AI Practitioner?

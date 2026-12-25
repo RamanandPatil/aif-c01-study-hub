@@ -75,8 +75,11 @@ breaks('null in a list', (f) => { f['questions/1.1.json'].items.push(null); }, /
 breaks('unknown flag target', (f) => { f['review-flags.json'].flags.push({ objectiveId: '1.1.1', reason: 'x', changeId: 'CHG-2027-01-01-01', flaggedAt: '2027-01-01' }); }, /not in changelog/);
 
 const setComplete = (files, task) => { for (const kind of ['lessons', 'flashcards', 'questions']) files[`${kind}/${task}.json`].complete = true; };
-breaks('complete task below the minimum', (f) => setComplete(f, '1.1'), /marked complete, but 1\.1\.2 has 0 of 1 lessons/);
-breaks('complete set in one file only', (f) => { f['lessons/1.1.json'].complete = true; }, /set "complete" to true in the flashcards/);
+breaks('complete task below the minimum', (f) => {
+  f['lessons/1.1.json'].items = f['lessons/1.1.json'].items.filter((item) => item.id !== 'L-1.1.2');
+  setComplete(f, '1.1');
+}, /marked complete, but 1\.1\.2 has 0 of 1 lessons/);
+breaks('complete set in one file only', (f) => { setComplete(f, '1.1'); f['questions/1.1.json'].complete = false; }, /set "complete" to true in the flashcards/);
 test('retired items do not count towards the minimum', () => {
   const files = realFiles();
   setComplete(files, '1.1');
@@ -114,6 +117,8 @@ breaks('missing comparison', (f) => { f['comparisons.json'].complete = true; }, 
 
 test('warns when the correct option is too often the longest', () => {
   const files = realFiles();
+  // Only this task's length check matters here, not its minimum.
+  for (const kind of ['lessons', 'flashcards', 'questions']) files[`${kind}/1.2.json`].complete = false;
   files['questions/1.2.json'].items = Array.from({ length: 10 }, (_, i) => {
     const item = question(`Q-1.2.1-${String(i + 1).padStart(2, '0')}`, '1.2.1', `${NAMES[i % 5]} text ${i} for the ${i * 3} length check?`);
     item.options[0].text = 'This is clearly the longest option';

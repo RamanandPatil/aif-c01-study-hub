@@ -1,0 +1,16 @@
+# Revisions
+AWS exam guides are periodically reviewed and updated to ensure that our certification exams test skills and AWS services and features that are relevant for the job role(s) that a certification is designed to target. Exam guide updates will be published approximately one month before updates will be reflected on your exam.
+## Change History
+| Version | Publication date |
+| --- | --- |
+| 1.0 | March 26, 2026 |
+| 1.1 | April 30, 2026 |
+| 1.2 | October 29, 2026 |
+## Changes to in- and out-of-scope services
+### Services removed from the out-of-scope list
+- Amazon Elastic Transcoder
+- AWS Elemental MediaStore
+- AWS IoT 1-Click
+- AWS IoT Analytics
+- AWS IoT Events
+- Amazon Nimble Studio

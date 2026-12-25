@@ -1,10 +1,13 @@
-// Saved progress, in localStorage. First version. Owner after FOUNDATION: ENGINE.
+// Saved progress, in localStorage. Owner: ENGINE.
 //
 // Change saved progress only through store.update(). To change the format, raise
 // VERSION and add one step to MIGRATIONS. Never edit an old step.
 
+import { isDay } from './dates.js';
+import { GAPS } from './review.js';
+
 export const STORAGE_KEY = 'aifc01.progress';
-export const VERSION = 1;
+export const VERSION = 2;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -17,8 +20,11 @@ export function emptyProgress() {
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
                         //   source: check | practice | diagnostic | mock | compare | beyond
                         //   confidence: sure | unsure | guess | null
-    reviews: {},        // { [itemId]: { step, due, last } }, see review.js
-    mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt } }
+    reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
+    mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
+    diagnostic: null,   // { completedAt, correct, total, percent, byDomain }
+    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }
+    daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
     mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers }]
     mockInProgress: null, // { mockId, startedAt, answers, flagged }
     notes: {},          // { [taskId]: text }
@@ -29,11 +35,36 @@ export function emptyProgress() {
 }
 
 /** MIGRATIONS[n] turns version n into version n + 1. */
-const MIGRATIONS = {};
+const MIGRATIONS = {
+  // 2 counts lapses for each review. Its other new fields start with their defaults.
+  1: (old) => ({
+    ...old,
+    reviews: isObject(old.reviews)
+      ? Object.fromEntries(Object.entries(old.reviews).map(([id, record]) => [id, isObject(record) ? { lapses: 0, ...record } : record]))
+      : old.reviews,
+  }),
+};
 
 export class ProgressError extends Error {}
 
-const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+function isObject(value) { return typeof value === 'object' && value !== null && !Array.isArray(value); }
+const isTime = (value) => typeof value === 'string' && !Number.isNaN(Date.parse(value));
+const isTimeOrNull = (value) => value === null || value === undefined || isTime(value);
+
+/** What each entry must look like. Without this, one bad entry in an import could break every page. */
+const ENTRY_RULES = {
+  lessons: (entry) => isObject(entry) && isTimeOrNull(entry.completedAt),
+  attempts: (entry) => isObject(entry) && typeof entry.itemId === 'string' && typeof entry.objectiveId === 'string'
+    && typeof entry.correct === 'boolean' && isTime(entry.at),
+  reviews: (entry) => isObject(entry) && Number.isInteger(entry.step) && entry.step >= 0 && entry.step < GAPS.length
+    && isDay(entry.due) && isDay(entry.last),
+  mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt),
+  mocks: (entry) => isObject(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt),
+  sessions: isObject,
+  notes: (entry) => typeof entry === 'string',
+  studyDays: isDay,
+  readChanges: (entry) => typeof entry === 'string',
+};
 
 /**
  * Checks and upgrades saved or imported data. Fields that are missing get their
@@ -57,49 +88,85 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
     const sameShape = Array.isArray(value) ? Array.isArray(current[key]) : !isObject(value) || isObject(current[key]);
     if (!sameShape) throw new ProgressError(`The progress file is damaged: "${key}" has the wrong form.`);
   }
+  for (const [key, isValid] of Object.entries(ENTRY_RULES)) {
+    if (!Object.values(current[key]).every(isValid)) throw new ProgressError(`The progress file is damaged: an entry in "${key}" has the wrong form.`);
+  }
   current.settings = { ...defaults.settings, ...current.settings };
+  const { examDate, weeklyHours } = current.settings;
+  if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
+    || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !isObject(current.diagnostic?.byDomain))
+    || (current.daily !== null && !Array.isArray(current.daily?.done))) {
+    throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
+  }
   return current;
 }
+
+const BLOCKED = 'This browser blocks saving, so your progress will be lost when you close the page.';
+const NOT_SAVED = 'Your last change was not saved, because the browser storage is full or blocked. Export your progress in Settings now.';
 
 export function createStore(storage, now = () => new Date()) {
   const listeners = new Set();
   let canSave = Boolean(storage);
-  let problem = storage ? null : 'This browser blocks saving, so your progress will be lost when you close the page.';
+  let problem = storage ? null : BLOCKED;
   let progress = emptyProgress();
+  let lastText = null; // what this tab last read or wrote
 
-  try {
-    const saved = storage?.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        progress = normalize(JSON.parse(saved));
-      } catch (error) {
-        // Keep the unreadable data, so it can be rescued, and never write over it.
-        if (error instanceof ProgressError && JSON.parse(saved)?.version > VERSION) {
-          canSave = false;
-          problem = `${error.message} Nothing you do now is saved.`;
-        } else {
-          storage.setItem(`${STORAGE_KEY}.damaged`, saved);
-          problem = 'Your saved progress could not be read. A copy was kept in this browser. Import your last backup in Settings.';
-        }
-      }
+  /** Reads the saved progress when it changed, for example in another tab. Returns true when it did. */
+  function read() {
+    if (!canSave) return false;
+    let saved;
+    try {
+      saved = storage.getItem(STORAGE_KEY);
+    } catch {
+      canSave = false;
+      problem = BLOCKED;
+      return false;
     }
-  } catch {
-    canSave = false;
-    problem = 'This browser blocks saving, so your progress will be lost when you close the page.';
+    if (!saved || saved === lastText) return false;
+    let data;
+    try {
+      data = JSON.parse(saved);
+      progress = normalize(data);
+      lastText = saved;
+      return true;
+    } catch (error) {
+      // Keep the unreadable data, so it can be rescued, and never write over it.
+      if (error instanceof ProgressError && data?.version > VERSION) {
+        canSave = false;
+        problem = `${error.message} Nothing you do now is saved.`;
+        return false;
+      }
+      try {
+        storage.setItem(`${STORAGE_KEY}.damaged`, saved);
+        lastText = saved;
+        problem = 'Your saved progress could not be read. A copy was kept in this browser. Import your last backup in Settings.';
+      } catch {
+        canSave = false; // no room for the copy, so leave the original alone
+        problem = 'Your saved progress could not be read, and nothing you do now is saved. Import your last backup in Settings.';
+      }
+      return false;
+    }
   }
+  read();
+
+  const tell = () => { for (const listener of listeners) listener(progress); };
 
   function commit(next) {
     progress = next;
     let saved = false;
     if (canSave) {
       try {
-        storage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        const text = JSON.stringify(progress);
+        storage.setItem(STORAGE_KEY, text);
+        lastText = text;
         saved = true;
+        if (problem === NOT_SAVED) problem = null;
       } catch (error) {
         console.error('Progress was not saved.', error);
+        problem = NOT_SAVED;
       }
     }
-    for (const listener of listeners) listener(progress);
+    tell();
     return saved;
   }
 
@@ -112,6 +179,7 @@ export function createStore(storage, now = () => new Date()) {
 
     /** update((p) => { p.notes['1.1'] = 'text'; }). Returns false when it was not saved. */
     update(change) {
+      read(); // another tab may have saved since, and its work must not be lost
       const next = structuredClone(progress);
       change(next);
       next.updatedAt = now().toISOString();
@@ -130,14 +198,22 @@ export function createStore(storage, now = () => new Date()) {
       return JSON.stringify(progress, null, 2);
     },
 
-    /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */
-    importText(text) {
+    /** Checks a backup file and returns its progress, without changing anything. Throws ProgressError. */
+    readBackup(text) {
       let data;
       try { data = JSON.parse(text); } catch { throw new ProgressError('This file is not valid JSON.'); }
-      return commit(normalize(data));
+      return normalize(data);
+    },
+
+    /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */
+    importText(text) {
+      return commit(this.readBackup(text));
     },
 
     reset: () => commit(emptyProgress()),
+
+    /** Takes over changes from another tab. */
+    refresh() { if (read()) tell(); },
   };
 }
 
@@ -146,3 +222,4 @@ function browserStorage() {
 }
 
 export const store = createStore(browserStorage());
+globalThis.addEventListener?.('storage', (event) => { if (event.key === STORAGE_KEY) store.refresh(); });

@@ -1,1 +1,7 @@
+@import url("quiz.css");
 /* Styles for the settings page only. Start every selector with .page-settings */
+.page-settings section { margin-bottom: 2.5rem; }
+.page-settings section > h2 { padding-bottom: .25rem; border-bottom: 2px solid var(--ink); }
+.page-settings .confirm { margin-top: 1rem; }
+.page-settings .confirm h3:focus { outline: none; }
+.page-settings input[type="file"] { padding: .5rem; }
