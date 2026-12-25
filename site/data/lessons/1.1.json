@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1.1",
+  "complete": false,
+  "items": [
+    {
+      "id": "L-1.1.1",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/neural-network/",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Core AI terms",
+      "minutes": 15,
+      "oneSentence": "AI is software that does tasks we link with human thinking, and most AI today works by **learning a model from data** and then using that model on new input.",
+      "whyItMatters": "With normal code, you write the rules. That fails when nobody can write them all, such as \"is this photo a damaged parcel?\" Machine learning finds the rules from examples instead.\n\nThe exam uses these words in almost every question. If you mix up **model** and **algorithm**, or **training** and **inferencing**, you can lose marks on topics you know well.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Collect data",
+            "text": "Example: 50,000 parcel photos, each marked \"damaged\" or \"fine\"."
+          },
+          {
+            "title": "Choose an algorithm",
+            "text": "The algorithm is the learning method. A **neural network** is one family of methods. It passes data through layers of connected nodes."
+          },
+          {
+            "title": "Train",
+            "text": "The algorithm adjusts its internal numbers (called parameters) until its answers match the examples. This takes a lot of compute, and it runs from time to time."
+          },
+          {
+            "title": "Get a model",
+            "text": "The model is the **result** of training: the learned numbers, ready to use."
+          },
+          {
+            "title": "Check the fit",
+            "text": "Test the model on data it has not seen. Good results on training data but poor results on new data mean **overfitting**. Poor results on both mean **underfitting**."
+          },
+          {
+            "title": "Check for bias",
+            "text": "Compare results between groups. A model that works well for one group and badly for another is not **fair**, even when its average score is high."
+          },
+          {
+            "title": "Run inference",
+            "text": "Send new input to the model and get an output. This happens on every request in production."
+          }
+        ],
+        "diagram": {
+          "alt": "Training turns data and an algorithm into a model. Inference sends new input to the model and returns an output.",
+          "lines": [
+            "TRAINING (from time to time)",
+            "data + algorithm --> model",
+            "                       |",
+            "                       v",
+            "INFERENCE (every request)",
+            "new input ---> model ---> output"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Artificial intelligence (AI)",
+          "meaning": "The widest term: machines doing tasks that normally need human thinking."
+        },
+        {
+          "term": "Machine learning (ML)",
+          "meaning": "A branch of AI. The system learns patterns from data instead of following rules written by hand."
+        },
+        {
+          "term": "Deep learning",
+          "meaning": "A type of ML that uses neural networks with many layers."
+        },
+        {
+          "term": "Neural network",
+          "meaning": "A method inspired by the brain: an input layer, one or more hidden layers, and an output layer."
+        },
+        {
+          "term": "Computer vision",
+          "meaning": "AI that gets information from images and video."
+        },
+        {
+          "term": "Natural language processing (NLP)",
+          "meaning": "AI that works with human language, such as finding the meaning or mood of a text."
+        },
+        {
+          "term": "Algorithm",
+          "meaning": "The method used to learn from data."
+        },
+        {
+          "term": "Model",
+          "meaning": "What training produces. You send it input and it returns an output."
+        },
+        {
+          "term": "Training",
+          "meaning": "Building the model by learning from data."
+        },
+        {
+          "term": "Inferencing",
+          "meaning": "Using the trained model on new input."
+        },
+        {
+          "term": "Bias",
+          "meaning": "An imbalance in the data or in the results between groups. It can come from the data or from the algorithm."
+        },
+        {
+          "term": "Fairness",
+          "meaning": "How the system affects different groups of people. There is more than one way to measure it."
+        },
+        {
+          "term": "Fit",
+          "meaning": "How well the model learned the real pattern. Overfit: it learned the training data too closely. Underfit: it learned too little."
+        },
+        {
+          "term": "Large language model (LLM)",
+          "meaning": "A very large deep learning model, trained on huge amounts of text, that understands and writes language."
+        },
+        {
+          "term": "Generative AI (GenAI)",
+          "meaning": "AI that creates new content, such as text, images, audio, video or code."
+        },
+        {
+          "term": "Agentic AI",
+          "meaning": "AI that works towards a goal with little supervision: it plans steps, uses tools and acts."
+        }
+      ],
+      "analogy": "Think of a build pipeline. The **algorithm** is the compiler, the **data** is the source code, and **training** is the build job. The **model** is the artifact that comes out, and **inference** is serving requests with that artifact. Overfitting is like code that passes your unit tests only because it hard-codes the test values. The analogy stops in one place: a compiler gives exact results, while a model gives likely ones.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "A managed service that gives you foundation models through an API.",
+          "chooseWhen": "You want GenAI without training a model or managing servers."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Tools and managed infrastructure to build, train and deploy ML models.",
+          "chooseWhen": "You need your own model, or full control of training and hosting."
+        },
+        {
+          "service": "Amazon Rekognition",
+          "listStatus": "in-scope",
+          "what": "Ready-made computer vision for images and video.",
+          "chooseWhen": "You need image or video analysis and have no ML team."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Ready-made NLP that finds insights in text.",
+          "chooseWhen": "You need facts such as sentiment or names from text."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "A platform to build, deploy and run AI agents securely at scale.",
+          "chooseWhen": "You are moving agentic AI to production."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Measures bias in data and models. It is closed to new customers, but older study material still mentions it.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Training is a large cost that comes from time to time. Inference costs less per call, but you pay for it as long as the product runs."
+        },
+        {
+          "aspect": "speed",
+          "text": "Training is planned for throughput. Inference must often answer a waiting user, so latency matters more."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "More layers can learn harder patterns, but they need more data and compute, and they are harder to explain."
+        },
+        {
+          "aspect": "risk",
+          "text": "A model repeats the patterns in its data, including unfair ones. A high average score can hide a group that gets poor results."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"new, unseen data\" or \"in production, for each request\"",
+            "pointsTo": "Inferencing"
+          },
+          {
+            "clue": "\"learns from historical data\"",
+            "pointsTo": "Training, and ML in general"
+          },
+          {
+            "clue": "\"high accuracy in training, low accuracy on new data\"",
+            "pointsTo": "Overfitting"
+          },
+          {
+            "clue": "\"creates\", \"drafts\" or \"generates\"",
+            "pointsTo": "Generative AI"
+          },
+          {
+            "clue": "\"plans steps, calls tools and acts without supervision\"",
+            "pointsTo": "Agentic AI"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Treating AI and ML as the same thing.",
+            "truth": "All ML is AI, but not all AI is ML. A system of hand-written rules can be AI with no learning."
+          },
+          {
+            "trap": "Calling the algorithm the model.",
+            "truth": "The algorithm is the method. The model is what you have after training."
+          },
+          {
+            "trap": "Reading \"bias\" as always about people.",
+            "truth": "It can also mean statistical bias: a model too simple for the data, which causes underfitting. Read the scenario."
+          },
+          {
+            "trap": "Calling every chatbot agentic.",
+            "truth": "A chatbot that only replies is GenAI. It becomes agentic when it plans and takes actions towards a goal."
+          }
+        ]
+      },
+      "memoryHook": "Picture four boxes, one inside the next: **AI > ML > deep learning > LLM**. For the workflow, think of school: **training** is studying, the **model** is what you now know, and **inference** is sitting the exam.",
+      "rememberThis": [
+        "AI contains ML, and ML contains deep learning. LLMs are deep learning models.",
+        "Algorithm = the method. Model = the result of training.",
+        "Training builds the model. Inferencing uses it.",
+        "Good on training data but bad on new data = overfit. Bad on both = underfit.",
+        "GenAI creates content. Agentic AI takes actions towards a goal."
+      ],
+      "altExplanation": "Think of a new employee in a support team. Reading 1,000 old tickets is **training**. The way they study, such as making notes or grouping similar tickets, is the **algorithm**. The knowledge in their head afterwards is the **model**. Answering a new ticket is **inference**.\n\nIf they memorise the old tickets word for word, they fail on new ones: **overfitting**. If they only skim them, they fail on all of them: **underfitting**. If the old tickets came from one country only, they may serve other customers badly: **bias**. If they write a reply, that is like **GenAI**. If they also issue the refund and book the courier, that is like **agentic AI**.",
+      "check": [
+        {
+          "id": "C-1.1.1-01",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/artificial-intelligence/",
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which term describes the result of the training process, which is then used to make predictions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Model",
+              "explanation": "Training produces a model. The model then takes new input and returns predictions."
+            },
+            {
+              "id": "b",
+              "text": "Algorithm",
+              "explanation": "The algorithm is the method that learns from the data. It exists before training starts."
+            },
+            {
+              "id": "c",
+              "text": "Dataset",
+              "explanation": "The dataset is what goes into training. It does not make predictions."
+            },
+            {
+              "id": "d",
+              "text": "Inference",
+              "explanation": "Inference is the activity of using the model. It is not a thing that training produces."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The result of the training process\" asks for the thing that training produces, not for a method or an activity."
+        },
+        {
+          "id": "C-1.1.1-02",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A travel website trained a model last month. Now, each time a visitor opens a page, the site sends the visitor's details to the model and receives a predicted hotel price range. What is happening each time a page opens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inferencing",
+              "explanation": "An existing model receives new input and returns a prediction. That is inferencing."
+            },
+            {
+              "id": "b",
+              "text": "Training",
+              "explanation": "Training happened last month. Nothing in the scenario changes the model when a page opens."
+            },
+            {
+              "id": "c",
+              "text": "Fine-tuning",
+              "explanation": "Fine-tuning is more training on an existing model. Here the model only answers requests."
+            },
+            {
+              "id": "d",
+              "text": "Data labeling",
+              "explanation": "Labeling adds correct answers to examples before training. No labels are added here."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The model already exists (\"trained last month\"), and it is used \"each time\" with new input."
+        },
+        {
+          "id": "C-1.1.1-03",
+          "objectiveIds": [
+            "1.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/overfitting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A model predicts loan defaults correctly for 98% of the training records, but for only 61% of new records. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Overfitting",
+              "explanation": "The model learned the training records too closely, so it does not work well on new ones."
+            },
+            {
+              "id": "b",
+              "text": "Underfitting",
+              "explanation": "An underfit model does poorly on the training records too. Here the training result is 98%."
+            },
+            {
+              "id": "c",
+              "text": "A fair model",
+              "explanation": "Fairness compares results between groups of people. The question gives no results by group."
+            },
+            {
+              "id": "d",
+              "text": "A good fit",
+              "explanation": "A model with a good fit gives similar results on training records and on new records."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The large gap between training results and results on new records is the sign."
+        }
+      ]
+    }
+  ]
+}

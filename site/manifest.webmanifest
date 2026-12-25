@@ -1,0 +1,10 @@
+{
+  "name": "AIF-C01 Study Hub",
+  "short_name": "AIF-C01",
+  "start_url": "./#/today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7a2e5d",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,93 @@
+// Starts the site: menu, theme, search box, notices, then the router.
+
+import { GROUPS, PAGES } from './pages.js';
+import { navigate, startRouter } from './router.js';
+import { store } from './store.js';
+import { h, notice } from './ui.js';
+
+const byId = (id) => document.getElementById(id);
+const main = byId('main');
+const menu = byId('menu');
+const menuButton = byId('menu-button');
+const searchInput = byId('search-input');
+
+// --- Menu ---
+for (const group of GROUPS) {
+  const headingId = `menu-${group.toLowerCase().replace(/\W+/g, '-')}`;
+  menu.append(h('div', { class: 'menu-group' },
+    h('h2', { id: headingId }, group),
+    h('ul', { 'aria-labelledby': headingId },
+      PAGES.filter((page) => page.group === group).map((page) =>
+        h('li', {}, h('a', { href: `#/${page.id}`, 'data-page': page.id }, page.title))))));
+}
+
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  setMenu(open);
+  if (open) (menu.querySelector('[aria-current]') ?? menu.querySelector('a')).focus();
+});
+menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (document.body.classList.contains('menu-open')
+    && !event.target.closest('#menu, #menu-button')) setMenu(false);
+});
+
+// --- Skip link: '#main' would look like a route, so move the focus by hand ---
+byId('skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus();
+});
+
+// --- Theme ---
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const saved = store.get().settings.theme;
+  const theme = saved === 'light' || saved === 'dark' ? saved : systemDark.matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  byId('theme-label').textContent = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+}
+byId('theme-button').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  store.update((progress) => { progress.settings.theme = next; });
+});
+systemDark.addEventListener('change', applyTheme);
+store.subscribe(applyTheme);
+applyTheme();
+
+// --- Search box ---
+byId('search-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const q = searchInput.value.trim();
+  if (q) navigate('search', [], { q });
+});
+
+// --- Problems with saved progress are shown, never hidden ---
+if (store.problem) byId('notices').append(notice('warning', store.problem));
+
+startRouter({
+  main,
+  onChange({ page, query }) {
+    for (const link of menu.querySelectorAll('a')) {
+      if (link.dataset.page === page?.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    searchInput.value = page?.id === 'search' ? query.q ?? '' : '';
+  },
+});
+
+// The service worker is off on localhost, so you never test old files.
+// Add ?sw=1 to the address to test it locally.
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+if ('serviceWorker' in navigator && (!isLocal || new URLSearchParams(location.search).has('sw'))) {
+  navigator.serviceWorker.register('sw.js').catch((error) => console.warn('Offline mode is not available.', error));
+}

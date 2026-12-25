@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1.1",
+  "complete": false,
+  "items": [
+    {
+      "id": "Q-1.1.1-01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which statement describes the relationship between AI, ML and deep learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deep learning is a type of ML, and ML is a branch of AI.",
+          "explanation": "AI is the widest term. ML is one branch of it, and deep learning is ML that uses neural networks with many layers."
+        },
+        {
+          "id": "b",
+          "text": "ML is a type of deep learning, and deep learning is a branch of AI.",
+          "explanation": "This reverses two terms. Some ML, such as a simple decision tree, uses no deep learning at all."
+        },
+        {
+          "id": "c",
+          "text": "AI is a type of ML, and deep learning is a separate field from both.",
+          "explanation": "AI is wider than ML, not a part of it. Deep learning belongs inside ML."
+        },
+        {
+          "id": "d",
+          "text": "AI, ML and deep learning are three names for the same set of methods.",
+          "explanation": "The terms are nested, not equal. A system of hand-written rules can be AI without being ML."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The question asks which term contains which. Start from the widest term."
+    },
+    {
+      "id": "Q-1.1.1-02",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/nlp/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city library wants software that reads thousands of visitor comments and marks each one as positive, negative or neutral. Which field of AI BEST matches this need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Natural language processing (NLP)",
+          "explanation": "NLP works with human language. Finding the mood of a text is a common NLP task called sentiment analysis."
+        },
+        {
+          "id": "b",
+          "text": "Computer vision",
+          "explanation": "Computer vision works with images and video. The comments are text."
+        },
+        {
+          "id": "c",
+          "text": "Speech recognition",
+          "explanation": "Speech recognition turns spoken audio into text. The comments are already written."
+        },
+        {
+          "id": "d",
+          "text": "Time-series forecasting",
+          "explanation": "Forecasting predicts future values from past numbers. Nothing here is predicted over time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The input is written comments, and the task is to understand them."
+    },
+    {
+      "id": "Q-1.1.1-03",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hiring tool is correct for 94% of all applicants. A review shows that it wrongly rejects qualified applicants from one age group three times as often as others. Which problem does the review show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bias",
+          "explanation": "The results are clearly worse for one group. That is bias, and it makes the tool unfair even with a high average score."
+        },
+        {
+          "id": "b",
+          "text": "Underfitting",
+          "explanation": "An underfit model is poor for everybody, including on its training data. This tool is right 94% of the time."
+        },
+        {
+          "id": "c",
+          "text": "Hallucination",
+          "explanation": "Hallucination is when a generative model states something false as fact. This tool only accepts or rejects."
+        },
+        {
+          "id": "d",
+          "text": "High latency",
+          "explanation": "Latency is the time to get an answer. The review is about wrong answers, not slow ones."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The errors are not spread evenly: one group is wrongly rejected \"three times as often as others\"."
+    },
+    {
+      "id": "Q-1.1.1-04",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A software company has an assistant that writes replies to customers. The company wants a new version that receives a goal, such as \"resolve this billing complaint\", decides the steps, calls the billing system and issues a credit without help from staff. Which term BEST describes the new version?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agentic AI",
+          "explanation": "It works towards a goal by planning steps, using a tool and acting on its own. Those are the marks of agentic AI."
+        },
+        {
+          "id": "b",
+          "text": "Generative AI",
+          "explanation": "This describes the current version, which only writes replies. The new part is planning and acting, which goes further than creating text."
+        },
+        {
+          "id": "c",
+          "text": "Supervised learning",
+          "explanation": "This is a way to train a model with labeled examples. The scenario describes how the system behaves, not how it was trained."
+        },
+        {
+          "id": "d",
+          "text": "Computer vision",
+          "explanation": "Computer vision gets information from images and video. There are none in this scenario."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The new version \"decides the steps\", \"calls the billing system\" and acts \"without help from staff\"."
+    },
+    {
+      "id": "Q-1.1.1-05",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture maker is planning an ML project to predict which machines will fail. Which activities are part of training rather than inferencing? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Learning patterns from three years of machine records",
+          "explanation": "Finding patterns in historical data is how the model is built, so it is training."
+        },
+        {
+          "id": "b",
+          "text": "Adjusting the parameters to reduce errors on known examples",
+          "explanation": "Changing the parameters to match known answers is the core of training."
+        },
+        {
+          "id": "c",
+          "text": "Sending today's sensor readings to the model for a prediction",
+          "explanation": "The model exists already and receives new input. That is inferencing."
+        },
+        {
+          "id": "d",
+          "text": "Returning a failure risk score to the maintenance app",
+          "explanation": "A score is the output of a trained model, so it is part of inferencing."
+        },
+        {
+          "id": "e",
+          "text": "Scoring all 400 machines every night with the finished model",
+          "explanation": "This is inferencing in a batch. A schedule does not turn it into training, because the model does not change."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Training builds or changes the model. Inferencing only uses it."
+    }
+  ]
+}
