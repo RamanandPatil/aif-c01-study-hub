@@ -761,8 +761,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/overfitting/",
-        "https://aws.amazon.com/what-is/structured-data/"
+        "https://aws.amazon.com/blogs/machine-learning/create-train-test-and-validation-splits-on-your-data-for-machine-learning-with-amazon-sagemaker-data-wrangler/",
+        "https://aws.amazon.com/what-is/overfitting/"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",

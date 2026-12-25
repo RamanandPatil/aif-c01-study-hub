@@ -138,7 +138,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/overfitting/"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",

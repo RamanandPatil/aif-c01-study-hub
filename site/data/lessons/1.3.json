@@ -13,10 +13,14 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
         "https://aws.amazon.com/what-is/overfitting/",
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -304,8 +308,7 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/what-is/overfitting/",
-            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+            "https://aws.amazon.com/what-is/hyperparameter-tuning/"
           ],
           "lastVerified": "2026-12-25",
           "guideVersion": "1.2",
@@ -354,14 +357,15 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
       "title": "Where models come from",
       "minutes": 11,
       "oneSentence": "You can **take** a pre-trained model, **adapt** one with your own data, or **train** a custom model from zero, and each step gives more control for more money.",
-      "whyItMatters": "Training a large model from zero can cost millions and needs huge amounts of data. Most companies never need this. Good pre-trained models exist, and many can be downloaded.\n\nThe exam asks you to pick the source that meets the need with the least effort. It also checks if you know that \"open source\" does not mean \"no cost\" or \"no rules\".",
+      "whyItMatters": "Training a large model from zero is very expensive and needs huge amounts of data. Most companies never need this. Good pre-trained models exist, and many can be downloaded.\n\nThe exam asks you to pick the source that meets the need with the least effort. It also checks if you know that \"open source\" does not mean \"no cost\" or \"no rules\".",
       "howItWorks": {
         "steps": [
           {
@@ -663,7 +667,9 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -964,6 +970,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
@@ -1326,7 +1334,9 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://aws.amazon.com/sagemaker/ai/features/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -1650,12 +1660,13 @@
       "objectiveIds": [
         "1.3.6"
       ],
-      "status": "verified",
+      "status": "needs-review",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
