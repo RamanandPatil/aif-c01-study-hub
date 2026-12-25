@@ -1,1 +1,11 @@
-/* Styles for the labs page only. Start every selector with .page-labs */
+@import url("compare.css");
+/* The labs page, and the checklist that final48 also uses. */
+.checklist { margin-top: 1.5rem; }
+.checklist legend { font-size: 1.3rem; line-height: 1.2; }
+.checklist .choice { align-items: flex-start; padding-block: .25rem; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.checklist .choice > span { padding-top: .5rem; padding-bottom: .25rem; }
+.checklist .choice:has(:checked) > span { color: var(--pencil-soft); }
+.choice input[type="checkbox"]:checked::before { content: '\2713'; color: var(--paper); font-weight: 700; line-height: 22px; text-align: center; }
+
+.page-labs .steps { padding-left: 1.5rem; }
+.page-labs .steps li { margin-bottom: .75rem; padding-left: .25rem; }

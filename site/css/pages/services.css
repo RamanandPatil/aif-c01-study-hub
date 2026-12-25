@@ -1,1 +1,13 @@
+@import url("compare.css");
 /* Styles for the services page only. Start every selector with .page-services */
+.page-services .service { border-bottom: 1px solid var(--rule); }
+.page-services .service > summary { display: flex; gap: .75rem; min-height: 52px; padding: .625rem .25rem; cursor: pointer; }
+.page-services .service > summary::-webkit-details-marker { display: none; }
+.page-services .service > summary::before { content: '+'; flex: none; width: 1ch; color: var(--ink); font-weight: 700; }
+.page-services .service[open] > summary::before { content: '\2212'; }
+.page-services .service > summary:hover { background: var(--tint); }
+.page-services .service > .service-body { padding: .5rem 0 1rem 1.5rem; }
+.page-services .service-body h3 { margin: 1rem 0 .25rem; }
+.page-services .service-body ul { margin: 0; padding-left: 1.25rem; }
+.page-services .service-body .sources ul { padding-left: 0; list-style: none; }
+@media (min-width: 40rem) { .page-services .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } }

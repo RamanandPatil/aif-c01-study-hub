@@ -1,1 +1,40 @@
-/* Styles for the compare page only. Start every selector with .page-compare */
+@import url("quiz.css");
+/* The compare page, and the parts it shares with services, cheatsheets, memory, labs,
+   beyond, final48 and search. Those pages import this file. */
+.crumb { margin-bottom: .5rem; }
+.crumb a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+.link-list { list-style: none; margin: 1.5rem 0; padding: 0; border-top: 2px solid var(--ink); }
+.link-list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; padding: .625rem .25rem; color: var(--pencil); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.link-list a:hover { background: var(--tint); }
+.link-list .badge { flex: none; }
+.link-text { display: block; color: var(--pencil-soft); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0 .5rem; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 3.5rem; min-height: var(--tap); padding: 0 .5rem; border: 1px solid var(--control); border-radius: var(--radius); text-decoration: none; font-variant-numeric: tabular-nums; }
+.badge-good { background: var(--correct-tint); color: var(--correct); font-weight: 700; }
+.pager { justify-content: space-between; margin-top: 2rem; }
+.pager .button { font-weight: 400; }
+.group-title { margin-top: 2rem; padding-bottom: .25rem; border-bottom: 2px solid var(--ink); }
+
+.page-compare .deciding { margin: 1.5rem 0; padding: 1rem; border-left: 4px solid var(--ink); background: var(--tint); }
+.page-compare .deciding h2 { font-size: 1.0625rem; }
+.page-compare .deciding p { margin: 0; }
+.page-compare .compare-table { width: 100%; }
+.page-compare .compare-table thead th { color: var(--ink); vertical-align: bottom; border-bottom: 2px solid var(--ink); }
+.page-compare .compare-table thead td { border-bottom: 2px solid var(--ink); }
+.page-compare .cell-name { display: none; }
+
+/* A narrow screen reads one row at a time: the aspect, then every column's answer to it. */
+@media screen and (max-width: 47.99rem) {
+  .page-compare .compare-table :is(tbody, tr, th, td) { display: block; }
+  .page-compare .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .page-compare .compare-table tbody tr { margin-bottom: 1.25rem; }
+  .page-compare .compare-table tbody th { padding: .5rem .75rem; background: var(--tint); border-bottom: 2px solid var(--ink); }
+  .page-compare .compare-table tbody td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .75rem; padding: .5rem .75rem; }
+  .page-compare .cell-name { display: block; color: var(--ink); font-weight: 700; }
+}
+@media (min-width: 60rem) {
+  .page-compare:has(.compare-table) { max-width: 68rem; }
+  .page-compare:has(.compare-table) :is(.deciding, .player) { max-width: 46rem; }
+  .page-compare .compare-table:is(.columns-5, .columns-7) { font-size: 1rem; }
+  .page-compare .compare-table:is(.columns-5, .columns-7) :is(th, td) { padding: .5rem; }
+}
