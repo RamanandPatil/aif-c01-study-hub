@@ -71,12 +71,13 @@
         "3.1.2",
         "2.2.2"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
         "https://aws.amazon.com/bedrock/pricing/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
+        "https://aws.amazon.com/blogs/machine-learning/run-nvidia-nemotron-3-super-on-amazon-bedrock/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -88,8 +89,8 @@
       ],
       "costWarning": "You pay for input and output tokens of the model that you choose. Prices differ for each model, so open the Bedrock pricing page first and choose a small text model. Keep the answers short. Some Anthropic models need a one-time use case form.",
       "steps": [
-        "Open the Amazon Bedrock console and find the playground for chat or text. AWS does not list the exact menu names in its guide, so they can differ from this text.",
-        "Choose a small, low-price text model.",
+        "Open the Amazon Bedrock console. In the left menu, under **Test**, choose **Chat/Text playground**.",
+        "Choose **Select model**, then a provider and a small, low-price text model, and then **Apply**.",
         "Set the temperature to 0 and the maximum output length to about 200 tokens.",
         "Send this prompt three times: \"Write one slogan for a bicycle shop.\" Compare the answers.",
         "Set the temperature to the highest value and send it three times again. What is different?",
@@ -107,13 +108,14 @@
         "3.2.2",
         "3.2.1"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html",
         "https://aws.amazon.com/what-is/prompt-engineering/",
         "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
-        "https://aws.amazon.com/bedrock/pricing/"
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/blogs/machine-learning/run-nvidia-nemotron-3-super-on-amazon-bedrock/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -125,7 +127,8 @@
       ],
       "costWarning": "You pay for tokens, as in the playground lab. Few-shot prompts are longer, so they use more input tokens. Use a small model.",
       "steps": [
-        "Open the playground in the Amazon Bedrock console and choose a small text model.",
+        "Open the Amazon Bedrock console. In the left menu, under **Test**, choose **Chat/Text playground**.",
+        "Choose **Select model**, then a provider and a small, low-price text model, and then **Apply**.",
         "**Zero-shot**: \"Classify this message as BILLING, TECHNICAL or OTHER: My invoice shows the wrong address.\"",
         "**Few-shot**: write three solved examples first, one for each class, and then the same message. Check if the format of the answer is cleaner.",
         "**Direct question**: \"A shop sells pens at 3 for 40 rupees. I buy 12 pens and return 3. What do I pay in total?\"",
@@ -242,9 +245,10 @@
       "objectiveIds": [
         "1.2.5"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/polly/",
+        "https://docs.aws.amazon.com/polly/latest/dg/synthesize-example.html",
         "https://docs.aws.amazon.com/transcribe/latest/dg/getting-started-console.html",
         "https://docs.aws.amazon.com/translate/latest/dg/get-started-console.html",
         "https://aws.amazon.com/polly/pricing/",
@@ -264,7 +268,7 @@
       ],
       "costWarning": "Polly standard voices cost $4 for one million characters. Translate costs $15 for one million characters. A batch job in Transcribe costs about $0.006 a minute in the example on the AWS page. A short text of 300 characters costs less than two cents in total (checked 26 December 2026). S3 storage for one small file is almost nothing, if you delete it.",
       "steps": [
-        "Write a text of about 300 characters. Open the Amazon Polly console, paste it, choose a **standard** voice, listen to it and download the MP3. The menu names in Polly were not confirmed for this lab.",
+        "Write a text of about 300 characters. In the Amazon Polly console, open the **Text-to-Speech** tab and turn **SSML** off. Paste your text, choose the engine **Standard**, a language and a voice. Choose **Listen**, and then **Download** to save the MP3.",
         "Create a private S3 bucket and upload the MP3.",
         "Open the Amazon Transcribe console. Choose **Transcription jobs**, then **Create job**. Select your MP3 in S3, and use the service-managed bucket for the output. Choose **Next** and **Create job**.",
         "When the job is complete, open it and read the transcript. Compare it with your text: which words are wrong?",
@@ -312,12 +316,13 @@
       "objectiveIds": [
         "5.1.1"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-prereq.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -332,7 +337,7 @@
       "steps": [
         "In the Bedrock model catalog, copy the ID of one small model.",
         "In IAM, create a policy that allows `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream`.",
-        "As the resource, use only your model: `arn:aws:bedrock:REGION::foundation-model/MODEL-ID`. Replace the two words in capitals with your values. If the model works only with an inference profile, the policy also needs the ARN of that profile.",
+        "As the resource, use only your model: `arn:aws:bedrock:REGION::foundation-model/MODEL-ID`. Replace the two words in capitals with your values. If the model works only with an inference profile, allow two things: the ARN of the profile, and the ARN of the model in **each** Region of that profile.",
         "Attach the policy to a test role, and not to your own user.",
         "Switch to the test role. Call the allowed model from AWS CloudShell or the AWS CLI. It must work.",
         "Call a different model. You must get an access denied error. That error is the success of this lab.",

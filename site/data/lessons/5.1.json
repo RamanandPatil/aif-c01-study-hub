@@ -311,7 +311,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -335,8 +335,8 @@
             },
             {
               "id": "d",
-              "text": "A longer password for each IAM user",
-              "explanation": "It does not change the path of the traffic."
+              "text": "A customer managed key in AWS KMS",
+              "explanation": "A key protects stored data. It does not change the network path."
             }
           ],
           "correct": [
@@ -1106,7 +1106,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
         "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Security and privacy risks of AI systems",
       "minutes": 18,
@@ -1260,7 +1260,7 @@
         {
           "service": "Amazon GuardDuty",
           "listStatus": "legacy-or-unlisted",
-          "what": "Threat detection. AI Protection finds unusual model use and prompt injection attempts.",
+          "what": "Threat detection. AI Protection finds unusual model use. For prompt injection attempts it needs Bedrock Guardrails.",
           "chooseWhen": "You want to find attacks in your account."
         },
         {
@@ -1709,7 +1709,7 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
             "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1728,8 +1728,8 @@
             },
             {
               "id": "c",
-              "text": "It blocks all questions that contain numbers",
-              "explanation": "RAG does not filter questions."
+              "text": "It removes personal data from the answer",
+              "explanation": "This is the job of a sensitive information filter."
             },
             {
               "id": "d",
@@ -1751,7 +1751,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/textract/latest/dg/textract-best-practices.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1770,13 +1770,13 @@
             },
             {
               "id": "c",
-              "text": "Reject all results that are not exactly 100",
-              "explanation": "Almost everything would be rejected, although most results are right."
+              "text": "Send all results to an employee, also the clear ones",
+              "explanation": "This is safe but slow and expensive, and the score is not used."
             },
             {
               "id": "d",
-              "text": "Use the score as the weight of the parcel",
-              "explanation": "The score only describes how likely the result is right."
+              "text": "Use the score as the share of correct labels in the whole batch",
+              "explanation": "A score belongs to one result. It says nothing about the whole batch."
             }
           ],
           "correct": [

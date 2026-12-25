@@ -718,9 +718,10 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html",
         "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/sus_sus_region_a2.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
-        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-launches-sustainability-console/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Responsible model choice",
       "minutes": 12,
@@ -754,7 +755,7 @@
           },
           {
             "title": "Measure and repeat",
-            "text": "Track emissions with the AWS Customer Carbon Footprint Tool. Retrain only when monitoring shows that you must."
+            "text": "Track emissions with the free AWS Sustainability console. It replaces the older Customer Carbon Footprint Tool. Retrain only when monitoring shows that you must."
           }
         ],
         "diagram": {
@@ -796,8 +797,8 @@
           "meaning": "Chips made by AWS for training (Trainium) and inference (Inferentia)."
         },
         {
-          "term": "AWS Customer Carbon Footprint Tool",
-          "meaning": "Shows the estimated emissions of your AWS use."
+          "term": "AWS Sustainability console",
+          "meaning": "Shows the estimated emissions of your AWS use. It replaced the Customer Carbon Footprint Tool in 2026."
         }
       ],
       "analogy": "You already do this with infrastructure: you do not run a small batch job on the biggest instance. **Right-sizing** a model is the same idea. A model that is ten times larger than needed is an oversized instance that runs for every single request.",

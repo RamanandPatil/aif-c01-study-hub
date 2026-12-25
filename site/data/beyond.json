@@ -297,14 +297,15 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/ai/responsible-ai/aws-eu-ai-act-center/"
+        "https://aws.amazon.com/ai/responsible-ai/aws-eu-ai-act-center/",
+        "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "label": "[BEYOND EXAM]",
       "title": "The EU AI Act: dates and roles",
       "summary": "Not in the exam guide, but every company with users in the EU asks about it.",
-      "body": "The law came into force on 1 August 2024 and starts in steps. Banned practices: 2 February 2025. General-purpose AI models: 2 August 2025. General application and transparency: 2 August 2026. Most high-risk systems: 2 December 2027. High-risk AI in regulated products: 2 August 2028. The dates are from an AWS page, checked on 26 December 2026.\n\nTwo roles matter: the **provider** builds or sells the AI system, and the **deployer** uses it. If you build an application on a foundation model, you can have duties of your own. Ask a lawyer for real decisions."
+      "body": "The law came into force on 1 August 2024 and starts in steps. Banned practices: 2 February 2025. General-purpose AI models: 2 August 2025. General application and transparency: 2 August 2026. Most high-risk systems: 2 December 2027. High-risk AI in regulated products: 2 August 2028. A change of the law in July 2026 moved the high-risk dates. One more ban applies from 2 December 2026, for AI that makes sexual images of real people or of children. Checked on 26 December 2026.\n\nTwo roles matter: the **provider** builds or sells the AI system, and the **deployer** uses it. If you build an application on a foundation model, you can have duties of your own. Ask a lawyer for real decisions."
     },
     {
       "id": "BX-iso-42001",
@@ -450,6 +451,111 @@
       "title": "Context engineering for long-running agents",
       "summary": "More context is not always better.",
       "body": "A long history costs tokens in every step, and important facts can get lost in it. Good agents keep a **short working context** and store the rest outside: in files, in memory or in a knowledge base.\n\nCommon methods: summarize old steps, load documents only when they are needed, give each sub-agent only its part, and remove tool results that nobody needs any more."
+    },
+    {
+      "id": "BX-nist-ai-rmf",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+        "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "The NIST AI Risk Management Framework",
+      "summary": "Four verbs that structure the work with AI risks.",
+      "body": "NIST is a US institute for standards. Its framework is **voluntary** and fits every industry. It has four functions: **govern** (rules, roles and culture), **map** (understand the context and the risks), **measure** (test and track the risks) and **manage** (decide and act).\n\nDo not mix it up with the **Generative AI Security Scoping Matrix** of AWS. The matrix asks how much of the system you own. The NIST framework asks how you handle risk in general. ISO/IEC 42001 is different again: a company can get a certificate for it."
+    },
+    {
+      "id": "BX-attacks-on-training-data",
+      "objectiveIds": [
+        "5.1.4",
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://aws.amazon.com/blogs/security/7-ways-to-improve-security-of-your-machine-learning-workflows/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Model inversion and membership inference",
+      "summary": "Attackers can learn about private data by asking the model.",
+      "body": "In **model inversion**, someone asks a model again and again to rebuild parts of the training data. In **membership inference**, someone finds out if one record was used in the training. For a hospital model, this alone can reveal that a person was a patient.\n\nEncryption does not help here, because the attacker uses the normal API. What helps: remove private data before training, return only the information that users need, limit the number of requests, and watch for strange patterns."
+    },
+    {
+      "id": "BX-content-provenance",
+      "objectiveIds": [
+        "4.2.3",
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp05.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Is this image from an AI? Labels for AI content",
+      "summary": "Machine-readable labels show where content comes from.",
+      "body": "AI images can look real. So some systems add a **label that software can read** to each image, audio or video. The label says that AI made the content, and often which system did it. **Content Credentials** is one such method.\n\nLabels support transparency, and some laws ask for them. But a missing label does not prove that a person made the content, because labels can be removed. Watch the difference: a citation shows the source of a **fact**, and a provenance label shows the source of the **content**."
+    },
+    {
+      "id": "BX-well-architected-ai-lenses",
+      "objectiveIds": [
+        "5.2.3",
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2025/11/new-aws-well-architected-lenses-ai-ml-workloads/",
+        "https://aws.amazon.com/blogs/machine-learning/announcing-the-aws-well-architected-responsible-ai-lens/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Well-Architected lenses for AI",
+      "summary": "Ready lists of questions for the review of an AI system.",
+      "body": "A **lens** adds questions for one topic to the AWS Well-Architected Framework. In November 2025, AWS published the new **Responsible AI Lens** and updated the **Generative AI Lens** and the **Machine Learning Lens**.\n\nThe Responsible AI Lens starts with a narrow use case. Then it goes through benefits and risks, release rules, data, system design, the release decision, information for users, and monitoring. It is a good template for a review strategy in your own company."
+    },
+    {
+      "id": "BX-bedrock-data-automation",
+      "objectiveIds": [
+        "1.2.5",
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/bda/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Amazon Bedrock Data Automation",
+      "summary": "One API for documents, images, audio and video.",
+      "body": "This part of Amazon Bedrock uses GenAI to turn **unstructured files** into structured results. One service can handle documents, images, audio and video.\n\nCompare it with the classic AI services. **Textract** reads documents, **Transcribe** turns speech into text, and **Rekognition** labels images. In an exam question with one clear task, choose the classic service. Think of Data Automation when one application must handle many kinds of files."
+    },
+    {
+      "id": "BX-workflow-or-agent",
+      "objectiveIds": [
+        "2.1.6",
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/application-integration.html",
+        "https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Fixed workflow or agent?",
+      "summary": "Do not build an agent when a flowchart is enough.",
+      "body": "In a **workflow**, you decide the steps before: read the file, call the model, save the result. AWS Step Functions can run it. It is easy to test, and the cost is easy to predict. In an **agent**, the model decides the next step.\n\nChoose a workflow when you can draw the flowchart. Choose an agent when the path depends on what is found on the way. Many good systems mix both: a fixed workflow with one agent step, and a person who approves risky actions. For work on websites without an API, there is **Amazon Nova Act** and the **Browser** tool of Bedrock AgentCore."
     }
   ]
 }

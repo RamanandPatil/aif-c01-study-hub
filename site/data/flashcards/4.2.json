@@ -400,7 +400,23 @@
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "[BEYOND EXAM] Some courses name three design ideas for explainable AI. Which ones?",
-      "back": "Amplified decision-making (help people under pressure), unbiased decision-making, and human and AI learning (both improve through feedback)."
+      "back": "Amplified decision-making (help people under pressure), unbiased decision-making, and human and AI learning (both improve through feedback).",
+      "retired": true
+    },
+    {
+      "id": "F-4.2.4-08",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/human-centered-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name four principles of human-centered AI from the AWS list.",
+      "back": "For example: understand user needs, continuous feedback, explainability, less bias, inclusivity, and a balance between automation and human input."
     }
   ]
 }

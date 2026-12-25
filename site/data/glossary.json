@@ -646,6 +646,20 @@
       "meaning": "A Guardrails policy that blocks harmful content such as hate, insults, sexual content, violence and misconduct."
     },
     {
+      "id": "G-content-provenance",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp05.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Content provenance",
+      "meaning": "Information that shows where a text, image or video comes from, for example a label that says it was made by AI. [BEYOND EXAM]"
+    },
+    {
       "id": "G-context-engineering",
       "objectiveIds": [
         "2.1.5"
@@ -2288,6 +2302,20 @@
       "meaning": "The average size of the error when a model predicts numbers. [BEYOND EXAM]"
     },
     {
+      "id": "G-membership-inference",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/7-ways-to-improve-security-of-your-machine-learning-workflows/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Membership inference",
+      "meaning": "An attack that finds out if one record was in the training data. [BEYOND EXAM]"
+    },
+    {
       "id": "G-memory-agent",
       "objectiveIds": [
         "2.1.6"
@@ -2386,6 +2414,20 @@
       "guideVersion": "1.2",
       "term": "Model Context Protocol (MCP)",
       "meaning": "An open standard that connects agents to tools and data."
+    },
+    {
+      "id": "G-model-inversion",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model inversion",
+      "meaning": "An attack that asks a model many questions to rebuild parts of its training data. [BEYOND EXAM]"
     },
     {
       "id": "G-model-invocation-logging",
@@ -2542,6 +2584,20 @@
       "guideVersion": "1.2",
       "term": "Neural network",
       "meaning": "A method with layers of connected nodes, inspired by the brain."
+    },
+    {
+      "id": "G-nist-ai-rmf",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://airc.nist.gov/airmf-resources/airmf/0-ai-rmf-1-0/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "NIST AI Risk Management Framework",
+      "meaning": "A voluntary guide from the US institute NIST for AI risks. Its four functions are govern, map, measure and manage. [BEYOND EXAM]"
     },
     {
       "id": "G-nondeterminism",

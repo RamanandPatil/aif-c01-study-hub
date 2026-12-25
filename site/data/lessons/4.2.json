@@ -1228,7 +1228,7 @@
             "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1242,8 +1242,8 @@
             },
             {
               "id": "b",
-              "text": "Send the word \"rejected\" faster and in a larger font",
-              "explanation": "The customer still does not know the reason."
+              "text": "Send the decision together with the confidence score only",
+              "explanation": "A number such as 0.87 does not tell the customer which facts led to the decision."
             },
             {
               "id": "c",
@@ -1252,8 +1252,8 @@
             },
             {
               "id": "d",
-              "text": "Remove the contact address, so that fewer people ask",
-              "explanation": "This makes the process less open."
+              "text": "Publish the average approval rate on the website",
+              "explanation": "An average says nothing about the reasons in one case."
             }
           ],
           "correct": [

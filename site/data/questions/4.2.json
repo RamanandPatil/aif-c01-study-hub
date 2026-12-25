@@ -184,7 +184,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
         "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -213,8 +213,8 @@
         },
         {
           "id": "e",
-          "text": "Remove all documentation, so that nobody misunderstands the model",
-          "explanation": "This lowers transparency."
+          "text": "Publish the average accuracy and no other details",
+          "explanation": "One number does not show how a result was made, and it can hide weak groups."
         }
       ],
       "correct": [
@@ -496,7 +496,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -515,8 +515,8 @@
         },
         {
           "id": "c",
-          "text": "They make the model legally free from any later claims",
-          "explanation": "A score is not legal protection."
+          "text": "They prove that the model has no bias",
+          "explanation": "A test covers only what was measured. It can find bias, but it cannot prove that there is none."
         },
         {
           "id": "d",
@@ -710,7 +710,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -729,18 +729,18 @@
         },
         {
           "id": "c",
-          "text": "Which of the two models has the more modern name?",
-          "explanation": "A name says nothing about quality or clarity."
+          "text": "Which model was released more recently?",
+          "explanation": "The date says nothing about quality or clarity for this task."
         },
         {
           "id": "d",
-          "text": "Which model produces the larger log files each day?",
-          "explanation": "This affects storage, not responsible choice."
+          "text": "Which model has the larger number of parameters?",
+          "explanation": "More parameters do not mean a better or a clearer decision."
         },
         {
           "id": "e",
-          "text": "How many people in the team like neural networks?",
-          "explanation": "Personal taste is not a requirement."
+          "text": "Which model does the team already know from other projects?",
+          "explanation": "This can save time, but it does not show which model is right for the people affected."
         }
       ],
       "correct": [
@@ -846,7 +846,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html",
         "https://aws.amazon.com/what-is/human-in-the-loop/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -870,8 +870,8 @@
         },
         {
           "id": "d",
-          "text": "Show each suggestion in green, so that nurses feel more secure",
-          "explanation": "This increases trust without making the suggestions better."
+          "text": "Show only suggestions with high confidence, without a number",
+          "explanation": "Nurses could then not see how sure the system is, and wrong suggestions can still have high confidence."
         }
       ],
       "correct": [
@@ -889,7 +889,7 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -903,8 +903,8 @@
         },
         {
           "id": "b",
-          "text": "Make the assistant answer more slowly, like a person",
-          "explanation": "This makes the wrong impression stronger."
+          "text": "Add a list of the training data to the terms of use",
+          "explanation": "Few customers read this, and it does not tell them during the chat that they are talking to an AI."
         },
         {
           "id": "c",
@@ -932,7 +932,7 @@
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
         "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -951,8 +951,8 @@
         },
         {
           "id": "c",
-          "text": "Only system 1 is human-centered, because it never changes",
-          "explanation": "People are heard only if their input has an effect."
+          "text": "System 1 is better, because it collects feedback without human bias",
+          "explanation": "Feedback that nobody reads cannot improve anything."
         },
         {
           "id": "d",
@@ -976,7 +976,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1005,8 +1005,8 @@
         },
         {
           "id": "e",
-          "text": "A longer form, so that fewer residents send a request",
-          "explanation": "This makes the service harder to use."
+          "text": "A notice that explains the AI only after a complaint",
+          "explanation": "People need this information when they get the decision, not only after they complain."
         }
       ],
       "correct": [
@@ -1024,7 +1024,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1038,8 +1038,8 @@
         },
         {
           "id": "b",
-          "text": "Count the words in each explanation and look for the longest",
-          "explanation": "Long texts are not automatically helpful."
+          "text": "Ask a second model to score how clear the explanations are",
+          "explanation": "A judge model can help to compare texts, but it does not show if real users understand them."
         },
         {
           "id": "c",

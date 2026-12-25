@@ -985,17 +985,19 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-overview.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "name": "Amazon ElastiCache",
       "category": "Database",
       "listStatus": "in-scope",
-      "purpose": "A managed in-memory cache that works with Valkey, Redis OSS and Memcached.",
+      "purpose": "A managed in-memory cache that works with Valkey, Redis OSS and Memcached. With Valkey, it can also search vectors.",
       "whenToUse": [
         "The same data is read very often and must come back at once.",
-        "You want to reduce the load on a database."
+        "You want to reduce the load on a database.",
+        "You want a semantic cache: a question with the same meaning gets the stored answer, without a new model call."
       ],
       "whenNotToUse": [
         "The data must be stored safely for years. Use a database or Amazon S3.",
@@ -1547,7 +1549,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1562,7 +1565,7 @@
       "whenNotToUse": [
         "You need a deep scan for weak software. Use Amazon Inspector.",
         "You need custom compliance rules. Use AWS Config.",
-        "The full set of checks needs a higher AWS Support plan. Basic Support gives only some."
+        "The full set of checks needs Business Support+, Enterprise Support or Unified Operations. Basic Support gives only some checks. The older Developer and Business plans end on 1 January 2027."
       ],
       "similar": [
         "S-inspector",
@@ -2182,7 +2185,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2191,7 +2195,8 @@
       "listStatus": "legacy-or-unlisted",
       "purpose": "Watches your account all the time for signs of attacks. It is not in the exam list, but \"threat detection\" is a topic and it can appear as an option.",
       "whenToUse": [
-        "You want to detect strange activity, such as stolen credentials."
+        "You want to detect strange activity, such as stolen credentials.",
+        "You want to see unusual calls to models in Bedrock or SageMaker AI (AI Protection)."
       ],
       "whenNotToUse": [
         "You want to find weak software before an attack. Use Amazon Inspector.",
@@ -2223,7 +2228,7 @@
       "name": "AWS Security Hub",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Brings security findings from several AWS services into one place. It is not in the exam list.",
+      "purpose": "Brings security findings from several AWS services into one place and checks your account against best practices. AWS pages also call it AWS Security Hub CSPM. It is not in the exam list.",
       "whenToUse": [
         "You use several security services and want one view."
       ],
@@ -2301,6 +2306,168 @@
       "clues": [
         "\"collaborate without sharing raw data\"",
         "\"differential privacy\""
+      ]
+    },
+    {
+      "id": "S-sagemaker-canvas",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/use-auto-ml.html",
+        "https://aws.amazon.com/blogs/machine-learning/transition-your-amazon-forecast-usage-to-amazon-sagemaker-canvas/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker Canvas",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A visual tool in SageMaker AI to prepare data and build ML models without code. It is not in the exam list.",
+      "whenToUse": [
+        "A business analyst wants a prediction from a table and cannot write code.",
+        "You used Amazon Forecast before. AWS points to Canvas."
+      ],
+      "whenNotToUse": [
+        "Data scientists need full control in code. Use the other parts of SageMaker AI.",
+        "You want to call a foundation model from an application. Use Amazon Bedrock."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-forecast",
+        "S-glue-databrew"
+      ],
+      "clues": [
+        "\"no-code ML\"",
+        "\"business analysts build a model\""
+      ]
+    },
+    {
+      "id": "S-nova-act",
+      "objectiveIds": [
+        "2.1.6",
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Nova Act",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A service to build AI agents that do repeated work in a web browser, such as filling in forms. It is not in the exam list.",
+      "whenToUse": [
+        "An agent must complete the same steps on websites, many times and reliably."
+      ],
+      "whenNotToUse": [
+        "The other system has an API. An API call is simpler and more stable.",
+        "You only need a safe browser for an agent that you already have. Use the Browser tool of Bedrock AgentCore."
+      ],
+      "similar": [
+        "S-bedrock-agentcore",
+        "S-nova",
+        "S-strands-agents"
+      ],
+      "clues": [
+        "\"automate UI workflows in the browser\""
+      ]
+    },
+    {
+      "id": "S-waf",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://aws.amazon.com/blogs/security/7-ways-to-improve-security-of-your-machine-learning-workflows/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS WAF",
+      "category": "Security",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A firewall for web applications and APIs. It blocks common web attacks and can limit how many requests one client sends. It is not in the exam list.",
+      "whenToUse": [
+        "Your AI application is open to the internet, and one client must not send thousands of requests."
+      ],
+      "whenNotToUse": [
+        "You must check what a prompt means. Use Bedrock Guardrails.",
+        "You must decide which user may call a model. Use IAM."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-iam",
+        "S-cloudfront"
+      ],
+      "clues": [
+        "\"web application firewall\"",
+        "\"rate limit\", \"SQL injection\""
+      ]
+    },
+    {
+      "id": "S-cognito",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Cognito",
+      "category": "Security",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Adds sign-up and sign-in for the users of a web or mobile application. It is not in the exam list.",
+      "whenToUse": [
+        "Customers must log in to your chatbot application."
+      ],
+      "whenNotToUse": [
+        "You give permissions to employees or AWS services. Use IAM.",
+        "An AI agent needs its own identity. Use AgentCore Identity."
+      ],
+      "similar": [
+        "S-iam",
+        "S-bedrock-agentcore"
+      ],
+      "clues": [
+        "\"user sign-up and sign-in for an app\""
+      ]
+    },
+    {
+      "id": "S-step-functions",
+      "objectiveIds": [
+        "2.1.6",
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/application-integration.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Step Functions",
+      "category": "Developer tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Connects several services into one visual workflow with fixed steps. It is not in the exam list.",
+      "whenToUse": [
+        "The steps are known before, for example: read a file, call a model, save the result.",
+        "A person must approve one step."
+      ],
+      "whenNotToUse": [
+        "The system must decide its next step itself. That is an agent, for example on Bedrock AgentCore.",
+        "You need only one small function. Use AWS Lambda."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-bedrock-agentcore"
+      ],
+      "clues": [
+        "\"orchestrate a workflow\"",
+        "\"visual workflow with fixed steps\""
       ]
     }
   ]

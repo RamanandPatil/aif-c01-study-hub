@@ -13,7 +13,7 @@
         "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-terminology.html",
         "https://aws.amazon.com/bedrock/agentcore/faqs/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -37,8 +37,8 @@
         },
         {
           "id": "d",
-          "text": "It searches Amazon S3 for the identity cards of users",
-          "explanation": "Finding sensitive data in S3 is the job of Macie."
+          "text": "It decides if each tool call of an agent is allowed",
+          "explanation": "This is the job of Policy in AgentCore."
         }
       ],
       "correct": [
@@ -185,7 +185,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -209,13 +209,13 @@
         },
         {
           "id": "d",
-          "text": "Repair the network cables inside the AWS data center",
-          "explanation": "AWS maintains the network."
+          "text": "Patch the software of the managed Amazon S3 service",
+          "explanation": "AWS maintains the software of its managed services."
         },
         {
           "id": "e",
-          "text": "Update the hardware of the Amazon S3 service",
-          "explanation": "AWS runs the service."
+          "text": "Control who may enter the AWS data center",
+          "explanation": "Physical security is the job of AWS."
         }
       ],
       "correct": [
@@ -712,7 +712,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -736,8 +736,8 @@
         },
         {
           "id": "d",
-          "text": "Send all documents and show the forbidden ones in a smaller font",
-          "explanation": "They are still visible."
+          "text": "Send all documents and hide the names of the forbidden ones in the answer",
+          "explanation": "The content can still appear in the answer, only without its source."
         }
       ],
       "correct": [
@@ -756,7 +756,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -775,13 +775,13 @@
         },
         {
           "id": "c",
-          "text": "Copy the notes to a public bucket for faster loading",
-          "explanation": "This exposes private data."
+          "text": "Keep the notes unchanged, because the finished model stays private",
+          "explanation": "Everybody who may use the model could still get the names in an answer."
         },
         {
           "id": "d",
-          "text": "Add the same notes three times to improve the learning",
-          "explanation": "Repeated data can make the model remember details even better."
+          "text": "Copy the notes also into the test data, so that both sets match",
+          "explanation": "The private data is then in more places, and the test result becomes too good."
         },
         {
           "id": "e",
@@ -848,7 +848,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -862,8 +862,8 @@
         },
         {
           "id": "b",
-          "text": "How polite and helpful each generated answer was",
-          "explanation": "This needs an evaluation."
+          "text": "Which settings of a resource changed over time",
+          "explanation": "AWS Config records this."
         },
         {
           "id": "c",
@@ -872,8 +872,8 @@
         },
         {
           "id": "d",
-          "text": "How much energy each request to a model needed",
-          "explanation": "CloudTrail does not measure energy."
+          "text": "Which prompts and answers a model received and returned",
+          "explanation": "This needs model invocation logging in Amazon Bedrock, which is a separate setting."
         }
       ],
       "correct": [
@@ -934,7 +934,7 @@
         "https://aws.amazon.com/blogs/machine-learning/secure-ai-agents-with-policy-in-amazon-bedrock-agentcore/",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -958,8 +958,8 @@
         },
         {
           "id": "d",
-          "text": "Answer the emails faster so that attacks have less time",
-          "explanation": "Speed has no effect on the attack."
+          "text": "Add a line to the prompt that tells the agent to ignore hidden text",
+          "explanation": "This can help a little, but an attack can get around a prompt. The tool with too much power is still there."
         }
       ],
       "correct": [
@@ -1020,7 +1020,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1049,8 +1049,8 @@
         },
         {
           "id": "e",
-          "text": "Ask the model to write the commands in capital letters",
-          "explanation": "The style of the text changes nothing."
+          "text": "Encrypt the database with a customer managed key",
+          "explanation": "Encryption does not stop a dangerous command that runs with valid rights."
         }
       ],
       "correct": [
@@ -1111,7 +1111,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1130,13 +1130,13 @@
         },
         {
           "id": "c",
-          "text": "Write the key in the prompt in reverse order",
-          "explanation": "The model can turn it around again."
+          "text": "Encrypt the system prompt while it is stored",
+          "explanation": "The model still receives the prompt in clear text, so it can still reveal the key."
         },
         {
           "id": "d",
-          "text": "Shorten the answers so that the key does not fit",
-          "explanation": "A key is short, and it can be revealed in parts."
+          "text": "Add a word filter with the first letters of the key",
+          "explanation": "A user can ask for the key in another form, such as spelled out. The key is still in the prompt."
         }
       ],
       "correct": [
@@ -1238,7 +1238,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1262,8 +1262,8 @@
         },
         {
           "id": "d",
-          "text": "Turn off the assistant's logs so that complaints stop",
-          "explanation": "This hides the problem and does not solve it."
+          "text": "Add a denied topic for each question that got a wrong answer",
+          "explanation": "This blocks useful questions, and new wrong answers still pass."
         }
       ],
       "correct": [
@@ -1324,7 +1324,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1348,8 +1348,8 @@
         },
         {
           "id": "d",
-          "text": "Remove the oldest log files at the end of each day",
-          "explanation": "Logs do not change the answers."
+          "text": "Shorten the system prompt to one sentence",
+          "explanation": "This removes instructions and does not check any answer."
         },
         {
           "id": "e",
@@ -1373,7 +1373,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1387,18 +1387,18 @@
         },
         {
           "id": "b",
-          "text": "A larger font for the date in the answer",
-          "explanation": "The date stays wrong."
+          "text": "A lower temperature for more repeatable answers",
+          "explanation": "The answer varies less, but the same wrong date can still come back."
         },
         {
           "id": "c",
-          "text": "Encryption of the complete answer before the booking is made",
-          "explanation": "Encryption protects the data, but the date is still wrong."
+          "text": "A contextual grounding check against the travel guide",
+          "explanation": "This check compares an answer with a source text. It is not made to test if a calendar date exists."
         },
         {
           "id": "d",
-          "text": "A model card that describes the date format",
-          "explanation": "Documentation does not check an answer."
+          "text": "A second model that writes the answer in a friendlier style",
+          "explanation": "The style changes. The wrong date stays."
         }
       ],
       "correct": [
