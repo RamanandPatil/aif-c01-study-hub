@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "F-1.1.1-01",
@@ -63,6 +63,316 @@
       "kind": "scenario",
       "front": "A model does poorly on its training data and on new data. What is the problem?",
       "back": "Underfitting. The model did not learn the pattern between input and output."
+    },
+    {
+      "id": "F-1.1.2-01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between AI and ML?",
+      "back": "AI is the whole field, including hand-written rules. ML is the part of AI that learns from data."
+    },
+    {
+      "id": "F-1.1.2-02",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between GenAI and agentic AI?",
+      "back": "GenAI creates content when asked. Agentic AI plans steps, uses tools and acts to reach a goal."
+    },
+    {
+      "id": "F-1.1.2-03",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A deep neural network sorts photos into \"cracked\" and \"not cracked\". Is it generative AI?",
+      "back": "No. It predicts a class. Generative AI creates new content."
+    },
+    {
+      "id": "F-1.1.2-04",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A system uses only rules written by experts and never learns. Is it AI, ML or both?",
+      "back": "It can be called AI, but it is not ML, because it learns nothing from data."
+    },
+    {
+      "id": "F-1.1.2-05",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team wants to run AI agents in production with any framework or model. Which AWS service fits?",
+      "back": "Amazon Bedrock AgentCore. It gives services to build, deploy and operate agents."
+    },
+    {
+      "id": "F-1.1.3-01",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a cold start in serverless inference?",
+      "back": "Extra waiting time while compute starts, usually after a quiet period."
+    },
+    {
+      "id": "F-1.1.3-02",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between asynchronous and batch inference?",
+      "back": "Asynchronous queues single requests as they arrive at an endpoint. Batch processes a full dataset as one job, with no endpoint."
+    },
+    {
+      "id": "F-1.1.3-03",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chat feature has steady traffic all day and must answer at once. Which inference type fits?",
+      "back": "Real-time inference. The endpoint is always on, so answers are fast and predictable."
+    },
+    {
+      "id": "F-1.1.3-04",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model is used in short bursts, with hours of silence between them. Requests are small. Which inference type saves money?",
+      "back": "Serverless inference. It scales to zero, so you do not pay for idle compute."
+    },
+    {
+      "id": "F-1.1.3-05",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A bank scores all 2 million customers every Sunday night. Which inference type fits?",
+      "back": "Batch inference. The full dataset is ready, and nobody waits for a single answer."
+    },
+    {
+      "id": "F-1.1.4-01",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is unlabeled data?",
+      "back": "Examples without the correct answer attached."
+    },
+    {
+      "id": "F-1.1.4-02",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between structured and labeled data?",
+      "back": "Structured means a fixed format, such as a table. Labeled means the correct answer is attached."
+    },
+    {
+      "id": "F-1.1.4-03",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/structured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A shop has its sales total for every day of the last four years. What type of data is this?",
+      "back": "Time-series data: values recorded in time order. It suits forecasting."
+    },
+    {
+      "id": "F-1.1.4-04",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Give three examples of unstructured data.",
+      "back": "Images, audio recordings and free text such as emails."
+    },
+    {
+      "id": "F-1.1.4-05",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/structured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "JSON files have keys and nesting, but no strict table. What is this kind of data often called?",
+      "back": "Semi-structured data."
+    },
+    {
+      "id": "F-1.1.5-01",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does supervised learning need that unsupervised learning does not?",
+      "back": "Labeled data: examples with the correct answer attached."
+    },
+    {
+      "id": "F-1.1.5-02",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between classification and clustering?",
+      "back": "Classification predicts known categories from labeled data. Clustering finds unknown groups in unlabeled data."
+    },
+    {
+      "id": "F-1.1.5-03",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A program learns to control a robot arm by trying moves and getting points for good ones. Which learning type is this?",
+      "back": "Reinforcement learning. The arm's controller is the agent, and the points are the reward."
+    },
+    {
+      "id": "F-1.1.5-04",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A lab has 200 labeled images and 50,000 unlabeled ones. Labels are expensive. Which learning type can use both?",
+      "back": "Semi-supervised learning. It combines a small labeled set with a large unlabeled set."
+    },
+    {
+      "id": "F-1.1.5-05",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In reinforcement learning, what is the environment?",
+      "back": "The world in which the agent acts. It has rules and valid actions, and it gives back new states and rewards."
     }
   ]
 }

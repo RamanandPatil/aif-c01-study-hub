@@ -1,6 +1,1915 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-1.2.1",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Where AI adds value",
+      "minutes": 11,
+      "oneSentence": "AI adds value when it helps people **decide** better, handles a volume that people **cannot scale** to, or **automates** work that has too many variations for fixed rules.",
+      "whyItMatters": "AI projects often fail for a simple reason: the team started with the technology and not with the problem. If you can name the value first, you can also measure it later.\n\nThe exam groups the value into three types: **decision support**, **scale** and **automation**. It describes a business and asks where AI helps, or which benefit the business gets.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start with the business problem",
+            "text": "Write one sentence with a number, such as \"we answer support emails in 9 hours and want 1 hour\"."
+          },
+          {
+            "title": "Test for decision support",
+            "text": "A person makes a decision and needs better information. The model gives a score, a ranking or a warning, and the **person decides**. Example: a doctor sees which scans to check first."
+          },
+          {
+            "title": "Test for scale",
+            "text": "People can do the task, but not a million times a day. A model does the same task for every item, at any hour."
+          },
+          {
+            "title": "Test for automation",
+            "text": "The task repeats, but the input varies too much for simple rules. Example: reading invoices from 900 suppliers, each with a different layout."
+          },
+          {
+            "title": "Check that rules are not enough",
+            "text": "AWS gives two good reasons for ML: you cannot write the rules, or you cannot do the work at the needed scale."
+          },
+          {
+            "title": "Decide who has the last word",
+            "text": "When a mistake is serious, keep a person in the process. When a mistake is cheap and easy to correct, full automation can be fine."
+          }
+        ]
+      },
+      "terms": [
+        {
+          "term": "Decision support",
+          "meaning": "The model informs a person, and the person decides."
+        },
+        {
+          "term": "Scale",
+          "meaning": "Doing the same task for far more items than people could handle."
+        },
+        {
+          "term": "Automation",
+          "meaning": "The system completes a task without a person doing each step."
+        },
+        {
+          "term": "Human in the loop",
+          "meaning": "A person checks or approves some of the model's results."
+        }
+      ],
+      "analogy": "Compare it with production monitoring. **Decision support** is a dashboard that ranks the most likely causes, while the engineer decides. **Scale** is scanning billions of log lines that nobody could read. **Automation** is the system that restarts the failed node by itself. You allow the third one only when the action is safe or easy to undo.",
+      "onAws": [
+        {
+          "service": "Amazon Textract",
+          "listStatus": "in-scope",
+          "what": "Reads text, forms and tables from documents.",
+          "chooseWhen": "You want to automate data entry from documents."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Finds sentiment, names and key phrases in text.",
+          "chooseWhen": "You have more text than people can read."
+        },
+        {
+          "service": "Amazon Personalize",
+          "listStatus": "in-scope",
+          "what": "Creates recommendations for each user.",
+          "chooseWhen": "You want to choose content or products for many users at once."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Builds and hosts your own models.",
+          "chooseWhen": "Your decision needs a model trained on your own data."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "The value must cover the data work, the training, the hosting and the monitoring, not only the first version."
+        },
+        {
+          "aspect": "speed",
+          "text": "A model can answer in moments and at any hour. People still need time to review the difficult cases."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Models make mistakes. Compare them with the current process, not with perfection."
+        },
+        {
+          "aspect": "risk",
+          "text": "Full automation repeats a mistake quickly and many times. Human review reduces that risk, but it costs time."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"helps analysts choose\", \"ranks\", \"recommends to staff\"",
+            "pointsTo": "Decision support"
+          },
+          {
+            "clue": "\"millions of items\", \"cannot hire enough people\"",
+            "pointsTo": "Scale"
+          },
+          {
+            "clue": "\"without manual work\", \"repetitive task\"",
+            "pointsTo": "Automation"
+          },
+          {
+            "clue": "\"high-impact decision\", \"must be approved\"",
+            "pointsTo": "Keep a human in the loop"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that AI must replace the person to add value.",
+            "truth": "Decision support is a full use of AI. The person keeps the decision."
+          },
+          {
+            "trap": "Choosing AI because the task is boring.",
+            "truth": "A boring task with clear rules needs a normal program, not a model."
+          },
+          {
+            "trap": "Thinking that scale means bigger models.",
+            "truth": "Here, scale means more work done, such as more documents or more customers."
+          },
+          {
+            "trap": "Forgetting the starting point.",
+            "truth": "Without a number for today's process, nobody can show that AI helped."
+          }
+        ]
+      },
+      "memoryHook": "Remember **D-S-A**: **D**ecide better, **S**cale further, **A**utomate the repeated work.",
+      "rememberThis": [
+        "AI adds value in three ways: decision support, scale and automation.",
+        "Decision support: the model informs, the person decides.",
+        "Use ML when you cannot write the rules, or cannot handle the volume.",
+        "For serious decisions, keep a human in the loop.",
+        "Measure today's process first, so you can prove the value."
+      ],
+      "altExplanation": "Imagine a small post office. A helper who says \"this parcel looks too heavy for its label, please check\" gives **decision support**: you still decide. A machine that reads the addresses on 40,000 letters in one night gives **scale**: you could read them too, but not that many.\n\nA system that reads each letter, sorts it and puts it in the right bag gives **automation**: nobody touches the normal letters, and only the unclear ones come to you.",
+      "check": [
+        {
+          "id": "C-1.2.1-01",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+            "https://aws.amazon.com/what-is/artificial-intelligence/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In which use of AI does the model give information while a person keeps the final decision?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Decision support",
+              "explanation": "The model gives a score, a ranking or a warning. The person uses it and decides."
+            },
+            {
+              "id": "b",
+              "text": "Full automation",
+              "explanation": "The system completes the task by itself, so no person makes the final decision."
+            },
+            {
+              "id": "c",
+              "text": "Model training",
+              "explanation": "This builds the model. It is not a way to use it in a business process."
+            },
+            {
+              "id": "d",
+              "text": "Data labeling",
+              "explanation": "People add correct answers to examples. This prepares the data for training."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"A person keeps the final decision\" is the key part."
+        },
+        {
+          "id": "C-1.2.1-02",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A marketplace receives 3 million new product photos each day and must find the ones that show forbidden items. Its 20 moderators can check about 10,000 photos a day. What is the MAIN value of AI here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scale",
+              "explanation": "The people can do the task, but not for 3 million photos. The model covers the volume."
+            },
+            {
+              "id": "b",
+              "text": "Lower storage cost",
+              "explanation": "The number of stored photos stays the same. AI does not make them smaller."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed correct results",
+              "explanation": "No model is always right. Moderators should still check the unclear photos."
+            },
+            {
+              "id": "d",
+              "text": "Removal of all human work",
+              "explanation": "People are still needed for difficult cases and for checking quality."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare the two numbers: 3 million photos a day against 10,000."
+        },
+        {
+          "id": "C-1.2.1-03",
+          "objectiveIds": [
+            "1.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+            "https://aws.amazon.com/what-is/artificial-intelligence/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A clinic uses a model that marks urgent scans, and a doctor reviews each marked scan. A warehouse uses a model that reads parcel labels and sorts the parcels with no staff. Which description is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The clinic uses decision support, and the warehouse uses automation",
+              "explanation": "In the clinic, the doctor decides. In the warehouse, the system finishes the task."
+            },
+            {
+              "id": "b",
+              "text": "The clinic uses automation, and the warehouse uses decision support",
+              "explanation": "This is reversed. The doctor still decides in the clinic, and nobody decides in the warehouse."
+            },
+            {
+              "id": "c",
+              "text": "Both use automation, because both use a trained model",
+              "explanation": "A trained model can be used for either purpose. What matters is who acts on the result."
+            },
+            {
+              "id": "d",
+              "text": "Both use decision support, because both produce a result",
+              "explanation": "Every model produces a result. In the warehouse, the system acts on it by itself."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask who acts on the result in each case."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.2",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "When not to use AI",
+      "minutes": 11,
+      "oneSentence": "Do not use AI when a **fixed rule** gives the exact answer, when the **cost** is higher than the benefit, or when nobody can accept a **likely** answer in place of a certain one.",
+      "whyItMatters": "A model gives a prediction, and a prediction can be wrong. For many tasks that is fine. For a tax calculation it is not: there is one correct result, and a simple formula finds it every time.\n\nThe exam likes this topic because many people choose AI for everything. In these questions, the best answer is often the boring one: **a rule, a query or a calculation**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask if the answer can be calculated",
+            "text": "If simple rules, a computation or fixed steps give the result, write normal code. AWS says clearly that ML is not needed there."
+          },
+          {
+            "title": "Ask if a specific outcome is required",
+            "text": "A price, a tax amount or an access right must be exact and the same each time. ML gives a **probability**, not a guarantee."
+          },
+          {
+            "title": "Count the full cost",
+            "text": "Add up data collection, labeling, training, hosting, monitoring and retraining. Compare the total with the money that the solution saves or earns."
+          },
+          {
+            "title": "Check the data",
+            "text": "With too little data, or data that does not match the real situation, the model cannot learn the pattern."
+          },
+          {
+            "title": "Check the need to explain",
+            "text": "If each decision must be fully explained and the model cannot do that, use rules or a simpler model."
+          },
+          {
+            "title": "Build a simple baseline first",
+            "text": "Try the rule-based version. If it is good enough, stop. If it is not, you now have a number that ML must beat."
+          },
+          {
+            "title": "Think about a mix",
+            "text": "Rules can handle the clear cases, and a model can handle the rest."
+          }
+        ],
+        "diagram": {
+          "alt": "Three questions in order. If a rule or formula can answer, write normal code. If a likely answer is not acceptable, do not use ML. If the benefit is not higher than the cost, stop. Otherwise ML can fit.",
+          "lines": [
+            "Can a rule or formula answer it?",
+            " |",
+            " +-- yes --> write normal code",
+            " |",
+            " +-- no --> Is a likely answer OK?",
+            "      |",
+            "      +-- no --> do not use ML",
+            "      |",
+            "      +-- yes --> Benefit > cost?",
+            "           |",
+            "           +-- no --> stop",
+            "           +-- yes -> ML can fit"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cost-benefit analysis",
+          "meaning": "Comparing the full cost of a solution with the value it brings."
+        },
+        {
+          "term": "Deterministic",
+          "meaning": "The same input always gives the same output."
+        },
+        {
+          "term": "Probabilistic",
+          "meaning": "The output is a likely answer, with a chance of being wrong."
+        },
+        {
+          "term": "Baseline",
+          "meaning": "The simple solution that a new one must beat."
+        }
+      ],
+      "analogy": "You would not call a machine learning model to check if a user has a role. You read the role and return true or false. A model there is like replacing `a + b` with a service that is right 98% of the time, costs money per call and needs monitoring. Use a model where you would otherwise write a thousand `if` statements and still miss cases.",
+      "onAws": [
+        {
+          "service": "AWS Lambda",
+          "listStatus": "in-scope",
+          "what": "Runs normal code without servers to manage.",
+          "chooseWhen": "The logic is a clear rule or calculation."
+        },
+        {
+          "service": "Amazon Redshift",
+          "listStatus": "in-scope",
+          "what": "Answers exact questions about large tables with SQL.",
+          "chooseWhen": "You need a count, a sum or a report, not a prediction."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Builds and hosts ML models.",
+          "chooseWhen": "A simple baseline is not good enough, and the value covers the cost."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Rules are cheap to run, but many complex rules are expensive to maintain. ML has a higher starting cost and needs care during its whole life."
+        },
+        {
+          "aspect": "speed",
+          "text": "A rule can go live in days. An ML project needs time for data, training and tests."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A correct rule is always right within its limits. A model can handle unclear cases, but it makes some mistakes."
+        },
+        {
+          "aspect": "risk",
+          "text": "An unexplained wrong answer in law, tax or safety can be very expensive."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"must be exact\", \"guaranteed\", \"same result every time\"",
+            "pointsTo": "Rules or a calculation"
+          },
+          {
+            "clue": "\"fixed formula\", \"known business rules\"",
+            "pointsTo": "No ML"
+          },
+          {
+            "clue": "\"small benefit\", \"used a few times a year\"",
+            "pointsTo": "The cost is higher than the benefit"
+          },
+          {
+            "clue": "\"very little data\"",
+            "pointsTo": "ML is not suitable yet"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing AI because the question comes from an AI exam.",
+            "truth": "\"Do not use ML\" can be the correct answer. Look for a fixed rule."
+          },
+          {
+            "trap": "Thinking that a very accurate model is the same as a guarantee.",
+            "truth": "99.9% still means mistakes. A formula has none."
+          },
+          {
+            "trap": "Counting only the training cost.",
+            "truth": "Hosting, monitoring and retraining continue for as long as the model runs."
+          },
+          {
+            "trap": "Lowering the randomness of a model to get guaranteed answers.",
+            "truth": "It makes answers more stable, but it does not make them correct."
+          }
+        ]
+      },
+      "memoryHook": "The **calculator test**: if a calculator or a checklist can give the answer, leave the AI in the box.",
+      "rememberThis": [
+        "A fixed rule or formula beats ML when one exact answer is needed.",
+        "ML gives predictions, not guarantees.",
+        "Compare the full cost, including monitoring and retraining, with the benefit.",
+        "No good data means no good model.",
+        "Try a simple baseline first."
+      ],
+      "altExplanation": "You want to know if a shop is open. You can read the sign on the door: \"Open 9 to 18\". That is a **rule**, and it is always right. You could also watch people going in and out for a year and train a model to guess. It would be expensive, and sometimes wrong.\n\nNow you want to know **how many** people will come tomorrow. There is no sign for that. It depends on weather, holidays and many other things. Here a prediction is useful, and a small mistake is acceptable.",
+      "check": [
+        {
+          "id": "C-1.2.2-01",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "When is machine learning usually NOT the right solution?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When simple rules can determine the result",
+              "explanation": "AWS guidance says that ML is not needed when rules, computations or fixed steps give the answer."
+            },
+            {
+              "id": "b",
+              "text": "When millions of items must be processed",
+              "explanation": "High volume is one of the main reasons to use ML."
+            },
+            {
+              "id": "c",
+              "text": "When the rules are too complex to write",
+              "explanation": "This is another main reason to use ML."
+            },
+            {
+              "id": "d",
+              "text": "When the patterns change over time",
+              "explanation": "A model can be trained again on new data. Hand-written rules are harder to keep up to date."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"NOT\" asks for the case where normal code is enough."
+        },
+        {
+          "id": "C-1.2.2-02",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+            "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A payroll team must calculate the tax for each employee. The tax law gives an exact formula, and mistakes lead to fines. Which solution is BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A program that applies the formula",
+              "explanation": "The formula gives the exact result each time. There is nothing to predict."
+            },
+            {
+              "id": "b",
+              "text": "A regression model trained on past payrolls",
+              "explanation": "It would give values that are close, but not exact. Close is not enough for tax."
+            },
+            {
+              "id": "c",
+              "text": "A foundation model that reads the tax law",
+              "explanation": "It can make mistakes in calculations, and the same question may give different answers."
+            },
+            {
+              "id": "d",
+              "text": "A clustering model that groups the employees",
+              "explanation": "Groups of similar employees do not give a tax amount."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"An exact formula\" and \"mistakes lead to fines\" rule out any prediction."
+        },
+        {
+          "id": "C-1.2.2-03",
+          "objectiveIds": [
+            "1.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team plans an ML model for a report that two people read four times a year. The report takes each of them one hour. What should the team do FIRST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Compare the full cost of the model with the few hours it saves",
+              "explanation": "The benefit is about eight hours a year. A cost-benefit analysis will probably stop the project early."
+            },
+            {
+              "id": "b",
+              "text": "Collect more data so that the model becomes more accurate",
+              "explanation": "Accuracy is not the problem. The possible benefit is very small."
+            },
+            {
+              "id": "c",
+              "text": "Choose a larger model so that the report is written faster",
+              "explanation": "A larger model costs more and does not make the benefit bigger."
+            },
+            {
+              "id": "d",
+              "text": "Move the model to real-time inference for the two readers",
+              "explanation": "This would add the cost of an endpoint for four uses a year."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Two people\", \"four times a year\" and \"one hour\" tell you how small the benefit is."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.3",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Match the technique to the problem",
+      "minutes": 12,
+      "oneSentence": "Look at the output you need: a **number** means regression, a **known category** means classification, and **unknown groups** mean clustering.",
+      "whyItMatters": "The same table of customers can answer three different questions: how much will they spend, will they leave, and what types of customers do we have? Each question needs a different technique. With the wrong one, even good data gives a useless answer.\n\nThis is one of the easiest places to win marks. Ignore the industry in the story and look only at the **output**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Read the question behind the story",
+            "text": "Write down what the business wants to receive: a number, a name from a list, or groups."
+          },
+          {
+            "title": "A number: regression",
+            "text": "The answer can be any value on a scale, such as a price, a temperature or a number of days."
+          },
+          {
+            "title": "A category from a list: classification",
+            "text": "With two possible answers it is **binary** classification, such as \"fraud\" or \"not fraud\". With more it is **multiclass**, such as \"billing\", \"delivery\" or \"returns\"."
+          },
+          {
+            "title": "Groups you do not know yet: clustering",
+            "text": "The model puts similar items together. People then look at the groups and give them names."
+          },
+          {
+            "title": "Check the data",
+            "text": "Regression and classification are supervised, so they need past examples with answers. Clustering is unsupervised and does not."
+          },
+          {
+            "title": "Check the result with the right measure",
+            "text": "Classification uses accuracy, precision and recall. Regression uses the size of the error, such as RMSE (root mean squared error)."
+          }
+        ],
+        "diagram": {
+          "alt": "Choose by output. A number means regression, which needs labels. A known category means classification, which needs labels. Unknown groups mean clustering, which needs no labels.",
+          "lines": [
+            "What should come out?",
+            " |",
+            " +-- a number --------> REGRESSION",
+            " |                      (labels)",
+            " +-- a known category > CLASSIFICATION",
+            " |                      (labels)",
+            " +-- unknown groups --> CLUSTERING",
+            "                        (no labels)"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Regression",
+          "meaning": "Supervised learning that predicts a number."
+        },
+        {
+          "term": "Classification",
+          "meaning": "Supervised learning that predicts a category from a known list."
+        },
+        {
+          "term": "Binary classification",
+          "meaning": "Classification with two possible answers."
+        },
+        {
+          "term": "Multiclass classification",
+          "meaning": "Classification with three or more possible answers."
+        },
+        {
+          "term": "Clustering",
+          "meaning": "Unsupervised learning that puts similar items into groups."
+        }
+      ],
+      "analogy": "Think of return types. **Regression** returns a `double`. **Classification** returns an `enum` value: the list of values is fixed before you start. **Clustering** returns a group number that has no meaning until a person looks at the members and names it.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Has built-in algorithms for all three techniques.",
+          "chooseWhen": "You want to train the model on your own data."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Offers custom classification of text.",
+          "chooseWhen": "You want to sort documents into your own categories without an ML team."
+        },
+        {
+          "service": "Amazon Rekognition",
+          "listStatus": "in-scope",
+          "what": "Finds and labels objects in images.",
+          "chooseWhen": "The category comes from a picture."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Regression and classification need labels, which can be expensive. Clustering does not, but experts need time to understand the groups."
+        },
+        {
+          "aspect": "speed",
+          "text": "Simple versions of all three are quick to train on tables. Start with them."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "You can measure regression and classification against known answers. Clusters have no single correct answer."
+        },
+        {
+          "aspect": "risk",
+          "text": "A category that is missing from the training data can never be predicted. The model will choose a wrong one from its list."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"how much\", \"how many\", \"what price\"",
+            "pointsTo": "Regression"
+          },
+          {
+            "clue": "\"will it or won't it\", \"which type\", \"approve or reject\"",
+            "pointsTo": "Classification"
+          },
+          {
+            "clue": "\"segments\", \"similar groups\", \"no categories defined\"",
+            "pointsTo": "Clustering"
+          },
+          {
+            "clue": "\"sales for the next 12 weeks\"",
+            "pointsTo": "Forecasting, which predicts numbers over time"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing regression because the input has numbers.",
+            "truth": "Look at the output, not at the input. Many numbers can go in and one category can come out."
+          },
+          {
+            "trap": "Choosing classification for customer segments.",
+            "truth": "If nobody has defined the segments, there are no labels. That is clustering."
+          },
+          {
+            "trap": "Thinking that logistic regression predicts a number such as a price.",
+            "truth": "In spite of its name, it is used for classification. It gives the probability of a category."
+          },
+          {
+            "trap": "Calling a probability a regression result.",
+            "truth": "\"The chance that this email is spam\" leads to a category, so it is classification."
+          }
+        ]
+      },
+      "memoryHook": "**R-C-C**: **R**egression = **R**eal number. **C**lassification = **C**hosen from a list. **C**lustering = **C**reate the groups.",
+      "rememberThis": [
+        "Output is a number: regression.",
+        "Output is one of the known categories: classification.",
+        "Output is groups that nobody defined before: clustering.",
+        "Regression and classification need labels. Clustering does not.",
+        "Look at the output, never at the industry or the input."
+      ],
+      "altExplanation": "You stand in front of a fruit stall. \"How many grams does this apple weigh?\" is **regression**: the answer is a number. \"Is this an apple, a pear or a plum?\" is **classification**: the list is known, and you pick one.\n\nNow somebody gives you a box of fruit from another planet. You do not know any names, but you can still put the similar ones together. That is **clustering**. Later, a person can name each pile.",
+      "check": [
+        {
+          "id": "C-1.2.3-01",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which technique predicts a number, such as a price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Regression",
+              "explanation": "Regression predicts a value on a continuous scale."
+            },
+            {
+              "id": "b",
+              "text": "Classification",
+              "explanation": "Classification predicts a category from a known list."
+            },
+            {
+              "id": "c",
+              "text": "Clustering",
+              "explanation": "Clustering puts similar items into groups. It does not predict a value."
+            },
+            {
+              "id": "d",
+              "text": "Association",
+              "explanation": "Association finds items that often appear together, such as products in a basket."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Predicts a number\" describes the type of output."
+        },
+        {
+          "id": "C-1.2.3-02",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+            "https://aws.amazon.com/what-is/machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A help desk wants to send each new ticket to one of five teams. It has 40,000 old tickets, and each one shows which team solved it. Which technique fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Classification",
+              "explanation": "The answer is one of five known teams, and the old tickets contain the correct answers."
+            },
+            {
+              "id": "b",
+              "text": "Regression",
+              "explanation": "The teams are categories, not values on a scale."
+            },
+            {
+              "id": "c",
+              "text": "Clustering",
+              "explanation": "The five groups are known already, and labels exist. Clustering would ignore both facts."
+            },
+            {
+              "id": "d",
+              "text": "Forecasting",
+              "explanation": "Forecasting predicts future values over time, such as the number of tickets next week."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"One of five teams\" is a known list, and the old tickets are labeled."
+        },
+        {
+          "id": "C-1.2.3-03",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+            "https://aws.amazon.com/what-is/unsupervised-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A hotel group asks two questions about its guests. Question 1: how many nights will this guest stay this year? Question 2: what natural types of guests do we have? Which techniques fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Regression for question 1, and clustering for question 2",
+              "explanation": "The first answer is a number. The second asks for groups that nobody has defined."
+            },
+            {
+              "id": "b",
+              "text": "Clustering for question 1, and regression for question 2",
+              "explanation": "This is reversed. Groups do not give a number of nights, and regression does not find types."
+            },
+            {
+              "id": "c",
+              "text": "Classification for question 1, and clustering for question 2",
+              "explanation": "The second part is right, but a number of nights is a value and not a category."
+            },
+            {
+              "id": "d",
+              "text": "Regression for question 1, and classification for question 2",
+              "explanation": "The first part is right, but classification needs types that are known in advance."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"How many\" asks for a number. \"What natural types\" asks for unknown groups."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.4",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/computer-vision/",
+        "https://aws.amazon.com/what-is/nlp/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html",
+        "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html",
+        "https://docs.aws.amazon.com/forecast/latest/dg/doc-history.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+        "https://aws.amazon.com/transcribe/features/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Real-world AI applications",
+      "minutes": 14,
+      "oneSentence": "Most AI projects are one of eight known types, and the **input** and the **goal** tell you which one: vision, NLP, speech recognition, recommendations, fraud detection, forecasting, knowledge bases or agents.",
+      "whyItMatters": "If you can name the type of application, you also know the technique, the data and often the AWS service. You do not have to invent a design from zero.\n\nThe exam gives a short business story and asks which application it is, or which service supports it. Some older study material names services that new customers can no longer use, so learn the current choices.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Pictures or video: computer vision",
+            "text": "Find objects, read signs, check products for damage, or compare faces. The input is made of pixels."
+          },
+          {
+            "title": "Written language: NLP",
+            "text": "Find the mood of a review, extract names from a contract, translate, or summarize."
+          },
+          {
+            "title": "Spoken language: speech recognition",
+            "text": "Turn audio into text. After that, NLP can work with the text."
+          },
+          {
+            "title": "\"What would this person like?\": recommendation systems",
+            "text": "Learn from what users viewed, bought or liked, and suggest items."
+          },
+          {
+            "title": "\"Is this transaction wrong?\": fraud detection",
+            "text": "Learn from past fraud, or look for behaviour that is unusual. The result must often come within moments."
+          },
+          {
+            "title": "\"How many next week?\": forecasting",
+            "text": "Learn from values over time, such as sales, together with facts like holidays and weather."
+          },
+          {
+            "title": "\"What do our documents say?\": knowledge bases",
+            "text": "Store company documents so that they can be searched by meaning. A foundation model then answers with the text that was found. This method is called RAG (Retrieval Augmented Generation)."
+          },
+          {
+            "title": "\"Get this done\": agentic AI",
+            "text": "The system plans steps and uses tools to complete a task, such as changing a booking."
+          }
+        ]
+      },
+      "terms": [
+        {
+          "term": "Computer vision",
+          "meaning": "AI that gets information from images and video."
+        },
+        {
+          "term": "NLP",
+          "meaning": "AI that works with human language in text."
+        },
+        {
+          "term": "Speech recognition",
+          "meaning": "Turning spoken words into text."
+        },
+        {
+          "term": "Recommendation system",
+          "meaning": "Suggests items to a user, based on behaviour."
+        },
+        {
+          "term": "Fraud detection",
+          "meaning": "Finding transactions or accounts that are probably dishonest."
+        },
+        {
+          "term": "Forecasting",
+          "meaning": "Predicting future values from past values over time."
+        },
+        {
+          "term": "Knowledge base",
+          "meaning": "A searchable store of documents that gives a model facts for its answers."
+        },
+        {
+          "term": "Agentic AI",
+          "meaning": "A system that plans and uses tools to complete a goal."
+        }
+      ],
+      "analogy": "These are like design patterns. When you hear \"many readers, few writers\", you think of a cache. When you hear \"what will demand be next month\", think of **forecasting**. When you hear \"answer from our internal wiki\", think of a **knowledge base**: a search index in front of a model, so that the model does not have to remember your documents.",
+      "onAws": [
+        {
+          "service": "Amazon Rekognition",
+          "listStatus": "in-scope",
+          "what": "Computer vision for images and video.",
+          "chooseWhen": "You need labels, text or faces from pictures."
+        },
+        {
+          "service": "Amazon Transcribe",
+          "listStatus": "in-scope",
+          "what": "Speech recognition: audio to text.",
+          "chooseWhen": "You have calls, meetings or videos to turn into text."
+        },
+        {
+          "service": "Amazon Personalize",
+          "listStatus": "in-scope",
+          "what": "Recommendations based on user behaviour.",
+          "chooseWhen": "You want suggestions in a shop, app or email."
+        },
+        {
+          "service": "Amazon Bedrock Knowledge Bases",
+          "listStatus": "in-scope",
+          "what": "A managed way to connect your documents to a foundation model.",
+          "chooseWhen": "You want answers that are based on company data."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "Services to build and run AI agents.",
+          "chooseWhen": "The system must complete tasks with tools."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Your own models, for example for fraud or forecasting.",
+          "chooseWhen": "No ready-made service fits, or you need full control."
+        },
+        {
+          "service": "Amazon Fraud Detector",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Ready-made fraud models. Closed to new customers since 7 November 2025.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon Forecast",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Ready-made forecasting. Closed to new customers. AWS points to SageMaker Canvas.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Ready-made services need no training team and are paid by use. Your own model costs more to build, but it can fit better."
+        },
+        {
+          "aspect": "speed",
+          "text": "Fraud checks and recommendations must be fast. Forecasts can often run at night."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "General models may miss special words or products. Your own data improves the result."
+        },
+        {
+          "aspect": "risk",
+          "text": "Faces and voices are personal data, and a wrong fraud alert blocks an honest customer. Plan human review."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"photos\", \"camera\", \"defects on a product\"",
+            "pointsTo": "Computer vision"
+          },
+          {
+            "clue": "\"call recordings\", \"subtitles\"",
+            "pointsTo": "Speech recognition"
+          },
+          {
+            "clue": "\"customers who bought this also bought\"",
+            "pointsTo": "Recommendation system"
+          },
+          {
+            "clue": "\"unusual transactions\"",
+            "pointsTo": "Fraud detection"
+          },
+          {
+            "clue": "\"answers from internal documents\"",
+            "pointsTo": "Knowledge base"
+          },
+          {
+            "clue": "\"books, updates and completes the task\"",
+            "pointsTo": "Agentic AI"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up speech recognition and NLP.",
+            "truth": "Speech recognition gives you the words. NLP works out the meaning. A call analysis often needs both."
+          },
+          {
+            "trap": "Choosing Amazon Fraud Detector or Amazon Forecast for a new project.",
+            "truth": "Both are closed to new customers. Train a model in SageMaker AI, or use SageMaker Canvas for forecasts."
+          },
+          {
+            "trap": "Thinking that a knowledge base trains the model.",
+            "truth": "The model does not change. It receives the text that was found, together with the question."
+          },
+          {
+            "trap": "Choosing an agent when only an answer is needed.",
+            "truth": "A question about a document needs a knowledge base. An agent is for tasks with several steps."
+          }
+        ]
+      },
+      "memoryHook": "Use your body. **Eyes** = computer vision. **Ears** = speech recognition. **Reading** = NLP. **Taste** = recommendations. **Suspicion** = fraud detection. **Looking ahead** = forecasting. **Memory** = knowledge base. **Hands** = agents.",
+      "rememberThis": [
+        "The input tells you the type: pixels, sound, text, or values over time.",
+        "Speech recognition: audio to text. NLP: the meaning of text.",
+        "Knowledge base: answers come from your documents, and the model does not change.",
+        "Agent: completes a task with several steps and tools.",
+        "Amazon Forecast and Amazon Fraud Detector are closed to new customers."
+      ],
+      "altExplanation": "Walk through an airport. The gate that compares your face with your passport uses **computer vision**. The system that turns announcements into text on a screen uses **speech recognition**. The one that translates that text uses **NLP**.\n\nThe airline app that suggests a hotel is a **recommendation system**. The bank that stops a strange payment does **fraud detection**. The team that plans staff for next Friday uses **forecasting**. The help page that answers from the baggage rules uses a **knowledge base**. The assistant that moves you to a new flight, and books the seat, is an **agent**.",
+      "check": [
+        {
+          "id": "C-1.2.4-01",
+          "objectiveIds": [
+            "1.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/transcribe/features/",
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does speech recognition do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It turns spoken words into text",
+              "explanation": "The input is audio and the output is text. Amazon Transcribe does this."
+            },
+            {
+              "id": "b",
+              "text": "It turns written text into speech",
+              "explanation": "This is the opposite direction, called text-to-speech. Amazon Polly does this."
+            },
+            {
+              "id": "c",
+              "text": "It finds the mood of a written review",
+              "explanation": "This is sentiment analysis, a part of NLP."
+            },
+            {
+              "id": "d",
+              "text": "It translates text to another language",
+              "explanation": "This is machine translation, also a part of NLP."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Check the direction: what goes in, and what comes out?"
+        },
+        {
+          "id": "C-1.2.4-02",
+          "objectiveIds": [
+            "1.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/computer-vision/",
+            "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A factory wants to find scratches on metal parts as they pass a camera. Which type of AI application is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Computer vision",
+              "explanation": "The input is camera images, and the goal is to see defects."
+            },
+            {
+              "id": "b",
+              "text": "Forecasting",
+              "explanation": "Forecasting predicts future values from past ones. Here the parts are checked now."
+            },
+            {
+              "id": "c",
+              "text": "Speech recognition",
+              "explanation": "There is no audio to turn into text."
+            },
+            {
+              "id": "d",
+              "text": "Recommendation system",
+              "explanation": "Nobody receives a suggestion based on past behaviour."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"As they pass a camera\" tells you the type of input."
+        },
+        {
+          "id": "C-1.2.4-03",
+          "objectiveIds": [
+            "1.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "An HR department wants a tool that answers staff questions with facts from 2,000 internal policy documents. The documents change every week. The tool only answers questions. Which application fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A knowledge base with a foundation model",
+              "explanation": "It finds the right passages and gives them to the model. When a document changes, only the stored content must be updated."
+            },
+            {
+              "id": "b",
+              "text": "A foundation model that is trained again each week",
+              "explanation": "Training again for each change is slow and expensive, and it still does not guarantee correct facts."
+            },
+            {
+              "id": "c",
+              "text": "A recommendation system for popular documents",
+              "explanation": "It would suggest documents based on behaviour. It would not answer a question."
+            },
+            {
+              "id": "d",
+              "text": "An agent that edits the policy documents",
+              "explanation": "The tool should only answer questions. Nobody asked for actions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Facts from internal documents\", \"change every week\" and \"only answers questions\"."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.5",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/",
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://aws.amazon.com/polly/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "AWS managed AI and ML services",
+      "minutes": 14,
+      "oneSentence": "AWS has ready-made AI services that each do **one job** through an API, and SageMaker AI for the cases where you must build your **own model**.",
+      "whyItMatters": "Building a speech or translation model yourself needs data, experts and months of work. With a managed AI service, a developer sends a request and gets a result, and AWS runs the model.\n\nThis objective gives easy marks if you know the names. The exam gives a need and four services. The trap is nearly always the **direction**: speech to text is not text to speech.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Name the input and the output",
+            "text": "\"Audio in, text out\" or \"text in, text in another language out\". This is enough to choose most services."
+          },
+          {
+            "title": "Amazon Transcribe",
+            "text": "Audio in, text out. It can separate speakers, use your own vocabulary and hide personal data."
+          },
+          {
+            "title": "Amazon Polly",
+            "text": "Text in, natural speech out. You can control the pronunciation."
+          },
+          {
+            "title": "Amazon Translate",
+            "text": "Text in one language in, text in another language out."
+          },
+          {
+            "title": "Amazon Comprehend",
+            "text": "Text in, facts out: sentiment, names, key phrases, language and personal data."
+          },
+          {
+            "title": "Amazon Lex",
+            "text": "A conversation in and out, by voice or text. You define **intents** (what the user wants) and **slots** (the details it must ask for)."
+          },
+          {
+            "title": "Amazon SageMaker AI",
+            "text": "Your data in, your own model out. You use it when no ready-made service fits."
+          },
+          {
+            "title": "Combine them",
+            "text": "A voice bot in two languages may use Lex for the conversation, Translate for the language and Polly for the voice."
+          }
+        ],
+        "diagram": {
+          "alt": "Each service with its input and output. Transcribe: audio to text. Polly: text to speech. Translate: text to another language. Comprehend: text to facts and mood. Textract: scan to text and forms. Lex: a conversation both ways. SageMaker AI: data to your own model.",
+          "lines": [
+            "audio ---> Transcribe ---> text",
+            "text  ---> Polly -------> speech",
+            "text  ---> Translate ---> other lang.",
+            "text  ---> Comprehend --> facts, mood",
+            "scan  ---> Textract ----> text, forms",
+            "chat <---> Lex <-------> chat",
+            "data  ---> SageMaker AI > own model"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Managed AI service",
+          "meaning": "A ready-made model behind an API. AWS trains it and runs it."
+        },
+        {
+          "term": "Amazon Transcribe",
+          "meaning": "Speech to text."
+        },
+        {
+          "term": "Amazon Polly",
+          "meaning": "Text to speech."
+        },
+        {
+          "term": "Amazon Translate",
+          "meaning": "Text to text in another language."
+        },
+        {
+          "term": "Amazon Comprehend",
+          "meaning": "Finds meaning and facts in text."
+        },
+        {
+          "term": "Amazon Lex",
+          "meaning": "Builds chatbots and voice bots."
+        },
+        {
+          "term": "Amazon SageMaker AI",
+          "meaning": "Builds, trains and hosts your own ML models."
+        },
+        {
+          "term": "Intent and slot",
+          "meaning": "In Lex: the goal of the user, and a detail that is needed to reach it."
+        }
+      ],
+      "analogy": "Managed AI services are like a payment API: you send a request and never see the engine. SageMaker AI is like running your own service on a managed platform: AWS gives you the machines and the tools, but the code, the data and the model are yours. Choose the API first, and build only when the API cannot do the job.",
+      "onAws": [
+        {
+          "service": "Amazon Transcribe",
+          "listStatus": "in-scope",
+          "what": "Turns speech into text, live or from files.",
+          "chooseWhen": "You have calls, meetings or videos and need the words."
+        },
+        {
+          "service": "Amazon Polly",
+          "listStatus": "in-scope",
+          "what": "Turns text into natural speech.",
+          "chooseWhen": "Your app must talk, or you want audio versions of text."
+        },
+        {
+          "service": "Amazon Translate",
+          "listStatus": "in-scope",
+          "what": "Translates text between languages.",
+          "chooseWhen": "You have text in one language and need another one."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Finds sentiment, names, key phrases and personal data in text.",
+          "chooseWhen": "You want to know what a text says or how the writer feels."
+        },
+        {
+          "service": "Amazon Lex",
+          "listStatus": "in-scope",
+          "what": "Builds conversational bots for voice and text.",
+          "chooseWhen": "You need a bot that asks for details and completes a request."
+        },
+        {
+          "service": "Amazon Textract",
+          "listStatus": "in-scope",
+          "what": "Extracts text, forms and tables from scanned documents.",
+          "chooseWhen": "The text is locked in a scan or a photo of a document."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Builds, trains and hosts your own models.",
+          "chooseWhen": "Your problem or data is special, and no ready-made service fits."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Managed services are mostly paid by use, with no servers of your own. SageMaker AI adds the cost of training, hosting and experts."
+        },
+        {
+          "aspect": "speed",
+          "text": "An API can be in use within days. Your own model takes longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Ready-made models are good for general cases. Custom vocabulary or your own model helps with special words."
+        },
+        {
+          "aspect": "risk",
+          "text": "Recordings and texts can hold personal data. Comprehend and Transcribe have features to find or hide it."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"transcripts\", \"subtitles from audio\"",
+            "pointsTo": "Amazon Transcribe"
+          },
+          {
+            "clue": "\"lifelike voice\", \"read the article aloud\"",
+            "pointsTo": "Amazon Polly"
+          },
+          {
+            "clue": "\"sentiment\", \"key phrases\", \"entities\"",
+            "pointsTo": "Amazon Comprehend"
+          },
+          {
+            "clue": "\"chatbot\", \"voice bot\", \"intents\"",
+            "pointsTo": "Amazon Lex"
+          },
+          {
+            "clue": "\"website in several languages\"",
+            "pointsTo": "Amazon Translate"
+          },
+          {
+            "clue": "\"train a custom model\"",
+            "pointsTo": "Amazon SageMaker AI"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up Transcribe and Polly.",
+            "truth": "Transcribe writes down what it hears. Polly speaks what it reads."
+          },
+          {
+            "trap": "Choosing Comprehend to read a scanned form.",
+            "truth": "Comprehend works on text. Textract gets the text out of a scan first."
+          },
+          {
+            "trap": "Choosing Lex for each question about language.",
+            "truth": "Lex is for conversations. For mood or names in a text, use Comprehend."
+          },
+          {
+            "trap": "Choosing SageMaker AI when an API does the job.",
+            "truth": "If the question says \"no ML experience\" or \"least effort\", prefer the managed AI service."
+          },
+          {
+            "trap": "Relying on topic modeling in Comprehend.",
+            "truth": "It is closed to new customers. Sentiment, names and key phrases are still available."
+          }
+        ]
+      },
+      "memoryHook": "**Poll**y the **parrot** talks. Tran**scribe** is a **scribe** who writes down what people say. **Lex** is the f**lex**ible talker who holds a conversation. **Comprehend** understands. **Translate** does what its name says.",
+      "rememberThis": [
+        "Transcribe: speech to text. Polly: text to speech.",
+        "Translate: language to language. Comprehend: meaning of text.",
+        "Lex: chatbots and voice bots, with intents and slots.",
+        "SageMaker AI: your own model, more control and more work.",
+        "Always check the direction: what goes in, and what comes out?"
+      ],
+      "altExplanation": "Imagine a team in an international hotel. One person listens to phone messages and writes them down: **Transcribe**. One reads letters aloud for a guest who cannot see well: **Polly**. One changes a Spanish letter into Hindi: **Translate**. One reads all guest comments and says \"most people are happy, but room 12 is cold\": **Comprehend**.\n\nThe person at the front desk asks \"for how many nights?\" and \"which date?\" until the booking is complete: **Lex**. If you need somebody with a skill that nobody in the team has, you train a new person: **SageMaker AI**.",
+      "check": [
+        {
+          "id": "C-1.2.5-01",
+          "objectiveIds": [
+            "1.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/polly/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service turns written text into natural-sounding speech?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Polly",
+              "explanation": "Polly is the text-to-speech service."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Transcribe",
+              "explanation": "Transcribe works in the other direction. It turns speech into text."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Comprehend",
+              "explanation": "Comprehend finds facts and sentiment in text. It produces no audio."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Translate",
+              "explanation": "Translate changes the language of a text. The output is still text."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The input is text, and the output is speech."
+        },
+        {
+          "id": "C-1.2.5-02",
+          "objectiveIds": [
+            "1.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A dental clinic wants a bot on its website. The bot should ask which treatment the patient needs and which day suits them, and then make the appointment. Which AWS service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Lex",
+              "explanation": "Lex builds conversational bots. It asks for the missing details, called slots, until it can complete the request."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Comprehend",
+              "explanation": "It can find facts in a message, but it does not hold a conversation."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Polly",
+              "explanation": "It could give the bot a voice, but it does not manage the questions."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Translate",
+              "explanation": "It could translate the messages, but it does not manage the questions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Ask which treatment\" and \"which day\" describes a conversation that collects details."
+        },
+        {
+          "id": "C-1.2.5-03",
+          "objectiveIds": [
+            "1.2.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/transcribe/features/",
+            "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A radio station has 500 hours of recorded interviews. It wants to know which interviews are mostly positive. Which services should it use, and in which order?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Transcribe, and then Amazon Comprehend",
+              "explanation": "Transcribe turns the audio into text. Comprehend then finds the sentiment of the text."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Polly, and then Amazon Comprehend",
+              "explanation": "Polly creates speech from text. The station already has speech and needs text."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Comprehend, and then Amazon Transcribe",
+              "explanation": "Comprehend cannot start with audio, so the order is wrong."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Translate, and then Amazon Lex",
+              "explanation": "Nobody asked for another language or for a chatbot."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Start from the input, which is audio, and end with the mood of the words."
+        }
+      ]
+    },
+    {
+      "id": "L-1.2.6",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Traditional ML or a foundation model",
+      "minutes": 12,
+      "oneSentence": "Choose **traditional ML** for a narrow prediction that must be explained, cheap and fast, and a **foundation model** for varied language or content tasks where you have little training data.",
+      "whyItMatters": "Foundation models (FMs) can do many tasks, so it is easy to use them everywhere. But an FM that scores loan requests can be harder to explain, slower and more expensive than a small model trained on a table.\n\nThe exam guide names three things to check: **regulation**, **explainability** and **operational limits**. A question usually contains at least one of them as the deciding clue.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Look at the task",
+            "text": "A narrow prediction from a table, such as \"will this customer leave?\", suits traditional ML. Open tasks with language, images or code suit an FM."
+          },
+          {
+            "title": "Look at the data",
+            "text": "Traditional ML needs your own examples, often with labels. An FM is already trained on huge amounts of data, so it can start with only a prompt."
+          },
+          {
+            "title": "Check the regulation",
+            "text": "In finance, healthcare and insurance, rules may demand that an automated decision can be explained to the person concerned."
+          },
+          {
+            "title": "Check the explainability",
+            "text": "A decision tree or a linear model shows which inputs led to the result. An FM has billions of parameters, and its reasons are hard to show."
+          },
+          {
+            "title": "Check the operational limits",
+            "text": "Look at the answer time, the cost per request, the size of the device and the connection. A small model can run in milliseconds on a small device."
+          },
+          {
+            "title": "Check how stable the answer must be",
+            "text": "A traditional model usually gives the same output for the same input. An FM may give a different wording each time."
+          },
+          {
+            "title": "Start simple or combine",
+            "text": "Use a traditional model for the score, and an FM to write the letter that explains the next steps."
+          }
+        ],
+        "diagram": {
+          "alt": "Traditional ML: one narrow task, often tables, needs your own data, easier to explain, cheap and fast per request. Foundation model: many open tasks, text and images, can start with a prompt, hard to explain, costs more per request.",
+          "lines": [
+            "            Small ML    | FM",
+            "Task        one, narrow | many, open",
+            "Input       often table | text, image",
+            "Your data   needed      | a prompt",
+            "Explain     easier      | hard",
+            "Per call    cheap, fast | costs more"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Traditional ML model",
+          "meaning": "A model trained for one task, often on tables of business data."
+        },
+        {
+          "term": "Foundation model (FM)",
+          "meaning": "A very large model, trained on broad data, that can be used for many tasks."
+        },
+        {
+          "term": "Explainability",
+          "meaning": "How well people can understand why a model gave a result."
+        },
+        {
+          "term": "Regulation",
+          "meaning": "Laws and rules that a system must follow."
+        },
+        {
+          "term": "Operational limits",
+          "meaning": "Practical limits, such as answer time, cost, hardware and connection."
+        }
+      ],
+      "analogy": "A traditional model is like a small service with one endpoint and a strict schema: fast, cheap and easy to test. An FM is like a very skilled contractor: you explain the task in words, and they handle almost anything. But they cost more per hour, they phrase the answer differently each time, and they cannot always say why they chose it.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Builds and hosts traditional ML models, and also FMs.",
+          "chooseWhen": "You need a narrow, explainable model or full control."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Gives access to FMs through a managed API.",
+          "chooseWhen": "You need language or content tasks without training a model."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Offers pre-trained models that you deploy in your own account.",
+          "chooseWhen": "You want an existing model, but more control over hosting."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A small model costs little per prediction, but you pay to build it. An FM needs no training to start, but each request costs more."
+        },
+        {
+          "aspect": "speed",
+          "text": "A small model can answer in milliseconds. Large models take longer, above all for long outputs."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "On tables, simple models are often as good as large ones. On open language tasks, FMs are far ahead."
+        },
+        {
+          "aspect": "risk",
+          "text": "An FM can state false facts, called hallucinations. A traditional model can be wrong too, but it stays within its fixed outputs."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"explain each decision to the regulator\"",
+            "pointsTo": "Traditional, interpretable ML"
+          },
+          {
+            "clue": "\"table of historical records\", \"one prediction\"",
+            "pointsTo": "Traditional ML"
+          },
+          {
+            "clue": "\"summarize\", \"draft\", \"answer in natural language\"",
+            "pointsTo": "Foundation model"
+          },
+          {
+            "clue": "\"little training data\", \"many different tasks\"",
+            "pointsTo": "Foundation model"
+          },
+          {
+            "clue": "\"milliseconds\", \"small device\", \"no connection\"",
+            "pointsTo": "A small traditional model"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing the FM because it is newer or more powerful.",
+            "truth": "Fit is more important than power. A small model wins when the task is narrow and must be explained."
+          },
+          {
+            "trap": "Thinking that an FM explains itself when you ask why.",
+            "truth": "It writes a believable reason. That is not proof of how it reached the answer."
+          },
+          {
+            "trap": "Thinking that traditional ML needs no data work.",
+            "truth": "It needs good examples from your own business. The FM removes much of this at the start."
+          },
+          {
+            "trap": "Thinking that you must choose only one.",
+            "truth": "Many good systems combine a traditional score with text from an FM."
+          }
+        ]
+      },
+      "memoryHook": "**R-E-O** decides: **R**egulation, **E**xplainability, **O**perational limits. If one of the three is strict, think of the small, clear model first.",
+      "rememberThis": [
+        "Narrow prediction on a table: traditional ML.",
+        "Open language or content task: foundation model.",
+        "Strict rules or a need to explain: prefer an interpretable model.",
+        "Milliseconds, a small device or a tiny budget per request: prefer a small model.",
+        "You can combine both in one system."
+      ],
+      "altExplanation": "You want to know the weight of a letter. A kitchen scale does it in one second, costs little, and everybody can see how it works. That is **traditional ML**: one job, done well, easy to check.\n\nNow you want somebody to read the letter, understand that the writer is upset, and draft a kind reply in French. The scale cannot help. You need an educated person: a **foundation model**. You would not pay that person to weigh letters all day, and you would not ask the scale to write a reply.",
+      "check": [
+        {
+          "id": "C-1.2.6-01",
+          "objectiveIds": [
+            "1.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which requirement is the strongest reason to choose a simple traditional ML model over a foundation model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each decision must be explained in detail",
+              "explanation": "Simple models, such as decision trees, show which inputs led to a result. Foundation models are much harder to explain."
+            },
+            {
+              "id": "b",
+              "text": "The system must write text in many styles",
+              "explanation": "Writing varied text is a strength of foundation models."
+            },
+            {
+              "id": "c",
+              "text": "There are no training examples for the task",
+              "explanation": "A traditional model needs examples. A foundation model can start with a prompt."
+            },
+            {
+              "id": "d",
+              "text": "One model must handle many different tasks",
+              "explanation": "Foundation models are general. A traditional model is built for one task."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think of what a small, transparent model does better."
+        },
+        {
+          "id": "C-1.2.6-02",
+          "objectiveIds": [
+            "1.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/generative-ai/",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A law office wants to summarize long contracts and draft answers to client emails. It has no labeled data. Which choice fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A foundation model through an API",
+              "explanation": "Summaries and drafts are open language tasks. A foundation model can do them without training data from the office."
+            },
+            {
+              "id": "b",
+              "text": "A decision tree trained on contracts",
+              "explanation": "A decision tree predicts a category or a value. It cannot write a summary."
+            },
+            {
+              "id": "c",
+              "text": "A regression model trained on emails",
+              "explanation": "Regression predicts numbers, not text."
+            },
+            {
+              "id": "d",
+              "text": "A clustering model for the contracts",
+              "explanation": "Clustering would group similar contracts. It would not summarize them."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Summarize\", \"draft\" and \"no labeled data\"."
+        },
+        {
+          "id": "C-1.2.6-03",
+          "objectiveIds": [
+            "1.2.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A lender must tell each rejected applicant exactly which factors led to the decision. Its data is a table of past loans with results. A colleague suggests a large language model, because it can write a reason for each decision. What is the BEST reply?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use an interpretable model for the decision, because a written reason is not proof",
+              "explanation": "The language model can write a believable text that does not show how the decision was really made."
+            },
+            {
+              "id": "b",
+              "text": "Use the language model, because it can explain any decision in clear words",
+              "explanation": "Clear words are not the same as a true explanation of the model's decision."
+            },
+            {
+              "id": "c",
+              "text": "Use the language model, because it needs no table of past loans",
+              "explanation": "The lender has good data. The problem is the duty to explain."
+            },
+            {
+              "id": "d",
+              "text": "Use a clustering model, because it needs no explanation at all",
+              "explanation": "Clustering does not decide on loans, and the duty to explain stays."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Exactly which factors led to the decision\" asks for a true explanation, not a nice text."
+        }
+      ]
+    }
+  ]
 }
