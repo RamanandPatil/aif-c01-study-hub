@@ -721,7 +721,7 @@
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "A company selects a model for a voice assistant in cars. Which requirements should it treat as hard limits before it compares prices? (Choose TWO.) (Choose TWO.)",
+      "stem": "A company selects a model for a voice assistant in cars. Which requirements should it treat as hard limits before it compares prices? (Choose TWO.)",
       "options": [
         {
           "id": "a",
@@ -985,7 +985,7 @@
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "hard",
-      "stem": "A hotel chain wants to prove the business value of a GenAI booking assistant to its board. Which numbers should it show? (Choose TWO.) (Choose TWO.)",
+      "stem": "A hotel chain wants to prove the business value of a GenAI booking assistant to its board. Which numbers should it show? (Choose TWO.)",
       "options": [
         {
           "id": "a",

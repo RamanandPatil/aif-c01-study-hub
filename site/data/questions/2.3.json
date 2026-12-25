@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "2.3",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "Q-2.3.1-01",
@@ -238,7 +238,7 @@
       "type": "multiple-response",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "Which pairs of need and AWS offering are matched correctly? (Choose TWO.) (Choose TWO.)",
+      "stem": "Which pairs of need and AWS offering are matched correctly? (Choose TWO.)",
       "options": [
         {
           "id": "a",
@@ -314,6 +314,48 @@
         "a"
       ],
       "clue": "\"New project\" and \"older tutorial\" hint that the service has changed."
+    },
+    {
+      "id": "Q-2.3.1-08",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transform/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank runs a 30-year-old mainframe application. It wants AI agents to help analyze the code and speed up the move to a modern architecture on AWS. Which service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Transform",
+          "explanation": "It uses AI agents to modernize and migrate workloads such as mainframe applications."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Quick",
+          "explanation": "It helps business users with data, research and automation. It does not modernize mainframes."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "explanation": "It builds chat and voice bots."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SageMaker JumpStart",
+          "explanation": "It is a hub of ready models. It does not analyze and move old applications."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Mainframe\" and \"move to a modern architecture\" describe modernization."
     },
     {
       "id": "Q-2.3.2-01",
@@ -503,7 +545,7 @@
       "type": "multiple-response",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "A manager lists reasons to use managed GenAI services on AWS. Which reasons are valid? (Choose TWO.) (Choose TWO.)",
+      "stem": "A manager lists reasons to use managed GenAI services on AWS. Which reasons are valid? (Choose TWO.)",
       "options": [
         {
           "id": "a",
@@ -536,6 +578,577 @@
         "b"
       ],
       "clue": "Be careful with words such as \"no longer\" and \"always\"."
+    },
+    {
+      "id": "Q-2.3.3-01",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is AWS responsible for under the shared responsibility model when a customer uses Amazon Bedrock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The infrastructure that runs the service",
+          "explanation": "Hardware, network and data centers are security of the cloud."
+        },
+        {
+          "id": "b",
+          "text": "The access rights of the customer's employees",
+          "explanation": "The customer decides this with AWS IAM."
+        },
+        {
+          "id": "c",
+          "text": "The content of the customer's own documents",
+          "explanation": "Customers own and control their data."
+        },
+        {
+          "id": "d",
+          "text": "The decision to publish a generated text",
+          "explanation": "The customer decides how the output is used."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "AWS looks after what it runs itself: the cloud."
+    },
+    {
+      "id": "Q-2.3.3-02",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/artifact/faq/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which AWS service lets a customer download compliance reports about AWS, such as a SOC report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "explanation": "It offers AWS security and compliance documents on demand."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "explanation": "It records API activity in the customer's account."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets",
+          "explanation": "It sends alerts about cost."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Download\" and \"reports about AWS\" are the clues."
+    },
+    {
+      "id": "Q-2.3.3-03",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://aws.amazon.com/bedrock/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurance company must make sure that calls from its private network to Amazon Bedrock do not travel over the public internet. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS PrivateLink",
+          "explanation": "It creates a private connection between the company's VPC and the service."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Bedrock Guardrails",
+          "explanation": "It filters content. It does not change the network path."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudFront",
+          "explanation": "It delivers content to users around the world through edge locations."
+        },
+        {
+          "id": "d",
+          "text": "AWS AI Service Cards",
+          "explanation": "These are documents about AWS AI services."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Not over the public internet\" is a network requirement."
+    },
+    {
+      "id": "Q-2.3.3-04",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A school platform offers a homework helper based on a foundation model. Pupils must not see violent content, and the helper must not talk about betting. Which solution needs the LEAST development work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Bedrock Guardrails with content filters and a denied topic",
+          "explanation": "Both needs are covered by settings: harmful categories and a topic that you describe."
+        },
+        {
+          "id": "b",
+          "text": "A new foundation model that is trained only on school books",
+          "explanation": "Training a model is a very large project, and it does not guarantee safe output."
+        },
+        {
+          "id": "c",
+          "text": "A team of teachers that reads each answer before it is shown",
+          "explanation": "This would be slow and expensive for a live helper."
+        },
+        {
+          "id": "d",
+          "text": "Encryption of all answers with a key from AWS KMS",
+          "explanation": "Encryption protects data from others. The pupils would still see the content."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Violent content\" and \"must not talk about betting\" match two guardrail policies."
+    },
+    {
+      "id": "Q-2.3.3-05",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A health company says: \"Our app is compliant, because Amazon Bedrock is HIPAA eligible.\" What is the BEST reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The service can be used in a compliant way, but the app must comply too",
+          "explanation": "AWS covers its part. The company must still protect access, data and processes in its own application."
+        },
+        {
+          "id": "b",
+          "text": "The statement is right, because AWS takes over all legal duties",
+          "explanation": "The shared responsibility model leaves clear duties with the customer."
+        },
+        {
+          "id": "c",
+          "text": "The statement is wrong, because cloud services cannot hold health data",
+          "explanation": "Eligible services can be used for health data if the customer meets the conditions."
+        },
+        {
+          "id": "d",
+          "text": "The app is compliant only after the company trains its own model",
+          "explanation": "A self-trained model does not create compliance. It brings more duties."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Eligible\" describes what is possible with the service, not the state of the customer's app."
+    },
+    {
+      "id": "Q-2.3.3-06",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A public office plans a GenAI service on Amazon Bedrock. Which tasks stay with the office and do not move to AWS? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deciding which employees may use the model",
+          "explanation": "Access rights are set by the customer in AWS IAM."
+        },
+        {
+          "id": "b",
+          "text": "Checking that answers are suitable before they are used",
+          "explanation": "The customer is responsible for how the output is used."
+        },
+        {
+          "id": "c",
+          "text": "Replacing broken hardware in the data center",
+          "explanation": "AWS does this as part of security of the cloud."
+        },
+        {
+          "id": "d",
+          "text": "Protecting the buildings where the servers are located",
+          "explanation": "AWS is responsible for the physical security."
+        },
+        {
+          "id": "e",
+          "text": "Patching the servers that run the managed service",
+          "explanation": "For a managed service, AWS maintains the underlying servers."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Separate what the office can configure or decide from what only AWS can touch."
+    },
+    {
+      "id": "Q-2.3.4-01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html",
+        "https://aws.amazon.com/bedrock/service-tiers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which Amazon Bedrock option processes many prompts as one job and costs 50% less than on-demand for supported models?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch inference",
+          "explanation": "The results are written to Amazon S3 and arrive later, so the price is lower."
+        },
+        {
+          "id": "b",
+          "text": "Priority tier",
+          "explanation": "It serves requests faster, for a higher price."
+        },
+        {
+          "id": "c",
+          "text": "Provisioned Throughput",
+          "explanation": "It reserves capacity and is charged by the hour."
+        },
+        {
+          "id": "d",
+          "text": "Cross-Region inference",
+          "explanation": "It spreads requests over Regions. It is not a job with half price."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"As one job\" and \"50% less\" are the marks of this option."
+    },
+    {
+      "id": "Q-2.3.4-02",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is the main cost risk of buying Provisioned Throughput for an application with low, irregular use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company pays for hours in which the capacity is idle",
+          "explanation": "The hourly price is due whether requests arrive or not."
+        },
+        {
+          "id": "b",
+          "text": "The company pays a higher price for each output token",
+          "explanation": "Provisioned capacity is charged by time and not by token."
+        },
+        {
+          "id": "c",
+          "text": "The company must pay for training the base model again",
+          "explanation": "The base model is already trained. No new training is needed."
+        },
+        {
+          "id": "d",
+          "text": "The company loses access to the model during busy hours",
+          "explanation": "The opposite is true: capacity is set aside for the company."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Combine \"charged by the hour\" with \"low, irregular use\"."
+    },
+    {
+      "id": "Q-2.3.4-03",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://aws.amazon.com/bedrock/service-tiers/",
+        "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank's assistant on Amazon Bedrock serves thousands of employees all day with a stable, high load. The bank needs predictable throughput and accepts a commitment of several months. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reserved capacity, such as Provisioned Throughput",
+          "explanation": "A steady load uses the capacity well, and a longer commitment lowers the price."
+        },
+        {
+          "id": "b",
+          "text": "On-demand with the Flex tier for all requests",
+          "explanation": "Flex requests may wait longer when traffic is high, so the throughput is not predictable."
+        },
+        {
+          "id": "c",
+          "text": "Batch inference with one job at the end of the day",
+          "explanation": "Employees need answers during the day."
+        },
+        {
+          "id": "d",
+          "text": "A new custom model that is trained every month",
+          "explanation": "Training does not provide capacity, and it adds cost."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Stable, high load\", \"predictable\" and \"accepts a commitment\" are three clues for the same answer."
+    },
+    {
+      "id": "Q-2.3.4-04",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/service-tiers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A media company sends every request to an internal tool that checks article drafts. An editor waits for the answer, but 30 seconds more would be fine. The company wants a lower price without changing to asynchronous jobs. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flex tier",
+          "explanation": "It is cheaper than Standard and still answers the request directly, possibly with more delay."
+        },
+        {
+          "id": "b",
+          "text": "Priority tier",
+          "explanation": "It is faster, but it costs more than Standard."
+        },
+        {
+          "id": "c",
+          "text": "Batch inference",
+          "explanation": "It is cheaper, but it works with asynchronous jobs, which the company does not want."
+        },
+        {
+          "id": "d",
+          "text": "Provisioned Throughput",
+          "explanation": "It reserves capacity by the hour. Nothing in the story asks for guaranteed throughput."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Lower price\", \"30 seconds more would be fine\" and \"without asynchronous jobs\" leave one option."
+    },
+    {
+      "id": "Q-2.3.4-05",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company wants its support answers in the company's own tone. It compares a fine-tuned custom model with a better prompt for the base model. What is the correct view of the cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The custom model adds training, storage and running cost, so test the prompt first",
+          "explanation": "AWS advises starting with the option that needs the fewest resources. A prompt change has only token cost."
+        },
+        {
+          "id": "b",
+          "text": "The custom model is free after training, so it is cheaper in the long run",
+          "explanation": "Storage and running cost continue after training."
+        },
+        {
+          "id": "c",
+          "text": "The prompt is more expensive, because each new prompt trains the model again",
+          "explanation": "A prompt does not train the model."
+        },
+        {
+          "id": "d",
+          "text": "Both options cost the same, because they start from the same base model",
+          "explanation": "The base model is the same, but the custom model has extra cost."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Count all parts of the cost: once for training, and every month for storage and running."
+    },
+    {
+      "id": "Q-2.3.4-06",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An airline runs a customer assistant in one AWS Region. At holiday peaks it receives throttling errors, because the capacity of that Region is not enough. There are no rules about data location. Which statements about cross-Region inference are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can send requests to other Regions and so absorb peaks",
+          "explanation": "More Regions give access to more capacity, which helps at busy times."
+        },
+        {
+          "id": "b",
+          "text": "It has no additional routing charge for the airline",
+          "explanation": "The price depends on the Region from which the inference profile is called."
+        },
+        {
+          "id": "c",
+          "text": "It requires a new model to be trained in each Region",
+          "explanation": "The same model is used where it is available. No training is needed."
+        },
+        {
+          "id": "d",
+          "text": "It guarantees that the data never leaves the first Region",
+          "explanation": "The idea is to use other Regions. For data location rules, choose a suitable profile."
+        },
+        {
+          "id": "e",
+          "text": "It works only if Provisioned Throughput was bought before",
+          "explanation": "Inference profiles do not support Provisioned Throughput. They use on-demand pricing."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "\"Throttling\" at \"peaks\" means that more capacity is needed for a short time."
+    },
+    {
+      "id": "Q-2.3.4-07",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company plans to use a model that is not offered in its nearest AWS Region. Using a distant Region would work, but answers would arrive later. Which cost tradeoff factor from the exam guide does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Regional coverage",
+          "explanation": "Models and features are not available in every Region, and distance affects latency and data location."
+        },
+        {
+          "id": "b",
+          "text": "Token-based pricing",
+          "explanation": "This is about paying for input and output. The story is about location."
+        },
+        {
+          "id": "c",
+          "text": "Provisioned throughput",
+          "explanation": "This is about reserved capacity for a model."
+        },
+        {
+          "id": "d",
+          "text": "Custom models",
+          "explanation": "The company wants to use an existing model as it is."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Not offered in its nearest AWS Region\" is about where a service is available."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "2.3",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "L-2.3.1",
@@ -23,7 +23,10 @@
         "https://kiro.dev/about/",
         "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
-        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://aws.amazon.com/transform/",
+        "https://aws.amazon.com/ai/machine-learning/trainium/",
+        "https://aws.amazon.com/ai/machine-learning/inferentia/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -149,6 +152,24 @@
           "listStatus": "in-scope",
           "what": "Runtime, Memory, Gateway, Identity, Policy, Observability and more.",
           "chooseWhen": "Agents must run in production, securely and at scale."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "Amazon's own foundation models, for example for text, multi-modal input, speech and embeddings. You use them in Amazon Bedrock.",
+          "chooseWhen": "You want an Amazon model for your application."
+        },
+        {
+          "service": "AWS Transform",
+          "listStatus": "in-scope",
+          "what": "Uses AI agents to modernize and migrate older applications, for example mainframe, Windows (.NET and SQL Server) and Java applications.",
+          "chooseWhen": "You must move or modernize a large, old system."
+        },
+        {
+          "service": "AWS Trainium and AWS Inferentia",
+          "listStatus": "legacy-or-unlisted",
+          "what": "AI chips designed by AWS. Trainium is for training and inference, and Inferentia is for inference only. They are not in the exam list of in-scope services, but they can appear as options.",
+          "chooseWhen": "You run your own models on Amazon EC2 or SageMaker AI and want lower cost."
         },
         {
           "service": "Amazon Q Business",
@@ -688,6 +709,710 @@
             "a"
           ],
           "clue": "Speed to market is counted in weeks or months of project time."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.3",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/ai/responsible-ai/resources/",
+        "https://aws.amazon.com/blogs/security/exploring-benefits-of-artificial-intelligence-while-maintaining-digital-sovereignty/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Benefits of AWS infrastructure for GenAI",
+      "minutes": 13,
+      "oneSentence": "AWS gives GenAI applications a base with **security controls, audited compliance, tools for responsible AI and safety filters**, while you stay responsible for how you use them.",
+      "whyItMatters": "A bank or a hospital cannot send customer data to a model before it knows who can read it, where it is stored and which audits the platform has passed. These questions stop more GenAI projects than the quality of the model does.\n\nThe exam uses four words: **security, compliance, responsibility, safety**. It also likes one fact: with Amazon Bedrock, your prompts and answers are **not used to train the base models and are not shared with the model providers**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Security",
+            "text": "Protect data and access: IAM decides who may call a model, data is encrypted in transit and at rest, and AWS PrivateLink keeps traffic off the public internet."
+          },
+          {
+            "title": "Compliance",
+            "text": "Independent auditors test AWS. Amazon Bedrock is in scope for standards such as ISO and SOC, is HIPAA eligible and supports GDPR needs."
+          },
+          {
+            "title": "Responsibility",
+            "text": "AWS secures the infrastructure. You secure your data, access and application. AWS also publishes **AI Service Cards** that explain intended use and limits."
+          },
+          {
+            "title": "Safety",
+            "text": "Amazon Bedrock Guardrails filters harmful content, blocks topics, hides personal data and checks grounding."
+          },
+          {
+            "title": "Location",
+            "text": "You choose the AWS Region. Content that Amazon Bedrock stores at rest stays in the Region where you use it. Cross-Region inference can process requests in other Regions, so choose the profile with care."
+          },
+          {
+            "title": "Proof",
+            "text": "AWS CloudTrail records API calls. Amazon CloudWatch shows how the system runs."
+          }
+        ],
+        "diagram": {
+          "alt": "Shared responsibility. The customer is responsible for data, access rights, guardrail settings and checking output. AWS is responsible for the managed service, hardware, network and buildings.",
+          "lines": [
+            "YOU: security IN the cloud",
+            "  data and prompts",
+            "  who has access (IAM)",
+            "  guardrail settings",
+            "  checking the output",
+            "----------------------------------",
+            "AWS: security OF the cloud",
+            "  managed service software",
+            "  servers and network",
+            "  data centers",
+            "  audits by third parties"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Security",
+          "meaning": "Protection of data, models and applications against unwanted access and attacks."
+        },
+        {
+          "term": "Compliance",
+          "meaning": "Meeting laws and standards, with proof."
+        },
+        {
+          "term": "Responsibility",
+          "meaning": "Clear duties for each side, and careful, open and fair use of AI."
+        },
+        {
+          "term": "Safety",
+          "meaning": "Preventing harmful, abusive or dangerous content and actions."
+        },
+        {
+          "term": "Shared responsibility model",
+          "meaning": "AWS is responsible for security **of** the cloud. The customer is responsible for security **in** the cloud."
+        },
+        {
+          "term": "AI Service Card",
+          "meaning": "A page from AWS that explains the intended use, the limits and the design of an AI service or model."
+        },
+        {
+          "term": "Data residency",
+          "meaning": "The rule about where data must be stored or processed."
+        }
+      ],
+      "analogy": "You know this model from Amazon RDS or EKS. AWS patches the hosts and passes the audits. If you give the whole world access to the endpoint, that is on your side. With GenAI there is one new part: the **output** is also your responsibility. A secure platform can still return a wrong or rude sentence, so Guardrails works like an input and output filter in an API gateway.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Filters for prompts and answers: harmful content, denied topics, words, personal data and grounding.",
+          "chooseWhen": "You need safety rules that work with different models."
+        },
+        {
+          "service": "AWS IAM",
+          "listStatus": "in-scope",
+          "what": "Controls who can use which model and action.",
+          "chooseWhen": "Always. Give each user and application only the rights it needs."
+        },
+        {
+          "service": "AWS KMS",
+          "listStatus": "in-scope",
+          "what": "Manages encryption keys, including your own keys.",
+          "chooseWhen": "A rule asks for control over the keys."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Records API calls for audits.",
+          "chooseWhen": "You must show who did what and when."
+        },
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Offers AWS compliance reports for download.",
+          "chooseWhen": "An auditor asks for proof about AWS."
+        },
+        {
+          "service": "Amazon VPC with AWS PrivateLink",
+          "listStatus": "in-scope",
+          "what": "A private connection between your network and the service.",
+          "chooseWhen": "Traffic must not use the public internet."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Private connections, own keys and guardrails can add cost. A data leak costs much more."
+        },
+        {
+          "aspect": "speed",
+          "text": "Each filter adds a little delay. Geographic limits can leave fewer Regions and less capacity."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Strict filters can also block harmless requests. Test and adjust them."
+        },
+        {
+          "aspect": "risk",
+          "text": "A compliant platform does not make your application compliant by itself."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"are our prompts used to train the model?\"",
+            "pointsTo": "No, not for the base models in Amazon Bedrock"
+          },
+          {
+            "clue": "\"block harmful content and hide personal data\"",
+            "pointsTo": "Amazon Bedrock Guardrails"
+          },
+          {
+            "clue": "\"traffic must not go over the public internet\"",
+            "pointsTo": "AWS PrivateLink"
+          },
+          {
+            "clue": "\"download the SOC report\"",
+            "pointsTo": "AWS Artifact"
+          },
+          {
+            "clue": "\"who called the model last week?\"",
+            "pointsTo": "AWS CloudTrail"
+          },
+          {
+            "clue": "\"who is responsible for access rights?\"",
+            "pointsTo": "The customer"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking AWS is responsible for everything in a managed service.",
+            "truth": "You are still responsible for data, access, settings and the use of the output."
+          },
+          {
+            "trap": "Thinking compliance of AWS makes your app compliant.",
+            "truth": "It is a base. You must also build and run your part correctly."
+          },
+          {
+            "trap": "Mixing up security and safety.",
+            "truth": "Security keeps attackers out. Safety keeps harmful content away from people."
+          },
+          {
+            "trap": "Thinking model providers can read your prompts in Bedrock.",
+            "truth": "AWS states that prompts and answers are not shared with model providers."
+          }
+        ]
+      },
+      "memoryHook": "**\"Safe Clients Rarely Sue\"**: **S**ecurity, **C**ompliance, **R**esponsibility, **S**afety. For shared responsibility: AWS guards the **building**, you lock your **own door**.",
+      "rememberThis": [
+        "AWS: security OF the cloud. You: security IN the cloud.",
+        "Bedrock does not use your prompts to train base models or share them with providers.",
+        "Security = keep attackers out. Safety = keep harmful content out.",
+        "Guardrails for safety, CloudTrail for records, Artifact for AWS audit reports.",
+        "AWS compliance helps, but your application must also comply."
+      ],
+      "altExplanation": "Think of renting an office in a modern building. The owner runs the alarm system, the lifts and the fire checks, and shows you the inspection papers: that is **security of the cloud** and **compliance**. You decide who gets a key to your office and what lies on the desks: **security in the cloud**.\n\nThe owner promises not to read your letters and not to pass them to the company that built the lifts. In the same way, Bedrock does not use your prompts for training base models or give them to model providers. At the reception a person stops rude visitors and covers private names in papers that leave the building: that is **safety**, done by Guardrails. And if your staff sends a wrong letter, the owner of the building is not to blame.",
+      "check": [
+        {
+          "id": "C-2.3.3-01",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/faqs/",
+            "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Does Amazon Bedrock use customer prompts and answers to train its base foundation models?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, and it does not share them with the model providers",
+              "explanation": "AWS states both points in its security information and FAQs for Amazon Bedrock."
+            },
+            {
+              "id": "b",
+              "text": "Yes, but only for the models that are made by Amazon",
+              "explanation": "AWS states that customer content is not used to train its own models in Bedrock either."
+            },
+            {
+              "id": "c",
+              "text": "Yes, unless the customer pays for private capacity",
+              "explanation": "The protection does not depend on a special price option."
+            },
+            {
+              "id": "d",
+              "text": "No, but the model providers receive a copy to review",
+              "explanation": "AWS states that inputs and outputs are not shared with model providers."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The question has two parts: training and sharing. The answer is no for both."
+        },
+        {
+          "id": "C-2.3.3-02",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+            "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bank uses a foundation model in Amazon Bedrock. An intern can suddenly call the model, although the intern should have no access. Who is responsible for fixing this under the shared responsibility model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The bank, because it manages access rights for its users",
+              "explanation": "Deciding who may use a service is security in the cloud, which is the customer's side."
+            },
+            {
+              "id": "b",
+              "text": "AWS, because Amazon Bedrock is a fully managed service",
+              "explanation": "AWS runs the infrastructure. It does not decide which employees of the bank have access."
+            },
+            {
+              "id": "c",
+              "text": "The model provider, because it has trained the model",
+              "explanation": "The provider does not manage the bank's users."
+            },
+            {
+              "id": "d",
+              "text": "Nobody, because calls to a model are always public",
+              "explanation": "Calls need permission through AWS IAM."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Should have no access\" is about permissions, and the customer sets them."
+        },
+        {
+          "id": "C-2.3.3-03",
+          "objectiveIds": [
+            "2.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+            "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which measure is about safety and NOT about security in the narrow sense?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Filtering insulting or violent text in the model's answers",
+              "explanation": "This protects people from harmful content, which is the goal of safety."
+            },
+            {
+              "id": "b",
+              "text": "Encrypting stored prompts with a key from AWS KMS",
+              "explanation": "This protects data against unwanted access, which is security."
+            },
+            {
+              "id": "c",
+              "text": "Limiting model access to one role with AWS IAM",
+              "explanation": "This is access control, which is security."
+            },
+            {
+              "id": "d",
+              "text": "Using AWS PrivateLink to avoid the public internet",
+              "explanation": "This protects the network path, which is security."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask what is protected: the data and systems, or the people who read the output."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.4",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/bedrock/service-tiers/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html",
+        "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Cost tradeoffs of AWS GenAI services",
+      "minutes": 16,
+      "oneSentence": "Every step towards **faster, more available, more private or more specialized** GenAI costs something, so match the pricing option to the traffic and to the need.",
+      "whyItMatters": "Two teams can use the same model and pay very different bills. One pays by the token for a few users. The other reserves capacity that sits idle at night. Neither option is good or bad by itself. The **traffic pattern** decides.\n\nThis is one of the most practical exam topics. The story describes traffic, urgency and budget, and you choose on-demand, a service tier, batch, reserved capacity or a custom model.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Look at the traffic",
+            "text": "Small, new or changing traffic: **on-demand**. You pay per token and nothing when idle."
+          },
+          {
+            "title": "Look at the urgency",
+            "text": "Nobody waits: **batch**, at 50% of the on-demand price for supported models. A person waits and speed matters most: **Priority** tier, for a higher price. A slower answer is fine: **Flex** tier, for a lower price."
+          },
+          {
+            "title": "Look for steady, high load",
+            "text": "Reserve capacity. The **Reserved** tier has 1- or 3-month terms. **Provisioned Throughput** is charged by the hour, with no commitment, 1 month or 6 months. A longer term lowers the hourly price."
+          },
+          {
+            "title": "Look at availability and Region",
+            "text": "**Cross-Region inference** spreads requests over several Regions, with no extra routing charge. Geographic profiles stay in one area such as the EU. Global profiles can use Regions worldwide and cost about 10% less for supported models."
+          },
+          {
+            "title": "Look at customization",
+            "text": "A custom model adds training and monthly storage cost, and it needs a way to run: Provisioned Throughput, or on-demand deployment where the model supports it."
+          },
+          {
+            "title": "Reduce tokens first",
+            "text": "Before you buy capacity, shorten prompts, use prompt caching and try a smaller model."
+          }
+        ],
+        "diagram": {
+          "alt": "Decision tree for Amazon Bedrock pricing. No one waits: batch. Changing traffic: on-demand Standard. Speed is critical: Priority. Can be slower: Flex. Steady high load: Reserved or Provisioned Throughput.",
+          "lines": [
+            "Is somebody waiting?",
+            " |",
+            " +- no ---> BATCH (-50%, later)",
+            " |",
+            " +- yes --> Is the load high, steady?",
+            "     |",
+            "     +- yes -> RESERVED tier or",
+            "     |         PROVISIONED THROUGHPUT",
+            "     |",
+            "     +- no --> ON-DEMAND, pay by token",
+            "          Priority: faster, more $",
+            "          Standard: normal",
+            "          Flex:     slower, less $"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Responsiveness",
+          "meaning": "How fast users get an answer. Faster tiers and reserved capacity cost more."
+        },
+        {
+          "term": "Availability",
+          "meaning": "How sure you can be that the service answers when you need it."
+        },
+        {
+          "term": "Redundancy",
+          "meaning": "Extra capacity in another place that can take over. It raises availability, and it often raises cost."
+        },
+        {
+          "term": "Performance",
+          "meaning": "Throughput and latency: how many tokens per minute, and how quickly."
+        },
+        {
+          "term": "Regional coverage",
+          "meaning": "The AWS Regions where a model or feature is offered. Prices and model lists differ by Region."
+        },
+        {
+          "term": "Token-based pricing",
+          "meaning": "You pay for input and output tokens. It is the on-demand model."
+        },
+        {
+          "term": "Provisioned Throughput",
+          "meaning": "Dedicated capacity for a model that you buy in model units and pay by the hour, used or not."
+        },
+        {
+          "term": "Custom models",
+          "meaning": "Models that you adapted with your own data. They add training, storage and hosting cost."
+        },
+        {
+          "term": "Batch inference",
+          "meaning": "Many prompts are processed as one job. The results are stored in Amazon S3 and arrive later."
+        },
+        {
+          "term": "Service tier",
+          "meaning": "A choice for each request between price and speed: Priority, Standard or Flex. The Reserved tier uses capacity that you bought before."
+        }
+      ],
+      "analogy": "You already know this from **Amazon EC2**. On-demand tokens are like On-Demand Instances: flexible, with no commitment. Reserved capacity is like a commitment: cheaper per unit if you really use it, wasted if you do not. Batch and Flex are close to the idea of Spot: a lower price because you accept to wait. Cross-Region inference is like a load balancer over several Regions. And the first rule is the same too: right-size before you commit.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock on-demand tiers",
+          "listStatus": "in-scope",
+          "what": "Pay per token. Standard is the default, Priority is faster and costs more, Flex is slower and costs less.",
+          "chooseWhen": "Traffic changes, or you are just starting."
+        },
+        {
+          "service": "Amazon Bedrock batch inference",
+          "listStatus": "in-scope",
+          "what": "Jobs at 50% of the on-demand price for supported models.",
+          "chooseWhen": "Large amounts of work without a waiting user."
+        },
+        {
+          "service": "Amazon Bedrock Reserved tier",
+          "listStatus": "in-scope",
+          "what": "Reserved tokens per minute at a fixed price for 1 or 3 months.",
+          "chooseWhen": "Critical applications with steady load."
+        },
+        {
+          "service": "Amazon Bedrock Provisioned Throughput",
+          "listStatus": "in-scope",
+          "what": "Dedicated model units, paid by the hour.",
+          "chooseWhen": "You need guaranteed throughput, often for a custom model."
+        },
+        {
+          "service": "Amazon SageMaker AI endpoints",
+          "listStatus": "in-scope",
+          "what": "You choose instances and pay for the time that they run.",
+          "chooseWhen": "You host your own model and keep the instances busy."
+        },
+        {
+          "service": "AWS Cost Explorer and AWS Budgets",
+          "listStatus": "in-scope",
+          "what": "Cost Explorer shows and analyzes spending. Budgets warns you at a limit.",
+          "chooseWhen": "Always, from the first day."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Reserved capacity is good value only when it is used most of the time. Idle capacity is still paid for."
+        },
+        {
+          "aspect": "speed",
+          "text": "Priority and dedicated capacity shorten the wait. Flex and batch make it longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A custom model can do better on your task, but it brings training, storage and hosting cost. Try prompts and RAG first."
+        },
+        {
+          "aspect": "risk",
+          "text": "One Region and one model is simple, but it is also one point of failure. More Regions can conflict with data residency rules."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"unpredictable\", \"spiky\" or \"just started\"",
+            "pointsTo": "On-demand"
+          },
+          {
+            "clue": "\"overnight\", \"once a week\" or \"results tomorrow\"",
+            "pointsTo": "Batch inference"
+          },
+          {
+            "clue": "\"steady, high traffic\" and \"guaranteed throughput\"",
+            "pointsTo": "Provisioned Throughput or the Reserved tier"
+          },
+          {
+            "clue": "\"peak demand exceeds the capacity of one Region\"",
+            "pointsTo": "Cross-Region inference"
+          },
+          {
+            "clue": "\"data must stay in the EU\" with cross-Region inference",
+            "pointsTo": "A geographic profile, not a global one"
+          },
+          {
+            "clue": "\"lowest cost\", and a person can wait a little longer",
+            "pointsTo": "Flex tier"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Provisioned Throughput because it sounds professional.",
+            "truth": "For small or changing traffic you pay for idle hours. On-demand is cheaper."
+          },
+          {
+            "trap": "Thinking batch and Flex are the same.",
+            "truth": "Batch is an asynchronous job with results in Amazon S3. Flex answers a normal request, only slower."
+          },
+          {
+            "trap": "Thinking cross-Region inference always costs extra.",
+            "truth": "There is no additional routing charge."
+          },
+          {
+            "trap": "Using a global profile for data that must stay in the EU.",
+            "truth": "Global profiles can process requests in any supported commercial Region. Use a geographic profile."
+          },
+          {
+            "trap": "Counting only the training cost of a custom model.",
+            "truth": "Storage and hosting continue every month."
+          }
+        ]
+      },
+      "memoryHook": "Think of getting to work. **On-demand** is a taxi: pay per ride. **Priority** is a taxi with a fast lane. **Flex** is a shared taxi: cheaper and slower. **Batch** is the parcel service: it arrives tomorrow. **Provisioned Throughput** is a leased car: you pay even when it is parked.",
+      "rememberThis": [
+        "Changing traffic: on-demand. No hurry: batch. Steady high load: reserved or provisioned.",
+        "Batch costs 50% less for supported models.",
+        "Provisioned Throughput is paid by the hour, used or not.",
+        "Cross-Region inference helps availability. Geographic profiles respect data location.",
+        "Custom models add training, storage and hosting cost."
+      ],
+      "altExplanation": "Imagine a bakery that needs an oven. In the first month it bakes only now and then, so it pays by the hour in a shared bakery: **on-demand**. For the wedding cakes that must be ready at noon it pays extra to go first: **Priority**. Bread for the freezer can wait until the ovens are free, at a lower price: **Flex**. And 2,000 biscuits for next week go in overnight at half price: **batch**.\n\nA year later the bakery bakes all day, every day. Now it leases its own oven: **Provisioned Throughput**. On holidays the oven is cold, but the lease still costs money. If one bakery is full, a second one in the next town helps: **cross-Region inference**, which also keeps the business alive when one oven fails: **redundancy**. An oven built to special measurements is a **custom model**: great for one product, but you pay for the design, the storage and the space.",
+      "check": [
+        {
+          "id": "C-2.3.4-01",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "How is Provisioned Throughput in Amazon Bedrock charged?",
+          "options": [
+            {
+              "id": "a",
+              "text": "By the hour for the capacity that was bought",
+              "explanation": "The price depends on the model, the number of model units and the length of the commitment. Idle hours are paid too."
+            },
+            {
+              "id": "b",
+              "text": "By the token for each request that was sent",
+              "explanation": "That is on-demand pricing."
+            },
+            {
+              "id": "c",
+              "text": "By the number of employees with an account",
+              "explanation": "Capacity is not sold per user."
+            },
+            {
+              "id": "d",
+              "text": "Only once, when the capacity is first created",
+              "explanation": "The charge continues every hour until the capacity is deleted."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Provisioned\" means that capacity is set aside for you, so you pay for time."
+        },
+        {
+          "id": "C-2.3.4-02",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/pricing/",
+            "https://aws.amazon.com/bedrock/service-tiers/",
+            "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A new travel app has just started. Some days it has ten users, and on other days it has five thousand. Which Amazon Bedrock option is the MOST cost-effective start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On-demand",
+              "explanation": "The cost follows the real use, and quiet days cost very little."
+            },
+            {
+              "id": "b",
+              "text": "Provisioned Throughput for six months",
+              "explanation": "The app would pay for full capacity on days with ten users."
+            },
+            {
+              "id": "c",
+              "text": "Reserved tier for three months",
+              "explanation": "The load is not steady, so much of the reserved capacity would be wasted."
+            },
+            {
+              "id": "d",
+              "text": "Batch inference",
+              "explanation": "Users of the app wait for an answer. Batch results arrive later."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Some days ten users, on other days five thousand\" means that the load cannot be predicted."
+        },
+        {
+          "id": "C-2.3.4-03",
+          "objectiveIds": [
+            "2.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company must keep all processing inside the EU. At peak times one Region does not have enough capacity for its model. Which option fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cross-Region inference with a geographic EU profile",
+              "explanation": "Requests can go to several Regions, but all of them are in the EU."
+            },
+            {
+              "id": "b",
+              "text": "Cross-Region inference with a global profile",
+              "explanation": "Requests could be processed outside the EU, which breaks the rule."
+            },
+            {
+              "id": "c",
+              "text": "A single Region with a longer waiting time",
+              "explanation": "The rule is met, but the capacity problem stays."
+            },
+            {
+              "id": "d",
+              "text": "A copy of the app in a Region in the United States",
+              "explanation": "The data would leave the EU."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Two needs together: more capacity and \"inside the EU\"."
         }
       ]
     }

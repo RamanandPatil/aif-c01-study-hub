@@ -215,7 +215,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
-        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

@@ -81,6 +81,37 @@
       "back": "It starts from noise and removes the noise step by step, because it learned to reverse the noising process."
     },
     {
+      "id": "F-2.1.1-06",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does a generative adversarial network (GAN) differ from a diffusion model?",
+      "back": "A GAN trains a generator against a discriminator. A diffusion model learns to remove noise step by step."
+    },
+    {
+      "id": "F-2.1.1-07",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is the context window of an LLM?",
+      "back": "The largest number of tokens the model can handle in one request."
+    },
+    {
       "id": "F-2.1.2-01",
       "objectiveIds": [
         "2.1.2"

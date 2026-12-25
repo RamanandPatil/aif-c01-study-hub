@@ -224,6 +224,91 @@
       "clue": "Check what each part takes in and gives out: chunk = passage, embedding = vector, prompt = input."
     },
     {
+      "id": "Q-2.1.1-06",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which type of generative model trains a generator and a discriminator that compete with each other?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Generative adversarial network (GAN)",
+          "explanation": "The generator creates samples, and the discriminator tries to tell real from fake. The contest improves both."
+        },
+        {
+          "id": "b",
+          "text": "Diffusion model",
+          "explanation": "It learns to remove noise from data step by step. It has no competing discriminator."
+        },
+        {
+          "id": "c",
+          "text": "Transformer-based LLM",
+          "explanation": "It uses self-attention and learns to predict the next token."
+        },
+        {
+          "id": "d",
+          "text": "Variational autoencoder (VAE)",
+          "explanation": "It uses an encoder and a decoder with a compressed space between them. The two parts work together."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Compete\" is the meaning behind the word \"adversarial\"."
+    },
+    {
+      "id": "Q-2.1.1-07",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A legal team pastes a very long contract into a prompt and gets an error that the input is too long for the model. Which model property is the limit here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The context window",
+          "explanation": "It sets how many tokens a model can handle in one request. The team can shorten the text, split it, or use a model with a larger window."
+        },
+        {
+          "id": "b",
+          "text": "The temperature",
+          "explanation": "It controls how random the answer is. It has no effect on the allowed length of the input."
+        },
+        {
+          "id": "c",
+          "text": "The knowledge cutoff",
+          "explanation": "It tells you how recent the training data is. The error is about length."
+        },
+        {
+          "id": "d",
+          "text": "The embedding size",
+          "explanation": "It is the length of the vector that an embedding model returns. The contract is sent as text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Input is too long\" is about the number of tokens in one request."
+    },
+    {
       "id": "Q-2.1.2-01",
       "objectiveIds": [
         "2.1.2"

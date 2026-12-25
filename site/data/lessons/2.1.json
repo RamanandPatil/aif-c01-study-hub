@@ -114,6 +114,18 @@
         {
           "term": "Diffusion model",
           "meaning": "A model trained by adding noise to data and learning to remove it. It creates images by starting from noise and cleaning it step by step."
+        },
+        {
+          "term": "Context window",
+          "meaning": "The largest number of tokens a model can handle in one request."
+        },
+        {
+          "term": "Generative adversarial network (GAN)",
+          "meaning": "An older type of generative model. A generator creates fake samples, and a discriminator tries to spot them. Both improve in this contest."
+        },
+        {
+          "term": "Variational autoencoder (VAE)",
+          "meaning": "A generative model that compresses data into a small hidden space and creates new samples from that space."
         }
       ],
       "analogy": "Embeddings are like a **hash with one big difference**. A normal hash sends two similar inputs to very different places. An embedding sends similar inputs to **nearby** places. So a hash index answers \"is this the same key?\", while a vector index answers \"which items mean almost the same?\" Chunking is like choosing a page size: too large and you read data you do not need, too small and one answer is split over many pages.",
@@ -186,6 +198,10 @@
           {
             "clue": "\"improve the output without changing the model\"",
             "pointsTo": "Prompt engineering"
+          },
+          {
+            "clue": "\"two networks compete\"",
+            "pointsTo": "Generative adversarial network (GAN)"
           }
         ],
         "traps": [
