@@ -95,7 +95,50 @@
       "correct": [
         "b"
       ],
-      "clue": "One need is about who the agent is. The other one is about what it may do."
+      "clue": "One need is about who the agent is. The other one is about what it may do.",
+      "retired": true
+    },
+    {
+      "id": "M4-Q67",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A company builds an HR assistant. Need 1: the assistant uses the API key of an outside payroll system, and this key must not be in the code. Need 2: the HR files in Amazon S3 must be encrypted with a key that the company controls. Which services fit needs 1 and 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Need 1: AWS KMS. Need 2: AWS Secrets Manager.",
+          "explanation": "This is the wrong order. KMS manages encryption keys, and Secrets Manager stores secrets such as API keys."
+        },
+        {
+          "id": "b",
+          "text": "Need 1: AWS Secrets Manager. Need 2: AWS KMS.",
+          "explanation": "Secrets Manager stores and rotates the API key. KMS gives a key for encryption that the company controls."
+        },
+        {
+          "id": "c",
+          "text": "Need 1: Amazon Macie. Need 2: AWS PrivateLink.",
+          "explanation": "Macie finds sensitive data in S3, and PrivateLink is a private network path."
+        },
+        {
+          "id": "d",
+          "text": "Need 1: AWS Artifact. Need 2: AWS IAM.",
+          "explanation": "Artifact has compliance reports, and IAM decides about access. Neither stores an API key or encrypts files."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The word \"key\" has two meanings here: a password for an API, and a key for encryption."
     },
     {
       "id": "M4-Q03",
@@ -266,7 +309,51 @@
       "correct": [
         "d"
       ],
-      "clue": "Ask who built each model. The builder writes its documentation."
+      "clue": "Ask who built each model. The builder writes its documentation.",
+      "retired": true
+    },
+    {
+      "id": "M4-Q66",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A broadcaster has two needs. Need 1: compare how correctly two models in Amazon Bedrock answer questions from viewers. Need 2: keep a record of the purpose, the limits and the risk rating of its own model for later audits. Which tools fit needs 1 and 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Need 1: AWS Config. Need 2: AWS Artifact.",
+          "explanation": "Config checks settings of resources, and Artifact holds compliance reports about AWS."
+        },
+        {
+          "id": "b",
+          "text": "Need 1: Amazon SageMaker Model Cards. Need 2: Amazon Bedrock Model Evaluations.",
+          "explanation": "This is the wrong order. A card documents a model, and an evaluation measures it."
+        },
+        {
+          "id": "c",
+          "text": "Need 1: Amazon Bedrock Guardrails. Need 2: AWS CloudTrail.",
+          "explanation": "Guardrails filters content, and CloudTrail records API calls. Neither compares or documents a model."
+        },
+        {
+          "id": "d",
+          "text": "Need 1: Amazon Bedrock Model Evaluations. Need 2: Amazon SageMaker Model Cards.",
+          "explanation": "Evaluations give comparable results, and a model card keeps the facts about a model."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "One need is to measure. The other one is to write down."
     },
     {
       "id": "M4-Q07",

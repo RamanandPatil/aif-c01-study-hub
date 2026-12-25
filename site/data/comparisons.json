@@ -904,35 +904,35 @@
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
-          "style": "scenario",
+          "style": "comparison",
           "difficulty": "medium",
-          "stem": "Engineers upload 700 MB scans of bridges at any time of the day. One scan needs 12 minutes of processing. They get a message when the result is ready. Which inference type fits BEST?",
+          "stem": "Four teams describe their requests to a model. Which description points to asynchronous inference?",
           "options": [
             {
               "id": "a",
-              "text": "Real-time inference",
-              "explanation": "It is made for small inputs and quick answers, not for 12 minutes of work."
+              "text": "Each request is small, and a customer waits for the answer all day long",
+              "explanation": "This is real-time inference: small inputs, steady traffic and an answer at once."
             },
             {
               "id": "b",
-              "text": "Serverless inference",
-              "explanation": "It suits small requests with uneven traffic, not very large inputs."
+              "text": "Small requests arrive a few times a day, and a slow first answer is fine",
+              "explanation": "This is serverless inference: uneven traffic, and a cold start is accepted."
             },
             {
               "id": "c",
-              "text": "Asynchronous inference",
-              "explanation": "It puts requests in a queue and is made for large inputs with long processing."
+              "text": "Each request has a file of 800 MB and needs 15 minutes of processing",
+              "explanation": "A queue takes the large request, and the result comes later. This is asynchronous inference."
             },
             {
               "id": "d",
-              "text": "Batch inference",
-              "explanation": "There is no full dataset to process at a planned time. Single scans arrive all day."
+              "text": "All 5 million records are scored in one job on Sunday",
+              "explanation": "This is batch inference: a complete dataset, and nobody waits."
             }
           ],
           "correct": [
             "c"
           ],
-          "clue": "Each input is large and slow, and the result may come later."
+          "clue": "Look for a large input and long processing, one request at a time."
         },
         {
           "id": "CQ-inference-types-02",
@@ -1532,34 +1532,34 @@
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
-          "difficulty": "medium",
-          "stem": "The reference says \"The shop shuts at six\". The model writes \"The store closes at 6 p.m.\". Which metric will MOST likely give a fair, high score?",
+          "difficulty": "hard",
+          "stem": "The reference says \"The pump is safe to use\". The model writes \"The pump is not safe to use\". The ROUGE score is high. What is the BEST conclusion?",
           "options": [
             {
               "id": "a",
-              "text": "ROUGE-2",
-              "explanation": "It counts shared pairs of words. There are almost none."
+              "text": "The answer is right, because the score is high",
+              "explanation": "The meaning is the opposite of the reference."
             },
             {
               "id": "b",
-              "text": "BLEU",
-              "explanation": "It counts shared groups of words, so the score would be low."
+              "text": "BLEU would find the error, because it checks facts",
+              "explanation": "BLEU also counts shared words. It does not check facts."
             },
             {
               "id": "c",
-              "text": "BERTScore",
-              "explanation": "It compares meaning with embeddings, so synonyms count."
+              "text": "Shared words do not prove the same meaning, so meaning needs its own check",
+              "explanation": "ROUGE counts overlap. One small word changes the meaning, so a judge model or a person should check it."
             },
             {
               "id": "d",
-              "text": "Perplexity",
-              "explanation": "It shows how well a model predicts text. It does not compare an answer with a reference."
+              "text": "The reference is wrong, because the two texts differ",
+              "explanation": "The reference is the checked text that you compare with."
             }
           ],
           "correct": [
             "c"
           ],
-          "clue": "The meaning is the same, but almost no words are shared."
+          "clue": "Almost all words are the same, but the message is not."
         },
         {
           "id": "CQ-rouge-bleu-bertscore-judge-02",
@@ -2417,35 +2417,35 @@
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
-          "style": "recall",
-          "difficulty": "easy",
-          "stem": "What is the main benefit of the Model Context Protocol (MCP)?",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company has six internal tools. For each of its agents, developers write special code to connect each tool. The company wants one common way that works with several agent frameworks. What should it look at FIRST?",
           "options": [
             {
               "id": "a",
-              "text": "It trains agents with rewards",
-              "explanation": "That is reinforcement learning."
+              "text": "Strands Agents",
+              "explanation": "It is a library to write agents. It can use such a standard, but it is not the standard."
             },
             {
               "id": "b",
-              "text": "It makes a model smaller and faster",
-              "explanation": "That is the aim of distillation or quantization."
+              "text": "Amazon Bedrock Agents Classic",
+              "explanation": "It is an older agent builder that is closed to new customers. It is not a common interface."
             },
             {
               "id": "c",
-              "text": "It gives agents one standard way to use tools and data",
-              "explanation": "A tool with an MCP server can be used by many agents without special code for each one."
+              "text": "Model Context Protocol",
+              "explanation": "It is an open standard. A tool with an MCP server can be used by many agents without special code for each one."
             },
             {
               "id": "d",
-              "text": "It stores the prompts of a team with versions",
-              "explanation": "That is Amazon Bedrock Prompt Management."
+              "text": "Agent2Agent protocol",
+              "explanation": "It connects agents with other agents. The company wants to connect tools."
             }
           ],
           "correct": [
             "c"
           ],
-          "clue": "The word \"protocol\" points to a common way to connect."
+          "clue": "One common way to connect tools is a protocol."
         },
         {
           "id": "CQ-agents-agentcore-strands-mcp-03",
@@ -2842,22 +2842,22 @@
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A rule says: \"Every storage bucket with training data must be encrypted.\" A company wants an automatic check, now and after each change. Which service fits BEST?",
+          "stem": "A compliance team needs a list of all databases that break the rule \"no public access\". The list must update itself when somebody changes a database. Which service fits BEST?",
           "options": [
             {
               "id": "a",
               "text": "AWS CloudTrail",
-              "explanation": "It records actions. It does not compare settings with a rule."
+              "explanation": "It records the change and the person. It does not say which databases break a rule."
             },
             {
               "id": "b",
               "text": "Amazon CloudWatch",
-              "explanation": "It watches metrics and logs, not compliance of settings."
+              "explanation": "It watches metrics and logs, not the compliance of settings."
             },
             {
               "id": "c",
               "text": "AWS Config",
-              "explanation": "Its rules check the settings of resources and mark those that break the rule."
+              "explanation": "Its rules check the settings of resources and mark those that are noncompliant."
             },
             {
               "id": "d",

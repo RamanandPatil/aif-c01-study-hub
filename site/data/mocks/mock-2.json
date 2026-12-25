@@ -693,7 +693,50 @@
       "correct": [
         "a"
       ],
-      "clue": "Grounding connects an answer with its source."
+      "clue": "Grounding connects an answer with its source.",
+      "retired": true
+    },
+    {
+      "id": "M2-Q66",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/textract-best-practices.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A document service reads the total of an invoice and returns it with a confidence score of 99%. What does this score mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The service is very sure that it read the value correctly",
+          "explanation": "The score describes how likely this one result is right. It can still be wrong in rare cases."
+        },
+        {
+          "id": "b",
+          "text": "An employee has already compared the value with the invoice",
+          "explanation": "The score comes from the service, not from a person."
+        },
+        {
+          "id": "c",
+          "text": "The service reads 99% of all invoices without any error",
+          "explanation": "The score belongs to one value. It is not a success rate for all documents."
+        },
+        {
+          "id": "d",
+          "text": "The total on the invoice was calculated correctly by the supplier",
+          "explanation": "The service reads the number. It does not check if the supplier made a mistake."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A confidence score belongs to one result and shows a likelihood."
     },
     {
       "id": "M2-Q17",

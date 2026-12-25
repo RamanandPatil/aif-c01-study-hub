@@ -226,7 +226,7 @@
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -245,13 +245,13 @@
         },
         {
           "id": "c",
-          "text": "Wait for the next SOC report in AWS Artifact",
+          "text": "Download the newest SOC report from AWS Artifact",
           "explanation": "This report is about AWS, not about a change in your account."
         },
         {
           "id": "d",
-          "text": "Use Amazon Inspector to read the text of the guardrail",
-          "explanation": "Inspector finds software vulnerabilities."
+          "text": "Use Amazon Inspector to list all changes to the guardrail",
+          "explanation": "Inspector finds software vulnerabilities. It does not record who changed a setting."
         },
         {
           "id": "e",
@@ -318,7 +318,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -338,7 +338,7 @@
         {
           "id": "c",
           "text": "Any inference profile, if the prompts are encrypted",
-          "explanation": "Encryption protects data, but the place of processing still breaks the contract."
+          "explanation": "Encryption does not change the place where the prompts are processed."
         },
         {
           "id": "d",
@@ -360,7 +360,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -384,8 +384,8 @@
         },
         {
           "id": "d",
-          "text": "An email that asks administrators not to delete the files",
-          "explanation": "A request does not stop anybody."
+          "text": "AWS CloudTrail with a log of each deletion",
+          "explanation": "CloudTrail shows who deleted a file, but it does not prevent the deletion."
         }
       ],
       "correct": [
@@ -446,7 +446,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -465,18 +465,18 @@
         },
         {
           "id": "c",
-          "text": "Which colour the chat window has on a phone",
-          "explanation": "This is a design question."
+          "text": "Which chunk size gives the best search results",
+          "explanation": "This is a quality setting of the RAG system, not a rule about how data is handled."
         },
         {
           "id": "d",
-          "text": "How the model provider names its next model",
-          "explanation": "The company does not decide this."
+          "text": "Which model has the highest benchmark score",
+          "explanation": "This belongs to the selection of the model."
         },
         {
           "id": "e",
-          "text": "Which jokes the assistant should tell first",
-          "explanation": "This is a question of style, not of data governance."
+          "text": "How many examples the prompt template contains",
+          "explanation": "This is prompt engineering, not data governance."
         }
       ],
       "correct": [
@@ -623,7 +623,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -637,8 +637,8 @@
         },
         {
           "id": "b",
-          "text": "A larger model that needs no review after the launch",
-          "explanation": "Every model needs reviews, whatever its size."
+          "text": "A model card that is written once and never changed",
+          "explanation": "A record helps, but nobody would notice that the model became worse."
         },
         {
           "id": "c",
@@ -647,8 +647,8 @@
         },
         {
           "id": "d",
-          "text": "A contract that forbids customers to change their taste",
-          "explanation": "This is not possible, and it is not governance of AI."
+          "text": "A second foundation model as a backup for failures",
+          "explanation": "A backup helps with availability. It does not show that the quality has changed."
         }
       ],
       "correct": [
@@ -709,7 +709,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
         "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -728,18 +728,18 @@
         },
         {
           "id": "c",
-          "text": "Hide known mistakes so that citizens trust the system",
-          "explanation": "This is the opposite of transparency."
+          "text": "Publish only the success stories of each system",
+          "explanation": "People also need to know the limits and the known errors."
         },
         {
           "id": "d",
-          "text": "Give each AI system a human name and deny that it is AI",
-          "explanation": "This misleads people."
+          "text": "Mention the use of AI only in the internal documents",
+          "explanation": "Citizens would not know that they talk to an AI system."
         },
         {
           "id": "e",
-          "text": "Show the passwords of the system to all citizens",
-          "explanation": "Transparency never means to publish secrets."
+          "text": "Publish the full system prompts and access keys",
+          "explanation": "Transparency does not mean to publish secrets. This would help attackers."
         }
       ],
       "correct": [
@@ -802,7 +802,7 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -821,13 +821,13 @@
         },
         {
           "id": "c",
-          "text": "Send a complaint to the owner of each of the AI websites",
-          "explanation": "The employees would still copy files."
+          "text": "Wait until the next yearly review of the AI policy",
+          "explanation": "Client data keeps leaving the firm during this time."
         },
         {
           "id": "d",
-          "text": "Encrypt the laptops, so that no text can be copied any more",
-          "explanation": "Disk encryption does not stop a user from copying text."
+          "text": "Encrypt the hard disks of all laptops",
+          "explanation": "This protects a lost laptop. Employees can still paste text into a website."
         }
       ],
       "correct": [

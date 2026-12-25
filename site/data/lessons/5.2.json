@@ -20,7 +20,7 @@
         "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "AWS services for governance and compliance",
       "minutes": 14,
@@ -165,7 +165,7 @@
       "tradeoffs": [
         {
           "aspect": "cost",
-          "text": "Config, long-term CloudTrail storage and Inspector scans cost money. Artifact is free. Trusted Advisor has basic checks for all and more checks with a higher support plan."
+          "text": "Config, long-term CloudTrail storage and Inspector scans cost money. Artifact is free. Trusted Advisor has some checks for all. The full set needs Business Support+ or a higher support plan."
         },
         {
           "aspect": "speed",

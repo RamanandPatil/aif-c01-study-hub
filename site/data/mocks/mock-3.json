@@ -95,7 +95,50 @@
       "correct": [
         "d"
       ],
-      "clue": "\"In a large language model\" excludes the security meaning of the word."
+      "clue": "\"In a large language model\" excludes the security meaning of the word.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q77",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the attention mechanism in a transformer-based LLM do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It weighs how much each part of the text matters for the others",
+          "explanation": "This is how the model uses context, for example to see which noun the word \"it\" stands for."
+        },
+        {
+          "id": "b",
+          "text": "It removes harmful words from the input before processing",
+          "explanation": "This is a job of filters such as guardrails, outside the model design."
+        },
+        {
+          "id": "c",
+          "text": "It splits a long document into chunks for a search",
+          "explanation": "Chunking is a step before a search. It is not part of the transformer."
+        },
+        {
+          "id": "d",
+          "text": "It alerts a person when an answer has low quality",
+          "explanation": "This would be human review. The word \"attention\" has another meaning here."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Attention is about relations between the parts of a text."
     },
     {
       "id": "M3-Q03",
@@ -181,7 +224,51 @@
       "correct": [
         "d"
       ],
-      "clue": "Context engineering means the right information for this task, not all information."
+      "clue": "Context engineering means the right information for this task, not all information.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q72",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06-bp01.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A factory assistant explains machines well, but it invents part numbers. The instructions are clear and well tested. The model never receives the current parts list. Which improvement is an example of context engineering?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the instruction \"give the part number\" in a clearer way",
+          "explanation": "This is prompt engineering. The needed numbers are still missing."
+        },
+        {
+          "id": "b",
+          "text": "Fine-tune the model each week with the newest parts list",
+          "explanation": "This changes the model, not its context. It is also a slow way to handle facts that change."
+        },
+        {
+          "id": "c",
+          "text": "Look up the matching entries of the parts list and add them to each request",
+          "explanation": "The model gets the right information for this task at the right time. This is context engineering."
+        },
+        {
+          "id": "d",
+          "text": "Ask the model to think step by step before it gives the number",
+          "explanation": "This is a prompt technique. Better reasoning does not supply a missing number."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Context engineering is about what the model sees, not only about how you ask."
     },
     {
       "id": "M3-Q05",
@@ -481,7 +568,51 @@
       "correct": [
         "c"
       ],
-      "clue": "\"No API, only web forms\" means that the agent must use a website like a person."
+      "clue": "\"No API, only web forms\" means that the agent must use a website like a person.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q66",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An insurer's support agent already runs on Amazon Bedrock AgentCore. In every new session, it asks returning customers for the same preferences again. The insurer wants a managed way to keep such facts between sessions. Which AgentCore component fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AgentCore Observability",
+          "explanation": "It shows the steps and the performance of an agent. It does not give the agent facts for the next session."
+        },
+        {
+          "id": "b",
+          "text": "AgentCore Runtime",
+          "explanation": "It hosts the agent and keeps sessions apart. The agent already runs, and the facts are still lost."
+        },
+        {
+          "id": "c",
+          "text": "AgentCore Gateway",
+          "explanation": "It gives an agent access to tools. The missing part is not a tool of another system."
+        },
+        {
+          "id": "d",
+          "text": "AgentCore Memory",
+          "explanation": "It keeps context during a session and can keep useful facts for later sessions."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Between sessions\" means long-term memory."
     },
     {
       "id": "M3-Q12",
@@ -664,7 +795,51 @@
       "correct": [
         "d"
       ],
-      "clue": "\"Its own teachers to rate\" means people, not a program or a judge model."
+      "clue": "\"Its own teachers to rate\" means people, not a program or a judge model.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q76",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online school chose a model because it leads a public benchmark for general knowledge. In a pilot, its explanations for ten-year-old pupils are poor. What should the school have done before the choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compared the models on more public benchmarks for general knowledge",
+          "explanation": "More tests of the same kind still say little about explanations for young pupils."
+        },
+        {
+          "id": "b",
+          "text": "Chosen the model with the largest number of parameters",
+          "explanation": "A larger model is not always better for a special task, and it usually costs more."
+        },
+        {
+          "id": "c",
+          "text": "Compared the models with its own test set of real pupil questions",
+          "explanation": "A test set that looks like the real task shows if a model fits this use."
+        },
+        {
+          "id": "d",
+          "text": "Asked each model provider which model explains things best",
+          "explanation": "A provider cannot know the pupils and the quality rules of this school."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The benchmark measured something else than the real task."
     },
     {
       "id": "M3-Q16",
@@ -884,7 +1059,51 @@
       "correct": [
         "c"
       ],
-      "clue": "The claim \"multilingual\" does not say how good each language is."
+      "clue": "The claim \"multilingual\" does not say how good each language is.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q71",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/what-is/open-weight-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ministry must run a language model in its own data center, on servers with no connection to the internet. Which models should it look at FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Models with the best score on a public benchmark",
+          "explanation": "A high score does not help if the ministry cannot install the model."
+        },
+        {
+          "id": "b",
+          "text": "Models that a provider offers only through its own API",
+          "explanation": "An API of a provider needs a network connection, which these servers do not have."
+        },
+        {
+          "id": "c",
+          "text": "Models with the largest context window",
+          "explanation": "The size of the context window does not decide where a model can run."
+        },
+        {
+          "id": "d",
+          "text": "Models with downloadable weights and a license that allows this use",
+          "explanation": "The ministry can install such a model on its own servers. Then it can compare quality and size."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A hard limit comes first. Quality is compared only between models that meet it."
     },
     {
       "id": "M3-Q21",
@@ -1735,7 +1954,51 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Must control the key\" and \"disable it\" mean a customer managed key."
+      "clue": "\"Must control the key\" and \"disable it\" mean a customer managed key.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q68",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/shared-responsibility-model/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A security review of an insurer finds that every employee can call every model in its Amazon Bedrock account and read the stored prompts. Who must correct this under the AWS shared responsibility model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The insurer, because it controls access in its own account",
+          "explanation": "Access rights, data and settings are security in the cloud. This part belongs to the customer."
+        },
+        {
+          "id": "b",
+          "text": "AWS, because Amazon Bedrock is a fully managed service",
+          "explanation": "AWS runs the service, but it does not decide which employee may use it."
+        },
+        {
+          "id": "c",
+          "text": "The model providers, because their models are being called",
+          "explanation": "Providers do not manage the permissions in the account of a customer."
+        },
+        {
+          "id": "d",
+          "text": "AWS and the insurer together, because the logs are stored on AWS",
+          "explanation": "AWS protects the storage infrastructure. The permission to read the logs is set by the customer."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Permissions are always on the side of the customer, also for a managed service."
     },
     {
       "id": "M3-Q40",
@@ -1778,7 +2041,51 @@
       "correct": [
         "b"
       ],
-      "clue": "Start with the approach that needs no new system and no training."
+      "clue": "Start with the approach that needs no new system and no training.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q75",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which extra cost of RAG comes back with EVERY question of a user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A training job that changes the weights of the model",
+          "explanation": "RAG does not change the weights, so there is no training job."
+        },
+        {
+          "id": "b",
+          "text": "The input tokens of the retrieved text that is added to the prompt",
+          "explanation": "Each prompt gets longer, and input tokens are paid for each request."
+        },
+        {
+          "id": "c",
+          "text": "New embeddings for the complete document collection",
+          "explanation": "Documents are embedded when they are added or changed, not for each question."
+        },
+        {
+          "id": "d",
+          "text": "People who label a new example for the question",
+          "explanation": "Labeled examples are needed for fine-tuning, not for each RAG answer."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Separate the work that is done once from the work that each question needs."
     },
     {
       "id": "M3-Q41",
@@ -2049,7 +2356,51 @@
       "correct": [
         "b"
       ],
-      "clue": "\"Short\" and \"every detail\" conflict. More text does not solve a conflict."
+      "clue": "\"Short\" and \"every detail\" conflict. More text does not solve a conflict.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q69",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A radio station's prompt says \"Summarize this letter from a listener\", and the letter follows directly in the same paragraph. When a letter contains a question, the model often answers the question and writes no summary. Which change is the BEST first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase the maximum output length so that both texts fit",
+          "explanation": "More space does not tell the model which text is the instruction."
+        },
+        {
+          "id": "b",
+          "text": "Lower top-p so that fewer tokens can be chosen",
+          "explanation": "This changes how tokens are selected. The model still mixes the letter with the task."
+        },
+        {
+          "id": "c",
+          "text": "Mark the letter clearly as input data, separate from the instruction",
+          "explanation": "A clear structure, for example with tags, shows the model what to do and which text to work on."
+        },
+        {
+          "id": "d",
+          "text": "Fine-tune the model with letters that contain no questions",
+          "explanation": "This costs much more, and real letters will still contain questions."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The model cannot see where the instruction ends and the data starts."
     },
     {
       "id": "M3-Q47",
@@ -2092,7 +2443,50 @@
       "correct": [
         "c"
       ],
-      "clue": "\"Make sure that it can call only\" is access control, so it needs a permission."
+      "clue": "\"Make sure that it can call only\" is access control, so it needs a permission.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q74",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A media group runs its writing application in private subnets without any route to the internet. The IAM role of the application may call Amazon Bedrock, but each call times out. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A broader IAM policy that allows all Bedrock actions",
+          "explanation": "A missing permission gives an access denied error. The role already has the permission."
+        },
+        {
+          "id": "b",
+          "text": "A guardrail that accepts requests from private subnets",
+          "explanation": "A guardrail checks content. It does not create a network connection."
+        },
+        {
+          "id": "c",
+          "text": "A customer managed key in AWS KMS for the traffic",
+          "explanation": "KMS keys protect stored data. They do not open a path to a service."
+        },
+        {
+          "id": "d",
+          "text": "An interface VPC endpoint for Amazon Bedrock, with AWS PrivateLink",
+          "explanation": "It gives the private subnets a private path to the service, without the public internet."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "The permission exists, and the call never arrives. So the network path is missing."
     },
     {
       "id": "M3-Q48",
@@ -2135,7 +2529,51 @@
       "correct": [
         "c"
       ],
-      "clue": "\"As fast as possible\", \"a higher price is fine\" and \"no reservation\"."
+      "clue": "\"As fast as possible\", \"a higher price is fine\" and \"no reservation\".",
+      "retired": true
+    },
+    {
+      "id": "M3-Q73",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+        "https://aws.amazon.com/bedrock/service-tiers/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A TV channel summarizes letters from viewers. Its application sends each letter to Amazon Bedrock as a single API request, and the channel wants to keep this design. A summary may take longer to arrive, and the price should fall. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch inference",
+          "explanation": "It is cheaper too, but it works with jobs that read files from Amazon S3. The channel wants to keep single requests."
+        },
+        {
+          "id": "b",
+          "text": "Flex service tier",
+          "explanation": "It gives a discount for requests that can wait longer, and the application still sends single requests."
+        },
+        {
+          "id": "c",
+          "text": "Priority service tier",
+          "explanation": "It gives faster processing for a higher price. The channel wants the opposite."
+        },
+        {
+          "id": "d",
+          "text": "Provisioned Throughput",
+          "explanation": "The channel would pay for fixed capacity by the hour, also when no letters arrive."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Two conditions together: single requests stay, and waiting is fine."
     },
     {
       "id": "M3-Q49",
@@ -2519,7 +2957,51 @@
       "correct": [
         "c"
       ],
-      "clue": "\"Outside provider\" and \"subscribe\"."
+      "clue": "\"Outside provider\" and \"subscribe\".",
+      "retired": true
+    },
+    {
+      "id": "M3-Q67",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A news archive assistant uses RAG. Below each answer, the model writes its own list of sources, and some titles in this list do not exist. How can the team show sources that users can trust?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a line to the prompt that forbids invented titles",
+          "explanation": "This can lower the number of errors, but the model still writes the list from probability."
+        },
+        {
+          "id": "b",
+          "text": "Show the references that the retrieval step returns with each passage",
+          "explanation": "These references come from the search result, so they point to documents that really exist."
+        },
+        {
+          "id": "c",
+          "text": "Write all document titles into the model card of the assistant",
+          "explanation": "A model card describes a model. It does not show which document supports one answer."
+        },
+        {
+          "id": "d",
+          "text": "Set the temperature to 0 for the list of sources",
+          "explanation": "The list becomes more repeatable, but the same invented title can come back each time."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Ask who knows which text was really found: the search, not the model."
     },
     {
       "id": "M3-Q58",
@@ -2697,7 +3179,51 @@
       "correct": [
         "b"
       ],
-      "clue": "\"Without a second database\" means using what the current database can do."
+      "clue": "\"Without a second database\" means using what the current database can do.",
+      "retired": true
+    },
+    {
+      "id": "M3-Q70",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A learning platform wants a RAG assistant for questions such as \"Which courses must I finish before robotics, and who teaches them?\" The answers depend on many links between courses, topics and teachers. Which AWS database service fits these connections BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Neptune",
+          "explanation": "It is a graph database. It follows relationships between things, and it can support GraphRAG."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS for PostgreSQL with pgvector",
+          "explanation": "It finds texts with a similar meaning. It is not made to follow long chains of relationships."
+        },
+        {
+          "id": "c",
+          "text": "Amazon DynamoDB",
+          "explanation": "It reads and writes items by key very fast. Following many links needs extra work in the application."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ElastiCache",
+          "explanation": "It keeps data in memory for quick access. It is not made to model relationships."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Many links between\" points to a graph."
     },
     {
       "id": "M3-Q62",

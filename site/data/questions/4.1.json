@@ -273,7 +273,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -297,8 +297,8 @@
         },
         {
           "id": "d",
-          "text": "If the response is short enough for the screen",
-          "explanation": "Length is not part of this check."
+          "text": "If the response comes from an authoritative document",
+          "explanation": "The check compares with the source that you send. It does not judge how trustworthy that source is."
         }
       ],
       "correct": [
@@ -708,7 +708,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -732,8 +732,8 @@
         },
         {
           "id": "d",
-          "text": "Ask the model for the longest possible answers",
-          "explanation": "More output tokens need more computing."
+          "text": "Run the test environment at full size day and night",
+          "explanation": "An idle test environment uses energy all the time without a benefit."
         },
         {
           "id": "e",
@@ -971,7 +971,7 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -990,8 +990,8 @@
         },
         {
           "id": "c",
-          "text": "Raise the temperature so that the answers sound more human",
-          "explanation": "This makes answers less predictable and lowers no risk."
+          "text": "Add a disclaimer, and stop checking the answers",
+          "explanation": "A disclaimer informs people, but wrong answers still reach them and damage trust."
         },
         {
           "id": "d",
@@ -1020,7 +1020,7 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
         "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1034,18 +1034,18 @@
         },
         {
           "id": "b",
-          "text": "The website may give an answer with a different font or page layout",
-          "explanation": "Layout is not a legal concern."
+          "text": "The answer may contain a clause that is wrong",
+          "explanation": "This is a real risk, but a lawyer can still check and correct the answer. A confidential text that has left the company cannot be taken back."
         },
         {
           "id": "c",
-          "text": "The model may need more tokens because contracts are often long",
-          "explanation": "This is a small technical matter."
+          "text": "The contract may be longer than the context window",
+          "explanation": "This is a technical limit. It does not harm the company."
         },
         {
           "id": "d",
-          "text": "The website may use a model that was not trained on Amazon Bedrock",
-          "explanation": "The place of training is not the problem. The use of the entered text is."
+          "text": "The website may store the account of the employee outside the company directory",
+          "explanation": "This is a topic for IT administration. The confidential text is the larger concern."
         }
       ],
       "correct": [
@@ -1759,7 +1759,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1783,13 +1783,13 @@
         },
         {
           "id": "d",
-          "text": "Count how many servers the assistant uses each week",
-          "explanation": "This is about capacity, not about trust."
+          "text": "Compare the cost of each answer with last week",
+          "explanation": "Cost says nothing about true or false answers."
         },
         {
           "id": "e",
-          "text": "Show users only the answers with the most words",
-          "explanation": "Length does not make an answer true."
+          "text": "Measure how often users come back to the assistant",
+          "explanation": "People can come back although some answers are false. Usage does not measure truth."
         }
       ],
       "correct": [
