@@ -220,6 +220,37 @@
       "back": "A prompt with two answers: one that people preferred and one that they rejected."
     },
     {
+      "id": "F-3.3.2-08",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html",
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] In fine-tuning, what is an epoch?",
+      "back": "One full pass of the model through the training data. Too many epochs can cause overfitting."
+    },
+    {
+      "id": "F-3.3.2-09",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] In fine-tuning, what is the difference between learning rate and batch size?",
+      "back": "Learning rate: how strongly the weights change at each update. Batch size: how many examples are used for one update."
+    },
+    {
       "id": "F-3.3.3-01",
       "objectiveIds": [
         "3.3.3"

@@ -232,12 +232,12 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A tax advice site gets easy and difficult questions through one Bedrock application. It wants easy questions to go to a cheaper model and difficult ones to a stronger model of the same family, with no routing code of its own. Which feature fits?",
+      "stem": "A tax advice site gets easy and difficult questions through one Bedrock application. It wants easy questions to go to a cheaper model and difficult ones to a stronger model of the same family, and it does not want to write its own selection logic. Which feature fits?",
       "options": [
         {
           "id": "a",
@@ -276,12 +276,12 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "medium",
-      "stem": "A publisher must translate 200,000 old articles with a model on Amazon Bedrock. The results are needed next week, and each article is different. Which option is the MOST cost-effective?",
+      "stem": "A publisher must translate its archive of 80,000 old articles with a model on Amazon Bedrock. The results are needed by the end of the month, and each article is different. Which option is the MOST cost-effective?",
       "options": [
         {
           "id": "a",
@@ -308,6 +308,54 @@
         "b"
       ],
       "clue": "There is a lot of time, and no text is repeated."
+    },
+    {
+      "id": "Q-3.1.1-08",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "[BEYOND EXAM] A tax firm uses a model that can think in extra steps before it answers. The firm turns this mode on for all requests. Which TWO effects should it expect? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A guarantee that each answer is correct",
+          "explanation": "More reasoning can help with hard problems, but the model can still be wrong."
+        },
+        {
+          "id": "b",
+          "text": "A higher cost for output tokens",
+          "explanation": "The thinking tokens are billed as output tokens, even when the user does not see them."
+        },
+        {
+          "id": "c",
+          "text": "New facts from the files of the firm",
+          "explanation": "Thinking adds no data. The firm needs RAG to bring in its own files."
+        },
+        {
+          "id": "d",
+          "text": "A longer wait for many of the answers",
+          "explanation": "The model writes its thinking first, so the answer often arrives later."
+        },
+        {
+          "id": "e",
+          "text": "A change in the weights of the model",
+          "explanation": "Thinking happens during inference. Only training changes the weights."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "\"Extra steps before it answers\" means more tokens and more time."
     },
     {
       "id": "Q-3.1.2-01",
@@ -881,6 +929,98 @@
       "clue": "An exact code has little \"meaning\". It must match by its characters."
     },
     {
+      "id": "Q-3.1.3-08",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An insurer runs a RAG assistant on Amazon Bedrock. Sometimes an answer contains conditions that are not in the retrieved policy. The insurer wants a managed feature that blocks such answers before customers see them. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A RAG evaluation job in Amazon Bedrock",
+          "explanation": "It measures faithfulness on a test set. It does not stop an answer in live use."
+        },
+        {
+          "id": "b",
+          "text": "A metadata filter in the knowledge base",
+          "explanation": "It limits which documents can be found. The right policy was found already."
+        },
+        {
+          "id": "c",
+          "text": "The contextual grounding check in Guardrails",
+          "explanation": "It scores each answer against the source, and blocks the answer if the score is below the threshold."
+        },
+        {
+          "id": "d",
+          "text": "A denied topic in Amazon Bedrock Guardrails",
+          "explanation": "It blocks a subject, such as investment advice. Policy conditions are an allowed subject here."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Two clues: \"not in the retrieved policy\" is about grounding, and \"blocks before customers see them\" is about run time."
+    },
+    {
+      "id": "Q-3.1.3-09",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Managers of a supermarket chain ask two kinds of questions: \"What was the revenue in each city last month?\" (tables in Amazon Redshift) and \"What does our returns policy say?\" (PDF files). The chain uses Amazon Bedrock Knowledge Bases. Which TWO methods fit these needs? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn questions about the tables into SQL queries",
+          "explanation": "A knowledge base for structured data creates SQL from the question and reads the exact numbers."
+        },
+        {
+          "id": "b",
+          "text": "Fine-tune a model on the revenue tables each month",
+          "explanation": "The numbers would soon be old, and a model does not store exact figures reliably."
+        },
+        {
+          "id": "c",
+          "text": "Paste all tables and PDF files into each prompt",
+          "explanation": "This costs many tokens in each request, and the data may not fit in the context window."
+        },
+        {
+          "id": "d",
+          "text": "Search the policy files with embeddings of their text",
+          "explanation": "The text is split into chunks and found by meaning. This is the usual RAG method for documents."
+        },
+        {
+          "id": "e",
+          "text": "Raise the temperature for questions about revenue",
+          "explanation": "A higher temperature makes answers more random. It gives no access to the data."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "clue": "One source has rows and columns, and the other has free text. Each needs its own way of searching."
+    },
+    {
       "id": "Q-3.1.4-01",
       "objectiveIds": [
         "3.1.4"
@@ -1145,6 +1285,50 @@
         "d"
       ],
       "clue": "The answer needs several **links** between different things."
+    },
+    {
+      "id": "Q-3.1.4-07",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-overview.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "[BEYOND EXAM] Users of a help desk bot often ask the same thing in other words, such as \"I forgot my password\" and \"How can I reset my login?\". The team wants to return a stored answer and not call the model again. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prompt caching in Amazon Bedrock",
+          "explanation": "It reuses the processed start of a prompt. The model is still called and writes a new answer."
+        },
+        {
+          "id": "b",
+          "text": "A semantic cache in Amazon ElastiCache",
+          "explanation": "It finds an earlier question with a similar meaning by vector search, and returns the stored answer."
+        },
+        {
+          "id": "c",
+          "text": "Batch inference in Amazon Bedrock",
+          "explanation": "It runs many prompts later as one job. Users wait for an answer now, and the model would still be called."
+        },
+        {
+          "id": "d",
+          "text": "An archive in Amazon S3 Glacier",
+          "explanation": "It keeps files for a long time at low cost. It does not search by meaning."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Not call the model again\" and \"in other words\": the cache must compare **meaning**."
     },
     {
       "id": "Q-3.1.5-01",
@@ -1642,41 +1826,41 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops04-bp02.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/introduction.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
-      "style": "recall",
+      "style": "comparison",
       "difficulty": "medium",
-      "stem": "What is the purpose of the Model Context Protocol (MCP)?",
+      "stem": "Three teams build AI agents with different frameworks. All agents must use the same stock database and calendar API. The company does not want to write a separate connector for each agent. Which open protocol fits BEST?",
       "options": [
         {
           "id": "a",
-          "text": "A method to train a small model from a large one",
-          "explanation": "That is model distillation."
+          "text": "Agent2Agent (A2A)",
+          "explanation": "A2A lets agents talk to other agents. Here the agents must reach tools and data."
         },
         {
           "id": "b",
-          "text": "A format to store embeddings in a vector index",
-          "explanation": "MCP is about communication. It does not define how vectors are stored."
+          "text": "Reinforcement fine-tuning (RFT)",
+          "explanation": "This is a way to train a model with rewards. It is not a protocol and connects nothing."
         },
         {
           "id": "c",
-          "text": "A filter that blocks harmful prompts and answers",
-          "explanation": "That is the job of guardrails."
+          "text": "Retrieval Augmented Generation (RAG)",
+          "explanation": "This is a pattern that adds retrieved text to a prompt. It is not a protocol for tools."
         },
         {
           "id": "d",
-          "text": "A standard way to connect agents to tools and data",
-          "explanation": "With MCP, one tool can work with many agents without a special connector for each."
+          "text": "Model Context Protocol (MCP)",
+          "explanation": "MCP is a standard way to connect agents to tools and data, so one connector can serve all three agents."
         }
       ],
       "correct": [
         "d"
       ],
-      "clue": "A **protocol** is an agreed way to connect things."
+      "clue": "The agents must reach a **database and an API**, not each other."
     },
     {
       "id": "Q-3.1.6-07",
@@ -1719,6 +1903,48 @@
         "b"
       ],
       "clue": "To keep information is to **remember** it."
+    },
+    {
+      "id": "Q-3.1.6-08",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "An application uses client-side tool use with a model in Amazon Bedrock. What happens when the model needs data from the order API?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model opens the connection and calls the API directly",
+          "explanation": "The model only writes output. It has no direct access to the API."
+        },
+        {
+          "id": "b",
+          "text": "The model is trained again with the data from the API",
+          "explanation": "Tool use happens at inference time. No training takes place."
+        },
+        {
+          "id": "c",
+          "text": "The user must find the data and type it into the chat",
+          "explanation": "The application can get the data by itself. The user does not have to do this."
+        },
+        {
+          "id": "d",
+          "text": "The model asks for the tool, and the application calls the API",
+          "explanation": "The model returns the tool name and the input values. The application runs the tool and sends back the result."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Client-side\" says where the tool runs."
     }
   ]
 }

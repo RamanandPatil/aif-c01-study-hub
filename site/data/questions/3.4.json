@@ -273,6 +273,48 @@
       "clue": "Look for qualities that depend on human feeling."
     },
     {
+      "id": "Q-3.4.1-07",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/userguide/customize-fine-tune-evaluate-available-tasks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "[BEYOND EXAM] Which ability of a language model does the public benchmark MMLU test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed of the answers under a high load",
+          "explanation": "MMLU does not measure latency. A load test does that."
+        },
+        {
+          "id": "b",
+          "text": "Quality of translations between languages",
+          "explanation": "For translation, teams use a metric such as BLEU with reference texts."
+        },
+        {
+          "id": "c",
+          "text": "Knowledge across many different subjects",
+          "explanation": "MMLU has questions from 57 subjects, so it gives a broad view of general knowledge."
+        },
+        {
+          "id": "d",
+          "text": "Resistance of the model to prompt attacks",
+          "explanation": "MMLU asks knowledge questions. Attacks need separate security tests."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The name stands for Massive **Multitask** Language Understanding."
+    },
+    {
       "id": "Q-3.4.2-01",
       "objectiveIds": [
         "3.4.2"
@@ -413,7 +455,7 @@
         "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -433,7 +475,7 @@
         {
           "id": "c",
           "text": "The team should use BLEU, because it always finds a missing word",
-          "explanation": "BLEU would also be quite high, because most words are the same."
+          "explanation": "BLEU counts shared word groups. The score may fall because the wording differs, but BLEU cannot tell that this word reverses the meaning."
         },
         {
           "id": "d",
@@ -944,7 +986,8 @@
         "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
         "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -1117,7 +1160,8 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -1157,6 +1201,54 @@
         "b"
       ],
       "clue": "Two things can go wrong with a tool: the choice and the input."
+    },
+    {
+      "id": "Q-3.4.4-08",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A RAG assistant for a law library shows citations. In an Amazon Bedrock evaluation, citation precision is high, but citation coverage is low. Which TWO statements describe this result? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most of the cited passages are the wrong ones",
+          "explanation": "Then citation precision would be low. Here it is high."
+        },
+        {
+          "id": "b",
+          "text": "The passages that are cited are mostly correct",
+          "explanation": "Citation precision measures how many of the cited passages were cited correctly."
+        },
+        {
+          "id": "c",
+          "text": "The search has found no passages for the question",
+          "explanation": "Then there would be nothing to cite. These two metrics judge the citations of the answer."
+        },
+        {
+          "id": "d",
+          "text": "Every statement in the answer has its citation",
+          "explanation": "Then citation coverage would be high. Here it is low."
+        },
+        {
+          "id": "e",
+          "text": "Parts of the answer have no supporting citation",
+          "explanation": "Citation coverage shows how well the cited passages support the answer, and if citations are missing."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Precision looks at the citations that exist. Coverage looks for the ones that are **missing**."
     },
     {
       "id": "Q-3.4.5-01",

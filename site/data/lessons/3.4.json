@@ -21,9 +21,10 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/customize-fine-tune-evaluate-available-tasks.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Ways to evaluate a foundation model",
       "minutes": 14,
@@ -109,6 +110,10 @@
         {
           "term": "Benchmark contamination [BEYOND EXAM]",
           "meaning": "The model saw the public benchmark during training, so its score is too high."
+        },
+        {
+          "term": "MMLU [BEYOND EXAM]",
+          "meaning": "A public benchmark that tests knowledge across 57 subjects, from law to mathematics."
         }
       ],
       "analogy": "It is like testing a service. **Benchmark datasets** are automated regression tests: run them on every change. A **judge model** is like a code review bot: it scales, but it can be wrong. **Human evaluation** is user acceptance testing: slow, but it decides if the release is really good.",
@@ -584,17 +589,17 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
             "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A model writes: \"The shop shuts at noon.\" The reference says: \"The store closes at 12.\" The team wants a metric that gives a high score, because the meaning is the same. Which one fits BEST?",
+          "stem": "A model writes: \"The physician was late.\" The reference says: \"The doctor did not arrive on time.\" The team wants a metric that gives a high score, because the meaning is the same. Which one fits BEST?",
           "options": [
             {
               "id": "a",
               "text": "BERTScore",
-              "explanation": "It compares embeddings, so \"shop\" and \"store\" count as similar."
+              "explanation": "It compares embeddings, so \"physician\" and \"doctor\" count as similar."
             },
             {
               "id": "b",
@@ -1000,9 +1005,10 @@
         "https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/",
         "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
-        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "How to evaluate applications built on a model",
       "minutes": 15,
@@ -1056,7 +1062,7 @@
             "             fix GENERATION",
             "             prompt, model",
             "- - -",
-            "AGENT: goal? tools? parameters? order?"
+            "AGENT: goal? tools? values? order?"
           ]
         }
       },
@@ -1287,7 +1293,8 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
-            "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+            "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+            "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
           ],
           "lastVerified": "2026-12-25",
           "guideVersion": "1.2",
@@ -1342,7 +1349,8 @@
         "https://aws.amazon.com/blogs/contact-center/deflection-is-dead-resolution-is-king/",
         "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
         "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
-        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",

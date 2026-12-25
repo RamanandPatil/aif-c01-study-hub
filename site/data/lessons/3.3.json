@@ -23,7 +23,7 @@
         "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Key elements of training a foundation model",
       "minutes": 14,
@@ -69,12 +69,12 @@
             "  base model",
             "      |",
             "      +- more unlabeled data",
-            "      |    = CONTINUOUS PRE-TRAINING",
+            "      |   = CONTINUOUS PRE-TRAINING",
             "      |",
             "      +- labeled examples",
             "      |    = FINE-TUNING",
             "      |",
-            "      +- teacher answers, small model",
+            "      +- answers of a large teacher",
             "           = DISTILLATION"
           ]
         }
@@ -274,12 +274,12 @@
             "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
             "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A mining company has an existing language model. It also has 40 million pages of plain geology reports without labels. It wants the model to learn the language of geology in depth. Which approach fits BEST?",
+          "stem": "A mining company has an existing language model. It also has 60 years of plain geology reports, several terabytes of text without labels. It wants the model to learn the language of geology in depth. Which approach fits BEST?",
           "options": [
             {
               "id": "a",
@@ -371,7 +371,7 @@
         "https://aws.amazon.com/what-is/large-language-model/",
         "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Fine-tuning methods",
       "minutes": 14,
@@ -417,7 +417,7 @@
             "   +-- DOMAIN ADAPTATION",
             "         data: text of one field",
             "         gain: knows the jargon",
-            "         big + unlabeled? then it is",
+            "         big + unlabeled? then",
             "         CONTINUOUS PRE-TRAINING"
           ]
         }
@@ -454,6 +454,14 @@
         {
           "term": "Epoch [BEYOND EXAM]",
           "meaning": "One full pass of the training data through the model."
+        },
+        {
+          "term": "Learning rate [BEYOND EXAM]",
+          "meaning": "How strongly the weights change after each batch. Too high: training is unstable. Too low: training is slow."
+        },
+        {
+          "term": "Batch size [BEYOND EXAM]",
+          "meaning": "How many examples the model processes before the weights are updated."
         }
       ],
       "analogy": "You hire an experienced developer. That is **transfer learning**: you do not teach programming again. If the person must learn banking words and rules, you give them banking documents to read: **domain adaptation**. If the person must learn how your team writes tickets, you show them many pairs of request and ideal ticket: **instruction tuning**.",
@@ -694,7 +702,7 @@
         "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "How to prepare fine-tuning data",
       "minutes": 15,
@@ -720,7 +728,7 @@
           },
           {
             "title": "Choose the size",
-            "text": "Start small and good. An AWS guide suggests about 2,000 good samples for a typical task, about 500 for a simple style change, and 10,000 or more for complex reasoning. These are starting points, not limits."
+            "text": "Start small and good. An AWS blog post suggests about 2,000 good samples for a typical task, about 500 for a simple style change, and 10,000 or more for complex reasoning. These are starting points, not limits."
           },
           {
             "title": "Split",
