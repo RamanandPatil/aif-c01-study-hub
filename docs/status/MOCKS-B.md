@@ -44,7 +44,7 @@ Read on AWS pages on 2026-12-26.
 
 ## Requests
 
-None.
+- ENGINE or EXAM-UI: at 380 px the round answer buttons in a mock look oval (wider than high). It is only a visual point, and the buttons work.
 
 ## Facts not verified
 
