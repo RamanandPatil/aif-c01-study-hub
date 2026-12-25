@@ -48,7 +48,11 @@ If a page shows FAILED, nothing breaks. The table says why.
 
 - `docs/CONTENT_SCHEMA.md`: list the added `monitor-status.json` fields. Not urgent.
 
-## Facts not verified
+## Checked against live AWS pages (2026-12-25)
 
-- Not tested: the script itself against AWS, because this session blocks AWS for scripts. The first run on GitHub proves it.
-- Not tested: whether AWS accepts requests from GitHub servers.
+This session blocks AWS for scripts. So the page reader (`monitor/lib/pages.mjs`) ran inside a normal browser on the live pages. All 12 addresses answered with status 200 and passed the page check. It found versions 1.0 to 1.2, 14 tasks, 69 objectives, 5 weightings, the pass mark 700, 51 in-scope and 93 out-of-scope services.
+
+## Not verified
+
+- The full script on GitHub, with real issues, a real commit and a real deploy. Tested only with a fake GitHub and a local Git copy.
+- Whether AWS accepts requests from GitHub servers. The first run by hand shows it.
