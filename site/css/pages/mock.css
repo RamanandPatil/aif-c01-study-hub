@@ -1,1 +1,50 @@
+@import url("quiz.css");
 /* Styles for the mock page only. Start every selector with .page-mock */
+.page-mock .mocks { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+.page-mock .mocks li { padding: 1rem 0 .25rem; border-bottom: 1px solid var(--rule); }
+.page-mock .mocks p { margin: 0; }
+.page-mock .soft { color: var(--pencil-soft); font-size: 1rem; }
+
+/* --- Exam --- */
+.page-mock .button[hidden] { display: none; }
+.page-mock .exam-title { margin: 0; font-size: 1.0625rem; font-weight: 400; color: var(--pencil-soft); }
+.page-mock .exam-bar {
+  position: sticky; top: 58px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  margin: 0 calc(var(--gutter) * -1) 1.25rem; padding: .375rem var(--gutter); min-height: 58px; background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.page-mock .exam-bar p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; margin: 0; line-height: 1.3; }
+.page-mock .exam-bar .button { flex: none; }
+.page-mock .time { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.page-mock .time.low { color: var(--wrong); }
+.page-mock .answered { font-size: 1rem; color: var(--pencil-soft); }
+.page-mock .chosen { color: var(--pencil-soft); }
+.page-mock .exam-moves .button { flex: 1; max-width: 14rem; }
+.page-mock .flag { width: 1.1em; height: 1.1em; }
+.page-mock .flag-button[aria-pressed="true"] { background: var(--warning-tint); color: var(--warning); border-color: var(--warning); }
+.page-mock .flag-button[aria-pressed="true"] .flag { fill: currentColor; }
+
+.page-mock .legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; }
+.page-mock .legend li { display: flex; align-items: center; gap: .375rem; }
+.page-mock .legend span { width: 26px; height: 20px; border: 1.5px solid var(--control); border-radius: 50%; }
+.page-mock .legend .bubble-full span { background: var(--pencil); border-color: var(--pencil); }
+.page-mock .legend .bubble-part span { background: linear-gradient(90deg, var(--rule) 50%, var(--paper) 50%); }
+.page-mock .legend .flag { color: var(--warning); fill: currentColor; }
+.page-mock .navigator { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; list-style: none; padding: 0; }
+.page-mock .navigator .bubble { position: relative; width: 100%; height: 48px; padding: 0; border: 0; border-radius: var(--radius); background: none; font: inherit; cursor: pointer; }
+.page-mock .navigator .bubble[aria-current] { background: var(--tint); box-shadow: inset 0 -3px var(--ink); }
+.page-mock .navigator .flag { position: absolute; top: 0; right: 0; width: 18px; height: 18px; color: var(--warning); fill: currentColor; }
+.page-mock .submit-box { margin-top: 1.5rem; padding: 1rem; background: var(--tint); border-radius: var(--radius); }
+.page-mock .submit-box .row { margin-bottom: 0; }
+.page-mock .overview h2:focus, .page-mock .submit-box h3:focus { outline: none; }
+
+/* --- Report --- */
+.page-mock h2 { margin-top: 2rem; }
+.page-mock .mocks h2, .page-mock .player h2, .page-mock .overview h2, .page-mock .state h2 { margin-top: 0; }
+.page-mock .score { margin-bottom: .25rem; }
+.page-mock .target { display: flex; gap: .5rem; }
+.page-mock .target .icon { margin-top: .2em; }
+.page-mock .pattern { list-style: none; padding: 0; }
+.page-mock .pattern strong { display: inline-block; min-width: 2.25rem; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.page-mock .actions li { padding: .25rem 0 .25rem .25rem; }
+.page-mock .actions p { margin: 0; }
+@media (min-width: 60rem) { .page-mock .exam-bar { margin-inline: 0; padding-inline: 0; } }
