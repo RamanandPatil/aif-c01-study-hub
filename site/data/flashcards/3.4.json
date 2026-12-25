@@ -1,6 +1,500 @@
 {
   "schemaVersion": 1,
   "taskId": "3.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.4.1-01",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is human-in-the-loop evaluation of a model?",
+      "back": "People rate or compare the model's outputs, for example for tone, trust or correctness."
+    },
+    {
+      "id": "F-3.4.1-02",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a benchmark dataset?",
+      "back": "A fixed set of prompts, often with reference answers, that tests every model in the same way."
+    },
+    {
+      "id": "F-3.4.1-03",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which Amazon Bedrock feature compares models with automatic metrics, human reviewers or a judge model?",
+      "back": "Amazon Bedrock Model Evaluation, also called Amazon Bedrock Evaluations."
+    },
+    {
+      "id": "F-3.4.1-04",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Automatic or human evaluation: which one is faster, and which one is better for tone?",
+      "back": "Automatic is faster, cheaper and repeatable. Human is better for tone and other subjective qualities."
+    },
+    {
+      "id": "F-3.4.1-05",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://aws.amazon.com/bedrock/evaluations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A company wants to test models on its own support questions in Amazon Bedrock. What should it prepare?",
+      "back": "A custom prompt dataset with its own questions, and reference answers where they exist."
+    },
+    {
+      "id": "F-3.4.1-06",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In automatic model evaluation, what does robustness measure?",
+      "back": "How stable the output stays when the input changes slightly, for example with typing mistakes."
+    },
+    {
+      "id": "F-3.4.2-01",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does ROUGE measure?",
+      "back": "Word overlap with a reference text, with a focus on recall. Mostly used for summaries."
+    },
+    {
+      "id": "F-3.4.2-02",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does BLEU measure?",
+      "back": "Word overlap with a reference, with a focus on precision. Mostly used for machine translation."
+    },
+    {
+      "id": "F-3.4.2-03",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does BERTScore measure?",
+      "back": "How similar two texts are in meaning. It compares embeddings, so different words can still match."
+    },
+    {
+      "id": "F-3.4.2-04",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "ROUGE and BLEU: what is the difference in focus and typical task?",
+      "back": "ROUGE: recall, summaries. BLEU: precision, translation."
+    },
+    {
+      "id": "F-3.4.2-05",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A correct summary uses other words than the reference and gets a low ROUGE score. Why?",
+      "back": "ROUGE counts shared words. It does not understand synonyms or new wording."
+    },
+    {
+      "id": "F-3.4.2-06",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is one weakness of LLM-as-a-judge?",
+      "back": "The judge can be biased, for example towards its own model family. People should check a sample."
+    },
+    {
+      "id": "F-3.4.2-07",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] ROUGE-1, ROUGE-2 and ROUGE-L: what does each one compare?",
+      "back": "ROUGE-1: single words. ROUGE-2: pairs of words. ROUGE-L: the longest common sequence of words."
+    },
+    {
+      "id": "F-3.4.3-01",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An AI tool cuts the time for a support case from 12 to 8 minutes. Which business measure improved?",
+      "back": "Productivity: the same work is done in less time."
+    },
+    {
+      "id": "F-3.4.3-02",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does user engagement measure?",
+      "back": "How much people really use an application, for example active users and repeat use."
+    },
+    {
+      "id": "F-3.4.3-03",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Why do you need a baseline before you launch a GenAI application?",
+      "back": "To compare. Without the numbers from before, you cannot prove an improvement."
+    },
+    {
+      "id": "F-3.4.3-04",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Technical metric or business metric: BERTScore, and hours saved per week?",
+      "back": "BERTScore is technical: it measures text. Hours saved is a business metric: it measures the effect on the company."
+    },
+    {
+      "id": "F-3.4.3-05",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a common meaning of \"task engineering\" for a foundation model?",
+      "back": "Designing the task: clear inputs, steps, output and success rule, often split into smaller tasks."
+    },
+    {
+      "id": "F-3.4.3-06",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model has great test scores, but the business sees no benefit. What is a likely cause?",
+      "back": "The technical metrics were never linked to a business goal."
+    },
+    {
+      "id": "F-3.4.4-01",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-reliability-of-retrieval-augmented-generation-applications-using-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which two parts of a RAG application should you evaluate separately?",
+      "back": "Retrieval: was the right text found? Generation: did the model use that text correctly?"
+    },
+    {
+      "id": "F-3.4.4-02",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does faithfulness measure in a RAG application?",
+      "back": "Whether the answer is supported by the retrieved text, without invented facts."
+    },
+    {
+      "id": "F-3.4.4-03",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "For an AI agent, what does goal success rate show?",
+      "back": "How often the agent completes what the user wanted in a session."
+    },
+    {
+      "id": "F-3.4.4-04",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Tool selection accuracy and tool parameter accuracy: what is the difference?",
+      "back": "Selection: did the agent choose the right tool? Parameter: did it send the right values to the tool?"
+    },
+    {
+      "id": "F-3.4.4-05",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service scores agents by session, trace and tool call?",
+      "back": "Amazon Bedrock AgentCore, with its Evaluations feature."
+    },
+    {
+      "id": "F-3.4.4-06",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-reliability-of-retrieval-augmented-generation-applications-using-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A RAG app gives a wrong answer, and the retrieved text is about another topic. What do you fix first?",
+      "back": "Retrieval: chunking, embeddings or search settings. A better model does not help when the text is wrong."
+    },
+    {
+      "id": "F-3.4.4-07",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/online-evaluations.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-demand-evaluations.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Online and on-demand evaluation of agents: what is the difference?",
+      "back": "Online scores a sample of live traffic all the time. On-demand scores the sessions or tests that you choose."
+    },
+    {
+      "id": "F-3.4.5-01",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you calculate the task completion rate?",
+      "back": "Completed tasks divided by started tasks. Example: 400 of 500 is 80%."
+    },
+    {
+      "id": "F-3.4.5-02",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How do you calculate the cost per interaction of an AI application?",
+      "back": "Total cost divided by the number of interactions. Include tokens, compute, storage and tools."
+    },
+    {
+      "id": "F-3.4.5-03",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name two ways to measure user satisfaction with an AI assistant.",
+      "back": "Direct feedback, such as thumbs up or down, and surveys with a score (CSAT)."
+    },
+    {
+      "id": "F-3.4.5-04",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "The goal is \"more customers finish their booking in the chat\". Which metric fits?",
+      "back": "Task completion rate."
+    },
+    {
+      "id": "F-3.4.5-05",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/contact-center/deflection-is-dead-resolution-is-king/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "A chat closed without a human agent, and a solved problem: why are they not the same?",
+      "back": "The customer may have given up or may call again. Only a solved problem counts as a completed task."
+    },
+    {
+      "id": "F-3.4.5-06",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] Why can cost per completed task be more useful than cost per interaction?",
+      "back": "It includes failures. If half of the sessions fail, each success costs twice as much."
+    }
+  ]
 }
