@@ -91,8 +91,19 @@ function showConnection() {
   if (offlineNotice) byId('notices').append(offlineNotice);
 }
 navigator.serviceWorker?.addEventListener('message', ({ data }) => {
-  if (typeof data?.savedCopy === 'boolean') { savedCopy = data.savedCopy; showConnection(); }
+  if (typeof data?.savedCopy === 'boolean') { savedCopy = data.savedCopy; showConnection(); checkAgain(); }
 });
+// The message can come from a request that failed just before the connection came back. So ask
+// for a small file again, less and less often. The answer of the service worker is the next message.
+let wait = 1_000;
+let timer = 0;
+function checkAgain() {
+  clearTimeout(timer);
+  if (!savedCopy) { wait = 1_000; return; }
+  if (!navigator.onLine) return;
+  timer = setTimeout(() => { fetch('manifest.webmanifest').catch(() => {}); }, wait);
+  wait = Math.min(wait * 2, 60_000);
+}
 window.addEventListener('offline', showConnection);
 window.addEventListener('online', () => { savedCopy = false; showConnection(); });
 showConnection();

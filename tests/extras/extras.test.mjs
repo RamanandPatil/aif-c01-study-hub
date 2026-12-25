@@ -7,7 +7,7 @@ import { setResult } from '../../site/js/pages/compare.js';
 import { topTraps, weakestCardIds } from '../../site/js/pages/final48.js';
 import { labState } from '../../site/js/pages/labs.js';
 import { pickClues } from '../../site/js/pages/memory.js';
-import { find, lessonText, relevance, searchPatterns, serviceText } from '../../site/js/pages/search.js';
+import { byLetter, find, lessonText, relevance, searchPatterns, serviceText } from '../../site/js/pages/search.js';
 import { groupOf } from '../../site/js/pages/services.js';
 
 const site = new URL('../../site/', import.meta.url);
@@ -107,4 +107,11 @@ test('the manifest can be installed: PNG icons of 192 and 512 pixels, and a mask
   }
   assert.deepEqual(manifest.icons.filter((icon) => icon.type === 'image/png').map((icon) => icon.sizes), ['192x192', '512x512', '512x512']);
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
+});
+
+test('glossary: every term is under its letter, in order', () => {
+  const groups = byLetter(files['glossary.json'].items);
+  assert.equal([...groups.values()].flat().length, files['glossary.json'].items.length);
+  for (const [letter, items] of groups) assert.ok(items.every((item) => letter === '0-9' || item.term.toUpperCase().startsWith(letter)), letter);
+  assert.deepEqual([...byLetter([{ term: 'b' }, { term: '3D' }, { term: 'A' }]).keys()], ['0-9', 'A', 'B']);
 });

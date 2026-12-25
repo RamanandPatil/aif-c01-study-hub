@@ -59,6 +59,27 @@ export const lessonText = (lesson) => ({
   ].join('\n'),
 });
 
+/** The glossary by first letter, for people who do not know the word yet. Digits and signs come first, under "0-9". */
+export function byLetter(items) {
+  const sorted = [...items].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
+  return Map.groupBy(sorted, (item) => (/^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9'));
+}
+
+async function browse(root) {
+  const [file, flags] = await Promise.all([loadGlossary(), reviewFlags()]);
+  const terms = active(file.items);
+  if (!terms.length) return;
+  const sections = [...byLetter(terms)].map(([letter, items]) => h('details', { class: 'letter' },
+    h('summary', {}, h('span', {}, h('strong', {}, letter), h('span', { class: 'link-text' }, `${items.length} ${items.length === 1 ? 'term' : 'terms'}, from ${items[0].term}`))),
+    h('dl', { class: 'glossary' }, items.map((item) => h('div', {},
+      h('dt', {}, item.term),
+      h('dd', {}, h('p', {}, inline(item.meaning)),
+        item.objectiveIds.length > 0 && h('a', { class: 'link-row', href: `#/learn/${mainObjective(item)}` }, `Lesson ${mainObjective(item)}`),
+        verifyBadge(item, flags)))))));
+  root.append(h('section', {}, h('h2', { class: 'group-title' }, `Glossary (${terms.length})`),
+    h('p', {}, 'Every term in one line. Open a letter. The label [BEYOND EXAM] marks words that are not in the exam guide.'), sections));
+}
+
 /** The files that loaded, and one error for each kind of content that did not. */
 async function loadAll(tasks) {
   const errors = [];
@@ -94,7 +115,8 @@ export async function render(root, { page, query }) {
   root.append(pageHeader(page.title, page.about));
   const toBox = () => h('button', { type: 'button', class: 'button', onclick: () => document.getElementById('search-input').focus() }, 'Go to the search box');
   if (!searchPatterns(wanted).length) {
-    root.append(emptyState({ title: 'What are you looking for?', message: 'Type one or more words in the box at the top. Results contain all of them.', action: toBox() }));
+    root.append(emptyState({ title: 'What are you looking for?', message: 'Type one or more words in the box at the top. Results contain all of them. Or browse the glossary below.', action: toBox() }));
+    await browse(root);
     return;
   }
   const [syllabus, flags] = await Promise.all([loadSyllabus(), reviewFlags()]);

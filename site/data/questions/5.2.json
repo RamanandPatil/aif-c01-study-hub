@@ -266,6 +266,97 @@
       "clue": "One step finds the person, the other keeps the records."
     },
     {
+      "id": "Q-5.2.1-07",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Where can a company download the compliance reports of AWS, such as SOC reports?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "explanation": "It gives access to security and compliance documents of AWS."
+        },
+        {
+          "id": "b",
+          "text": "AWS Config",
+          "explanation": "It records the settings of your own resources and checks them with rules."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "explanation": "It looks for weak software in your workloads."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "explanation": "It records the activity in your own account."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "An artifact is an object that proves something."
+    },
+    {
+      "id": "Q-5.2.1-08",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO questions does AWS CloudTrail answer? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which software has a known weakness?",
+          "explanation": "Amazon Inspector answers this."
+        },
+        {
+          "id": "b",
+          "text": "Which resources break our tagging rule?",
+          "explanation": "AWS Config checks resources against rules."
+        },
+        {
+          "id": "c",
+          "text": "Who made this API call?",
+          "explanation": "CloudTrail records the user or role behind each action."
+        },
+        {
+          "id": "d",
+          "text": "Which AWS data centers passed an audit?",
+          "explanation": "Audit reports of AWS are in AWS Artifact."
+        },
+        {
+          "id": "e",
+          "text": "When was this resource deleted?",
+          "explanation": "The deletion is an event with a time."
+        }
+      ],
+      "correct": [
+        "c",
+        "e"
+      ],
+      "clue": "A trail shows who walked here, and when."
+    },
+    {
       "id": "Q-5.2.2-01",
       "objectiveIds": [
         "5.2.2"
@@ -528,6 +619,49 @@
         "a"
       ],
       "clue": "The alarm says that something is different. Now you need the reason."
+    },
+    {
+      "id": "Q-5.2.2-07",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compliance/data-privacy-faq/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which question is about data residency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For how many years must we keep our data?",
+          "explanation": "This is data retention."
+        },
+        {
+          "id": "b",
+          "text": "In which country is our data stored and processed?",
+          "explanation": "Residency means the place of the data."
+        },
+        {
+          "id": "c",
+          "text": "Which employees may read our data?",
+          "explanation": "This is data access control."
+        },
+        {
+          "id": "d",
+          "text": "Is our data complete and correct?",
+          "explanation": "This is data quality."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "A resident lives in a certain place."
     },
     {
       "id": "Q-5.2.3-01",
@@ -834,6 +968,49 @@
         "a"
       ],
       "clue": "The cause is the behaviour of people."
+    },
+    {
+      "id": "Q-5.2.3-08",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the review cadence in an AI governance plan define?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which person pays for the review",
+          "explanation": "This is a budget question."
+        },
+        {
+          "id": "b",
+          "text": "Which color marks a risk in the report",
+          "explanation": "This is only a detail of the report design."
+        },
+        {
+          "id": "c",
+          "text": "How often a system is reviewed",
+          "explanation": "For example each month, or after each large change."
+        },
+        {
+          "id": "d",
+          "text": "How the model splits text into tokens",
+          "explanation": "This is tokenization, a technical step of the model."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Cadence means rhythm."
     }
   ]
 }

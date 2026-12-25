@@ -268,6 +268,49 @@
       "clue": "The rules apply to **every** conversation and come from the developer."
     },
     {
+      "id": "Q-3.2.1-07",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "A prompt ends with \"Return the result as a table with three columns\". Which part of the prompt is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The input data",
+          "explanation": "Input data is the text that the model must work on."
+        },
+        {
+          "id": "b",
+          "text": "The context",
+          "explanation": "Context gives background, such as the audience or the situation."
+        },
+        {
+          "id": "c",
+          "text": "The output indicator",
+          "explanation": "It tells the model which format the answer must have."
+        },
+        {
+          "id": "d",
+          "text": "The negative prompt",
+          "explanation": "A negative prompt names what the output must not contain."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The sentence is about the form of the answer."
+    },
+    {
       "id": "Q-3.2.2-01",
       "objectiveIds": [
         "3.2.2"
@@ -529,6 +572,49 @@
         "c"
       ],
       "clue": "The output of each prompt goes **into the next prompt**."
+    },
+    {
+      "id": "Q-3.2.2-07",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is few-shot prompting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giving the model a few examples in the prompt",
+          "explanation": "The model copies the pattern of the examples. Its weights do not change."
+        },
+        {
+          "id": "b",
+          "text": "Sending the same prompt to a few models",
+          "explanation": "This compares models. It is not a prompt technique with examples."
+        },
+        {
+          "id": "c",
+          "text": "Training the model again with a few records",
+          "explanation": "Training changes the model. Few-shot prompting does not."
+        },
+        {
+          "id": "d",
+          "text": "Limiting the answer to a few words",
+          "explanation": "This is an output instruction or a length limit."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A \"shot\" is one example."
     },
     {
       "id": "Q-3.2.3-01",
@@ -1110,6 +1196,49 @@
         "d"
       ],
       "clue": "\"Hide\" means that the form of the instruction changes, not its goal."
+    },
+    {
+      "id": "Q-3.2.4-08",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "In the context of prompt risks, what is exposure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Harmful examples get into the training data",
+          "explanation": "This is poisoning."
+        },
+        {
+          "id": "b",
+          "text": "A user avoids the safety rules of the model",
+          "explanation": "This is jailbreaking."
+        },
+        {
+          "id": "c",
+          "text": "The model receives more requests than planned",
+          "explanation": "This is a capacity question, not a prompt risk of this kind."
+        },
+        {
+          "id": "d",
+          "text": "Sensitive information appears in a model output",
+          "explanation": "Examples are private data, or a secret from the system prompt."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Something becomes visible that should stay hidden."
     },
     {
       "id": "Q-3.2.5-01",

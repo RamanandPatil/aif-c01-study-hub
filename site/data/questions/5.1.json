@@ -311,6 +311,90 @@
       "clue": "Recall what AWS promises about customer content."
     },
     {
+      "id": "Q-5.1.1-08",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does Amazon Macie do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts network traffic to a VPC",
+          "explanation": "Encryption in transit is done with TLS."
+        },
+        {
+          "id": "b",
+          "text": "It scans container images for weak software",
+          "explanation": "This is a task of Amazon Inspector."
+        },
+        {
+          "id": "c",
+          "text": "It keeps a history of all resource settings",
+          "explanation": "This is a task of AWS Config."
+        },
+        {
+          "id": "d",
+          "text": "It finds sensitive data in Amazon S3",
+          "explanation": "It looks for data such as names, card numbers and access keys."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Think of personal data in files."
+    },
+    {
+      "id": "Q-5.1.1-09",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the principle of least privilege say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give new employees no permissions in their first month",
+          "explanation": "The principle is about tasks, not about the time in the company."
+        },
+        {
+          "id": "b",
+          "text": "Give only the permissions that a task needs",
+          "explanation": "If an account or an agent is attacked, the damage stays small."
+        },
+        {
+          "id": "c",
+          "text": "Give all developers the same permissions for simple management",
+          "explanation": "Equal rights for everybody are usually more than each person needs."
+        },
+        {
+          "id": "d",
+          "text": "Give permissions only to people and never to applications",
+          "explanation": "Applications and agents also need permissions, and these should be small too."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Least = as little as possible."
+    },
+    {
       "id": "Q-5.1.2-01",
       "objectiveIds": [
         "5.1.2"
@@ -573,6 +657,49 @@
         "a"
       ],
       "clue": "The link is there, and the answer is still wrong."
+    },
+    {
+      "id": "Q-5.1.2-07",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the main purpose of a data catalog?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hide personal data in the answers of a chatbot",
+          "explanation": "This is a task of a sensitive information filter."
+        },
+        {
+          "id": "b",
+          "text": "Make copies of each dataset in a second AWS Region",
+          "explanation": "This is replication or backup."
+        },
+        {
+          "id": "c",
+          "text": "Help people to find data and to understand what it means",
+          "explanation": "It lists datasets with descriptions, owners and formats."
+        },
+        {
+          "id": "d",
+          "text": "Measure how well a model answers questions about the data",
+          "explanation": "This is model evaluation."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "A shop catalog helps you to find a product."
     },
     {
       "id": "Q-5.1.3-01",
@@ -840,6 +967,49 @@
       "clue": "The values are wrong, and nobody stops them."
     },
     {
+      "id": "Q-5.1.3-07",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What happens when a data field is masked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The real value is hidden, for example as \"****1234\"",
+          "explanation": "People can work with the record and do not see the private value."
+        },
+        {
+          "id": "b",
+          "text": "The complete record is moved to a cheaper storage class",
+          "explanation": "This is a lifecycle action to save cost."
+        },
+        {
+          "id": "c",
+          "text": "The value is checked against a second source of data",
+          "explanation": "This is validation, a part of data quality."
+        },
+        {
+          "id": "d",
+          "text": "The field gets a higher weight during model training",
+          "explanation": "Masking protects privacy. It does not change training weights."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A mask covers a face."
+    },
+    {
       "id": "Q-5.1.4-01",
       "objectiveIds": [
         "5.1.4"
@@ -1008,7 +1178,8 @@
       "correct": [
         "a"
       ],
-      "clue": "One is a weak point, the other is suspicious behaviour."
+      "clue": "One is a weak point, the other is suspicious behaviour.",
+      "retired": true
     },
     {
       "id": "Q-5.1.4-05",
@@ -1143,6 +1314,98 @@
         "a"
       ],
       "clue": "What the model does not know, it cannot reveal."
+    },
+    {
+      "id": "Q-5.1.4-08",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO statements about encryption are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Encryption at rest protects stored data",
+          "explanation": "For example, files in Amazon S3 with a key from AWS KMS."
+        },
+        {
+          "id": "b",
+          "text": "Encryption stops a prompt injection attack",
+          "explanation": "The model receives the text after decryption, so the attack still arrives."
+        },
+        {
+          "id": "c",
+          "text": "Encryption in transit protects data on the network",
+          "explanation": "For example, TLS between an application and Amazon Bedrock."
+        },
+        {
+          "id": "d",
+          "text": "Encryption replaces IAM permissions",
+          "explanation": "You still need to control who may use the data and the keys."
+        },
+        {
+          "id": "e",
+          "text": "Encryption removes personal data from a file",
+          "explanation": "The personal data is still there for everybody who can decrypt it."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "clue": "One is about storage, one is about movement."
+    },
+    {
+      "id": "Q-5.1.4-09",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Report 1 says: \"The chatbot server uses a library with a published security hole. Nobody has used it yet.\" Report 2 says: \"Since 03:00, an unknown client sends thousands of strange calls.\" Which practices do the two reports belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: threat detection. 2: vulnerability management.",
+          "explanation": "This is the wrong way around. A weak library is not an attack, and strange calls are not a missing patch."
+        },
+        {
+          "id": "b",
+          "text": "1: vulnerability management. 2: threat detection.",
+          "explanation": "The first finds a weak point that needs a patch. On AWS, Amazon Inspector does this. The second finds suspicious activity that happens now."
+        },
+        {
+          "id": "c",
+          "text": "1: output validation. 2: data lineage.",
+          "explanation": "Output validation checks what the model returns. Data lineage records the path of data."
+        },
+        {
+          "id": "d",
+          "text": "1: encryption at rest. 2: data masking.",
+          "explanation": "Both protect data. They do not report weak software or strange calls."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "One is a weak lock, the other is a person at the door."
     },
     {
       "id": "Q-5.1.5-01",
@@ -1405,6 +1668,48 @@
         "a"
       ],
       "clue": "A rule can check this error before anything happens."
+    },
+    {
+      "id": "Q-5.1.5-07",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does a confidence score tell an application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much money the request will cost",
+          "explanation": "Cost depends on tokens or on the hosting time."
+        },
+        {
+          "id": "b",
+          "text": "How many users like the application",
+          "explanation": "This is user satisfaction."
+        },
+        {
+          "id": "c",
+          "text": "How sure the model is about a result",
+          "explanation": "The application can send results with a low score to a person."
+        },
+        {
+          "id": "d",
+          "text": "How long the model needs for the answer",
+          "explanation": "This is latency."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Another word for confidence is certainty."
     }
   ]
 }

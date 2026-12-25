@@ -385,7 +385,7 @@
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service detects threats and unusual activity, also for AI workloads?",
-      "back": "Amazon GuardDuty. AI Protection covers Amazon Bedrock and SageMaker AI models."
+      "back": "Amazon GuardDuty, also for Bedrock and SageMaker AI models. AWS lists it as out of scope for this exam."
     },
     {
       "id": "F-5.1.4-05",
@@ -446,6 +446,21 @@
       "kind": "scenario",
       "front": "Why does encryption not stop prompt injection?",
       "back": "The model must read the text in clear form, so it still receives the attack."
+    },
+    {
+      "id": "F-5.1.4-09",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/threat-modeling-your-generative-ai-workload-to-evaluate-security-risk/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] Which four questions does threat modeling ask?",
+      "back": "What do we build? What can go wrong? What do we do about it? Was it good enough?"
     },
     {
       "id": "F-5.1.5-01",

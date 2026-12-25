@@ -267,6 +267,55 @@
       "clue": "Who wrote the explanation, and how?"
     },
     {
+      "id": "Q-4.2.1-07",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO models are usually easy for people to interpret? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A large language model",
+          "explanation": "It has a huge number of parameters, so nobody can follow them."
+        },
+        {
+          "id": "b",
+          "text": "A small decision tree",
+          "explanation": "You can follow the path of questions to the result."
+        },
+        {
+          "id": "c",
+          "text": "A deep neural network for images",
+          "explanation": "Many layers hide how the result was made."
+        },
+        {
+          "id": "d",
+          "text": "A diffusion model",
+          "explanation": "It removes noise in many steps with a large neural network."
+        },
+        {
+          "id": "e",
+          "text": "A linear regression model",
+          "explanation": "Each input has one weight that shows its effect."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Choose the models that you could draw on one page."
+    },
+    {
       "id": "Q-4.2.2-01",
       "objectiveIds": [
         "4.2.2"
@@ -528,6 +577,48 @@
         "a"
       ],
       "clue": "Transparency means that people can make informed choices."
+    },
+    {
+      "id": "Q-4.2.2-07",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Who writes an AWS AI Service Card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The customer, about a model that it trained",
+          "explanation": "Customers document their own models with Amazon SageMaker Model Cards."
+        },
+        {
+          "id": "b",
+          "text": "An outside auditor, about the AWS data centers",
+          "explanation": "Audit reports about AWS are in AWS Artifact."
+        },
+        {
+          "id": "c",
+          "text": "AWS, about one of its own AI services",
+          "explanation": "It explains intended use, limits and responsible AI design choices."
+        },
+        {
+          "id": "d",
+          "text": "The end user, about an answer that was wrong",
+          "explanation": "This is user feedback."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The name starts with the author."
     },
     {
       "id": "Q-4.2.3-01",
@@ -1056,6 +1147,49 @@
         "a"
       ],
       "clue": "What is an explanation for?"
+    },
+    {
+      "id": "Q-4.2.4-07",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/human-centered-ai/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does human-centered design put first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The needs of the people who use or feel the effects of the system",
+          "explanation": "Designers ask these people early and test with them."
+        },
+        {
+          "id": "b",
+          "text": "The highest possible benchmark score",
+          "explanation": "A good score does not show that people can use and trust the system."
+        },
+        {
+          "id": "c",
+          "text": "The lowest number of support employees",
+          "explanation": "Cost savings can be a result, but they are not the starting point."
+        },
+        {
+          "id": "d",
+          "text": "The newest model that is available on the market",
+          "explanation": "A new model can still be a bad fit for the people who use it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The first word of the term is the answer."
     }
   ]
 }

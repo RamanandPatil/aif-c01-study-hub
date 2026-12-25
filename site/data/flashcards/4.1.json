@@ -601,6 +601,21 @@
       "back": "It can hide a large error for one demographic group."
     },
     {
+      "id": "F-4.1.6-07",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "[BEYOND EXAM] A survey reached only people in cities. Which kind of bias is in the data?",
+      "back": "Selection bias. The data does not represent the whole population."
+    },
+    {
       "id": "F-4.1.7-01",
       "objectiveIds": [
         "4.1.7"
@@ -692,6 +707,21 @@
       "kind": "scenario",
       "front": "A model was fair at release. Why check it again?",
       "back": "Users and data change over time, so results for a group can get worse in production."
+    },
+    {
+      "id": "F-4.1.7-07",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What is label bias?",
+      "back": "The people who label the data add their own opinion without noticing it."
     }
   ]
 }

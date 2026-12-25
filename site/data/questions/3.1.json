@@ -620,6 +620,48 @@
       "clue": "A low temperature changes **variation**, not knowledge."
     },
     {
+      "id": "Q-3.1.2-07",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the maximum output length setting do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It limits how many documents the model may search",
+          "explanation": "The number of retrieved documents is a setting of the retrieval step, not of the model."
+        },
+        {
+          "id": "b",
+          "text": "It sets how many different users can call the model",
+          "explanation": "User numbers are controlled by quotas and access rights."
+        },
+        {
+          "id": "c",
+          "text": "It limits how many tokens the model may return",
+          "explanation": "The answer stops when the limit is reached, even in the middle of a sentence."
+        },
+        {
+          "id": "d",
+          "text": "It sets how creative the wording of the answer can be",
+          "explanation": "Temperature, top-p and top-k influence this."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The name says it: length of the output."
+    },
+    {
       "id": "Q-3.1.3-01",
       "objectiveIds": [
         "3.1.3"
@@ -1331,6 +1373,49 @@
       "clue": "\"Not call the model again\" and \"in other words\": the cache must compare **meaning**."
     },
     {
+      "id": "Q-3.1.4-08",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS database is built for data in which the relationships between items matter most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Neptune",
+          "explanation": "It is a graph database. Neptune Analytics adds vector search."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS for PostgreSQL",
+          "explanation": "This is a relational database with tables. It can store vectors with pgvector."
+        },
+        {
+          "id": "c",
+          "text": "Amazon OpenSearch Service",
+          "explanation": "This is a search engine for keyword, vector and hybrid search."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ElastiCache",
+          "explanation": "This is an in-memory cache for very fast access."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Relationships form a graph."
+    },
+    {
       "id": "Q-3.1.5-01",
       "objectiveIds": [
         "3.1.5"
@@ -1595,6 +1680,48 @@
         "c"
       ],
       "clue": "A huge amount of **unlabeled** domain text, and the model lacks understanding of the domain language."
+    },
+    {
+      "id": "Q-3.1.5-07",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which approach adds current company facts to an answer without changing the model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continuous pre-training on company text",
+          "explanation": "This changes the weights of the model, and new facts need another training run."
+        },
+        {
+          "id": "b",
+          "text": "Fine-tuning with labeled examples",
+          "explanation": "Fine-tuning changes the weights. It fits style and behavior better than changing facts."
+        },
+        {
+          "id": "c",
+          "text": "Distillation into a smaller model",
+          "explanation": "This creates a new, smaller model. It does not add current facts."
+        },
+        {
+          "id": "d",
+          "text": "Retrieval Augmented Generation (RAG)",
+          "explanation": "The application finds the facts and adds them to the prompt. The model weights stay the same."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Look for the approach that works in the prompt."
     },
     {
       "id": "Q-3.1.6-01",
@@ -1945,6 +2072,54 @@
         "d"
       ],
       "clue": "\"Client-side\" says where the tool runs."
+    },
+    {
+      "id": "Q-3.1.6-09",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which TWO abilities are typical for an AI agent? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan several steps towards a goal",
+          "explanation": "An agent breaks a goal into steps and decides what comes next."
+        },
+        {
+          "id": "b",
+          "text": "Guarantee that each answer is correct",
+          "explanation": "An agent uses a model, so it can still make mistakes."
+        },
+        {
+          "id": "c",
+          "text": "Call tools, such as an API or a database",
+          "explanation": "Tools let the agent act and get data from other systems."
+        },
+        {
+          "id": "d",
+          "text": "Work without any access rights",
+          "explanation": "An agent needs permissions for each system that it uses."
+        },
+        {
+          "id": "e",
+          "text": "Train its own foundation model first",
+          "explanation": "An agent uses an existing model."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "clue": "An agent thinks ahead and then acts."
     }
   ]
 }

@@ -12,6 +12,18 @@
       "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
       "issueUrl": null,
       "effectiveDate": null
+    },
+    {
+      "id": "CHG-2026-12-25-02",
+      "date": "2026-12-25",
+      "kind": "content",
+      "level": "low",
+      "title": "More content for unexpected questions",
+      "summary": "New: 25 practice questions, 7 comparisons, 18 extra topics, 53 glossary terms and 12 cards. The glossary can be read from A to Z. Services that AWS lists as out of scope now say so.",
+      "objectiveIds": [],
+      "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-out-of-scope-services.html",
+      "issueUrl": null,
+      "effectiveDate": null
     }
   ]
 }

@@ -556,6 +556,305 @@
       "title": "Fixed workflow or agent?",
       "summary": "Do not build an agent when a flowchart is enough.",
       "body": "In a **workflow**, you decide the steps before: read the file, call the model, save the result. AWS Step Functions can run it. It is easy to test, and the cost is easy to predict. In an **agent**, the model decides the next step.\n\nChoose a workflow when you can draw the flowchart. Choose an agent when the path depends on what is found on the way. Many good systems mix both: a fixed workflow with one agent step, and a person who approves risky actions. For work on websites without an API, there is **Amazon Nova Act** and the **Browser** tool of Bedrock AgentCore."
+    },
+    {
+      "id": "BX-classic-algorithms",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Names of classic ML algorithms",
+      "summary": "Match the name to the job: number, category, group, unusual value or forecast.",
+      "body": "You do not need the math. Recognize the name and the job.\n\n**With labels (supervised):** XGBoost and Linear Learner predict a category or a number. k-NN looks at the most similar known examples. DeepAR forecasts values over time.\n\n**Without labels (unsupervised):** K-means makes groups. PCA reduces the number of features. Random Cut Forest finds unusual values. LDA finds topics in documents.\n\n**Common trap:** k-means and k-NN sound alike. K-**means** makes groups without labels. k-**NN** predicts with labels."
+    },
+    {
+      "id": "BX-data-preparation-words",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Words of data preparation",
+      "summary": "Outlier, imputation, normalization, one-hot encoding and more.",
+      "body": "**Clean:** remove duplicates, and check **outliers**, which are values far away from the others. Fill missing values. This is called **imputation**.\n\n**Scale:** **normalization** puts numbers in one range, often 0 to 1. **Standardization** makes the average 0 and the standard deviation 1. It handles outliers better.\n\n**Encode:** **one-hot encoding** turns a category, such as a color, into columns with 0 and 1.\n\n**Split:** divide the data by chance into training, validation and test sets. Remove duplicates **before** the split. If not, the same record can be in the training set and in the test set, and the score looks too good."
+    },
+    {
+      "id": "BX-kinds-of-bias",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Six kinds of bias in AI",
+      "summary": "Where the bias comes from tells you how to repair it.",
+      "body": "**Selection bias:** the data does not represent the population. **Exclusion bias:** important data was left out. **Measurement bias:** the data was collected with errors.\n\n**Label bias:** the people who label the data add their own opinion. **Recall bias:** a group appears too rarely or unevenly, so the model learns it badly. This has nothing to do with the metric recall.\n\n**Algorithm bias:** the design or the settings of the model cause it.\n\nFor the first three, collect better data. For label bias, give clear rules and let several people label the same item."
+    },
+    {
+      "id": "BX-deployment-strategies",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Ways to release a new model version",
+      "summary": "Blue/green, canary, linear, shadow and A/B: what moves, and who sees it.",
+      "body": "**Blue/green:** the old version (blue) and the new one (green) run at the same time. If an alarm starts, all traffic goes back to blue. You pay for both during the change.\n\nTraffic can move in three ways. **All at once:** one step. **Canary:** a small part first, then the rest. **Linear:** several equal steps.\n\n**Shadow:** the new version gets real requests, but nobody sees its answers. This is the safest test with real traffic. **A/B test:** two groups of users see two versions, and you compare the results.\n\nClue words: \"small share of users first\" is canary. \"No effect on users\" is shadow."
+    },
+    {
+      "id": "BX-sagemaker-tool-names",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis-features.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Names of SageMaker AI tools",
+      "summary": "One line for each tool that can appear as an option.",
+      "body": "**Data Wrangler:** prepare data with little code. **Feature Store:** one place to keep and share features. **Pipelines:** automate the steps of an ML workflow.\n\n**Model Registry:** versions of models with their approval status. **ML Lineage Tracking:** records the steps from data to model. **Autopilot:** builds classification and regression models automatically.\n\n**HyperPod:** strong clusters for very large training jobs, which continue after a hardware failure. **JumpStart:** ready models to start from. **Canvas:** build models without code."
+    },
+    {
+      "id": "BX-bedrock-providers-lifecycle",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Model providers and the life of a model in Amazon Bedrock",
+      "summary": "Who makes the models, and what happens when a version gets old.",
+      "body": "Models in Bedrock come from Amazon (Nova, Titan embeddings) and from other companies, for example Anthropic (Claude), Meta (Llama), Mistral AI, Cohere, DeepSeek, OpenAI, Stability AI and AI21 Labs. The list changes often, so check the model page before you plan.\n\nA model version is **Active**, then **Legacy**, then at its **end of life**. A Legacy version still works for existing users, but it has an end date. After the end of life, requests fail.\n\nWhat to do: write down the model version that you use, watch the dates, keep a test set, and test your prompts again with the new version before you change."
+    },
+    {
+      "id": "BX-agent-memory-kinds",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/memory-augmented-agents.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Kinds of agent memory",
+      "summary": "Short-term and long-term, and three kinds of long-term memory.",
+      "body": "**Short-term memory** holds the current conversation or task. **Long-term memory** stays between sessions.\n\nLong-term memory can hold three kinds of things. **Episodic:** what happened (\"last week this customer reported a broken door\"). **Semantic:** general facts (\"doors have two years of warranty\"). **Procedural:** how to do something (\"first check the warranty, then book a repair\").\n\nMemory can contain personal data. Decide how long to keep it, and who may read it. On AWS, AgentCore Memory stores both short-term and long-term memory."
+    },
+    {
+      "id": "BX-agent-design-patterns",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/strands-agents-and-the-model-driven-approach/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "ReAct, supervisor and swarm",
+      "summary": "How one agent thinks, and how several agents work together.",
+      "body": "**ReAct** means reasoning and acting. The model thinks about the next step, uses a tool, reads the result, and thinks again until the goal is reached.\n\nSeveral agents can work together in different ways. With a **supervisor**, one agent gives parts of the work to others and puts the results together. In a **swarm**, agents work side by side without a central boss. In a fixed **workflow**, the order is decided before the start.\n\nMore agents mean more calls, more cost and more places for errors. Start with one agent, and add another only for a clear reason."
+    },
+    {
+      "id": "BX-vector-index-words",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "How a vector search finds near vectors fast",
+      "summary": "Cosine similarity, exact search, ANN, HNSW and IVFFlat.",
+      "body": "**Distance:** **cosine similarity** compares the direction of two vectors. **Euclidean distance** (L2) is the straight line between them.\n\n**Exact k-NN** compares the question with every vector. It finds all the best results, but it is slow with much data. **Approximate nearest neighbor (ANN)** uses an index. It is much faster and can miss a few good results.\n\nTwo index types: **HNSW** is a graph with several layers. **IVFFlat** divides the vectors into regions and searches only the nearest ones."
+    },
+    {
+      "id": "BX-ec2-buying-options",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ec2-purchasing-options-aws-how-to-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Ways to pay for Amazon EC2",
+      "summary": "On-Demand, Spot, Savings Plans and Capacity Blocks for ML.",
+      "body": "**On-Demand:** pay for what you use, no contract. Good for new or unknown workloads.\n\n**Spot:** unused capacity with a large discount. AWS can take it back with a warning of two minutes. It suits training jobs that save checkpoints, not a chatbot that must always answer.\n\n**Savings Plans:** a lower price if you commit for one or three years. Good for stable use.\n\n**Capacity Blocks for ML:** reserve GPU instances for a fixed time in the future, for example for a planned training job."
+    },
+    {
+      "id": "BX-compliance-words",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-compliance/",
+        "https://docs.aws.amazon.com/artifact/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Compliance names: SOC, ISO, HIPAA, GDPR",
+      "summary": "What each name means, and what stays your job.",
+      "body": "**SOC** and **ISO** are about audits and standards. **HIPAA** is a law in the United States for health information. **GDPR** is the data protection law of the European Union.\n\nAmazon Bedrock is in scope for common standards such as SOC and ISO, it is HIPAA eligible, and customers can use it in line with GDPR. The reports are in AWS Artifact.\n\n**Common trap:** \"The service is compliant, so my application is compliant.\" This is wrong. You still decide which data you send, who has access and how long you keep it. This is the shared responsibility model."
+    },
+    {
+      "id": "BX-cloud-adoption-framework",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cloud-adoption-framework/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "The AWS Cloud Adoption Framework",
+      "summary": "Six perspectives to check if a company is ready.",
+      "body": "The AWS CAF puts the work into six perspectives: **Business, People, Governance, Platform, Security, Operations**. The first three are mainly about the organization. The last three are mainly about technology.\n\nAWS also publishes a CAF white paper for AI. Use the perspectives as a checklist: Is there a business goal? Do people have the skills? Are there rules? Is the data platform ready? Is it secure? Who runs it?\n\nDo not mix it up with the **Well-Architected Framework**. CAF is about the company and its plan. Well-Architected is about the design of one workload."
+    },
+    {
+      "id": "BX-threat-modeling",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/threat-modeling-your-generative-ai-workload-to-evaluate-security-risk/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Threat modeling for a GenAI workload",
+      "summary": "Four questions to ask before the launch.",
+      "body": "Ask four questions: What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?\n\nFor the second question, use lists that already exist. **STRIDE** gives general kinds of threats. The **OWASP Top 10 for LLM applications** and **MITRE ATLAS** describe attacks on AI.\n\nExample: a support chatbot with RAG. A threat is \"a user reads a document of another customer\". The measure is a filter on the rights of the user in the retrieval step. The test is a login that must not see this document."
+    },
+    {
+      "id": "BX-shadow-ai",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/shadow-generative-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Shadow AI",
+      "summary": "A ban alone does not stop people from using AI tools.",
+      "body": "**Shadow AI** means that employees use AI tools without approval, often free consumer apps. The company cannot see which data leaves, and it has no contract with the provider.\n\nIt often starts when a company forbids AI or is slow to offer it. So the first measure is to give people an **approved tool** that is good enough.\n\nThen add a clear policy, training, and monitoring of the tools in use. In the Generative AI Security Scoping Matrix, a public chat app is scope 1."
+    },
+    {
+      "id": "BX-speech-and-document-words",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ocr/",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluating-an-automatic-speech-recognition-service/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "OCR, entities and word error rate",
+      "summary": "Words around documents and speech.",
+      "body": "**OCR** turns an image of text into text. Amazon Textract does this, and it also reads forms and tables.\n\n**Named entity recognition** finds names of people, places, companies and dates in text. Amazon Comprehend does this. OCR comes first if the document is a scan.\n\n**Word error rate** measures a speech transcript: wrong, missing and extra words, compared with the words that were spoken. **Lower is better**, and 0 is perfect. A higher rate for one accent is a fairness problem, so measure it for each group."
+    },
+    {
+      "id": "BX-rlaif",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/fine-tune-large-language-models-with-reinforcement-learning-from-human-or-ai-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "RLAIF: feedback from an AI model",
+      "summary": "The same idea as RLHF, with a model as the judge.",
+      "body": "In **RLHF**, people compare answers, and a reward model learns from their choices. This is slow and expensive.\n\nIn **RLAIF**, another model gives most of the feedback, based on written rules. It is faster and cheaper to repeat.\n\nThe risk: the judge model can have its own errors and bias, and these go into the new model. So people should still check samples."
+    },
+    {
+      "id": "BX-computer-use",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/computer-use.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Computer use: a model that clicks and types",
+      "summary": "For applications that have no API.",
+      "body": "With **computer use**, a model gets a screenshot and returns the next action, such as click, scroll or type. Your application carries out the action and sends a new screenshot.\n\nIt helps with old applications without an API. If there is an API, call it. This is faster, cheaper and easier to control.\n\nSecurity: run it in a separate virtual machine or container with few rights, limit the websites, keep passwords away, and ask a person before important actions. A web page can contain a prompt injection."
+    },
+    {
+      "id": "BX-more-aws-ai-names",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/healthscribe/faqs/",
+        "https://partyrock.aws/new",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "More AWS AI names you may meet",
+      "summary": "PartyRock, HealthScribe, Amazon Connect and SageMaker Unified Studio.",
+      "body": "These names are not in the exam list. One line for each is enough.\n\n**PartyRock:** a website to learn GenAI. You describe a small app in words, and it builds it.\n\n**AWS HealthScribe:** listens to a talk between a patient and a doctor, and drafts the clinical notes.\n\n**Amazon Connect:** a contact center in the cloud, with AI help for the agents who answer calls.\n\n**Amazon SageMaker Unified Studio:** one place for data, analytics and AI work, with help for code and SQL. It is not the same as SageMaker AI, which is the service to build and host models."
     }
   ]
 }

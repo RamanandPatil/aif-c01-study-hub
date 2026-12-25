@@ -232,6 +232,36 @@
       "back": "Regression. The output is a number on a scale."
     },
     {
+      "id": "F-1.2.3-06",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] K-means or k-NN: which one needs labels?",
+      "back": "k-NN. It predicts from labeled examples. K-means makes groups without labels."
+    },
+    {
+      "id": "F-1.2.3-07",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What is XGBoost used for?",
+      "back": "Predicting a category or a number, mostly from data in tables. It combines many decision trees."
+    },
+    {
       "id": "F-1.2.4-01",
       "objectiveIds": [
         "1.2.4"

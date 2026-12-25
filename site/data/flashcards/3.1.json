@@ -536,6 +536,22 @@
       "back": "A semantic cache returns a stored answer without a model call. Prompt caching reuses the processed start of a prompt, and the model still answers."
     },
     {
+      "id": "F-3.1.4-08",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] Exact or approximate nearest neighbor search: what do you trade?",
+      "back": "Approximate search is much faster with many vectors, but it can miss a few good results."
+    },
+    {
       "id": "F-3.1.5-01",
       "objectiveIds": [
         "3.1.5"

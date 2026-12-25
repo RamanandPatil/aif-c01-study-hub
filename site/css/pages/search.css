@@ -7,3 +7,11 @@
 .page-search .found h3 a { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); }
 .page-search .found p { margin: 0; }
 .page-search .found-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+
+.page-search .letter { border-bottom: 1px solid var(--rule); }
+.page-search .letter > summary { display: flex; align-items: center; min-height: 52px; padding: .625rem .25rem; cursor: pointer; }
+.page-search .letter > summary strong { display: inline-block; min-width: 2.5rem; }
+.page-search .glossary { margin: 0 0 1rem; }
+.page-search .glossary dt { font-weight: 700; }
+.page-search .glossary dd { margin: 0 0 .75rem; }
+.page-search .glossary dd p { margin: 0; }
