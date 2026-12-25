@@ -2,5 +2,98 @@
   "schemaVersion": 1,
   "taskId": "3.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "F-3.1.1-01",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does prompt caching store?",
+      "back": "The processed, unchanged start of a prompt. Later requests reuse it, which lowers input token cost and latency."
+    },
+    {
+      "id": "F-3.1.1-02",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/startups/selecting-the-right-foundation-model-for-your-startup/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a model's context window?",
+      "back": "The maximum number of tokens the model can handle in one request."
+    },
+    {
+      "id": "F-3.1.1-03",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Two models pass your quality test. One is much smaller. Which do you choose first, and why?",
+      "back": "The smaller one. It is usually cheaper and faster, and its quality is already good enough."
+    },
+    {
+      "id": "F-3.1.1-04",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between modality and multi-lingual?",
+      "back": "Modality is the type of data, such as text or images. Multi-lingual is about how many human languages the model handles well."
+    },
+    {
+      "id": "F-3.1.1-05",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team wants to try FMs from several companies through one API, with no servers. Which AWS service?",
+      "back": "Amazon Bedrock."
+    },
+    {
+      "id": "F-3.1.1-06",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Nobody waits for the results, and thousands of prompts can run overnight. Which Bedrock option lowers the price?",
+      "back": "Batch inference. Selected models cost 50% less than with on-demand inference."
+    }
+  ]
 }

@@ -2,5 +2,226 @@
   "schemaVersion": 1,
   "taskId": "3.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "Q-3.1.1-01",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the main effect of prompt caching in Amazon Bedrock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lowers the cost and delay of repeated prompt text.",
+          "explanation": "The unchanged start of a prompt is reused, so later requests pay less for it and start to answer sooner."
+        },
+        {
+          "id": "b",
+          "text": "It teaches the model new facts from earlier prompts.",
+          "explanation": "Caching does not change the model. Learning from data needs customization, such as fine-tuning."
+        },
+        {
+          "id": "c",
+          "text": "It removes personal data from prompts before inference.",
+          "explanation": "Removing sensitive data is a job for a filter, such as Bedrock Guardrails. Caching does not inspect content."
+        },
+        {
+          "id": "d",
+          "text": "It returns a saved answer when a question is repeated.",
+          "explanation": "The model still generates a new answer. Only the processed start of the prompt is reused."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Caching works on the part of the **prompt** that does not change."
+    },
+    {
+      "id": "Q-3.1.1-02",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurer wants a model that reads photos of damaged cars together with the customer's written report, and then writes a summary. Which criterion must it check FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fastest response time",
+          "explanation": "No time limit is given, and a fast text-only model still cannot see a photo."
+        },
+        {
+          "id": "b",
+          "text": "Modality",
+          "explanation": "The model must accept both images and text. A model that cannot do this is out, so check it first."
+        },
+        {
+          "id": "c",
+          "text": "Lowest token price",
+          "explanation": "Price matters only among models that can read the photos."
+        },
+        {
+          "id": "d",
+          "text": "Fine-tuning support",
+          "explanation": "This may help later, but nothing in the need asks for a custom model."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The input is \"photos\" **and** text. A model that cannot read images fails, whatever its other strengths."
+    },
+    {
+      "id": "Q-3.1.1-03",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A startup wants to add product tagging with an FM on Amazon Bedrock. It has a set of test examples and a minimum quality score. Which approach is the MOST cost-effective way to choose the model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pre-train a small model on the company's product data",
+          "explanation": "Pre-training is the most expensive route, and the need may be met by an existing model."
+        },
+        {
+          "id": "b",
+          "text": "Choose the model with the best public benchmark rank",
+          "explanation": "Public benchmarks do not measure this company's task, and the ranking ignores the price."
+        },
+        {
+          "id": "c",
+          "text": "Test the largest model first, and keep it if it passes",
+          "explanation": "A large model will probably pass, but then you never learn that a cheaper one also would."
+        },
+        {
+          "id": "d",
+          "text": "Test small models first, and move up until one passes",
+          "explanation": "This finds the cheapest model that meets the score. AWS recommends this order."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"MOST cost-effective\" together with a minimum score points to the cheapest model that passes."
+    },
+    {
+      "id": "Q-3.1.1-04",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/blogs/startups/selecting-the-right-foundation-model-for-your-startup/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank tests two models for a live chat assistant. Model X scores 93% and answers in 1 second. Model Y scores 95%, answers in 9 seconds and costs six times more. The bank requires at least 90% quality and an answer within 3 seconds. Which decision BEST meets the requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choose Model X, because it meets both limits",
+          "explanation": "It is above 90% and under 3 seconds. It is the only one that passes both."
+        },
+        {
+          "id": "b",
+          "text": "Reject both, because neither one reaches 100% quality",
+          "explanation": "The bank asked for 90%. A generative model that is always right is not a realistic requirement."
+        },
+        {
+          "id": "c",
+          "text": "Choose Model Y, and add prompt caching to fix the cost",
+          "explanation": "Caching could reduce some cost and delay, but nothing shows that it brings 9 seconds below 3. Another model already passes."
+        },
+        {
+          "id": "d",
+          "text": "Choose Model Y, because it has the higher quality",
+          "explanation": "Two extra points do not help when the answer takes 9 seconds. It fails the time limit."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There are two fixed limits: 90% quality **and** 3 seconds. Check each model against both."
+    },
+    {
+      "id": "Q-3.1.1-05",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/blogs/startups/selecting-the-right-foundation-model-for-your-startup/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company sends a 60-page product manual with each question to a model. The manual is the same every time. The company wants to be sure that the manual fits in one request, and it wants to pay less for the repeated text. Which TWO items should it check for each model? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Support for prompt caching",
+          "explanation": "Not every model supports it. It lowers the cost of the text that repeats at the start of each request."
+        },
+        {
+          "id": "b",
+          "text": "The size of the context window",
+          "explanation": "The manual and the question must fit within the model's input limit."
+        },
+        {
+          "id": "c",
+          "text": "Support for video output",
+          "explanation": "The company needs answers in text. Video output adds nothing here."
+        },
+        {
+          "id": "d",
+          "text": "The range of temperature values",
+          "explanation": "Temperature changes how random the answer is. It does not affect length or input price."
+        },
+        {
+          "id": "e",
+          "text": "The number of image formats",
+          "explanation": "Nothing says that the model must read images, so this does not affect either need."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Two separate needs: the manual must **fit**, and the **repeated text** must cost less."
+    }
+  ]
 }

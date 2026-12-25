@@ -2,5 +2,336 @@
   "schemaVersion": 1,
   "taskId": "3.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "L-3.1.1",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/blogs/startups/selecting-the-right-foundation-model-for-your-startup/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "How to choose a foundation model",
+      "minutes": 12,
+      "oneSentence": "Pick the **smallest and cheapest model that still passes your quality test**, after you remove every model that cannot meet a hard need such as input type, language or response time.",
+      "whyItMatters": "Amazon Bedrock offers many foundation models (FMs), and they differ a lot in price, speed and skill. The biggest model is rarely the right default. It can cost many times more per token and answer more slowly, while a small model does the same simple job well.\n\nThe exam gives you a business need and asks which **selection criterion** or which **kind of model** fits. The skill is to see which need is fixed and which one is only nice to have.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "List the hard needs",
+            "text": "Hard needs remove models at once. Example: the input is a photo, so a text-only model is out. Users write in Thai, so a model that is weak in Thai is out."
+          },
+          {
+            "title": "Check the length limits",
+            "text": "The **context window** is the most text a model can handle in one request, counted in tokens. A 300-page contract needs a large one. Check the maximum output length too."
+          },
+          {
+            "title": "Set a quality bar",
+            "text": "Write 50 to 100 real examples with the answers you expect. Decide the score that is good enough for the business."
+          },
+          {
+            "title": "Test from small to large",
+            "text": "AWS advises you to try a smaller model first, and to move up only until the quality is acceptable."
+          },
+          {
+            "title": "Compare speed and price",
+            "text": "Among the models that pass, compare latency and the cost of input and output tokens for your real traffic."
+          },
+          {
+            "title": "Check customization",
+            "text": "If you may need to fine-tune later, confirm that this model supports it. Not every model does."
+          },
+          {
+            "title": "Lower the bill",
+            "text": "If many requests start with the same long text, use **prompt caching**. If nobody is waiting for the answer, use batch inference."
+          }
+        ],
+        "diagram": {
+          "alt": "All models are filtered by hard needs, then by a quality test, and then the cheapest and fastest model that is left is chosen.",
+          "lines": [
+            "all models",
+            "   |  hard needs: modality,",
+            "   |  language, length",
+            "   v",
+            "models that can do the job",
+            "   |  quality test",
+            "   v",
+            "models that are good enough",
+            "   |  lowest cost and latency",
+            "   v",
+            "your model"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Cost",
+          "meaning": "What you pay. On-demand models charge for input tokens and output tokens, and the price differs by model."
+        },
+        {
+          "term": "Modality",
+          "meaning": "The type of data a model takes in or gives out: text, image, audio or video. A **multimodal** model handles more than one."
+        },
+        {
+          "term": "Latency",
+          "meaning": "The time a user waits for the response. Smaller models are usually faster."
+        },
+        {
+          "term": "Multi-lingual",
+          "meaning": "The model works well in several languages. Quality can differ between languages, so test each one you need."
+        },
+        {
+          "term": "Model size",
+          "meaning": "The number of parameters, which are the learned numbers inside the model. More parameters need more compute."
+        },
+        {
+          "term": "Model complexity",
+          "meaning": "How advanced the model is, for example in multi-step reasoning. More complex models handle harder tasks, but they cost more and are harder to explain."
+        },
+        {
+          "term": "Customization",
+          "meaning": "Whether you can adapt the model with your own data, for example with fine-tuning."
+        },
+        {
+          "term": "Input/output length",
+          "meaning": "How many tokens you can send (context window) and how many the model can return."
+        },
+        {
+          "term": "Prompt caching",
+          "meaning": "The service stores the unchanged start of a prompt, so repeated requests do not process it again. It lowers input cost and latency."
+        }
+      ],
+      "analogy": "It is like choosing an EC2 instance. You do not start with the largest one. You find the smallest instance that meets your load test, and you check hard limits such as memory first. Prompt caching is like keeping a compiled query plan: the fixed part is prepared once, and only the changing part is new work. The analogy stops at quality: a small instance gives the same answer more slowly, but a small model can give a worse answer.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "One API for many FMs from Amazon and other companies, with prompt caching on supported models and batch inference.",
+          "chooseWhen": "You want to compare and switch models without managing servers."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "A family of FMs made by Amazon, in several sizes and modalities.",
+          "chooseWhen": "You want a range from small and cheap to more capable, inside Bedrock."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub of pre-trained models that you deploy to your own SageMaker AI endpoints.",
+          "chooseWhen": "You need control over the hosting, or a model that Bedrock does not offer."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A larger model usually costs more for each token. Long inputs also cost more, on every request."
+        },
+        {
+          "aspect": "speed",
+          "text": "Smaller models are usually faster. Long outputs take longer with any model."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A larger model often handles hard reasoning better. For simple tasks, the difference can be too small to matter."
+        },
+        {
+          "aspect": "risk",
+          "text": "Model versions are retired over time. If your code and tests depend on one model only, a forced move is painful."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"photos and text\", \"analyze video\"",
+            "pointsTo": "Modality: choose a multimodal model"
+          },
+          {
+            "clue": "\"real-time\", \"users are waiting\"",
+            "pointsTo": "Latency: prefer a smaller, faster model"
+          },
+          {
+            "clue": "\"very long documents in one request\"",
+            "pointsTo": "Input length: a large context window"
+          },
+          {
+            "clue": "\"the same long instructions in every request\"",
+            "pointsTo": "Prompt caching"
+          },
+          {
+            "clue": "\"simple task at high volume\", \"MOST cost-effective\"",
+            "pointsTo": "The smallest model that meets the quality bar"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "The largest model is always the most accurate choice.",
+            "truth": "It may be better on hard tasks, but a smaller model can match it on a narrow one. The exam often rewards \"good enough and cheaper\"."
+          },
+          {
+            "trap": "Prompt caching stores answers and returns them again.",
+            "truth": "It stores the processed **start of the prompt**. The model still writes a new answer each time."
+          },
+          {
+            "trap": "A public benchmark score decides the choice.",
+            "truth": "Benchmarks help you make a short list. Your own data decides."
+          },
+          {
+            "trap": "A larger context window makes the model smarter.",
+            "truth": "It only lets the model read more at once. It does not improve reasoning by itself, and more tokens cost more."
+          }
+        ]
+      },
+      "memoryHook": "**\"Can it, does it, what does it cost?\"** Can it take my input (modality, language, length)? Does it pass my test? What does it cost in money and seconds?",
+      "rememberThis": [
+        "Remove models by hard needs first: modality, language, input and output length.",
+        "Test small models first, and move up only if quality is too low.",
+        "Smaller usually means cheaper and faster. Larger usually handles harder reasoning.",
+        "Prompt caching reuses the unchanged **start** of a prompt. It cuts input cost and latency.",
+        "Confirm that the model supports customization before you plan to fine-tune it."
+      ],
+      "altExplanation": "Imagine you hire a translator for short hotel messages. First you remove everyone who does not speak the language: that is a **hard need**. Then you give the others the same small test. Three people pass. One is a famous professor who charges ten times more and answers tomorrow. Another is a student who answers in one minute. For hotel messages, you hire the student. For a legal treaty, you may need the professor.\n\nNow imagine that each message comes with the same 40-page style guide. You do not want to pay the translator to read it again every time. They remember it and read only the new message. That is **prompt caching**.",
+      "check": [
+        {
+          "id": "C-3.1.1-01",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which selection criterion describes the types of data, such as text, images or audio, that a foundation model can process?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Context window",
+              "explanation": "The context window is how many tokens fit in a request, not which data types."
+            },
+            {
+              "id": "b",
+              "text": "Model size",
+              "explanation": "Size is the number of parameters. A large model can still be text only."
+            },
+            {
+              "id": "c",
+              "text": "Modality",
+              "explanation": "Modality is the type of data a model accepts or produces."
+            },
+            {
+              "id": "d",
+              "text": "Latency",
+              "explanation": "Latency is how long the response takes, not what kind of data goes in."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "\"Types of data\" is the definition you need."
+        },
+        {
+          "id": "C-3.1.1-02",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A parcel company labels each short customer message as \"late\", \"lost\" or \"other\". It handles 4 million messages a day. Three models of different sizes all pass its quality test. Which model should it choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The model that supports the most modalities",
+              "explanation": "The input is only text. Extra modalities do not help."
+            },
+            {
+              "id": "b",
+              "text": "The largest of the three models",
+              "explanation": "It brings extra capability that this simple task does not need, at a higher price per token."
+            },
+            {
+              "id": "c",
+              "text": "The model with the longest context window",
+              "explanation": "The messages are short, so a long context window gives no benefit."
+            },
+            {
+              "id": "d",
+              "text": "The smallest of the three models",
+              "explanation": "It meets the quality bar, and smaller models are usually cheaper and faster. That matters most at this volume."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "All three pass the test, so quality no longer separates them. High volume makes price and speed decide."
+        },
+        {
+          "id": "C-3.1.1-03",
+          "objectiveIds": [
+            "3.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A law firm sends the same 30-page policy at the start of every request, followed by a different question. Which feature lowers the input token cost without changing the model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fine-tuning",
+              "explanation": "This trains a custom model, so it does change the model. It also needs training data and a training job."
+            },
+            {
+              "id": "b",
+              "text": "Prompt caching",
+              "explanation": "The unchanged start of the prompt is cached, so later requests read it at a lower price and with less delay."
+            },
+            {
+              "id": "c",
+              "text": "A higher temperature",
+              "explanation": "Temperature changes how random the output is. It has no effect on input tokens."
+            },
+            {
+              "id": "d",
+              "text": "A longer response limit",
+              "explanation": "This allows more output tokens. It cannot lower the input cost."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "The long text is the same and comes first in every request."
+        }
+      ]
+    }
+  ]
 }
