@@ -272,12 +272,12 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-strategies/what-is-mcp.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
-      "style": "recall",
+      "style": "scenario",
       "difficulty": "easy",
-      "stem": "What does the Model Context Protocol (MCP) provide?",
+      "stem": "An AI agent must use a calendar, a ticket system and a file store. The developers do not want to write a special connection for each one. What does the Model Context Protocol (MCP) give them?",
       "options": [
         {
           "id": "a",

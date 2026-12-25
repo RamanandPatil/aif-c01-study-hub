@@ -985,17 +985,19 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-overview.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "name": "Amazon ElastiCache",
       "category": "Database",
       "listStatus": "in-scope",
-      "purpose": "A managed in-memory cache that works with Valkey, Redis OSS and Memcached.",
+      "purpose": "A managed in-memory cache that works with Valkey, Redis OSS and Memcached. With Valkey, it can also search vectors.",
       "whenToUse": [
         "The same data is read very often and must come back at once.",
-        "You want to reduce the load on a database."
+        "You want to reduce the load on a database.",
+        "You want a semantic cache: a question with the same meaning gets the stored answer, without a new model call."
       ],
       "whenNotToUse": [
         "The data must be stored safely for years. Use a database or Amazon S3.",
