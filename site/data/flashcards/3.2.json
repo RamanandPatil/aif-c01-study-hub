@@ -195,10 +195,10 @@
       "sourceUrls": [
         "https://aws.amazon.com/blogs/machine-learning/implementing-advanced-prompt-engineering-with-amazon-bedrock/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
-      "front": "What is self-consistency prompting?",
+      "front": "[BEYOND EXAM] What is self-consistency prompting?",
       "back": "The model answers the same question several times, and the most common answer is used."
     },
     {
@@ -403,6 +403,21 @@
       "back": "An attacker may make the model reveal its prompt. Secrets belong in a secret store, not in prompts."
     },
     {
+      "id": "F-3.2.4-08",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "[BEYOND EXAM] An attacker writes a harmful request in Base64 code. Why?",
+      "back": "To hide it from filters. A changed format or spelling is called obfuscation."
+    },
+    {
       "id": "F-3.2.5-01",
       "objectiveIds": [
         "3.2.5"
@@ -496,6 +511,21 @@
       "kind": "scenario",
       "front": "What should you save with the prompt text, so you can repeat a result?",
       "back": "The model and the inference parameters, such as temperature."
+    },
+    {
+      "id": "F-3.2.5-07",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does prompt optimization in Amazon Bedrock do?",
+      "back": "It rewrites your prompt for a model that you choose. Test the new prompt before you use it."
     }
   ]
 }
