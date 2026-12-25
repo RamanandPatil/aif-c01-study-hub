@@ -313,6 +313,21 @@
       "back": "A long prompt delays the first token. A long answer delays the last one, because tokens are written one by one."
     },
     {
+      "id": "F-2.1.4-06",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "You turn on extended thinking in Amazon Nova 2. Answers have the same length, but the cost goes up. Why?",
+      "back": "The model uses reasoning tokens before it answers. They are billed as output tokens, even when the thinking is hidden."
+    },
+    {
       "id": "F-2.1.5-01",
       "objectiveIds": [
         "2.1.5"

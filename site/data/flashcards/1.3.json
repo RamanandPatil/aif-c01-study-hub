@@ -12,7 +12,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is exploratory data analysis (EDA)?",
@@ -27,7 +27,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/hyperparameter-tuning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between a parameter and a hyperparameter?",
@@ -42,7 +42,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between a validation set and a test set?",
@@ -57,7 +57,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A team turns \"date of birth\" into \"age\" for a model. Which pipeline stage is this?",
@@ -72,7 +72,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is drift in ML?",
@@ -87,7 +87,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is an open source pre-trained model?",
@@ -102,7 +102,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS feature is a hub of pre-trained models that you can deploy and often fine-tune?",
@@ -117,7 +117,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between fine-tuning and training from zero?",
@@ -132,7 +132,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A manager says: \"The model is open source, so it costs us nothing.\" What is missing?",
@@ -147,7 +147,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A common language task must be ready this week, and there is no training data. Which model source fits?",
@@ -162,7 +162,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is a self-hosted model API?",
@@ -177,7 +177,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the main tradeoff between a managed API and self-hosting?",
@@ -192,7 +192,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service gives access to foundation models through a serverless API?",
@@ -207,7 +207,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "Traffic to a model is low and uneven. Why is a self-hosted server often a poor choice?",
@@ -223,7 +223,7 @@
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A team needs a special model, its own container and its own scaling rules, but no server management. Which AWS service fits?",
@@ -239,7 +239,7 @@
         "https://aws.amazon.com/documentation-overview/kiro/",
         "https://kiro.dev/docs/specs/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service helps developers to turn a spec into code and tests with AI agents?",
@@ -255,7 +255,7 @@
         "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
         "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service gives business users dashboards and answers from company data, with no ML skills?",
@@ -271,7 +271,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between SageMaker Model Registry and SageMaker Feature Store?",
@@ -286,7 +286,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does Amazon SageMaker Pipelines do?",
@@ -301,7 +301,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A new customer reads a guide that recommends SageMaker Model Monitor. What is the problem?",
@@ -316,7 +316,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/mlops/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is MLOps?",
@@ -332,7 +332,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between data drift and concept drift?",
@@ -347,7 +347,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Name four triggers for model re-training.",
@@ -362,7 +362,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/mlops/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A team copies data scripts between projects and documents nothing. Each change takes longer. What is this called?",
@@ -377,7 +377,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which SageMaker AI feature can record and compare ML experiments?",
@@ -392,7 +392,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "How do you calculate precision?",
@@ -407,7 +407,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "How do you calculate recall?",
@@ -422,7 +422,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "Only 1% of emails are spam, and a model has 99% accuracy. Why can it still be useless?",
@@ -438,7 +438,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "When is precision more important, and when is recall?",
@@ -449,15 +449,31 @@
       "objectiveIds": [
         "1.3.6"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html",
+        "https://www.business.qld.gov.au/running-business/finance/improve-performance/calculators/return-on-investment"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "An AI project costs 40,000 euros and brings 60,000 euros. What is the ROI?",
       "back": "50%. The net gain is 20,000 euros, divided by the cost of 40,000 euros."
+    },
+    {
+      "id": "F-1.3.6-06",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-advanced-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does a confusion matrix show?",
+      "back": "It compares predicted and actual values: true positives, false positives, true negatives and false negatives. Precision and recall are calculated from it."
     }
   ]
 }

@@ -224,13 +224,30 @@
       "back": "Amazon Bedrock Evaluations. It supports automatic metrics, human reviewers and a judging model."
     },
     {
+      "id": "F-2.2.3-06",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/industries/opportunities-for-telecoms-with-small-language-models/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-model-selection.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "When does a small language model (SLM) fit better than a large one?",
+      "back": "For a narrow task that needs low latency, low cost or use on a device. Test it first: the quality must be good enough."
+    },
+    {
       "id": "F-2.2.4-01",
       "objectiveIds": [
         "2.2.4"
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "https://www.business.qld.gov.au/running-business/finance/improve-performance/calculators/return-on-investment"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

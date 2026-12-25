@@ -361,6 +361,21 @@
       "kind": "difference",
       "front": "What do the Priority and Flex tiers trade in Amazon Bedrock?",
       "back": "Priority: faster answers for a higher price. Flex: a lower price for possibly slower answers."
+    },
+    {
+      "id": "F-2.3.4-07",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Easy requests should go to a cheaper model and hard ones to a stronger model of the same family. Which Amazon Bedrock feature does this?",
+      "back": "Intelligent Prompt Routing. It predicts the quality of each model for a request and routes the request through one endpoint."
     }
   ]
 }

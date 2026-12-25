@@ -83,7 +83,9 @@ breaks('complete set in one file only', (f) => { setComplete(f, '1.1'); f['quest
 test('retired items do not count towards the minimum', () => {
   const files = realFiles();
   setComplete(files, '1.1');
-  first(files).retired = true;
+  // Retire all but 4 questions of 1.1.1, however many the content has now.
+  const own = files['questions/1.1.json'].items.filter((item) => item.objectiveIds[0] === '1.1.1');
+  own.slice(4).forEach((item) => { item.retired = true; });
   assert.ok(errorsOf(files).some((text) => text.includes('1.1.1 has 4 of 5 questions')));
 });
 

@@ -13,7 +13,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Name the three ways in which AI adds business value, as listed in the exam guide.",
@@ -28,7 +28,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between decision support and automation?",
@@ -43,7 +43,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "Spam filtering depends on many overlapping signals, and the rules change all the time. Why is ML a good fit?",
@@ -58,7 +58,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model suggests which loan requests to check first, and staff approve each loan. Which value does it add?",
@@ -73,7 +73,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "A company wants to automate data entry from scanned forms. Which AWS service fits best?",
@@ -88,7 +88,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does a cost-benefit analysis for an ML project compare?",
@@ -104,7 +104,7 @@
         "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between a deterministic and a probabilistic result?",
@@ -119,7 +119,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "An online shop gives free delivery for orders above 50 euros. Should it use ML to decide this?",
@@ -134,7 +134,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Why should you build a rule-based baseline before an ML model?",
@@ -149,7 +149,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model would save 2,000 euros a year and cost 30,000 euros a year to run. What should the company do?",
@@ -164,7 +164,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is regression in ML?",
@@ -179,7 +179,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between binary and multiclass classification?",
@@ -195,7 +195,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://aws.amazon.com/what-is/unsupervised-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A supermarket wants to find types of shoppers, but has no list of types. Which technique fits?",
@@ -210,7 +210,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model reads 60 numeric sensor values and answers \"healthy\" or \"faulty\". Which technique is this?",
@@ -225,7 +225,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A port wants to predict how many minutes late each ship will arrive. Which technique fits?",
@@ -240,7 +240,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is a recommendation system?",
@@ -255,7 +255,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service creates product recommendations from user behaviour?",
@@ -271,7 +271,7 @@
         "https://aws.amazon.com/what-is/nlp/",
         "https://aws.amazon.com/transcribe/features/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between speech recognition and NLP?",
@@ -286,7 +286,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "A new customer wants a fraud model on AWS. Why is Amazon Fraud Detector not an option, and what can be used?",
@@ -301,7 +301,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does a knowledge base add to a foundation model?",
@@ -316,7 +316,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/transcribe/features/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service turns recorded calls into text?",
@@ -331,7 +331,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service finds sentiment, names and key phrases in text?",
@@ -347,7 +347,7 @@
         "https://aws.amazon.com/polly/",
         "https://aws.amazon.com/transcribe/features/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between Amazon Polly and Amazon Transcribe?",
@@ -360,9 +360,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "In Amazon Lex, what are an intent and a slot?",
@@ -377,7 +378,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "No ready-made AI service can detect a rare fault in your own machine data. Which AWS service should you use?",
@@ -393,7 +394,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "When does traditional ML fit better than a foundation model? Name three signs.",
@@ -409,7 +410,7 @@
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "Why can a foundation model start without your own training data?",
@@ -424,7 +425,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A sensor with no internet connection must detect a fault within milliseconds. Traditional ML or a foundation model?",
@@ -439,7 +440,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A foundation model writes a reason for its own decision. Is this a reliable explanation for a regulator?",
@@ -455,7 +456,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A bank needs an explainable risk score and a friendly letter for each customer. Which design fits?",

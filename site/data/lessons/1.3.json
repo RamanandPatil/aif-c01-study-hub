@@ -22,7 +22,7 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Parts of an ML pipeline",
       "minutes": 14,
@@ -78,7 +78,7 @@
             "                           |",
             "5 train/tune <-- 4 features",
             "   |",
-            "6 evaluate --> 7 deploy --> 8 monitor",
+            "6 evaluate -> 7 deploy -> 8 monitor",
             "   ^                          |",
             "   +---- new data, drift <----+"
           ]
@@ -225,7 +225,7 @@
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -268,7 +268,7 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -310,7 +310,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/what-is/hyperparameter-tuning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -360,7 +360,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Where models come from",
       "minutes": 11,
@@ -403,9 +403,9 @@
             "effort, cost, control",
             "low                            high",
             " |------------|-----------------|",
-            "use as it is  fine-tune   train from",
-            "(pre-trained) (your       zero",
-            "              examples)   (your data)",
+            "use as is    fine-tune  train from",
+            "(pretrained) (your      zero",
+            "             examples)  (your data)",
             "Start on the left. Move right only",
             "when the quality is too low."
           ]
@@ -535,7 +535,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -577,7 +577,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -620,7 +620,7 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -671,7 +671,7 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Ways to use a model in production",
       "minutes": 11,
@@ -842,7 +842,7 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -885,7 +885,7 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -928,7 +928,7 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -987,7 +987,7 @@
         "https://aws.amazon.com/sagemaker/ai/features/",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "AWS services for each pipeline stage",
       "minutes": 14,
@@ -1202,7 +1202,7 @@
             "https://aws.amazon.com/documentation-overview/kiro/",
             "https://kiro.dev/docs/specs/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1244,7 +1244,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1286,7 +1286,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1338,7 +1338,7 @@
         "https://aws.amazon.com/sagemaker/ai/features/",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "MLOps basics",
       "minutes": 13,
@@ -1534,7 +1534,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/what-is/mlops/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1577,7 +1577,7 @@
             "https://aws.amazon.com/what-is/mlops/",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1620,7 +1620,7 @@
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
             "https://aws.amazon.com/what-is/mlops/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1660,15 +1660,17 @@
       "objectiveIds": [
         "1.3.6"
       ],
-      "status": "needs-review",
+      "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html",
+        "https://www.business.qld.gov.au/running-business/finance/improve-performance/calculators/return-on-investment",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-advanced-metrics.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Model metrics and business metrics",
       "minutes": 16,
@@ -1870,7 +1872,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1913,7 +1915,7 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1955,7 +1957,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",

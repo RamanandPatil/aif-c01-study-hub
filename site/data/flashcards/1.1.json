@@ -13,7 +13,7 @@
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "In machine learning, what is inferencing?",
@@ -28,7 +28,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between an algorithm and a model?",
@@ -43,7 +43,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "A team with no ML experience must detect objects in photos. Which AWS service fits best?",
@@ -58,11 +58,28 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/overfitting/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model does poorly on its training data and on new data. What is the problem?",
       "back": "Underfitting. The model did not learn the pattern between input and output."
+    },
+    {
+      "id": "F-1.1.1-05",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/",
+        "https://aws.amazon.com/what-is/recurrent-neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a CNN and an RNN?",
+      "back": "A convolutional network (CNN) finds features in images. A recurrent network (RNN) reads sequences, such as words or time series, step by step."
     },
     {
       "id": "F-1.1.2-01",
@@ -74,7 +91,7 @@
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
         "https://aws.amazon.com/what-is/artificial-intelligence/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between AI and ML?",
@@ -90,7 +107,7 @@
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://aws.amazon.com/what-is/agentic-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between GenAI and agentic AI?",
@@ -106,7 +123,7 @@
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://aws.amazon.com/what-is/neural-network/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A deep neural network sorts photos into \"cracked\" and \"not cracked\". Is it generative AI?",
@@ -122,7 +139,7 @@
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
         "https://aws.amazon.com/what-is/artificial-intelligence/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A system uses only rules written by experts and never learns. Is it AI, ML or both?",
@@ -137,7 +154,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "A team wants to run AI agents in production with any framework or model. Which AWS service fits?",
@@ -152,7 +169,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is a cold start in serverless inference?",
@@ -168,7 +185,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between asynchronous and batch inference?",
@@ -184,7 +201,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A chat feature has steady traffic all day and must answer at once. Which inference type fits?",
@@ -200,7 +217,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model is used in short bursts, with hours of silence between them. Requests are small. Which inference type saves money?",
@@ -215,7 +232,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A bank scores all 2 million customers every Sunday night. Which inference type fits?",
@@ -231,7 +248,7 @@
         "https://aws.amazon.com/what-is/machine-learning/",
         "https://aws.amazon.com/what-is/unsupervised-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is unlabeled data?",
@@ -247,7 +264,7 @@
         "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between structured and labeled data?",
@@ -262,7 +279,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/structured-data/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A shop has its sales total for every day of the last four years. What type of data is this?",
@@ -277,7 +294,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Give three examples of unstructured data.",
@@ -292,7 +309,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/structured-data/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "JSON files have keys and nesting, but no strict table. What is this kind of data often called?",
@@ -307,7 +324,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does supervised learning need that unsupervised learning does not?",
@@ -323,7 +340,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://aws.amazon.com/what-is/unsupervised-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between classification and clustering?",
@@ -338,7 +355,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/reinforcement-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A program learns to control a robot arm by trying moves and getting points for good ones. Which learning type is this?",
@@ -353,7 +370,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A lab has 200 labeled images and 50,000 unlabeled ones. Labels are expensive. Which learning type can use both?",
@@ -368,11 +385,27 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/reinforcement-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "In reinforcement learning, what is the environment?",
       "back": "The world in which the agent acts. It has rules and valid actions, and it gives back new states and rewards."
+    },
+    {
+      "id": "F-1.1.5-06",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is self-supervised learning?",
+      "back": "The model makes its own labels from unlabeled data, such as guessing a hidden word. Foundation models are pre-trained this way."
     }
   ]
 }

@@ -1016,6 +1016,49 @@
       "clue": "Look for changes that remove tokens from the input or from the output."
     },
     {
+      "id": "Q-2.1.4-07",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bank turns on extended thinking for its Amazon Nova 2 model. The prompts and the visible answers keep the same length, but the cost per request rises. What is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model uses reasoning tokens, which are billed as output",
+          "explanation": "Step-by-step thinking creates more tokens. They are charged like output tokens, even if the user does not see them."
+        },
+        {
+          "id": "b",
+          "text": "The model reads each prompt twice, so input is billed twice",
+          "explanation": "The input is counted once. The extra tokens come from the thinking."
+        },
+        {
+          "id": "c",
+          "text": "The bank must now pay for the capacity of the model by the hour",
+          "explanation": "Extended thinking is a setting of a request. It does not change the bank to hourly pricing."
+        },
+        {
+          "id": "d",
+          "text": "The model is fine-tuned again before each of the answers",
+          "explanation": "No training happens during inference."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Only the thinking changed, so look for tokens that are paid for but not visible."
+    },
+    {
       "id": "Q-2.1.5-01",
       "objectiveIds": [
         "2.1.5"
@@ -1043,8 +1086,8 @@
         },
         {
           "id": "c",
-          "text": "The provider's invoices, service limits and support tickets",
-          "explanation": "These are account matters. They are not needed for a normal request."
+          "text": "The list of AWS Regions, service quotas and access keys",
+          "explanation": "These are account settings. Access keys must never be placed in a prompt."
         },
         {
           "id": "d",
@@ -1486,8 +1529,8 @@
         },
         {
           "id": "b",
-          "text": "Give the agent administrator access to every system",
-          "explanation": "More access raises the risk. An agent should have only the permissions it needs."
+          "text": "Add long-term memory, so it remembers old orders",
+          "explanation": "Memory can help with habits, but it does not stop a wrong order."
         },
         {
           "id": "c",
@@ -1496,8 +1539,8 @@
         },
         {
           "id": "d",
-          "text": "Turn off the logs, so the agent can work without delay",
-          "explanation": "Without logs, mistakes are harder to find and explain."
+          "text": "Connect the agent to more suppliers through MCP",
+          "explanation": "This gives the agent more reach. It adds no check on the amount."
         }
       ],
       "correct": [

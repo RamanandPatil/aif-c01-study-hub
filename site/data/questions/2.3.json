@@ -148,17 +148,17 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A start-up wants to add text summaries to its mobile app. It has two web developers, no ML knowledge and traffic that is hard to predict. Which service is the BEST fit?",
+      "stem": "A travel agency wants a feature on its website that writes a day plan from the wishes of a guest. Its developers know web programming but not ML. The number of visitors changes a lot from week to week. Which service is the BEST fit?",
       "options": [
         {
           "id": "a",
           "text": "Amazon Bedrock",
-          "explanation": "The app calls a model through an API. There are no servers, and the start-up pays per use."
+          "explanation": "The website calls a model through an API. There are no servers, and the agency pays per use."
         },
         {
           "id": "b",
           "text": "Amazon SageMaker AI with its own trained model",
-          "explanation": "Training and hosting need ML skills and steady work that the start-up cannot offer."
+          "explanation": "Training and hosting need ML skills that the agency does not have."
         },
         {
           "id": "c",
@@ -167,14 +167,14 @@
         },
         {
           "id": "d",
-          "text": "Kiro as the engine behind the summary function",
+          "text": "Kiro as the engine behind the day plans",
           "explanation": "Kiro helps developers to write code. It is not the model service for an app."
         }
       ],
       "correct": [
         "a"
       ],
-      "clue": "\"No ML knowledge\" and \"traffic that is hard to predict\" suit a serverless API."
+      "clue": "\"Not ML\" and \"changes a lot from week to week\" suit a serverless API with ready models."
     },
     {
       "id": "Q-2.3.1-05",
@@ -380,17 +380,17 @@
         },
         {
           "id": "b",
-          "text": "The customer must buy GPUs before the first test",
-          "explanation": "Managed services remove this need."
+          "text": "The model gives reasons for each decision",
+          "explanation": "Managed hosting does not make a model easier to explain. This is a weakness of large models, not an advantage of the service."
         },
         {
           "id": "c",
-          "text": "Answers never have to be reviewed by a person",
-          "explanation": "Models can be wrong. Reviews are still useful for important content."
+          "text": "Customers get the source code of all models",
+          "explanation": "Many models are not open. You use them through an API."
         },
         {
           "id": "d",
-          "text": "All models from all providers have the same price",
+          "text": "Every model has the same price per token",
           "explanation": "Prices are different for each model."
         }
       ],
@@ -510,18 +510,18 @@
         },
         {
           "id": "b",
-          "text": "Each model in Amazon Bedrock always gives identical answers",
+          "text": "Models from different providers return the same answers",
           "explanation": "Models differ. That is why another one can be better."
         },
         {
           "id": "c",
-          "text": "Prompts and tests are never needed again after a change",
-          "explanation": "Prompts may need small changes, and the new model must be tested."
+          "text": "A tested prompt can move to another model without new tests",
+          "explanation": "A prompt can behave differently on another model, so test it again."
         },
         {
           "id": "d",
-          "text": "The first model is automatically trained to copy the second",
-          "explanation": "This does not happen. The company simply calls another model."
+          "text": "The fine-tuned weights are copied to the new model",
+          "explanation": "Weights belong to one model and cannot be moved to another one. The company simply calls another model."
         }
       ],
       "correct": [
@@ -559,25 +559,25 @@
         },
         {
           "id": "c",
-          "text": "The company no longer needs to control who can use its data",
+          "text": "AWS decides which employees may see the company's data",
           "explanation": "Access control stays the customer's job."
         },
         {
           "id": "d",
-          "text": "The service always costs less than any other solution at any scale",
-          "explanation": "With very high and steady load, other options can be cheaper."
+          "text": "On-demand use is the cheapest choice for any traffic pattern",
+          "explanation": "With very high and steady load, reserved capacity or another option can be cheaper."
         },
         {
           "id": "e",
-          "text": "The models can no longer produce wrong or invented statements",
-          "explanation": "Hallucinations are still possible with every generative model."
+          "text": "The service checks each answer for facts before it is returned",
+          "explanation": "A model can still invent facts. Checks such as grounding are something you add."
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "clue": "Be careful with words such as \"no longer\" and \"always\"."
+      "clue": "Ask who does the work: AWS runs the base, but data access, cost choices and answer quality stay with the customer."
     },
     {
       "id": "Q-2.3.3-01",
@@ -678,7 +678,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "An insurance company must make sure that calls from its private network to Amazon Bedrock do not travel over the public internet. What should it use?",
+      "stem": "Several AWS services process health data for a clinic. The clinic wants the traffic between its VPC and Amazon Bedrock to stay on the AWS network, without an internet gateway. What should it use?",
       "options": [
         {
           "id": "a",
@@ -1149,6 +1149,50 @@
         "a"
       ],
       "clue": "\"Not offered in its nearest AWS Region\" is about where a service is available."
+    },
+    {
+      "id": "Q-2.3.4-08",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An English help desk gets many easy questions and a few hard ones. The team wants one endpoint that chooses between a small and a large model of the same family for each request, to lower cost without losing quality. Which Amazon Bedrock feature fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Intelligent Prompt Routing",
+          "explanation": "It predicts how well each model would answer a request, and then sends the request to the model that fits."
+        },
+        {
+          "id": "b",
+          "text": "Cross-Region inference",
+          "explanation": "It sends requests for the same model to other Regions, mainly for more throughput. It does not choose between models."
+        },
+        {
+          "id": "c",
+          "text": "Prompt caching",
+          "explanation": "It makes a repeated start of a prompt cheaper. The model stays the same."
+        },
+        {
+          "id": "d",
+          "text": "Provisioned Throughput",
+          "explanation": "It buys fixed capacity for one model. It does not look at how hard a question is."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Chooses between a small and a large model\" is routing by request, not by location."
     }
   ]
 }
