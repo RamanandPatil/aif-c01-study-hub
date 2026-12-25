@@ -1,6 +1,318 @@
 {
   "schemaVersion": 1,
   "taskId": "5.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-5.2.1-01",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service shows the settings of a resource now and in the past?",
+      "back": "AWS Config. It also checks the settings against rules."
+    },
+    {
+      "id": "F-5.2.1-02",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service records who called which API, and when?",
+      "back": "AWS CloudTrail."
+    },
+    {
+      "id": "F-5.2.1-03",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service gives you SOC and ISO reports about AWS?",
+      "back": "AWS Artifact."
+    },
+    {
+      "id": "F-5.2.1-04",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service recommends improvements for cost, security, resilience and service limits?",
+      "back": "AWS Trusted Advisor."
+    },
+    {
+      "id": "F-5.2.1-05",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "CloudTrail or CloudWatch: what is the difference?",
+      "back": "CloudTrail: who did what in the account. CloudWatch: metrics, logs and alarms about how systems run."
+    },
+    {
+      "id": "F-5.2.1-06",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Inspector or Trusted Advisor: what is the difference?",
+      "back": "Inspector: known weaknesses in software. Trusted Advisor: best practice advice for your account."
+    },
+    {
+      "id": "F-5.2.1-07",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An auditor asks about your own application. Is a report from AWS Artifact enough?",
+      "back": "No. It proves the controls of AWS. You must prove your own part."
+    },
+    {
+      "id": "F-5.2.2-01",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Residency or retention: what is the difference?",
+      "back": "Residency: where data is stored and processed. Retention: how long data is kept."
+    },
+    {
+      "id": "F-5.2.2-02",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the main stages of the data lifecycle.",
+      "back": "Collect, store, use, archive, delete."
+    },
+    {
+      "id": "F-5.2.2-03",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which Amazon S3 feature deletes or archives objects automatically after some days?",
+      "back": "S3 Lifecycle."
+    },
+    {
+      "id": "F-5.2.2-04",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which Amazon S3 feature stops deletion for a set time?",
+      "back": "S3 Object Lock. It follows the model write once, read many."
+    },
+    {
+      "id": "F-5.2.2-05",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Data must be processed only in the EU. Which kind of cross-Region inference fits in Amazon Bedrock?",
+      "back": "A geographic (EU) profile. A global profile can use Regions around the world."
+    },
+    {
+      "id": "F-5.2.2-06",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Monitoring or observation: what is the difference?",
+      "back": "Monitoring: watch known values and warn. Observation: study logs, metrics and samples to understand why."
+    },
+    {
+      "id": "F-5.2.3-01",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the five scopes of the Generative AI Security Scoping Matrix.",
+      "back": "1 consumer app, 2 enterprise app, 3 pre-trained models, 4 fine-tuned models, 5 self-trained models."
+    },
+    {
+      "id": "F-5.2.3-02",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Which scope is an application on Amazon Bedrock with RAG and no fine-tuning?",
+      "back": "Scope 3, pre-trained models. RAG does not change the model."
+    },
+    {
+      "id": "F-5.2.3-03",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Which scope gives the company the most responsibility?",
+      "back": "Scope 5, self-trained models. The company owns the data, the training and the model."
+    },
+    {
+      "id": "F-5.2.3-04",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"review cadence\" mean?",
+      "back": "How often a review takes place, for example each quarter and after every incident."
+    },
+    {
+      "id": "F-5.2.3-05",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Employees paste customer data into a public chat tool. What are the two basic governance answers?",
+      "back": "A clear policy about allowed tools and data, and training for the employees."
+    },
+    {
+      "id": "F-5.2.3-06",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Give three examples of transparency standards for AI.",
+      "back": "Tell users that they talk to an AI, document models with model cards, explain limits."
+    },
+    {
+      "id": "F-5.2.3-07",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/the-agentic-ai-security-scoping-matrix-a-framework-for-securing-autonomous-ai-systems/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] What does the Agentic AI Security Scoping Matrix sort by?",
+      "back": "By the agency of the agent: no agency, prescribed, supervised and full agency."
+    }
+  ]
 }

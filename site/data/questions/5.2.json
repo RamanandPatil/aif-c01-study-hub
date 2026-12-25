@@ -1,6 +1,839 @@
 {
   "schemaVersion": 1,
   "taskId": "5.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-5.2.1-01",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does AWS Trusted Advisor do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It compares an account with best practices and recommends improvements",
+          "explanation": "Its checks cover areas such as cost, security, performance and service limits."
+        },
+        {
+          "id": "b",
+          "text": "It keeps a full history of the settings of each resource in an account",
+          "explanation": "This is the job of AWS Config."
+        },
+        {
+          "id": "c",
+          "text": "It records each API call together with the identity of the caller",
+          "explanation": "This is the job of AWS CloudTrail."
+        },
+        {
+          "id": "d",
+          "text": "It provides contracts and audit reports about the AWS data centers",
+          "explanation": "This is the job of AWS Artifact."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "An advisor gives advice."
+    },
+    {
+      "id": "Q-5.2.1-02",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A rule of a hospital says: \"Every S3 bucket with training data must be encrypted.\" The hospital wants an automatic and continuous check, and a history for the auditor. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Config with a rule for bucket encryption",
+          "explanation": "It checks resources against rules and keeps the history of their settings."
+        },
+        {
+          "id": "b",
+          "text": "AWS Artifact with the newest SOC report from AWS",
+          "explanation": "The report is about AWS, not about the buckets of the hospital."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector with a scan of all container images",
+          "explanation": "It finds software weaknesses in images."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudWatch with an alarm for a high error rate",
+          "explanation": "It watches how systems run, not how they are set up."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The rule is about a setting that must be right all the time."
+    },
+    {
+      "id": "Q-5.2.1-03",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A startup wants quick recommendations for its AWS account: unused resources, open security settings and service limits that are almost reached. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "explanation": "It checks the account in several areas and gives recommendations."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "explanation": "It records actions. It gives no recommendations."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SageMaker Model Cards",
+          "explanation": "They document models."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Costs, security and limits in one tool."
+    },
+    {
+      "id": "Q-5.2.1-04",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Auditor question 1: \"Did AWS pass an independent audit?\" Auditor question 2: \"Was public access to this bucket blocked in June?\" Which services give the answers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: AWS Artifact. 2: AWS Config.",
+          "explanation": "Artifact has reports about AWS. Config shows the earlier settings of the bucket."
+        },
+        {
+          "id": "b",
+          "text": "1: AWS Config. 2: AWS Artifact.",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "1: AWS Trusted Advisor. 2: Amazon Inspector.",
+          "explanation": "Neither of them has audit reports of AWS or the history of settings."
+        },
+        {
+          "id": "d",
+          "text": "1: Amazon CloudWatch. 2: AWS Artifact.",
+          "explanation": "CloudWatch has metrics and logs, and Artifact knows nothing about your bucket."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One question is about AWS, the other about a setting in the past."
+    },
+    {
+      "id": "Q-5.2.1-05",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team runs a self-made model server in containers on Amazon EC2. The security policy requires a continuous search for known weaknesses in the installed software. Which service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "explanation": "It continuously scans EC2 instances and container images for vulnerabilities."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail Event history",
+          "explanation": "It shows API activity, not weaknesses in software."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It has compliance documents of AWS."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets",
+          "explanation": "It watches costs."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The policy is about weaknesses in software."
+    },
+    {
+      "id": "Q-5.2.1-06",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank must investigate a change to a guardrail in Amazon Bedrock. It wants to keep the account activity for seven years. Which steps fit? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use AWS CloudTrail to see which identity made the change",
+          "explanation": "CloudTrail records API calls with the identity and the time."
+        },
+        {
+          "id": "b",
+          "text": "Create a trail that stores the events in Amazon S3",
+          "explanation": "The event history shows only 90 days. A trail keeps events for as long as the bucket keeps them."
+        },
+        {
+          "id": "c",
+          "text": "Wait for the next SOC report in AWS Artifact",
+          "explanation": "This report is about AWS, not about a change in your account."
+        },
+        {
+          "id": "d",
+          "text": "Use Amazon Inspector to read the text of the guardrail",
+          "explanation": "Inspector finds software vulnerabilities."
+        },
+        {
+          "id": "e",
+          "text": "Rely on the CloudTrail event history for all seven years",
+          "explanation": "The event history covers only the last 90 days."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "One step finds the person, the other keeps the records."
+    },
+    {
+      "id": "Q-5.2.2-01",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What is a data retention policy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rule about how long data is kept and what happens afterwards",
+          "explanation": "It says, for example, \"keep for two years, then delete\"."
+        },
+        {
+          "id": "b",
+          "text": "A rule about the country in which the data must be processed",
+          "explanation": "This is data residency."
+        },
+        {
+          "id": "c",
+          "text": "A rule about the number of tokens that a prompt may contain",
+          "explanation": "This is a limit of a model or an application."
+        },
+        {
+          "id": "d",
+          "text": "A rule about the words that a chatbot is not allowed to use",
+          "explanation": "This is a word filter or content policy."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "To retain means to keep."
+    },
+    {
+      "id": "Q-5.2.2-02",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company in Germany uses Amazon Bedrock. Its contract says that prompts may be processed only inside the EU. The team wants to use cross-Region inference for more capacity. What should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An EU geographic inference profile",
+          "explanation": "Requests can go to several Regions, but they stay inside the EU."
+        },
+        {
+          "id": "b",
+          "text": "A global inference profile, because it costs less",
+          "explanation": "A global profile can send requests to Regions outside the EU."
+        },
+        {
+          "id": "c",
+          "text": "Any inference profile, if the prompts are encrypted",
+          "explanation": "Encryption protects data, but the place of processing still breaks the contract."
+        },
+        {
+          "id": "d",
+          "text": "No profile, because Bedrock has no Region choice",
+          "explanation": "You choose the Region for your requests in Amazon Bedrock."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "More capacity is fine, but the area is fixed."
+    },
+    {
+      "id": "Q-5.2.2-03",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A stock exchange must keep AI decision records for six years. During this time, nobody may change or delete them, not even an administrator. Which feature fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon S3 Object Lock in compliance mode",
+          "explanation": "In this mode, a protected object cannot be deleted by any user until the time is over."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3 Lifecycle with an expiry after one year",
+          "explanation": "The records would be deleted too early."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudWatch with an alarm for each deletion",
+          "explanation": "An alarm comes after the deletion."
+        },
+        {
+          "id": "d",
+          "text": "An email that asks administrators not to delete the files",
+          "explanation": "A request does not stop anybody."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Not even an administrator\" asks for a hard lock."
+    },
+    {
+      "id": "Q-5.2.2-04",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Rule 1: \"Move training files that are older than one year to cheap archive storage.\" Rule 2: \"Warn the team when an endpoint is slow.\" Which solutions fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: S3 Lifecycle. 2: Amazon CloudWatch alarm.",
+          "explanation": "Lifecycle rules can move objects to archive classes. CloudWatch watches metrics and sends alarms."
+        },
+        {
+          "id": "b",
+          "text": "1: Amazon CloudWatch alarm. 2: S3 Lifecycle.",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "1: S3 Object Lock. 2: AWS Artifact.",
+          "explanation": "Object Lock does not move files, and Artifact has compliance reports."
+        },
+        {
+          "id": "d",
+          "text": "1: AWS CloudTrail. 2: Amazon Macie.",
+          "explanation": "CloudTrail records actions, and Macie finds sensitive data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One rule is about age, the other about speed."
+    },
+    {
+      "id": "Q-5.2.2-05",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company defines data governance for a new assistant that answers questions from customers. Which points belong in the plan? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "How long prompts and answers are kept",
+          "explanation": "Conversations are data too, and they often contain personal details."
+        },
+        {
+          "id": "b",
+          "text": "In which Regions the data may be processed",
+          "explanation": "This is the rule for residency."
+        },
+        {
+          "id": "c",
+          "text": "Which colour the chat window has on a phone",
+          "explanation": "This is a design question."
+        },
+        {
+          "id": "d",
+          "text": "How the model provider names its next model",
+          "explanation": "The company does not decide this."
+        },
+        {
+          "id": "e",
+          "text": "Which jokes the assistant should tell first",
+          "explanation": "This is a question of style, not of data governance."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Think of \"how long\" and \"where\"."
+    },
+    {
+      "id": "Q-5.2.2-06",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Alarms show that an assistant uses twice as many tokens each Friday. Nobody knows why. What should the team do NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the logs, metrics and sample conversations from Fridays",
+          "explanation": "This is observation: connect several sources to find the reason."
+        },
+        {
+          "id": "b",
+          "text": "Delete the logs from each Friday to reduce the storage costs",
+          "explanation": "Without the logs, the team cannot find the reason."
+        },
+        {
+          "id": "c",
+          "text": "Raise the limit of the alarm so that it is silent on each Friday",
+          "explanation": "This hides the problem."
+        },
+        {
+          "id": "d",
+          "text": "Move the data to another Region at the end of each of the weeks",
+          "explanation": "The place of the data does not explain the number of tokens."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The alarm says that something is different. Now you need the reason."
+    },
+    {
+      "id": "Q-5.2.3-01",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which scope of the Generative AI Security Scoping Matrix describes the use of a public chat website by employees?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consumer app",
+          "explanation": "The company uses a public service that it does not control."
+        },
+        {
+          "id": "b",
+          "text": "Enterprise app",
+          "explanation": "This is business software with GenAI features, under a contract."
+        },
+        {
+          "id": "c",
+          "text": "Fine-tuned model",
+          "explanation": "Here the company changes a model with its own data."
+        },
+        {
+          "id": "d",
+          "text": "Self-trained model",
+          "explanation": "Here the company trains a model from the start."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The service is public, and the company builds nothing."
+    },
+    {
+      "id": "Q-5.2.3-02",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An energy company fine-tunes a foundation model with confidential reports. How should it protect the new model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treat the model as confidential, like the reports",
+          "explanation": "A fine-tuned model can contain details from its data, so it gets the same data class."
+        },
+        {
+          "id": "b",
+          "text": "Treat it as public, because the base model is public",
+          "explanation": "The new model has learned from confidential data."
+        },
+        {
+          "id": "c",
+          "text": "Protect only the reports, because a model stores no data",
+          "explanation": "A model can repeat parts of what it learned."
+        },
+        {
+          "id": "d",
+          "text": "Leave the protection to the provider of the base model",
+          "explanation": "In this scope, the company is responsible for its data and its fine-tuned model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What did the model learn from?"
+    },
+    {
+      "id": "Q-5.2.3-03",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A retailer checked its recommendation model carefully before the launch, two years ago. Since then, products and customers have changed. Nobody looked at the model again. What is missing in its governance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A review cadence with regular checks after the launch",
+          "explanation": "Regular reviews find problems that appear when data and use change."
+        },
+        {
+          "id": "b",
+          "text": "A larger model that needs no review after the launch",
+          "explanation": "Every model needs reviews, whatever its size."
+        },
+        {
+          "id": "c",
+          "text": "A longer check before the launch of the next model",
+          "explanation": "The gap is after the launch, not before it."
+        },
+        {
+          "id": "d",
+          "text": "A contract that forbids customers to change their taste",
+          "explanation": "This is not possible, and it is not governance of AI."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The first check was good. What happened afterwards?"
+    },
+    {
+      "id": "Q-5.2.3-04",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Team A uses customer service software with built-in GenAI, under a business contract. Team B trains a model from the start with its own data. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A is scope 2 and B is scope 5, so team B owns more security work",
+          "explanation": "Scope 2 depends mostly on the contract and settings. In scope 5, everything around the model is the company's task."
+        },
+        {
+          "id": "b",
+          "text": "A is scope 5 and B is scope 2, so team A owns more of the security work",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "Both are scope 3, because each of the two teams works with a model",
+          "explanation": "Scope 3 is an own application on an existing model."
+        },
+        {
+          "id": "d",
+          "text": "A is scope 1 and B is scope 4, so both own the same amount of security work",
+          "explanation": "A has a business contract, B does not fine-tune, and the amount is not the same."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Who built what, and who controls it?"
+    },
+    {
+      "id": "Q-5.2.3-05",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city wants to set transparency standards for its AI services. Which rules fit? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell citizens clearly when they talk to an AI system",
+          "explanation": "People can then judge the answers and ask for a person."
+        },
+        {
+          "id": "b",
+          "text": "Publish the purpose and the known limits of each system",
+          "explanation": "This shows what the system can and cannot do."
+        },
+        {
+          "id": "c",
+          "text": "Hide known mistakes so that citizens trust the system",
+          "explanation": "This is the opposite of transparency."
+        },
+        {
+          "id": "d",
+          "text": "Give each AI system a human name and deny that it is AI",
+          "explanation": "This misleads people."
+        },
+        {
+          "id": "e",
+          "text": "Show the passwords of the system to all citizens",
+          "explanation": "Transparency never means to publish secrets."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Transparency means honest information about the system."
+    },
+    {
+      "id": "Q-5.2.3-06",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company has 40 AI systems, from a lunch menu bot to a tool that helps to decide about loans. Its review team is small. Which review strategy is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deeper and more frequent reviews for high-risk systems",
+          "explanation": "The effort follows the risk. The loan tool needs far more attention than the menu bot."
+        },
+        {
+          "id": "b",
+          "text": "The same detailed review for all systems in each week",
+          "explanation": "A small team cannot do this, and it wastes time on harmless systems."
+        },
+        {
+          "id": "c",
+          "text": "Reviews only for the systems that have the most users",
+          "explanation": "A tool with few users can still do serious harm."
+        },
+        {
+          "id": "d",
+          "text": "No reviews until the first customer makes a complaint",
+          "explanation": "This is too late for a decision about a loan."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The team is small, and the systems are very different."
+    },
+    {
+      "id": "Q-5.2.3-07",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law firm learns that employees copy client files into free AI websites. What should it do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set a policy for allowed tools and data, and train all employees",
+          "explanation": "This stops the behaviour at its source and explains the reason."
+        },
+        {
+          "id": "b",
+          "text": "Train its own model from the start, so that no rules are needed",
+          "explanation": "This is the scope with the most work, and it also needs rules."
+        },
+        {
+          "id": "c",
+          "text": "Send a complaint to the owner of each of the AI websites",
+          "explanation": "The employees would still copy files."
+        },
+        {
+          "id": "d",
+          "text": "Encrypt the laptops, so that no text can be copied any more",
+          "explanation": "Disk encryption does not stop a user from copying text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The cause is the behaviour of people."
+    }
+  ]
 }

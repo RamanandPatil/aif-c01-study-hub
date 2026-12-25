@@ -1,6 +1,1844 @@
 {
   "schemaVersion": 1,
   "taskId": "4.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-4.1.1-01",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does fairness mean as a feature of responsible AI?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The system considers its impact on different groups of people",
+          "explanation": "AWS describes fairness as considering the impact on different groups of stakeholders."
+        },
+        {
+          "id": "b",
+          "text": "The system gives every user exactly the same answer to a question",
+          "explanation": "Equal wording is not fairness. Different users can need different answers."
+        },
+        {
+          "id": "c",
+          "text": "The system answers all requests in the order in which they arrive",
+          "explanation": "This describes a queue. It says nothing about how people are treated in the results."
+        },
+        {
+          "id": "d",
+          "text": "The system uses the same amount of computing power for each user",
+          "explanation": "Resource use is a technical matter, not a feature of responsible AI."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Fairness is about people and impact, not about equal computing or order."
+    },
+    {
+      "id": "Q-4.1.1-02",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A news agency tests a model that writes background texts. The texts are polite and work for all readers, but one in ten contains an event that never happened. Which feature of responsible AI needs work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Veracity",
+          "explanation": "An event that never happened is a false statement. Truthful output is veracity."
+        },
+        {
+          "id": "b",
+          "text": "Safety",
+          "explanation": "The texts are polite and nothing in the scenario is dangerous content."
+        },
+        {
+          "id": "c",
+          "text": "Inclusivity",
+          "explanation": "The scenario says that the texts work for all readers."
+        },
+        {
+          "id": "d",
+          "text": "Fairness",
+          "explanation": "No group of people gets worse results in this scenario."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"An event that never happened\" is a false fact."
+    },
+    {
+      "id": "Q-4.1.1-03",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A dating app uses AI to suggest opening messages. Testers show that a user can easily make it write threats. The team must reduce this behaviour. Which feature of responsible AI are they improving?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Safety",
+          "explanation": "Safety means less harmful output and less misuse. Threats are harmful output."
+        },
+        {
+          "id": "b",
+          "text": "Explainability",
+          "explanation": "Explainability helps people understand an output. It does not stop threats."
+        },
+        {
+          "id": "c",
+          "text": "Veracity",
+          "explanation": "The problem is that the text is harmful, not that it is false."
+        },
+        {
+          "id": "d",
+          "text": "Inclusivity",
+          "explanation": "Inclusivity is about who can use the system. Here the content is the problem."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Write threats\" describes harmful output and misuse."
+    },
+    {
+      "id": "Q-4.1.1-04",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Team 1 finds that its model is wrong for 4% of users in the north and 19% of users in the south. Team 2 finds that its model is right for normal photos but wrong when a photo is slightly blurred. Which features are weak?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team 1: fairness. Team 2: robustness.",
+          "explanation": "Team 1 sees unequal results between groups. Team 2 sees failures when the input is not perfect."
+        },
+        {
+          "id": "b",
+          "text": "Team 1: robustness. Team 2: fairness.",
+          "explanation": "This is the wrong way around. A difference between groups of people is about fairness."
+        },
+        {
+          "id": "c",
+          "text": "Team 1: veracity. Team 2: transparency.",
+          "explanation": "Nobody asks here if statements are true, or if users get enough information."
+        },
+        {
+          "id": "d",
+          "text": "Team 1: safety. Team 2: veracity.",
+          "explanation": "No harmful content is described, and the photo problem comes from imperfect input."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at what changes between good and bad results: the group of people, or the quality of the input."
+    },
+    {
+      "id": "Q-4.1.1-05",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city plans an AI service for housing questions. Which actions improve inclusivity? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test the service with people who use screen readers",
+          "explanation": "This checks that people with weak eyesight can use the service."
+        },
+        {
+          "id": "b",
+          "text": "Support the languages that residents of the city speak",
+          "explanation": "People who do not speak the main language can then use the service."
+        },
+        {
+          "id": "c",
+          "text": "Encrypt the questions that residents send to the service",
+          "explanation": "This protects data. It is a security measure and does not open the service to more people."
+        },
+        {
+          "id": "d",
+          "text": "Choose a model with a lower price for each token",
+          "explanation": "A lower price helps the budget, not the people who are left out."
+        },
+        {
+          "id": "e",
+          "text": "Store the source code of the service in version control",
+          "explanation": "This is good engineering, but it changes nothing for residents."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Inclusivity asks: who cannot use this today?"
+    },
+    {
+      "id": "Q-4.1.1-06",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which dimension of responsible AI is about helping people make informed choices about how they use an AI system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transparency",
+          "explanation": "AWS describes transparency as enabling stakeholders to make informed choices about their engagement with an AI system."
+        },
+        {
+          "id": "b",
+          "text": "Robustness",
+          "explanation": "Robustness is about correct output with unexpected input."
+        },
+        {
+          "id": "c",
+          "text": "Fairness",
+          "explanation": "Fairness is about the impact on different groups."
+        },
+        {
+          "id": "d",
+          "text": "Controllability",
+          "explanation": "Controllability is about monitoring and steering the system. That is a task for the operator."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Informed choices\" needs information, so look for the word about openness."
+    },
+    {
+      "id": "Q-4.1.2-01",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does the relevance score of a contextual grounding check measure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the response answers the question of the user",
+          "explanation": "Relevance compares the response with the query of the user."
+        },
+        {
+          "id": "b",
+          "text": "If the response is supported by the source text",
+          "explanation": "That is the grounding score, the other half of this check."
+        },
+        {
+          "id": "c",
+          "text": "If the response contains hateful or violent text",
+          "explanation": "Content filters look for harmful categories."
+        },
+        {
+          "id": "d",
+          "text": "If the response is short enough for the screen",
+          "explanation": "Length is not part of this check."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There are two scores: one looks at the source, one looks at the question."
+    },
+    {
+      "id": "Q-4.1.2-02",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/bedrock/guardrails/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A toy company runs a chatbot with a self-hosted model on Amazon EC2. It wants the same safeguards as its chatbot on Amazon Bedrock, with the LEAST development effort. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call the ApplyGuardrail API from the EC2 application",
+          "explanation": "This API runs a Bedrock guardrail on any text, without calling a Bedrock model."
+        },
+        {
+          "id": "b",
+          "text": "Train the self-hosted model again with safe examples",
+          "explanation": "Training takes much more effort and gives no fixed control on each request."
+        },
+        {
+          "id": "c",
+          "text": "Write its own filters with lists of forbidden words",
+          "explanation": "This is more work and covers less than the existing guardrail."
+        },
+        {
+          "id": "d",
+          "text": "Add Amazon Macie to scan each message in the chat",
+          "explanation": "Macie finds sensitive data in Amazon S3. It does not check live chat messages."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The model is outside Bedrock, and the company already has a guardrail."
+    },
+    {
+      "id": "Q-4.1.2-03",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A pension fund has an assistant that explains pension rules. The rules are exact, such as \"age 60 AND 25 years of service\". The fund wants to validate each answer against these rules with mathematical logic. Which guardrail policy fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automated Reasoning checks",
+          "explanation": "They turn your rules into a policy and check statements against it with logic."
+        },
+        {
+          "id": "b",
+          "text": "Contextual grounding checks",
+          "explanation": "They give a score for support by a source text. They do not prove that a combination of rules is met."
+        },
+        {
+          "id": "c",
+          "text": "Denied topics",
+          "explanation": "The fund wants to answer these questions, not refuse them."
+        },
+        {
+          "id": "d",
+          "text": "Content filters",
+          "explanation": "A wrong pension rule is not harmful content such as hate or violence."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Exact rules\" and \"mathematical logic\" are the signs."
+    },
+    {
+      "id": "Q-4.1.2-04",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A team blocks the word \"casino\" with a word filter. Users still get betting tips when they ask about \"games of chance for money\". Which change solves the problem MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Define gambling as a denied topic",
+          "explanation": "A denied topic works on the meaning, so other wording is covered too."
+        },
+        {
+          "id": "b",
+          "text": "Add more words to the word filter",
+          "explanation": "There is always another way to say it, so this never ends."
+        },
+        {
+          "id": "c",
+          "text": "Set a stricter grounding threshold",
+          "explanation": "Grounding compares an answer with a source. Betting tips can be fully supported by a source."
+        },
+        {
+          "id": "d",
+          "text": "Turn on a mask for personal data",
+          "explanation": "The tips contain no personal data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The filter matches a word, but the problem is a subject."
+    },
+    {
+      "id": "Q-4.1.2-05",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hotel chain has a booking assistant on Amazon Bedrock. Which needs can Amazon Bedrock Guardrails meet? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block insults in what guests write and in what the model answers",
+          "explanation": "Content filters cover insults, for inputs and outputs."
+        },
+        {
+          "id": "b",
+          "text": "Detect answers that are not supported by the hotel's own documents",
+          "explanation": "Contextual grounding checks do this."
+        },
+        {
+          "id": "c",
+          "text": "Compare the quality of three models before the release of the assistant",
+          "explanation": "This is a job for Amazon Bedrock evaluation."
+        },
+        {
+          "id": "d",
+          "text": "Record the intended use and the risk rating of the model for auditors",
+          "explanation": "This is a job for a model card."
+        },
+        {
+          "id": "e",
+          "text": "Teach the model the style of the brand with example conversations",
+          "explanation": "This needs prompt examples or fine-tuning."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Guardrails checks inputs and outputs at runtime. The other needs are testing, documentation and training."
+    },
+    {
+      "id": "Q-4.1.2-06",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company turned on Automated Reasoning checks for its leave policy assistant. A tester sees that an answer with a wrong rule still reaches the user, although the check found the error. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "These checks only report findings, so the application must act on them",
+          "explanation": "Automated Reasoning checks work in detect mode. The application decides to block, correct or ask again."
+        },
+        {
+          "id": "b",
+          "text": "These checks work only on the input, so the answer was never examined",
+          "explanation": "The check found the error in the answer, so it was examined."
+        },
+        {
+          "id": "c",
+          "text": "These checks need a higher temperature before they can block an answer",
+          "explanation": "Temperature changes how the model picks words. It has no effect on a check."
+        },
+        {
+          "id": "d",
+          "text": "These checks remove the wrong rule only after the model is trained again",
+          "explanation": "The checks do not train or change the model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The error was found but not stopped."
+    },
+    {
+      "id": "Q-4.1.3-01",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which three techniques make a model lighter so that inference needs fewer resources?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quantization, pruning and distillation",
+          "explanation": "AWS lists these three as ways to reduce the resources that a model needs."
+        },
+        {
+          "id": "b",
+          "text": "Chunking, embedding and reranking",
+          "explanation": "These are steps in retrieval for RAG. They do not make the model smaller."
+        },
+        {
+          "id": "c",
+          "text": "Labeling, sampling and shuffling",
+          "explanation": "These steps prepare data. The size of the model stays the same."
+        },
+        {
+          "id": "d",
+          "text": "Logging, tracing and alerting",
+          "explanation": "These are monitoring practices."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "All three must change the model itself."
+    },
+    {
+      "id": "Q-4.1.3-02",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A game studio will train a large model on Amazon EC2 for several weeks. It wants good energy efficiency for this training. Which hardware should it look at FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instances with AWS Trainium",
+          "explanation": "Trainium chips are made for training, with a focus on cost and energy efficiency."
+        },
+        {
+          "id": "b",
+          "text": "Instances with AWS Inferentia",
+          "explanation": "Inferentia chips are made for inference, after the training."
+        },
+        {
+          "id": "c",
+          "text": "Instances with the largest local disks for data",
+          "explanation": "Disk size does not make training calculations efficient."
+        },
+        {
+          "id": "d",
+          "text": "Instances with the most idle capacity",
+          "explanation": "Idle capacity is waste."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The job is training, not answering requests."
+    },
+    {
+      "id": "Q-4.1.3-03",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher with a public climate goal wants AI summaries of articles. It compares four plans. Which plan has the LOWEST environmental impact if all of them reach the quality target?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a small existing model through a serverless API",
+          "explanation": "No training is needed, the model is light, and no servers wait idle."
+        },
+        {
+          "id": "b",
+          "text": "Train an own model from zero on past articles",
+          "explanation": "Pre-training needs far more computing than using an existing model."
+        },
+        {
+          "id": "c",
+          "text": "Host a very large model on several servers that always run",
+          "explanation": "Large models need more computing per request, and idle servers waste energy."
+        },
+        {
+          "id": "d",
+          "text": "Fine-tune a very large model again for each topic",
+          "explanation": "Many training runs on a large model add up to high energy use."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look for: no training, small model, no idle servers."
+    },
+    {
+      "id": "Q-4.1.3-04",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/sus_sus_region_a2.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank must keep all data inside the EU. It wants a low carbon footprint for a new AI workload. How should it choose the AWS Region?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the EU Regions that meet the rules, then prefer lower carbon intensity",
+          "explanation": "Legal needs come first. Carbon intensity then helps to choose between the Regions that are left."
+        },
+        {
+          "id": "b",
+          "text": "Take the Region with the lowest carbon intensity anywhere in the world",
+          "explanation": "This could place data outside the EU, which breaks the rule."
+        },
+        {
+          "id": "c",
+          "text": "Take the Region that is closest to the head office of the bank",
+          "explanation": "A short distance alone proves neither compliance nor low carbon."
+        },
+        {
+          "id": "d",
+          "text": "Take the Region with the lowest price for the chosen instances",
+          "explanation": "Price is one factor, but it says nothing about carbon or the EU rule."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One need is a hard rule, and the other is a preference."
+    },
+    {
+      "id": "Q-4.1.3-05",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A software company wants to lower the environmental impact of its AI assistant. Which actions help? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send simple questions to a smaller model",
+          "explanation": "Simple questions then need less computing."
+        },
+        {
+          "id": "b",
+          "text": "Use auto scaling so that fewer servers run idle",
+          "explanation": "This removes capacity that uses energy for nothing."
+        },
+        {
+          "id": "c",
+          "text": "Retrain the model every day, even without drift",
+          "explanation": "Each run uses energy and brings no benefit without a reason."
+        },
+        {
+          "id": "d",
+          "text": "Ask the model for the longest possible answers",
+          "explanation": "More output tokens need more computing."
+        },
+        {
+          "id": "e",
+          "text": "Keep all old training data in the fastest storage",
+          "explanation": "Rarely used data should move to more efficient storage classes."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Which actions do the same work with fewer resources?"
+    },
+    {
+      "id": "Q-4.1.3-06",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Why is reuse of an existing foundation model often more sustainable than training a new one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It avoids the very large computing effort of pre-training",
+          "explanation": "Pre-training from zero is the most resource-intensive step, and reuse skips it."
+        },
+        {
+          "id": "b",
+          "text": "It makes sure that the model has no bias in its output",
+          "explanation": "An existing model can have bias. Reuse does not remove it."
+        },
+        {
+          "id": "c",
+          "text": "It means that inference needs no computing power at all",
+          "explanation": "Each request still needs computing."
+        },
+        {
+          "id": "d",
+          "text": "It moves the ownership of the model to the customer",
+          "explanation": "Ownership has no link to energy use."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What does the company not need to do when it reuses a model?"
+    },
+    {
+      "id": "Q-4.1.4-01",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which risk does it create when a company uses AI output in hiring without checking the results for each group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Discrimination claims because of biased output",
+          "explanation": "If one group is rejected more often without a valid reason, the company can face legal claims."
+        },
+        {
+          "id": "b",
+          "text": "Higher latency because of longer user prompts",
+          "explanation": "This is a performance topic, not a legal risk."
+        },
+        {
+          "id": "c",
+          "text": "Vendor lock-in because of a missing open license",
+          "explanation": "This is a business risk of the provider choice, not of unchecked hiring results."
+        },
+        {
+          "id": "d",
+          "text": "Data loss because of a missing backup of the model",
+          "explanation": "A backup has no link to unfair hiring results."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The missing step is a check \"for each group\"."
+    },
+    {
+      "id": "Q-4.1.4-02",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law office used an AI tool to prepare a document for a judge. The document named three court decisions that do not exist. Which measure would have prevented this MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A person checks every source before the document is used",
+          "explanation": "Human review of the sources would have shown that the decisions do not exist."
+        },
+        {
+          "id": "b",
+          "text": "A contract with indemnity for copyright claims",
+          "explanation": "The decisions were invented. Nobody claimed copyright."
+        },
+        {
+          "id": "c",
+          "text": "A faster model with a shorter response time",
+          "explanation": "Speed does not make the content true."
+        },
+        {
+          "id": "d",
+          "text": "A higher temperature for more varied wording",
+          "explanation": "More variation makes invented content more likely, not less."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The problem is invented content that nobody checked."
+    },
+    {
+      "id": "Q-4.1.4-03",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online shop starts an AI shopping assistant. After several wrong answers about returns, sales in the app fall and customers write that they \"do not believe the shop anymore\". Which risk became real?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loss of customer trust",
+          "explanation": "Customers stop using the service because they no longer believe it."
+        },
+        {
+          "id": "b",
+          "text": "Intellectual property infringement",
+          "explanation": "Nobody claims that protected work was used."
+        },
+        {
+          "id": "c",
+          "text": "Prompt injection",
+          "explanation": "This is an attack with crafted input. Normal customers got wrong answers here."
+        },
+        {
+          "id": "d",
+          "text": "Model overfitting",
+          "explanation": "This describes a training problem. The question asks about the business risk."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Read the customers' words: \"do not believe\"."
+    },
+    {
+      "id": "Q-4.1.4-04",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Company A uses an Amazon Nova model that is generally available. Company B uses an open model with a free license and hosts it alone. Both publish generated text. Which statement about IP claims is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A has indemnity from AWS under its terms, and B must check what its license offers",
+          "explanation": "AWS offers uncapped IP indemnity for generally available Nova models. An open license sets its own conditions."
+        },
+        {
+          "id": "b",
+          "text": "Neither company can face an IP claim, because generated text is always new",
+          "explanation": "Generated text can be close to protected work, so a claim is possible for both."
+        },
+        {
+          "id": "c",
+          "text": "B is safer than A, because a free license also covers the costs of all claims",
+          "explanation": "A free license allows use under conditions. It does not mean that somebody pays for claims."
+        },
+        {
+          "id": "d",
+          "text": "A cannot receive a claim, because indemnity stops other people from suing",
+          "explanation": "Indemnity covers costs. It cannot stop someone from making a claim."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Indemnity comes from a contract with a provider."
+    },
+    {
+      "id": "Q-4.1.4-05",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A clinic plans a public chatbot for health questions. Which actions reduce the risk for end users? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block dangerous advice with guardrails and send urgent cases to staff",
+          "explanation": "This lowers the chance that a user acts on harmful output."
+        },
+        {
+          "id": "b",
+          "text": "State clearly that the chatbot is an AI and what it cannot do",
+          "explanation": "Users can then judge the answers better and look for a doctor."
+        },
+        {
+          "id": "c",
+          "text": "Raise the temperature so that the answers sound more human",
+          "explanation": "This makes answers less predictable and lowers no risk."
+        },
+        {
+          "id": "d",
+          "text": "Remove the logs of all conversations so that no errors are visible",
+          "explanation": "Hidden errors cannot be corrected, so the risk grows."
+        },
+        {
+          "id": "e",
+          "text": "Use the largest model so that no hallucinations can happen",
+          "explanation": "Every model can hallucinate, also a very large one."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Which actions protect a person who might follow the answer?"
+    },
+    {
+      "id": "Q-4.1.4-06",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An employee wants to use a free consumer AI website to improve a confidential contract. What is the MOST important concern for the legal team?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The terms may allow the provider to keep and use the confidential text",
+          "explanation": "Consumer terms often differ from business terms, and they can change. Confidential text should not be entered."
+        },
+        {
+          "id": "b",
+          "text": "The website may give an answer with a different font or page layout",
+          "explanation": "Layout is not a legal concern."
+        },
+        {
+          "id": "c",
+          "text": "The model may need more tokens because contracts are often long",
+          "explanation": "This is a small technical matter."
+        },
+        {
+          "id": "d",
+          "text": "The website may use a model that was not trained on Amazon Bedrock",
+          "explanation": "The place of training is not the problem. The use of the entered text is."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The text is confidential, and the tool is a free consumer service."
+    },
+    {
+      "id": "Q-4.1.5-01",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which step is part of curating a dataset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Checking the source and removing wrong or repeated records",
+          "explanation": "Curation means to select, check and clean data on purpose."
+        },
+        {
+          "id": "b",
+          "text": "Adding every record that can be found, without any checks",
+          "explanation": "This is the opposite of curation."
+        },
+        {
+          "id": "c",
+          "text": "Raising the number of training rounds for the same records",
+          "explanation": "This is a training setting. The dataset does not change."
+        },
+        {
+          "id": "d",
+          "text": "Moving the records to a server with a faster connection",
+          "explanation": "The place of storage does not improve the content."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "To curate means to choose and check with care."
+    },
+    {
+      "id": "Q-4.1.5-02",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank plans a credit model for all adults in a country. Its past customers were mostly people with high incomes in large cities. What is the MAIN problem with using only this data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The data does not represent the people the model will judge",
+          "explanation": "The model would see almost no examples of people with lower incomes or from small towns."
+        },
+        {
+          "id": "b",
+          "text": "The data is structured, so a model cannot learn from it",
+          "explanation": "Tables are structured data, and many models learn very well from them."
+        },
+        {
+          "id": "c",
+          "text": "The data is from the past, so it cannot be used for training",
+          "explanation": "All training data is from the past. The problem is who is missing."
+        },
+        {
+          "id": "d",
+          "text": "The data has labels, so the learning is unsupervised",
+          "explanation": "Labeled data is used for supervised learning."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the past customers with \"all adults in a country\"."
+    },
+    {
+      "id": "Q-4.1.5-03",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A model must find a rare machine error. The training data has 99,000 normal records and 1,000 error records. Team A copies the 99,000 normal records again. Team B adds real error records from other factories. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team B reduces the class imbalance, and Team A makes it larger",
+          "explanation": "More error records help the rare class. Copies of normal records only add to the big class."
+        },
+        {
+          "id": "b",
+          "text": "Team A reduces the class imbalance, and Team B makes it larger",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "Both teams reduce the class imbalance in the same way",
+          "explanation": "Only new records in the small class close the gap."
+        },
+        {
+          "id": "d",
+          "text": "Neither team changes the numbers for the two classes",
+          "explanation": "Both teams change the numbers, in opposite directions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Count the records of each class after each change."
+    },
+    {
+      "id": "Q-4.1.5-04",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum app describes paintings to visitors. The team wants to build an inclusive and diverse dataset of visitor questions. Which actions help? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect questions from visitors of different ages and countries",
+          "explanation": "Different people ask different questions, so the data becomes more diverse."
+        },
+        {
+          "id": "b",
+          "text": "Include questions from visitors with weak eyesight",
+          "explanation": "This adds a group that is easily forgotten."
+        },
+        {
+          "id": "c",
+          "text": "Use only questions from the museum's own guides",
+          "explanation": "Guides are experts. Their questions do not look like those of visitors."
+        },
+        {
+          "id": "d",
+          "text": "Keep only the questions that are asked most often",
+          "explanation": "Rare questions often come from small groups, and they would disappear."
+        },
+        {
+          "id": "e",
+          "text": "Copy the existing questions until there are one million",
+          "explanation": "Copies add no new people and no new situations."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for actions that add people or situations that were missing."
+    },
+    {
+      "id": "Q-4.1.5-05",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A recruiting model learned from ten years of hiring decisions. In those years, one group was almost never hired, although the applicants were qualified. The dataset has the same number of applicants from each group. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The labels repeat unfair past decisions, although the groups are balanced",
+          "explanation": "The numbers are equal, but the answers that the model learns from are unfair."
+        },
+        {
+          "id": "b",
+          "text": "The dataset is unbalanced, because the groups have different numbers",
+          "explanation": "The scenario says that the numbers are the same."
+        },
+        {
+          "id": "c",
+          "text": "The dataset is too old to be stored in Amazon S3",
+          "explanation": "Age of data has no effect on storage."
+        },
+        {
+          "id": "d",
+          "text": "The model is too small to learn from ten years of records",
+          "explanation": "The size of the model is not mentioned, and a larger one would learn the same unfair pattern."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Equal numbers are not enough. Look at what the model learns as the right answer."
+    },
+    {
+      "id": "Q-4.1.5-06",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A team cannot collect more data from a small group. Which technique can help to balance the training data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resampling, so that the small group counts more",
+          "explanation": "Examples of the small group are used more often, or examples of the large group are used less."
+        },
+        {
+          "id": "b",
+          "text": "Tokenization, so that the text is split into parts",
+          "explanation": "Tokenization prepares text for a model. It does not change the numbers for groups."
+        },
+        {
+          "id": "c",
+          "text": "Caching, so that the same data is read faster",
+          "explanation": "Caching is about speed."
+        },
+        {
+          "id": "d",
+          "text": "Encryption, so that the group is hidden",
+          "explanation": "Encryption protects data and does not add balance."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The technique must change how much each group counts."
+    },
+    {
+      "id": "Q-4.1.6-01",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What does underfitting mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model has not learned the relation between input and output",
+          "explanation": "The model is too simple, so it does poorly on training data and on new data."
+        },
+        {
+          "id": "b",
+          "text": "The model has learned the noise in the training data",
+          "explanation": "This describes overfitting."
+        },
+        {
+          "id": "c",
+          "text": "The model has fewer users than the company expected",
+          "explanation": "This is a business problem."
+        },
+        {
+          "id": "d",
+          "text": "The model needs less memory than the server offers",
+          "explanation": "This describes unused capacity of the server."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Under\" means that something was learned too little."
+    },
+    {
+      "id": "Q-4.1.6-02",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A model that estimates repair costs reaches 98% on past repairs, but only 66% on this month's repairs. The repairs did not change in type. Which action is MOST likely to help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train with more varied data and use regularization",
+          "explanation": "Both reduce overfitting, which the large gap shows."
+        },
+        {
+          "id": "b",
+          "text": "Train for many more rounds on the same past repairs",
+          "explanation": "The model would follow the old data even more closely."
+        },
+        {
+          "id": "c",
+          "text": "Use a more complex model with the same past repairs",
+          "explanation": "More complexity usually makes overfitting worse."
+        },
+        {
+          "id": "d",
+          "text": "Report only the result on past repairs to the managers",
+          "explanation": "This hides the problem."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There is a large gap between known and new data."
+    },
+    {
+      "id": "Q-4.1.6-03",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Model A: 7% error on training data, 9% on new data. Model B: 1% error on training data, 24% on new data. Model C: 28% error on training data, 29% on new data. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B has high variance, and C has high bias",
+          "explanation": "B is good only on known data. C is poor on both."
+        },
+        {
+          "id": "b",
+          "text": "A has high variance, and B has high bias",
+          "explanation": "A has two low errors that are close together, which is a good fit."
+        },
+        {
+          "id": "c",
+          "text": "B has high bias, and C has high variance",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "d",
+          "text": "A has high bias, and C has a good fit",
+          "explanation": "C has a high error on both kinds of data, so it is not a good fit."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at the size of the errors and at the gap between them."
+    },
+    {
+      "id": "Q-4.1.6-04",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital group uses a skin cancer model. The total accuracy is 95%. For patients with dark skin, who are 5% of the training images, it is 71%. What is the MOST serious effect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One demographic group gets less reliable diagnoses",
+          "explanation": "The average looks good, but the errors hit one group much more often."
+        },
+        {
+          "id": "b",
+          "text": "The model costs more to run for one demographic group",
+          "explanation": "The scenario says nothing about costs."
+        },
+        {
+          "id": "c",
+          "text": "The model answers more slowly for a small part of the images",
+          "explanation": "The scenario describes accuracy, not speed."
+        },
+        {
+          "id": "d",
+          "text": "The model cannot be stored together with the image data",
+          "explanation": "Storage is not the topic."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the group result with the average."
+    },
+    {
+      "id": "Q-4.1.6-05",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team wants to reduce high variance in its model. Which actions fit? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop the training when the error on new data starts to rise",
+          "explanation": "This is early stopping. It ends the training before the model learns noise."
+        },
+        {
+          "id": "b",
+          "text": "Add training examples from more situations",
+          "explanation": "More varied data makes it harder to learn single details by heart."
+        },
+        {
+          "id": "c",
+          "text": "Remove most of the training examples",
+          "explanation": "With less data, the model depends even more on each example."
+        },
+        {
+          "id": "d",
+          "text": "Choose a much more complex model",
+          "explanation": "More complexity usually increases variance."
+        },
+        {
+          "id": "e",
+          "text": "Test the model only with its training examples",
+          "explanation": "This hides high variance and does not reduce it."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "High variance is the same problem as overfitting."
+    },
+    {
+      "id": "Q-4.1.6-06",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which method tests a model several times on different parts of the data to find overfitting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K-fold cross-validation",
+          "explanation": "The data is split into parts, and each part is used once for testing."
+        },
+        {
+          "id": "b",
+          "text": "Retrieval Augmented Generation",
+          "explanation": "This adds documents to a prompt. It does not test for overfitting."
+        },
+        {
+          "id": "c",
+          "text": "Principal component analysis",
+          "explanation": "This reduces the number of input features."
+        },
+        {
+          "id": "d",
+          "text": "Token-based billing",
+          "explanation": "This is a way to pay for model use."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The name contains the word for checking results."
+    },
+    {
+      "id": "Q-4.1.7-01",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Why do teams put items with known correct answers into the work of data labelers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To find labelers who make many mistakes",
+          "explanation": "The known answers show how good each person's labels are."
+        },
+        {
+          "id": "b",
+          "text": "To make the training dataset larger at no cost",
+          "explanation": "The purpose is a check. A few known items hardly change the size."
+        },
+        {
+          "id": "c",
+          "text": "To hide personal data from the labelers",
+          "explanation": "Known answers do not hide anything."
+        },
+        {
+          "id": "d",
+          "text": "To shorten the time that the model needs to answer",
+          "explanation": "Labeling has no effect on response time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What can you check if you already know the answer?"
+    },
+    {
+      "id": "Q-4.1.7-02",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An electricity provider uses a model that marks bills as suspicious. Customers in rural areas complain that they are checked too often. The overall precision is good. Which analysis should the team run FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the false positive rate of rural and urban customers",
+          "explanation": "It shows directly if honest rural customers are marked more often."
+        },
+        {
+          "id": "b",
+          "text": "Compare the training time of the old and the new model",
+          "explanation": "Training time does not explain the complaints."
+        },
+        {
+          "id": "c",
+          "text": "Compare the number of tokens in rural and urban bills",
+          "explanation": "Token counts say nothing about wrong marks."
+        },
+        {
+          "id": "d",
+          "text": "Compare the overall precision of this month and last month",
+          "explanation": "The overall number is already good and hides the groups."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Checked too often\" means that honest customers are marked by mistake."
+    },
+    {
+      "id": "Q-4.1.7-03",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel insurer released a fair model two years ago. Now many customers come from countries that were rare in the training data. What should the team do to find new bias?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Track the results for each customer group in production",
+          "explanation": "The mix of users changed, so old test results do not prove fairness now."
+        },
+        {
+          "id": "b",
+          "text": "Trust the test results from the time of the release",
+          "explanation": "They describe other customers."
+        },
+        {
+          "id": "c",
+          "text": "Encrypt the predictions with a new key each month",
+          "explanation": "Encryption protects data and shows no bias."
+        },
+        {
+          "id": "d",
+          "text": "Lower the price of the model for the new countries",
+          "explanation": "A price change does not measure anything."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The users changed after the release."
+    },
+    {
+      "id": "Q-4.1.7-04",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Problem 1: nobody knows if the training answers are right. Problem 2: a trained model may work worse for people over 70. Which methods fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: label quality analysis. 2: subgroup analysis.",
+          "explanation": "Problem 1 is about the labels in the data. Problem 2 is about results for one group."
+        },
+        {
+          "id": "b",
+          "text": "1: subgroup analysis. 2: label quality analysis.",
+          "explanation": "This is the wrong way around."
+        },
+        {
+          "id": "c",
+          "text": "1: grounding check. 2: prompt versioning.",
+          "explanation": "A grounding check compares generated answers with a source, and versioning manages prompts."
+        },
+        {
+          "id": "d",
+          "text": "1: load testing. 2: penetration testing.",
+          "explanation": "These test capacity and security."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Training answers\" are labels. \"People over 70\" are a group."
+    },
+    {
+      "id": "Q-4.1.7-05",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A public office wants to monitor the trustworthiness of its AI assistant during use. Which actions help? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let experts review a sample of answers each week",
+          "explanation": "A regular human audit finds problems that automatic checks miss."
+        },
+        {
+          "id": "b",
+          "text": "Check automatically if answers are supported by official documents",
+          "explanation": "A grounding check shows answers without support."
+        },
+        {
+          "id": "c",
+          "text": "Delete the answers after one hour so that they cannot be read",
+          "explanation": "Then nobody can review or prove anything."
+        },
+        {
+          "id": "d",
+          "text": "Count how many servers the assistant uses each week",
+          "explanation": "This is about capacity, not about trust."
+        },
+        {
+          "id": "e",
+          "text": "Show users only the answers with the most words",
+          "explanation": "Length does not make an answer true."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for actions that give evidence about the quality of the answers."
+    },
+    {
+      "id": "Q-4.1.7-06",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A new customer of AWS reads an old course that recommends Amazon SageMaker Clarify to measure bias in a loan model. The model uses tabular data. What is the correct advice today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Calculate the bias metrics with open source libraries in SageMaker AI",
+          "explanation": "Clarify is closed to new customers. AWS shows how to compute these metrics with open source libraries."
+        },
+        {
+          "id": "b",
+          "text": "Create a new SageMaker Clarify job, because it is the only option",
+          "explanation": "New customers cannot start with Clarify."
+        },
+        {
+          "id": "c",
+          "text": "Use Amazon Bedrock Evaluations, because it replaces all Clarify features",
+          "explanation": "AWS says that it is not a replacement for bias detection in predictive models with tabular data."
+        },
+        {
+          "id": "d",
+          "text": "Use Amazon Macie, because it finds bias in stored records",
+          "explanation": "Macie finds sensitive data, not bias."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Two clues: a new customer, and tabular data."
+    }
+  ]
 }

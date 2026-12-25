@@ -1,6 +1,696 @@
 {
   "schemaVersion": 1,
   "taskId": "4.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-4.1.1-01",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In responsible AI, what is veracity?",
+      "back": "The output is true. A hallucination is a failure of veracity."
+    },
+    {
+      "id": "F-4.1.1-02",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In responsible AI, what is robustness?",
+      "back": "The system stays correct even with unexpected or hostile input, such as typing mistakes or attacks."
+    },
+    {
+      "id": "F-4.1.1-03",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between safety and security in AI?",
+      "back": "Safety reduces harmful output and misuse. Security protects data, models and access."
+    },
+    {
+      "id": "F-4.1.1-04",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between fairness and inclusivity?",
+      "back": "Fairness: results do not treat groups worse. Inclusivity: the system is designed so that all kinds of people can use it."
+    },
+    {
+      "id": "F-4.1.1-05",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A voice assistant fails for people with regional accents. Which responsible AI feature is missing?",
+      "back": "Inclusivity. The system does not work for a group of people who need it."
+    },
+    {
+      "id": "F-4.1.1-06",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does controllability mean in responsible AI?",
+      "back": "You have ways to monitor and steer the behaviour of the AI system."
+    },
+    {
+      "id": "F-4.1.1-07",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the eight AWS dimensions of responsible AI.",
+      "back": "Fairness, explainability, privacy and security, safety, controllability, veracity and robustness, governance, transparency."
+    },
+    {
+      "id": "F-4.1.2-01",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature filters both the input and the output of a GenAI application?",
+      "back": "Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "F-4.1.2-02",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chatbot must refuse all questions about politics. Which guardrail policy?",
+      "back": "Denied topics. You describe the topic in plain words."
+    },
+    {
+      "id": "F-4.1.2-03",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A RAG answer adds a fact that is not in the source. Which guardrail policy finds it?",
+      "back": "Contextual grounding check. New information that is not in the source counts as ungrounded."
+    },
+    {
+      "id": "F-4.1.2-04",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Word filter or denied topic: what is the difference?",
+      "back": "A word filter blocks words that you list. A denied topic blocks a subject in any wording."
+    },
+    {
+      "id": "F-4.1.2-05",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What do Automated Reasoning checks do?",
+      "back": "They validate answers against your rules with mathematical logic. They report findings and do not block."
+    },
+    {
+      "id": "F-4.1.2-06",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/bedrock/guardrails/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does the ApplyGuardrail API allow?",
+      "back": "Using a guardrail without calling a Bedrock model, so you can protect models hosted elsewhere too."
+    },
+    {
+      "id": "F-4.1.2-07",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the six content filter categories of Bedrock Guardrails.",
+      "back": "Hate, insults, sexual, violence, misconduct and prompt attack."
+    },
+    {
+      "id": "F-4.1.2-08",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A guardrail blocks the user's input. Do you pay for model inference?",
+      "back": "No. You pay only for the guardrail evaluation."
+    },
+    {
+      "id": "F-4.1.3-01",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is responsible model choice in one sentence?",
+      "back": "Choose the smallest model that meets the quality target, and count energy use and social impact."
+    },
+    {
+      "id": "F-4.1.3-02",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS chip is made for efficient training of ML models?",
+      "back": "AWS Trainium. For inference, it is AWS Inferentia."
+    },
+    {
+      "id": "F-4.1.3-03",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS tool shows the estimated emissions of your AWS use?",
+      "back": "The AWS Customer Carbon Footprint Tool."
+    },
+    {
+      "id": "F-4.1.3-04",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does quantization do to a model?",
+      "back": "It stores the numbers with less precision, so the model needs less memory and computing."
+    },
+    {
+      "id": "F-4.1.3-05",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model for a narrow task is too large and uses too much energy. Which technique makes a smaller copy?",
+      "back": "Distillation. A large teacher model trains a small student model."
+    },
+    {
+      "id": "F-4.1.3-06",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "When should a team retrain a model, from a sustainability view?",
+      "back": "When monitoring shows that it is really needed, not on a fixed schedule without a reason."
+    },
+    {
+      "id": "F-4.1.4-01",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name five legal risks of GenAI from the exam guide.",
+      "back": "IP infringement claims, biased output, loss of customer trust, end user risk, hallucinations."
+    },
+    {
+      "id": "F-4.1.4-02",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is indemnity in a contract with a model provider?",
+      "back": "A promise to cover the costs of certain claims against you, such as IP claims, under set conditions."
+    },
+    {
+      "id": "F-4.1.4-03",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a hallucination and biased output?",
+      "back": "Hallucination: the content is false. Bias: a group is treated unfairly."
+    },
+    {
+      "id": "F-4.1.4-04",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chatbot invents a refund rule and a customer relies on it. Which risk, and which control?",
+      "back": "Hallucination. Ground the answers in real policy documents and check them."
+    },
+    {
+      "id": "F-4.1.4-05",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Staff use a free consumer AI tool for work texts. What should the legal team read first?",
+      "back": "The license terms and privacy policy: who owns the output, and how inputs are used."
+    },
+    {
+      "id": "F-4.1.4-06",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "How does the EU AI Act sort AI systems?",
+      "back": "By risk level. Some uses are prohibited, and high-risk uses have strict duties."
+    },
+    {
+      "id": "F-4.1.5-01",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a curated data source?",
+      "back": "A source that people selected, checked and cleaned on purpose, with a known origin."
+    },
+    {
+      "id": "F-4.1.5-02",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a balanced and a representative dataset?",
+      "back": "Balanced: similar numbers in each group. Representative: the same mix as in the real world."
+    },
+    {
+      "id": "F-4.1.5-03",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "The training data has very few examples from one group. What is the best repair?",
+      "back": "Collect more data from that group. Resampling or synthetic data can help if you cannot."
+    },
+    {
+      "id": "F-4.1.5-04",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is class imbalance?",
+      "back": "One group or class has many more examples than another in the dataset."
+    },
+    {
+      "id": "F-4.1.5-05",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A team deletes the gender column to be fair. Why is this not enough?",
+      "back": "Other columns can still reveal the group, and the team can no longer measure fairness."
+    },
+    {
+      "id": "F-4.1.5-06",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service lets you clean and prepare data visually without code?",
+      "back": "AWS Glue DataBrew."
+    },
+    {
+      "id": "F-4.1.6-01",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "High bias or high variance: which one is underfitting?",
+      "back": "High bias is underfitting. High variance is overfitting."
+    },
+    {
+      "id": "F-4.1.6-02",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What are the two meanings of \"bias\" in the exam?",
+      "back": "Statistical: the model is too simple. Societal: a group of people is treated unfairly."
+    },
+    {
+      "id": "F-4.1.6-03",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Training accuracy is 99%, accuracy on new data is 70%. What is wrong?",
+      "back": "Overfitting, or high variance. The model learned the training data by heart."
+    },
+    {
+      "id": "F-4.1.6-04",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "How can a team reduce overfitting? Name three ways.",
+      "back": "More varied data, regularization, early stopping. A simpler model also helps."
+    },
+    {
+      "id": "F-4.1.6-05",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is the bias-variance tradeoff?",
+      "back": "Lower bias often brings higher variance, and the reverse. The best model has low total error on new data."
+    },
+    {
+      "id": "F-4.1.6-06",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Why can a small average error still be a problem?",
+      "back": "It can hide a large error for one demographic group."
+    },
+    {
+      "id": "F-4.1.7-01",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is label quality analysis?",
+      "back": "Checking if the labels are correct and consistent, for example by comparing the labels of several people."
+    },
+    {
+      "id": "F-4.1.7-02",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a human audit of an AI system?",
+      "back": "A planned review by people of data, outputs or processes, to find problems that metrics miss."
+    },
+    {
+      "id": "F-4.1.7-03",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model is 93% accurate. How do you check if it is fair?",
+      "back": "Subgroup analysis: calculate the results for each group and compare them."
+    },
+    {
+      "id": "F-4.1.7-04",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Two labelers often disagree on the same item. What does this tell you?",
+      "back": "The labels are not reliable, or the rules are unclear. Fix this before training."
+    },
+    {
+      "id": "F-4.1.7-05",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service measured bias in data and models, but is closed to new customers?",
+      "back": "Amazon SageMaker Clarify. AWS now points to open source libraries and Bedrock Evaluations."
+    },
+    {
+      "id": "F-4.1.7-06",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model was fair at release. Why check it again?",
+      "back": "Users and data change over time, so results for a group can get worse in production."
+    }
+  ]
 }
