@@ -1,0 +1,273 @@
+// The reference pages, printing and offline use in a real browser:
+//   node tests/extras/browser.mjs [screenshot folder]
+// Needs Playwright (ready in Claude cloud sessions), so it is not part of `npm test`.
+
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { mkdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { realFiles } from '../helpers.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const shots = process.argv[2];
+if (shots) await mkdir(shots, { recursive: true });
+
+// The same site, but it can play a new deploy, a server problem or a dead connection.
+const site = createSiteServer();
+const changed = new Map(); // path -> (text) => text
+let mode = 'ok';
+const server = createServer(async (request, response) => {
+  if (mode === 'broken') { response.writeHead(503).end('Service unavailable'); return; }
+  if (mode === 'silent') return;
+  const path = new URL(request.url, 'http://x').pathname.slice(BASE.length);
+  if (changed.has(path)) {
+    const text = await readFile(new URL(`../../site/${path}`, import.meta.url), 'utf8');
+    response.writeHead(200, { 'content-type': path.endsWith('.js') ? 'text/javascript' : 'application/json', 'cache-control': 'max-age=600' }).end(changed.get(path)(text));
+    return;
+  }
+  site.emit('request', request, response);
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const home = `http://127.0.0.1:${server.address().port}${BASE}`;
+const browser = await chromium.launch();
+const files = realFiles();
+const problems = [];
+
+async function open(options = {}, quiet = false) {
+  const context = await browser.newContext({ viewport: { width: 380, height: 780 }, hasTouch: true, ...options });
+  const page = await context.newPage();
+  page.setDefaultTimeout(5000);
+  if (!quiet) page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(`console: ${message.text()}`); });
+  page.on('pageerror', (error) => problems.push(error.message));
+  return page;
+}
+const go = async (page, hash) => { await page.goto(`${home}${hash}`); await page.locator('main h1').waitFor(); };
+const button = (page, name) => page.locator('main').getByRole('button', { name, exact: true });
+const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('aifc01.progress')));
+/** root.append(false) puts the word 'false' on the page. */
+const leaked = (page) => page.evaluate(() => {
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) if (/^(false|null|undefined|\[object .*\])$/.test(walker.currentNode.data.trim())) return walker.currentNode.data;
+  return null;
+});
+async function look(page, name) {
+  if (await leaked(page)) problems.push(`${name}: shows the text "${await leaked(page)}"`);
+  const found = await page.evaluate(() => ({
+    sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    small: matchMedia('(pointer: coarse)').matches ? [...document.querySelectorAll('main button, main input, main select, main summary, main a:not(p a)')]
+      .filter((el) => el.checkVisibility()).filter((el) => { const box = el.getBoundingClientRect(); return box.width < 44 || box.height < 43.9; })
+      .map((el) => el.outerHTML.slice(0, 90)) : [],
+  }));
+  if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
+  for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
+}
+const step = async (name, run) => { try { await run(); console.log(`ok   ${name}`); } catch (error) { problems.push(`${name}: ${error.message}`); console.log(`FAIL ${name}`); } };
+const plain = (text) => text.replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim();
+
+const steps = [];
+const add = (name, run) => steps.push(step(name, run));
+
+add('every detail page opens on a phone, and fits', async () => {
+  const page = await open();
+  const ids = ['services', 'comparisons', 'labs', 'beyond', 'cheatsheets'].flatMap((name) => files[`${name}.json`].items.map((item) => `#/${name === 'comparisons' ? 'compare' : name}/${item.id}`));
+  await go(page, '#/today');
+  for (const hash of ids) {
+    await page.evaluate((value) => { document.querySelector('main').replaceChildren(); location.hash = value; }, hash);
+    await page.locator('main h1').waitFor();
+    assert.equal(await page.locator('.state').count(), 0, hash);
+    assert.equal(await leaked(page), null, hash);
+    const pictures = ['CMP-ai-services', 'S-bedrock', 'LAB-13', 'BX-lora-peft', 'CS-D1'];
+    const name = pictures.find((id) => hash.endsWith(`/${id}`));
+    if (name) await look(page, `detail-${name}`);
+    else assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${hash} scrolls sideways`);
+  }
+  await page.context().close();
+});
+
+add('compare: answer the questions of one set', async () => {
+  const page = await open();
+  await go(page, '#/compare/CMP-pricing-modes');
+  await button(page, 'Answer 3 questions').click();
+  const byStem = new Map(files['comparisons.json'].items.flatMap((set) => set.questions).map((q) => [plain(q.stem), q]));
+  for (let i = 0; i < 3; i += 1) {
+    const question = byStem.get(plain(await page.locator('.stem').innerText()));
+    for (const option of question.options.filter((o) => question.correct.includes(o.id))) await page.locator('.options .choice').filter({ has: page.getByText(plain(option.text), { exact: true }) }).click();
+    await page.locator('.choices-row').getByText('Sure', { exact: true }).click();
+    await button(page, 'Check answer').click();
+    await button(page, i === 2 ? 'See the result' : 'Next question').click();
+  }
+  await button(page, 'Back to the table').click();
+  await page.locator('main', { hasText: '3 of 3 known' }).waitFor();
+  assert.ok((await saved(page)).attempts.every((attempt) => attempt.source === 'compare'));
+  await page.context().close();
+});
+
+add('services: search and category', async () => {
+  const page = await open();
+  await go(page, '#/services');
+  await page.getByLabel('Find a service or a clue word').fill('speech');
+  await page.locator('main', { hasText: 'of 67 services.' }).waitFor();
+  assert.match(await page.locator('.page-services .service strong').allInnerTexts().then((names) => names.join()), /Polly/);
+  await page.getByLabel('Category').selectOption('Security');
+  await page.getByLabel('Find a service or a clue word').fill('');
+  assert.equal(await page.locator('.service').count(), 6);
+  await page.locator('.service summary').first().click();
+  await look(page, 'services-open');
+  await page.context().close();
+});
+
+add('memory: a round with one miss', async () => {
+  const page = await open();
+  await go(page, '#/memory');
+  await button(page, 'Start 10 clues').click();
+  await button(page, 'Show the answer').click();
+  await look(page, 'memory-answer');
+  await button(page, 'I did not know it').click();
+  for (let i = 0; i < 10; i += 1) { await button(page, 'Show the answer').click(); await button(page, 'I knew it').click(); }
+  await page.locator('main', { hasText: 'You knew 9 of 10 at the first try.' }).waitFor();
+  assert.equal((await saved(page)).sessions.memory.missed.length, 1);
+  await page.context().close();
+});
+
+add('labs: the cost is above the steps, and the clean-up stays ticked', async () => {
+  const page = await open();
+  await go(page, '#/labs/LAB-13');
+  assert.ok(await page.evaluate(() => document.querySelector('main .notice').getBoundingClientRect().top < document.querySelector('.steps').getBoundingClientRect().top));
+  for (const box of await page.locator('.checklist input').all()) await box.check();
+  await page.reload();
+  await page.locator('.checklist').waitFor();
+  assert.equal(await page.locator('.checklist input:not(:checked)').count(), 0);
+  await go(page, '#/labs');
+  await page.getByText('Cleaned up').waitFor();
+  await page.context().close();
+});
+
+add('final 48 hours: weak cards and a checklist that saves', async () => {
+  const page = await open();
+  await go(page, '#/today');
+  await page.evaluate(async () => {
+    const { store } = await import('./js/core/store.js');
+    const { recordCard } = await import('./js/core/review.js');
+    store.update((p) => { recordCard(p, 'F-1.1.1-02', 'again'); });
+  });
+  await go(page, '#/final48');
+  await page.locator('.explained summary').click();
+  await page.locator('.checklist input').first().check();
+  await look(page, 'final48');
+  await page.reload();
+  await page.locator('.checklist').first().waitFor();
+  assert.equal(await page.locator('.checklist input:checked').count(), 1);
+  await page.context().close();
+});
+
+add('search finds lessons, services, glossary terms and cards', async () => {
+  const page = await open();
+  await go(page, '#/search?q=guardrails');
+  for (const name of ['Lessons', 'Services', 'Glossary', 'Cards']) await page.getByRole('heading', { name: new RegExp(`^${name} \\(\\d+\\)`) }).waitFor();
+  await look(page, 'search');
+  await go(page, '#/search?q=zzzz');
+  await page.getByText('Nothing found').waitFor();
+  await page.context().close();
+});
+
+add('search still works when one file is broken', async () => {
+  const page = await open({}, true);
+  await page.route('**/glossary.json', (route) => route.fulfill({ status: 200, body: '{' }));
+  await go(page, '#/search?q=bedrock');
+  await page.getByText('may be incomplete').waitFor();
+  await page.getByRole('heading', { name: /^Lessons/ }).waitFor();
+  await page.context().close();
+});
+
+add('cheat sheets print on one A4 page each, also from the dark theme', async () => {
+  const page = await open({ colorScheme: 'dark' });
+  const pages = (pdf) => pdf.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g).length;
+  const print = async (name) => {
+    await page.evaluate(() => document.fonts.ready);
+    return page.pdf({ preferCSSPageSize: true, printBackground: true, path: shots && join(shots, `${name}.pdf`) });
+  };
+  for (const { id } of files['cheatsheets.json'].items) {
+    await go(page, `#/cheatsheets/${id}`);
+    assert.equal(pages(await print(id)), 1, id);
+  }
+  await go(page, '#/cheatsheets/all');
+  assert.equal(pages(await print('all')), 6);
+  await page.context().close();
+});
+
+add('desktop: wide tables fit', async () => {
+  const page = await open({ viewport: { width: 1280, height: 850 }, hasTouch: false, colorScheme: 'dark' });
+  for (const id of ['CMP-ai-services', 'CMP-pricing-modes']) { await go(page, `#/compare/${id}`); await look(page, `desktop-${id}`); }
+  await go(page, '#/cheatsheets/CS-ALL');
+  await look(page, 'desktop-CS-ALL');
+  await page.context().close();
+});
+await Promise.all(steps);
+
+// These change the server, so they run one after the other.
+const page = await open({}, true);
+const cacheNames = () => page.evaluate(() => caches.keys());
+const version = (id) => changed.set('sw.js', (text) => text.replace("'__BUILD_ID__'", `'${id}'`));
+/** Waits until this version is active and controls the page. */
+async function ready(id) {
+  for (let i = 0; i < 100; i += 1) {
+    const done = await page.evaluate(async (name) => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return Boolean(navigator.serviceWorker.controller) && registration?.active?.state === 'activated'
+        && !registration.installing && !registration.waiting && (await caches.keys()).join() === name;
+    }, `aifc01-${id}`);
+    if (done) return;
+    await page.waitForTimeout(200);
+  }
+  throw new Error(`version ${id} is not active. Saved: ${await cacheNames()}`);
+}
+
+await step('offline after one visit: every page opens, also ones never opened before', async () => {
+  version('v1');
+  await page.goto(`${home}?sw=1#/today`);
+  await ready('v1');
+  await page.context().setOffline(true);
+  for (const hash of ['today', 'learn/5.2.3', 'flashcards', 'quiz', 'services/S-bedrock', 'compare', 'cheatsheets/CS-D3', 'memory', 'labs', 'beyond', 'final48', 'progress', 'updates', 'search?q=bedrock']) {
+    await page.goto(`${home}#/${hash}`);
+    await page.reload();
+    await page.locator('main h1').waitFor();
+    assert.equal(await page.locator('.state-error').count(), 0, hash);
+  }
+  await page.context().setOffline(false);
+});
+
+await step('online, changed content shows at once', async () => {
+  changed.set('data/services.json', (text) => text.replace('"name": "Amazon Bedrock"', '"name": "Bedrock CHANGED"'));
+  await page.goto(`${home}#/services/S-bedrock`);
+  await page.reload();
+  await page.getByRole('heading', { name: 'Bedrock CHANGED' }).waitFor();
+});
+
+await step('a server problem or a silent connection shows the saved copy', async () => {
+  mode = 'broken';
+  await page.reload();
+  await page.getByRole('heading', { name: 'Bedrock CHANGED' }).waitFor();
+  mode = 'silent';
+  await page.goto('about:blank');
+  await page.goto(`${home}#/services/S-bedrock`, { waitUntil: 'commit', timeout: 20000 });
+  await page.getByRole('heading', { name: 'Bedrock CHANGED' }).waitFor({ timeout: 25000 });
+  mode = 'ok';
+  server.closeAllConnections(); // the browser would wait for its unanswered requests
+});
+
+await step('a new deploy replaces the old version', async () => {
+  version('v2');
+  await page.goto(`${home}?sw=1#/today`);
+  await ready('v2');
+  assert.deepEqual(await cacheNames(), ['aifc01-v2']);
+});
+
+await browser.close();
+server.closeAllConnections();
+server.close();
+for (const text of problems) console.error(`PROBLEM  ${text}`);
+console.log(problems.length ? `FAILED: ${problems.length} problems` : 'All passed');
+process.exitCode = problems.length ? 1 : 0;

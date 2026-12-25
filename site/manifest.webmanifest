@@ -1,10 +1,18 @@
 {
+  "id": "./",
   "name": "AIF-C01 Study Hub",
   "short_name": "AIF-C01",
+  "description": "Independent study site for the AWS Certified AI Practitioner (AIF-C01) exam. Works offline.",
+  "lang": "en",
   "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#7a2e5d",
-  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

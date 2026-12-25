@@ -1,1 +1,29 @@
-/* Styles for the cheatsheets page only. Start every selector with .page-cheatsheets */
+@import url("compare.css");
+/* Styles for the cheat sheets page only. Start every selector with .page-cheatsheets */
+.page-cheatsheets .cheatsheet + .cheatsheet { margin-top: 3rem; }
+.page-cheatsheets .cheat-columns { margin-top: 1.25rem; }
+.page-cheatsheets .cheat-columns section { break-inside: avoid; margin-bottom: 1.25rem; }
+.page-cheatsheets .cheat-columns :is(h2, h3) { font-size: 1.0625rem; margin: 0 0 .25rem; padding-bottom: .125rem; border-bottom: 1px solid var(--ink); color: var(--ink); }
+.page-cheatsheets .cheat-columns ul { margin: 0; padding-left: 1.1rem; }
+.page-cheatsheets .print-only { display: none; }
+@media screen and (min-width: 60rem) {
+  .page-cheatsheets:has(.cheatsheet) { max-width: 64rem; }
+  .page-cheatsheets .cheat-columns { columns: 2; column-gap: 2.5rem; }
+}
+
+@page { size: A4; margin: 12mm; }
+@media print {
+  /* Always black on white, also from the dark theme. */
+  :root:has(.page-cheatsheets) { color-scheme: light; }
+  body:has(.page-cheatsheets) { background: #fff; }
+  .page-cheatsheets { --pencil: #000; --ink: #000; --rule: #999; --tint: #fff; --warning: #000; --warning-tint: #fff; color: #000; font: 10pt/1.32 Arial, "Liberation Sans", Helvetica, sans-serif; }
+  .page-cheatsheets .no-print { display: none; }
+  .page-cheatsheets .print-only { display: block; margin: 2mm 0 0; font-size: 8pt; }
+  .page-cheatsheets .cheatsheet + .cheatsheet { margin-top: 0; break-before: page; }
+  .page-cheatsheets .cheatsheet > :is(h1, h2) { font-size: 14pt; letter-spacing: 0; margin: 0 0 3mm; }
+  .page-cheatsheets .cheat-columns { margin: 0; columns: 2; column-gap: 8mm; }
+  .page-cheatsheets .cheat-columns section { margin-bottom: 2.2mm; }
+  .page-cheatsheets .cheat-columns :is(h2, h3) { font-size: 10.5pt; margin-bottom: 1mm; padding: 0; }
+  .page-cheatsheets .cheat-columns ul { padding-left: 4mm; }
+  .page-cheatsheets code { font-size: .95em; }
+}

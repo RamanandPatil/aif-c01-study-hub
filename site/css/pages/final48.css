@@ -1,1 +1,13 @@
-/* Styles for the final48 page only. Start every selector with .page-final48 */
+@import url("labs.css");
+/* Styles for the final 48 hours page only. Start every selector with .page-final48 */
+.page-final48 .checklist legend { font-size: 1.0625rem; }
+.page-final48 .traps { list-style: none; padding: 0; }
+.page-final48 .traps li { padding: .75rem 0 .25rem; border-bottom: 1px solid var(--rule); }
+.page-final48 .traps p { margin: 0 0 .25rem; }
+.page-final48 .trap-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.page-final48 .group-title { margin-top: 2.5rem; }
+.page-final48 .explained > summary::before { content: '+'; flex: none; width: 1ch; color: var(--ink); font-weight: 700; }
+.page-final48 .explained[open] > summary::before { content: '\2212'; }
+.page-final48 .explained > p { padding-left: 1.6rem; }
+.page-final48 .notice p { display: inline; }
+.page-final48 .link-list { margin-top: 0; border-top: 0; }

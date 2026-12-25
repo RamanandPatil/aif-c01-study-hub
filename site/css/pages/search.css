@@ -1,1 +1,9 @@
+@import url("compare.css");
 /* Styles for the search page only. Start every selector with .page-search */
+.page-search .found { list-style: none; padding: 0; }
+.page-search .found li { padding: .5rem 0 .75rem; border-bottom: 1px solid var(--rule); }
+.page-search .found li:focus { outline: none; }
+.page-search .found h3 { margin: 0; }
+.page-search .found h3 a { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); }
+.page-search .found p { margin: 0; }
+.page-search .found-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
