@@ -2,7 +2,7 @@
 import { indexSyllabus, loadFlashcards, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { ID_PATTERNS, domainOf, mainObjective } from '../core/ids.js';
-import { applyReview, dueItems, dueOn, interleave, recordCard } from '../core/review.js';
+import { applyReview, dueItems, dueOn, goalOf, interleave, recordCard } from '../core/review.js';
 import { shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, h, inline, pageHeader, parseInline, toast, verifyBadge } from '../core/ui.js';
@@ -14,14 +14,14 @@ const GRADES = [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy',
 /** Cards that are due (oldest first), then new cards, up to `newLimit`. */
 export function cardQueue(cards, progress, { today = dayString(), newLimit = NEW_CARDS_A_DAY } = {}) {
   const byId = new Map(cards.map((card) => [card.id, card]));
-  const due = dueItems(progress.reviews, today, progress.settings.examDate).map((id) => byId.get(id)).filter(Boolean);
+  const due = dueItems(progress.reviews, today, goalOf(progress).examDate).map((id) => byId.get(id)).filter(Boolean);
   const fresh = cards.filter((card) => !progress.reviews[card.id]);
   return { due, fresh: fresh.slice(0, newLimit), newLeft: Math.max(0, fresh.length - newLimit) };
 }
 
 /** Everything for today: due cards of any topic, and new cards of finished lessons. */
 export async function todaysCards(progress, today = dayString()) {
-  const dueObjectives = dueItems(progress.reviews, today, progress.settings.examDate).map((id) => id.match(ID_PATTERNS.flashcard)?.[1]).filter(Boolean);
+  const dueObjectives = dueItems(progress.reviews, today, goalOf(progress).examDate).map((id) => id.match(ID_PATTERNS.flashcard)?.[1]).filter(Boolean);
   const finished = Object.keys(progress.lessons).filter((id) => progress.lessons[id].completedAt);
   const cards = await loadForObjectives(loadFlashcards, [...new Set([...dueObjectives, ...finished])]);
   const { due } = cardQueue(cards, progress, { today });
@@ -108,7 +108,7 @@ export async function render(root, { page, params, query, isCurrent }) {
 
       function reveal() {
         const record = store.get().reviews[card.id] ?? null;
-        const { examDate } = store.get().settings;
+        const { examDate } = goalOf(store.get());
         const grade = (value) => {
           save((progress) => recordCard(progress, card.id, value));
           queue.shift();

@@ -1,5 +1,5 @@
-// Exam date, weekly hours, theme, and export, import or reset of progress.
-import { loadSyllabus } from '../core/data.js';
+// Study goal, theme, and export, import or reset of progress.
+import { indexSyllabus, loadSyllabus } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { backupDue } from '../core/review.js';
 import { ProgressError, store } from '../core/store.js';
@@ -36,6 +36,7 @@ function confirmBox(title, text, label, action, close) {
 
 export async function render(root, { page }) {
   const syllabus = await loadSyllabus();
+  const { objectives } = indexSyllabus(syllabus);
   const redraw = () => { root.replaceChildren(); draw(); };
 
   function draw() {
@@ -88,7 +89,7 @@ export async function render(root, { page }) {
     heading.querySelector('h1').tabIndex = -1;
     root.append(heading,
       ...(store.problem ? [notice('warning', store.problem)] : []),
-      h('section', {}, h('h2', {}, 'Exam goal'), goalForm((saved) => { if (saved) toast('Saved. Your plan is up to date.'); })),
+      h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, (saved) => { if (saved) toast('Saved. Your plan is up to date.'); })),
       h('section', {}, h('h2', {}, 'Look'), theme),
       h('section', {}, h('h2', {}, 'Your progress'),
         notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
