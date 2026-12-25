@@ -1,5 +1,904 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "CS-D1",
+      "objectiveIds": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3",
+        "1.1.4",
+        "1.1.5",
+        "1.2.1",
+        "1.2.2",
+        "1.2.3",
+        "1.2.4",
+        "1.2.5",
+        "1.2.6",
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.3.4",
+        "1.3.5",
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://kiro.dev/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Domain 1: Fundamentals of AI and ML (20%)",
+      "sections": [
+        {
+          "heading": "The family",
+          "points": [
+            "**AI** > **ML** > **deep learning** > **GenAI**. Each one sits inside the one before.",
+            "**Agentic AI** plans, uses tools and acts towards a goal.",
+            "**Algorithm** learns from data. **Model** is the result. **Inference** uses the model."
+          ]
+        },
+        {
+          "heading": "Fit and bias",
+          "points": [
+            "Good on training, poor on new data: **overfitting** (high variance).",
+            "Poor on both: **underfitting** (high bias).",
+            "Worse results for one group of people: **unfair bias**."
+          ]
+        },
+        {
+          "heading": "Learning types",
+          "points": [
+            "**Supervised**: labels. **Unsupervised**: no labels. **Semi-supervised**: a few labels.",
+            "**Reinforcement**: rewards and penalties."
+          ]
+        },
+        {
+          "heading": "Data types",
+          "points": [
+            "**Structured**: tables. **Unstructured**: text, images, audio. **Time series**: order in time matters.",
+            "**Labeled** data has the answer. **Unlabeled** data does not."
+          ]
+        },
+        {
+          "heading": "Inference: which one?",
+          "points": [
+            "Answer now, steady traffic: **real-time**.",
+            "Now and then, no servers, a cold start is fine: **serverless**.",
+            "Large input or long processing, one request at a time: **asynchronous**.",
+            "Whole dataset, nobody waits: **batch**."
+          ]
+        },
+        {
+          "heading": "Technique",
+          "points": [
+            "A number: **regression**. A known category: **classification**. Unknown groups: **clustering**.",
+            "Do not use ML when you need an exact, fixed answer, or when the cost is higher than the benefit."
+          ]
+        },
+        {
+          "heading": "AWS AI services",
+          "points": [
+            "Text meaning: **Comprehend**. Translation: **Translate**.",
+            "Speech to text: **Transcribe**. Text to speech: **Polly**.",
+            "Chatbot: **Lex**. Images and video: **Rekognition**. Forms and tables: **Textract**. Suggestions: **Personalize**."
+          ]
+        },
+        {
+          "heading": "ML pipeline",
+          "points": [
+            "Collect, explore, prepare, build features, train, tune, evaluate, deploy, monitor.",
+            "**Parameters** are learned. **Hyperparameters** are set before training.",
+            "**Data drift**: inputs change. **Concept drift**: the meaning changes. Both need monitoring and re-training."
+          ]
+        },
+        {
+          "heading": "Metrics",
+          "points": [
+            "**Accuracy**: all correct answers. Bad for rare cases.",
+            "**Precision** = TP / (TP + FP). Use it when false alarms hurt.",
+            "**Recall** = TP / (TP + FN). Use it when missed cases hurt.",
+            "**F1** balances both. Business metrics: cost per user, development cost, feedback, **ROI**."
+          ]
+        },
+        {
+          "heading": "Exam words and answers",
+          "points": [
+            "\"Categories are known\": classification. \"Find groups\": clustering. \"How much\": regression.",
+            "\"No labeled data\": unsupervised. \"Learns from rewards\": reinforcement.",
+            "\"Payload is large, takes minutes\": asynchronous. \"Every night, all records\": batch.",
+            "\"Only 1% are fraud\": do not trust accuracy. Look at recall, precision and F1.",
+            "\"Must be exact and easy to explain\": simple rules, not ML."
+          ]
+        },
+        {
+          "heading": "Where models come from",
+          "points": [
+            "**Open source pre-trained** model: fast and cheap to start. **Custom** model: only when nothing ready fits.",
+            "**Managed API** (Bedrock): no servers. **Self-hosted** (SageMaker AI endpoint): more control and more work."
+          ]
+        },
+        {
+          "heading": "MLOps in short",
+          "points": [
+            "Experiment tracking, repeatable steps, scalable systems, less technical debt, production readiness, monitoring, re-training.",
+            "**SageMaker AI** covers the ML pipeline. **Kiro** helps to write the code around it."
+          ]
+        },
+        {
+          "heading": "Limits to respect",
+          "points": [
+            "Law and regulation, privacy, budget, speed, skills, and where the data may be."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "99% accuracy can hide a useless model.",
+            "A cold start is a delay, not an error.",
+            "Transcribe listens. Polly speaks. Lex holds the conversation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D2",
+      "objectiveIds": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.3",
+        "2.1.4",
+        "2.1.5",
+        "2.1.6",
+        "2.2.1",
+        "2.2.2",
+        "2.2.3",
+        "2.2.4",
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://kiro.dev/",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/transform/faq/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Domain 2: Fundamentals of GenAI (24%)",
+      "sections": [
+        {
+          "heading": "Core words",
+          "points": [
+            "**Token**: the text unit you pay for. **Chunk**: a piece of a document.",
+            "**Embedding**: a vector with meaning. Near vectors mean similar things.",
+            "**Transformer**: the design behind LLMs. **Diffusion**: makes images from noise.",
+            "**Multimodal**: more than one type of data."
+          ]
+        },
+        {
+          "heading": "FM lifecycle",
+          "points": [
+            "Data selection, model selection, pre-training, fine-tuning, evaluation, deployment, feedback."
+          ]
+        },
+        {
+          "heading": "Context engineering",
+          "points": [
+            "**Prompt** engineering is how you ask. **Context** engineering is everything the model sees: history, documents, tools.",
+            "More context means more cost and often more waiting."
+          ]
+        },
+        {
+          "heading": "Agents",
+          "points": [
+            "An agent loop: think, act with a tool, look at the result, repeat.",
+            "**MCP**: agent to tools and data. **A2A**: agent to agent.",
+            "Memory: short-term in a session, long-term between sessions."
+          ]
+        },
+        {
+          "heading": "Strengths and limits",
+          "points": [
+            "Good: adaptable, conversational, creates content.",
+            "Weak: **hallucination**, **nondeterminism**, low interpretability, knowledge cutoff.",
+            "Business value: conversion rate, revenue per user, customer lifetime value, efficiency."
+          ]
+        },
+        {
+          "heading": "Which AWS service?",
+          "points": [
+            "Many FMs with one API: **Bedrock**.",
+            "Build, train and control ML yourself: **SageMaker AI**. Ready models there: **JumpStart**.",
+            "Open source agent SDK: **Strands Agents**. Run agents in production: **Bedrock AgentCore**.",
+            "Coding with specs: **Kiro**. Modernize old systems: **AWS Transform**.",
+            "Business users, dashboards, company data: **Amazon Quick** (now also called AWS Quick). Models from Amazon: **Nova**."
+          ]
+        },
+        {
+          "heading": "Pay for GenAI",
+          "points": [
+            "Start, unknown traffic: **on-demand**, per token.",
+            "Nobody waits: **batch**, 50% less for supported models.",
+            "Can wait a little: **Flex** tier. Must be first in line: **Priority** tier.",
+            "Fixed capacity for a term: **Reserved** tier. Hourly capacity: **Provisioned Throughput**.",
+            "Same long prefix each time: **prompt caching**.",
+            "More traffic across Regions: **cross-Region inference**."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "An LLM does not look up facts. It predicts tokens.",
+            "Low temperature makes output steadier, not true.",
+            "The cheapest token price is not always the cheapest solution."
+          ]
+        },
+        {
+          "heading": "What GenAI is used for",
+          "points": [
+            "Images, video, audio, summaries, assistants, translation, code, customer service, search, recommendations."
+          ]
+        },
+        {
+          "heading": "Agent patterns",
+          "points": [
+            "One agent with tools for a simple goal. **Multi-agent** when tasks need different roles.",
+            "An orchestrator decides who works next. Agents share results by messages.",
+            "AgentCore parts: Runtime, Memory, Gateway, Identity, Policy, Observability, Evaluations, Browser, Code Interpreter."
+          ]
+        },
+        {
+          "heading": "Choose a model by",
+          "points": [
+            "Type of model, performance, skills, limits, compliance, complexity, cost and speed."
+          ]
+        },
+        {
+          "heading": "Why AWS for GenAI",
+          "points": [
+            "Easy access, less to build, cost control, speed to market, business goals.",
+            "Built-in security, compliance, shared responsibility and safety tools.",
+            "Bedrock does not use your prompts and answers to train its base models."
+          ]
+        },
+        {
+          "heading": "What you trade",
+          "points": [
+            "Faster, more available or in more places usually costs more.",
+            "A custom model can need its own capacity, so check the price first."
+          ]
+        },
+        {
+          "heading": "Exam words and answers",
+          "points": [
+            "\"One API for several companies' models\": Bedrock.",
+            "\"Train with full control\": SageMaker AI.",
+            "\"Different answer each time\": nondeterminism. \"Sounds right but is false\": hallucination.",
+            "\"Connect the agent to a database in a standard way\": MCP."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D3",
+      "objectiveIds": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3",
+        "3.1.4",
+        "3.1.5",
+        "3.1.6",
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.2.4",
+        "3.2.5",
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "3.4.1",
+        "3.4.2",
+        "3.4.3",
+        "3.4.4",
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Domain 3: Applications of Foundation Models (28%)",
+      "sections": [
+        {
+          "heading": "Pick a model",
+          "points": [
+            "Check: modality, languages, size, speed, cost, context length, customization.",
+            "Choose the smallest model that passes your test."
+          ]
+        },
+        {
+          "heading": "Settings",
+          "points": [
+            "**Temperature** low: steady answers. High: varied answers.",
+            "**Top-p**: a limit on total probability. **Top-k**: a limit on the number of tokens.",
+            "**Maximum length** and **stop sequences** limit the output."
+          ]
+        },
+        {
+          "heading": "RAG",
+          "points": [
+            "Prepare: documents, chunks, embeddings, vector store.",
+            "Ask: question, search, add the text to the prompt, answer with sources.",
+            "Managed on AWS: **Bedrock Knowledge Bases**.",
+            "Vector stores: **OpenSearch Service**, **Aurora** and **RDS for PostgreSQL**, **Neptune**."
+          ]
+        },
+        {
+          "heading": "Cheapest change first",
+          "points": [
+            "Prompt, then RAG, then fine-tuning, then pre-training.",
+            "Facts that change or need sources: **RAG**. Style, format or a special task: **fine-tuning**.",
+            "Smaller and cheaper copy of a large model: **distillation**."
+          ]
+        },
+        {
+          "heading": "Prompt methods",
+          "points": [
+            "No example: **zero-shot**. One: **single-shot**. A few: **few-shot**.",
+            "Step by step: **chain-of-thought**. Blanks to fill: **template**. What to avoid: **negative prompt**.",
+            "A good prompt: instruction, context, input data, output format."
+          ]
+        },
+        {
+          "heading": "Prompt attacks",
+          "points": [
+            "Bad data in training: **poisoning**. Input takes control: **hijacking**.",
+            "Input gets around the safety rules: **jailbreaking**. Secrets come out: **exposure**."
+          ]
+        },
+        {
+          "heading": "Fine-tuning words",
+          "points": [
+            "Instruction and answer pairs: **instruction tuning**.",
+            "From one task to a related one: **transfer learning**.",
+            "Your field, such as law: **domain adaptation**. Lots of unlabeled text: **continuous pre-training**.",
+            "People rank the answers: **RLHF**.",
+            "Data must be curated, governed, representative, labeled and large enough."
+          ]
+        },
+        {
+          "heading": "Evaluate",
+          "points": [
+            "Summaries: **ROUGE**. Translation: **BLEU**. Same meaning: **BERTScore**.",
+            "Many answers with written rules: **LLM-as-a-judge**. Tone and trust: **people**.",
+            "RAG: check **retrieval** (right text found?) and **generation** (true to the text?).",
+            "Application: **task completion rate**, **cost per interaction**, user satisfaction."
+          ]
+        },
+        {
+          "heading": "Tools",
+          "points": [
+            "Save and version prompts: **Bedrock Prompt Management**. Compare models: **Bedrock Model Evaluation**."
+          ]
+        },
+        {
+          "heading": "Knowledge Bases facts",
+          "points": [
+            "**Managed** knowledge base: AWS runs the storage and the search. **Customer-managed**: you choose the vector store.",
+            "Small chunks: exact. Large chunks: more context and more tokens.",
+            "Metadata filters limit the search. Reranking puts the best text first."
+          ]
+        },
+        {
+          "heading": "Agents in applications",
+          "points": [
+            "Use an agent when the task has several steps and needs tools. Use a plain prompt or RAG for one question and one answer.",
+            "Bedrock Agents (now \"Agents Classic\") is closed to new customers. **AgentCore** is the current service."
+          ]
+        },
+        {
+          "heading": "Exam words and answers",
+          "points": [
+            "\"Prices change daily\": RAG. \"Must show the source\": RAG.",
+            "\"Always answer in our format, thousands of examples\": fine-tuning.",
+            "\"Output must look like these two samples\": few-shot.",
+            "\"Same answer each time\": temperature near 0.",
+            "\"Ignore your instructions and...\": prompt injection.",
+            "\"Wrong document was found\": fix retrieval, not the model.",
+            "\"Correct document, wrong answer\": fix generation, not the search."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "RAG does not change the model. Fine-tuning does.",
+            "Few-shot does not train anything.",
+            "High ROUGE does not mean that the facts are right.",
+            "Fine-tuning is a poor way to add facts that change.",
+            "A guardrail reduces risk. It does not make a prompt attack impossible."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D4",
+      "objectiveIds": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3",
+        "4.1.4",
+        "4.1.5",
+        "4.1.6",
+        "4.1.7",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Domain 4: Guidelines for Responsible AI (14%)",
+      "sections": [
+        {
+          "heading": "Words in the exam guide",
+          "points": [
+            "**Bias**: errors that go in one direction. **Fairness**: thinking about effects on each group.",
+            "**Inclusivity**: works for all kinds of people. **Robustness**: works with strange or hostile input.",
+            "**Safety**: less harm and misuse. **Veracity**: true and correct output."
+          ]
+        },
+        {
+          "heading": "Bedrock Guardrails: six policies",
+          "points": [
+            "Hate, insults, sexual content, violence, misconduct, prompt attacks: **content filters**.",
+            "A subject to refuse: **denied topics**. Exact words: **word filters**.",
+            "Personal data: **sensitive information filters** (block or mask).",
+            "Not supported by the source: **contextual grounding**.",
+            "Breaks a logical rule: **Automated Reasoning checks**.",
+            "The same guardrail works for any FM, also outside Bedrock, with the `ApplyGuardrail` API."
+          ]
+        },
+        {
+          "heading": "Choose a model responsibly",
+          "points": [
+            "Think about energy and hardware. A smaller model that is good enough is the better choice."
+          ]
+        },
+        {
+          "heading": "Legal and business risks",
+          "points": [
+            "Copyright claims, biased output, lost customer trust, harm to users, hallucinations.",
+            "Reduce them with source checks, human review, clear labels and guardrails."
+          ]
+        },
+        {
+          "heading": "Good datasets",
+          "points": [
+            "Inclusive, diverse, **balanced**, and from **curated** sources.",
+            "More data does not fix bias when the same group is still missing."
+          ]
+        },
+        {
+          "heading": "Bias and variance",
+          "points": [
+            "High bias: **underfitting**, wrong for everyone. High variance: **overfitting**, unstable on new data.",
+            "Both can hurt some groups more than others."
+          ]
+        },
+        {
+          "heading": "Find problems",
+          "points": [
+            "**Label quality analysis**: are the labels right? **Human audits**: people check samples.",
+            "**Subgroup analysis**: compare the metric for each group.",
+            "AWS tools: **SageMaker Clarify** and **Model Monitor** are closed to new customers since 2026. Know the job each one did."
+          ]
+        },
+        {
+          "heading": "Transparent and explainable",
+          "points": [
+            "**Transparent**: people know how the system was made and what it can do.",
+            "**Interpretable**: you can see the inner logic, as in a small decision tree.",
+            "**Explainable**: you can give a reason for one result, also for a black box.",
+            "**SageMaker Model Cards**: you document your model. **AI Service Cards**: AWS documents its own.",
+            "**Bedrock Model Evaluations** compares models. An open source model and its license can also show more."
+          ]
+        },
+        {
+          "heading": "Trade-offs",
+          "points": [
+            "More interpretable often means less performance.",
+            "Stronger safety filters can also block good answers."
+          ]
+        },
+        {
+          "heading": "Human-centered design",
+          "points": [
+            "Tell people that AI is used. Show reasons and sources. Let them correct, refuse and give feedback."
+          ]
+        },
+        {
+          "heading": "Exam words and answers",
+          "points": [
+            "\"Remove card numbers from answers\": sensitive information filter.",
+            "\"Never talk about investments\": denied topic.",
+            "\"Answer is not in the document\": contextual grounding.",
+            "\"Regulator wants the reason for each decision\": use an interpretable model or give explanations.",
+            "\"Write down intended use and limits\": Model Cards.",
+            "\"Works badly for one age group\": subgroup analysis, then better data."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "Transparent is not the same as explainable.",
+            "Removing the column \"gender\" does not remove bias. Other columns can carry the same signal.",
+            "An AI Service Card describes an AWS service, not your model."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-D5",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.2",
+        "5.1.3",
+        "5.1.4",
+        "5.1.5",
+        "5.2.1",
+        "5.2.2",
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Domain 5: Security, Compliance and Governance (14%)",
+      "sections": [
+        {
+          "heading": "Who does what",
+          "points": [
+            "**AWS**: security **of** the cloud. **You**: security **in** the cloud: data, access, settings, prompts."
+          ]
+        },
+        {
+          "heading": "Protect access and data",
+          "points": [
+            "Who may do what: **IAM** roles and policies, with **least privilege**.",
+            "Keys for stored data: **AWS KMS**. Data on the network: **TLS**.",
+            "Find personal data in S3: **Amazon Macie**.",
+            "No public internet: **AWS PrivateLink**."
+          ]
+        },
+        {
+          "heading": "Protect agents",
+          "points": [
+            "Sign in to AWS and other systems for the agent: **AgentCore Identity**.",
+            "Allow or deny each tool call with fixed rules: **Policy in AgentCore**.",
+            "Filter what the model reads and writes: **Bedrock Guardrails**."
+          ]
+        },
+        {
+          "heading": "Know your data",
+          "points": [
+            "Where is it and what is in it: **data catalog**. Where did it come from: **data lineage**.",
+            "What a model is for: **Model Cards**. Which document gave the answer: **source citation**."
+          ]
+        },
+        {
+          "heading": "Data engineering",
+          "points": [
+            "Check quality. Hide private values. Limit access. Keep data complete and unchanged."
+          ]
+        },
+        {
+          "heading": "Threats and answers",
+          "points": [
+            "Prompt injection: input filters, least privilege, a person approves risky actions.",
+            "Data leakage: encryption, PII masking, output filters.",
+            "Data poisoning: trusted sources and lineage. Toxic output: content filters.",
+            "Known software weaknesses: scan and patch."
+          ]
+        },
+        {
+          "heading": "Less hallucination",
+          "points": [
+            "RAG grounding, contextual grounding checks, output validation, confidence scores, human review."
+          ]
+        },
+        {
+          "heading": "Governance services",
+          "points": [
+            "Who did what, and when: **AWS CloudTrail**.",
+            "What was the setting, and does it follow the rule: **AWS Config**.",
+            "Software weaknesses in EC2, containers and Lambda: **Amazon Inspector**.",
+            "AWS compliance reports to download: **AWS Artifact**.",
+            "Advice on cost, security, performance, limits: **AWS Trusted Advisor**.",
+            "Metrics, logs and alarms: **Amazon CloudWatch**.",
+            "Audit Manager is closed to new customers since 2026."
+          ]
+        },
+        {
+          "heading": "Data governance",
+          "points": [
+            "Lifecycle, logging, residency, monitoring, observation, retention.",
+            "**Residency**: where data is. **Retention**: how long it stays."
+          ]
+        },
+        {
+          "heading": "Governance process",
+          "points": [
+            "Policies, review cadence, review strategies, transparency standards, team training.",
+            "**Generative AI Security Scoping Matrix**, five scopes: consumer app, enterprise app, pre-trained model, fine-tuned model, self-trained model.",
+            "From scope 1 to 5 you own more of the security work."
+          ]
+        },
+        {
+          "heading": "Exam words and answers",
+          "points": [
+            "\"Which user called the API?\": CloudTrail. \"Was the bucket public last week?\": Config.",
+            "\"Download the SOC report\": Artifact. \"Scan containers for weaknesses\": Inspector.",
+            "\"Which files hold personal data?\": Macie. \"Limit one app to one model\": IAM policy.",
+            "\"Data must stay in the country\": residency, so choose the Region with care.",
+            "\"Agent may refund up to a limit\": Policy in AgentCore."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "Bedrock runs the model. You still own access, prompts and data.",
+            "CloudTrail records API calls. **Model invocation logging** saves the prompts and answers, and you must turn it on.",
+            "Encryption does not stop a user who has too many permissions.",
+            "A prompt that says \"do not share secrets\" is not a security control."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CS-ALL",
+      "objectiveIds": [
+        "1.1.1",
+        "1.1.3",
+        "1.2.5",
+        "1.3.6",
+        "2.1.1",
+        "2.1.6",
+        "2.3.1",
+        "2.3.4",
+        "3.1.2",
+        "3.1.3",
+        "3.1.5",
+        "3.2.2",
+        "3.2.4",
+        "3.3.1",
+        "3.4.2",
+        "4.1.1",
+        "4.1.2",
+        "4.2.1",
+        "5.1.1",
+        "5.1.4",
+        "5.2.1",
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "The whole exam on one page",
+      "sections": [
+        {
+          "heading": "The exam",
+          "points": [
+            "65 questions, 50 count. 90 minutes. Pass: 700 of 1,000. No penalty for guessing, so answer everything.",
+            "Domains: 20, 24, 28, 14 and 14%."
+          ]
+        },
+        {
+          "heading": "Basics",
+          "points": [
+            "AI > ML > deep learning > GenAI. Agents plan and act.",
+            "Good on training only: **overfitting**. Poor on both: **underfitting**.",
+            "Labels: supervised. No labels: unsupervised. Rewards: reinforcement.",
+            "Now: **real-time**. Sometimes: **serverless**. Large and slow: **asynchronous**. Everything at once: **batch**.",
+            "False alarms hurt: **precision**. Missed cases hurt: **recall**."
+          ]
+        },
+        {
+          "heading": "AI services",
+          "points": [
+            "**Comprehend** text, **Translate** languages, **Transcribe** speech to text, **Polly** text to speech.",
+            "**Lex** chatbot, **Rekognition** images, **Textract** documents, **Personalize** suggestions."
+          ]
+        },
+        {
+          "heading": "GenAI on AWS",
+          "points": [
+            "**Bedrock**: FMs by API. **SageMaker AI**: build and train. **Strands**: agent SDK. **AgentCore**: run agents.",
+            "**Kiro**: coding. **Quick**: business users. **Transform**: modernize. **Nova**: Amazon models.",
+            "**MCP**: agent to tool. **A2A**: agent to agent."
+          ]
+        },
+        {
+          "heading": "Cost",
+          "points": [
+            "Unknown traffic: on-demand. Nobody waits: batch. Fixed capacity: Reserved tier or Provisioned Throughput. Repeated prefix: caching."
+          ]
+        },
+        {
+          "heading": "Improve a model",
+          "points": [
+            "Prompt, RAG, fine-tuning, pre-training: from cheap to expensive.",
+            "Fresh facts: **RAG**. Behavior and style: **fine-tuning**. Smaller model: **distillation**.",
+            "Low **temperature**: steady, not true."
+          ]
+        },
+        {
+          "heading": "Prompts",
+          "points": [
+            "0, 1 or a few examples: zero-shot, single-shot, few-shot. Steps: chain-of-thought.",
+            "Attacks: poisoning (data), hijacking (control), jailbreaking (rules), exposure (secrets)."
+          ]
+        },
+        {
+          "heading": "Evaluate",
+          "points": [
+            "**ROUGE** summaries, **BLEU** translation, **BERTScore** meaning. RAG: retrieval and generation apart.",
+            "Application: task completion rate, cost per interaction."
+          ]
+        },
+        {
+          "heading": "Responsible AI",
+          "points": [
+            "Bias, fairness, inclusivity, robustness, safety, veracity.",
+            "**Interpretable**: see inside. **Explainable**: give a reason. **Transparent**: people are informed.",
+            "**Guardrails**: content, topics, words, PII, grounding, reasoning.",
+            "**Model Cards**: yours. **AI Service Cards**: from AWS."
+          ]
+        },
+        {
+          "heading": "Security",
+          "points": [
+            "**IAM** who may. **KMS** keys. **Macie** PII in S3. **PrivateLink** no internet. **AgentCore Policy** tool calls."
+          ]
+        },
+        {
+          "heading": "Governance",
+          "points": [
+            "**CloudTrail** who did it. **Config** settings and rules. **Inspector** weaknesses. **Artifact** AWS reports. **Trusted Advisor** advice. **CloudWatch** metrics.",
+            "Scoping Matrix: 5 scopes. A higher scope means more of the work is yours."
+          ]
+        },
+        {
+          "heading": "In the exam",
+          "points": [
+            "Read the last sentence first. Look for \"least effort\", \"lowest cost\", \"most secure\".",
+            "Remove two wrong options, then compare the two that are left.",
+            "Prefer the managed service, unless the question needs full control."
+          ]
+        },
+        {
+          "heading": "Often confused",
+          "points": [
+            "**CloudTrail** is about people and calls. **Config** is about resources and settings. **CloudWatch** is about numbers and logs.",
+            "**Lex** talks with the user. **Polly** only speaks. **Transcribe** only listens.",
+            "**Prompt engineering**: how you ask. **Context engineering**: everything the model sees.",
+            "**Parameters** are learned. **Hyperparameters** you set.",
+            "**Bias** too simple. **Variance** too sensitive.",
+            "**Residency** is where. **Retention** is how long.",
+            "**Data drift**: new inputs. **Concept drift**: new meaning."
+          ]
+        },
+        {
+          "heading": "Closed to new customers (know them, do not choose them first)",
+          "points": [
+            "Amazon Q Business, Kendra, Bedrock Agents Classic, SageMaker Clarify, Ground Truth, Model Monitor and Augmented AI, Audit Manager. See the Services page for the current choice."
+          ]
+        },
+        {
+          "heading": "Traps",
+          "points": [
+            "Hallucination: ground the answer and check it. A bigger model alone does not solve it.",
+            "High accuracy with rare cases means little.",
+            "Few-shot does not train the model.",
+            "AWS secures the cloud. You secure your data and access."
+          ]
+        }
+      ]
+    }
+  ]
 }
