@@ -1,5 +1,2307 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "S-bedrock",
+      "objectiveIds": [
+        "2.3.1",
+        "1.3.4",
+        "3.1.3",
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Bedrock",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "A serverless service that gives you foundation models from several companies through one API, with tools for RAG, guardrails, prompts, evaluation and customization.",
+      "whenToUse": [
+        "You want to build a GenAI application without managing servers.",
+        "You want to compare or switch between models from several providers.",
+        "You need managed RAG (Knowledge Bases) or safety filters (Guardrails)."
+      ],
+      "whenNotToUse": [
+        "You need full control of the training code and the hosting. Use Amazon SageMaker AI.",
+        "You want a finished assistant for office staff, with no development. Use Amazon Quick.",
+        "A simple ready-made task, such as speech to text, is enough. Use a service such as Amazon Transcribe."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-sagemaker-jumpstart",
+        "S-bedrock-agentcore",
+        "S-quick"
+      ],
+      "clues": [
+        "\"foundation models through a single API\"",
+        "\"no infrastructure to manage\"",
+        "\"LEAST operational overhead\" for a GenAI application"
+      ]
+    },
+    {
+      "id": "S-bedrock-agentcore",
+      "objectiveIds": [
+        "2.3.1",
+        "2.1.6",
+        "5.1.1",
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Bedrock AgentCore",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "A platform to deploy, run, secure and monitor AI agents that were built with any framework and any model.",
+      "whenToUse": [
+        "You move an agent from a test to production.",
+        "Agents need memory, sign-in to other systems, or tools behind one gateway.",
+        "You must control which tools an agent may call (Policy) and see what it did (Observability)."
+      ],
+      "whenNotToUse": [
+        "You only need answers from documents. RAG with Bedrock Knowledge Bases is simpler.",
+        "You only need a library to write the agent logic. Use Strands Agents. The two work well together."
+      ],
+      "similar": [
+        "S-strands-agents",
+        "S-bedrock",
+        "S-bedrock-agents-classic"
+      ],
+      "clues": [
+        "\"run agents in production with any framework\"",
+        "\"agent identity\", \"agent memory\"",
+        "\"control which tools the agent can call\""
+      ]
+    },
+    {
+      "id": "S-comprehend",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4",
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Comprehend",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Finds meaning in text: sentiment, entities, key phrases, language and personal data (PII).",
+      "whenToUse": [
+        "You want the sentiment of reviews or support messages.",
+        "You need to find or redact personal data in text.",
+        "You need to sort text into your own categories with custom classification."
+      ],
+      "whenNotToUse": [
+        "The text is inside a scanned document. Extract it first with Amazon Textract.",
+        "You need new text, such as a summary in free wording. Use a foundation model.",
+        "New customers cannot use topic modeling, event detection or prompt safety classification."
+      ],
+      "similar": [
+        "S-textract",
+        "S-transcribe",
+        "S-translate",
+        "S-lex"
+      ],
+      "clues": [
+        "\"positive or negative reviews\"",
+        "\"extract names, places and dates from text\"",
+        "\"detect PII in text\""
+      ]
+    },
+    {
+      "id": "S-lex",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Lex",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Builds chatbots and voice bots that understand what a user wants (the intent) and collect the details (the slots).",
+      "whenToUse": [
+        "You need a bot for clear tasks, such as booking or checking an order.",
+        "The same bot must work by voice and by text."
+      ],
+      "whenNotToUse": [
+        "You only need to turn text into speech. Use Amazon Polly.",
+        "You need free conversation about many documents. Use a foundation model with RAG."
+      ],
+      "similar": [
+        "S-polly",
+        "S-transcribe",
+        "S-bedrock"
+      ],
+      "clues": [
+        "\"chatbot\"",
+        "\"intents and slots\"",
+        "\"voice bot for a call centre\""
+      ]
+    },
+    {
+      "id": "S-nova",
+      "objectiveIds": [
+        "2.3.1",
+        "1.3.2",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Nova",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Amazon's own family of foundation models, used through Amazon Bedrock: for example Nova 2 Lite (multimodal input, text output), Nova 2 Sonic (speech) and Nova Multimodal Embeddings.",
+      "whenToUse": [
+        "You want a foundation model from Amazon with a good balance of price and speed.",
+        "You need speech-to-speech conversation (Nova 2 Sonic).",
+        "You need embeddings for text, images, audio and video (Nova Multimodal Embeddings)."
+      ],
+      "whenNotToUse": [
+        "Your tests show that another model in Bedrock is better for your task.",
+        "You need image or video generation: Nova Canvas and Nova Reel ended on 30 September 2026."
+      ],
+      "similar": [
+        "S-bedrock",
+        "S-sagemaker-jumpstart"
+      ],
+      "clues": [
+        "\"Amazon's own foundation models\"",
+        "\"speech in, speech out\"",
+        "\"multimodal embeddings\""
+      ]
+    },
+    {
+      "id": "S-personalize",
+      "objectiveIds": [
+        "1.2.4",
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Personalize",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Creates recommendations for each user from the history of what users viewed, bought or liked.",
+      "whenToUse": [
+        "You want \"recommended for you\" on a shop, video or news site.",
+        "You have data about interactions between users and items.",
+        "You want groups of users who like a certain item."
+      ],
+      "whenNotToUse": [
+        "You have no history of user behaviour yet.",
+        "You need a forecast of a number, such as sales next month. That is regression or forecasting."
+      ],
+      "similar": [
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"product recommendations\"",
+        "\"customers who bought this also bought\"",
+        "\"personalized for each user, no ML experience\""
+      ]
+    },
+    {
+      "id": "S-polly",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/polly/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Polly",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Turns text into natural-sounding speech.",
+      "whenToUse": [
+        "You want an app or website to read text aloud.",
+        "You need spoken messages for a phone system."
+      ],
+      "whenNotToUse": [
+        "You need the other direction, speech to text. Use Amazon Transcribe.",
+        "You need a bot that understands the caller. Use Amazon Lex."
+      ],
+      "similar": [
+        "S-transcribe",
+        "S-lex",
+        "S-translate"
+      ],
+      "clues": [
+        "\"text to speech\"",
+        "\"lifelike voices\"",
+        "\"read articles aloud\""
+      ]
+    },
+    {
+      "id": "S-rekognition",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Rekognition",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Finds objects, scenes, text, faces and unsafe content in images and video.",
+      "whenToUse": [
+        "You need labels for photos, such as \"car\" or \"beach\".",
+        "You need to find unsafe images that users upload.",
+        "You need to compare faces, for example for identity checks."
+      ],
+      "whenNotToUse": [
+        "You need forms and tables from documents. Use Amazon Textract.",
+        "You need to create images. Use an image generation model.",
+        "New customers cannot use Streaming Video analysis and Bulk Image Analysis."
+      ],
+      "similar": [
+        "S-textract",
+        "S-comprehend"
+      ],
+      "clues": [
+        "\"detect objects in photos\"",
+        "\"content moderation of images\"",
+        "\"compare faces\""
+      ]
+    },
+    {
+      "id": "S-sagemaker-ai",
+      "objectiveIds": [
+        "1.3.4",
+        "1.2.5",
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker AI",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "The platform to prepare data, build, train, tune, deploy and manage your own ML models.",
+      "whenToUse": [
+        "You need a custom model trained on your own data.",
+        "You need control of the algorithm, the instances and the endpoint.",
+        "You need MLOps features: Pipelines, Model Registry, Feature Store, Model Cards."
+      ],
+      "whenNotToUse": [
+        "You only want to call a foundation model through an API. Use Amazon Bedrock.",
+        "A ready-made service, such as Amazon Translate, already does the job."
+      ],
+      "similar": [
+        "S-bedrock",
+        "S-sagemaker-jumpstart"
+      ],
+      "clues": [
+        "\"build, train and deploy custom models\"",
+        "\"full control\"",
+        "\"data scientists\""
+      ]
+    },
+    {
+      "id": "S-sagemaker-jumpstart",
+      "objectiveIds": [
+        "2.3.1",
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker JumpStart",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "A hub inside SageMaker AI with ready models that you can deploy to your own endpoint and often fine-tune.",
+      "whenToUse": [
+        "You want a pre-trained open model, running on instances in your account.",
+        "You want to fine-tune an open model with little code."
+      ],
+      "whenNotToUse": [
+        "You want no endpoints at all. Use Amazon Bedrock.",
+        "You must train a very special model from zero. Use SageMaker AI training."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-bedrock"
+      ],
+      "clues": [
+        "\"model hub\"",
+        "\"deploy a pre-trained model in a few steps\"",
+        "\"open source models in SageMaker\""
+      ]
+    },
+    {
+      "id": "S-textract",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Textract",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Extracts text, handwriting, forms and tables from scanned documents and PDF files.",
+      "whenToUse": [
+        "You process invoices, forms, receipts or identity documents.",
+        "You need the fields and the tables, not only the plain text."
+      ],
+      "whenNotToUse": [
+        "You need the mood or the meaning of the text. Send the result to Amazon Comprehend.",
+        "You need objects in photos. Use Amazon Rekognition."
+      ],
+      "similar": [
+        "S-comprehend",
+        "S-rekognition"
+      ],
+      "clues": [
+        "\"scanned documents\"",
+        "\"extract tables and forms\"",
+        "\"process invoices automatically\""
+      ]
+    },
+    {
+      "id": "S-transcribe",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Transcribe",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Turns speech into text, live or from recorded files.",
+      "whenToUse": [
+        "You need subtitles or transcripts of meetings.",
+        "You want to search or analyze recorded calls.",
+        "You need live captions."
+      ],
+      "whenNotToUse": [
+        "You need text to speech. Use Amazon Polly.",
+        "You need the sentiment of a text. Use Amazon Comprehend after the transcription."
+      ],
+      "similar": [
+        "S-polly",
+        "S-comprehend",
+        "S-translate",
+        "S-lex"
+      ],
+      "clues": [
+        "\"speech to text\"",
+        "\"subtitles\"",
+        "\"call recordings\""
+      ]
+    },
+    {
+      "id": "S-translate",
+      "objectiveIds": [
+        "1.2.5",
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Translate",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Translates text and documents from one language to another.",
+      "whenToUse": [
+        "You want a website or product texts in many languages.",
+        "You need live translation of chat messages."
+      ],
+      "whenNotToUse": [
+        "You start with audio. Use Amazon Transcribe first.",
+        "You need creative rewriting for another culture. Test a foundation model."
+      ],
+      "similar": [
+        "S-comprehend",
+        "S-transcribe",
+        "S-polly"
+      ],
+      "clues": [
+        "\"several languages\"",
+        "\"localize content\"",
+        "\"real-time translation of chat\""
+      ]
+    },
+    {
+      "id": "S-transform",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transform/faq/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Transform",
+      "category": "AI and ML",
+      "listStatus": "in-scope",
+      "purpose": "Uses AI agents to move and modernize older applications, for example mainframe, VMware and Windows (.NET, SQL Server).",
+      "whenToUse": [
+        "You move VMware servers to Amazon EC2.",
+        "You modernize a mainframe application or an old .NET application.",
+        "You upgrade many repositories, for example to a newer Java version."
+      ],
+      "whenNotToUse": [
+        "You write a new application. Use Kiro.",
+        "You clean and change data. That is AWS Glue. The name \"Transform\" is about applications, not data."
+      ],
+      "similar": [
+        "S-kiro",
+        "S-glue"
+      ],
+      "clues": [
+        "\"modernize legacy applications with agentic AI\"",
+        "\"mainframe\"",
+        "\"VMware migration\""
+      ]
+    },
+    {
+      "id": "S-kiro",
+      "objectiveIds": [
+        "2.3.1",
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://kiro.dev/",
+        "https://kiro.dev/docs/specs/",
+        "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Kiro",
+      "category": "Developer tools",
+      "listStatus": "in-scope",
+      "purpose": "An AI development environment that turns an idea into requirements, a design, tasks, and then code and tests.",
+      "whenToUse": [
+        "Developers want AI help in the IDE or on the command line.",
+        "A team wants a written spec before the code."
+      ],
+      "whenNotToUse": [
+        "Business users want dashboards or answers from company data. Use Amazon Quick.",
+        "You need a model API for your own application. Use Amazon Bedrock."
+      ],
+      "similar": [
+        "S-quick",
+        "S-transform",
+        "S-strands-agents"
+      ],
+      "clues": [
+        "\"spec-driven development\"",
+        "\"developers\", \"IDE\"",
+        "\"generate code and tests\""
+      ]
+    },
+    {
+      "id": "S-strands-agents",
+      "objectiveIds": [
+        "2.3.1",
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://strandsagents.com/docs/user-guide/quickstart/python/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Strands Agents",
+      "category": "Developer tools",
+      "listStatus": "in-scope",
+      "purpose": "An open source SDK from AWS to write AI agents in code with a model, a prompt and tools.",
+      "whenToUse": [
+        "Developers want to write the agent logic themselves.",
+        "You need several agents that work together, or tools through MCP."
+      ],
+      "whenNotToUse": [
+        "You need a place to run agents with memory, identity and monitoring. Use Amazon Bedrock AgentCore.",
+        "You want a ready assistant with no code. Use Amazon Quick."
+      ],
+      "similar": [
+        "S-bedrock-agentcore",
+        "S-bedrock",
+        "S-kiro"
+      ],
+      "clues": [
+        "\"open source SDK for agents\"",
+        "\"build agents in a few lines of code\""
+      ]
+    },
+    {
+      "id": "S-data-exchange",
+      "objectiveIds": [
+        "2.1.3",
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Data Exchange",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A marketplace-style service to find, subscribe to and use data from other companies.",
+      "whenToUse": [
+        "Your own data is not enough, and you want to buy or subscribe to data such as weather or market data."
+      ],
+      "whenNotToUse": [
+        "You want to move your own data between systems. Use AWS Glue.",
+        "You want to analyze data together with a partner without showing it. Look at AWS Clean Rooms."
+      ],
+      "similar": [
+        "S-glue",
+        "S-lake-formation"
+      ],
+      "clues": [
+        "\"third-party data\"",
+        "\"subscribe to external datasets\""
+      ]
+    },
+    {
+      "id": "S-emr",
+      "objectiveIds": [
+        "1.3.1",
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon EMR",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Runs big data tools such as Apache Spark and Hadoop on managed clusters.",
+      "whenToUse": [
+        "You must process very large amounts of data with Apache Spark, Hive or similar open source tools.",
+        "You already have Spark or Hadoop jobs."
+      ],
+      "whenNotToUse": [
+        "You want simple ETL with no clusters to think about. Use AWS Glue.",
+        "You want SQL reports from a warehouse. Use Amazon Redshift."
+      ],
+      "similar": [
+        "S-glue",
+        "S-redshift"
+      ],
+      "clues": [
+        "\"Apache Spark\", \"Hadoop\"",
+        "\"petabytes\", \"big data processing\""
+      ]
+    },
+    {
+      "id": "S-glue",
+      "objectiveIds": [
+        "1.3.1",
+        "3.3.3",
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Glue",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A serverless service to find, clean, join and move data (ETL: extract, transform, load). It includes the Glue Data Catalog.",
+      "whenToUse": [
+        "You prepare data from many sources for training or analytics.",
+        "You need one catalog that says which data exists, where it is and what its schema is.",
+        "You need lineage: which job created which dataset."
+      ],
+      "whenNotToUse": [
+        "Analysts want to clean data by clicking, with no code. Use AWS Glue DataBrew.",
+        "You need full control of a Spark cluster. Use Amazon EMR."
+      ],
+      "similar": [
+        "S-glue-databrew",
+        "S-emr",
+        "S-lake-formation"
+      ],
+      "clues": [
+        "\"ETL\"",
+        "\"data catalog\"",
+        "\"prepare and join data from many sources\""
+      ]
+    },
+    {
+      "id": "S-glue-databrew",
+      "objectiveIds": [
+        "3.3.3",
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Glue DataBrew",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A visual tool to clean and prepare data without code. It has more than 250 ready transformations.",
+      "whenToUse": [
+        "Analysts must fix formats, missing values or duplicates and cannot write code.",
+        "You want a quick profile of the data quality."
+      ],
+      "whenNotToUse": [
+        "You need complex ETL in code. Use AWS Glue.",
+        "You need dashboards. Use Amazon Quick."
+      ],
+      "similar": [
+        "S-glue",
+        "S-quick"
+      ],
+      "clues": [
+        "\"visual data preparation\"",
+        "\"no code\", \"clean and normalize data\""
+      ]
+    },
+    {
+      "id": "S-lake-formation",
+      "objectiveIds": [
+        "5.1.3",
+        "3.3.3",
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Lake Formation",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "Builds a data lake on Amazon S3 and controls who can see which databases, tables, columns and rows.",
+      "whenToUse": [
+        "Many teams share one data lake and each may see only a part.",
+        "You want one place to manage data permissions."
+      ],
+      "whenNotToUse": [
+        "You need to find personal data in S3. Use Amazon Macie.",
+        "You need permissions for AWS actions in general. Use IAM."
+      ],
+      "similar": [
+        "S-glue",
+        "S-iam",
+        "S-macie"
+      ],
+      "clues": [
+        "\"fine-grained access to a data lake\"",
+        "\"column-level and row-level permissions\""
+      ]
+    },
+    {
+      "id": "S-opensearch-service",
+      "objectiveIds": [
+        "3.1.4",
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon OpenSearch Service",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A managed search and analytics engine. It also stores vectors, so it can do keyword, semantic and hybrid search.",
+      "whenToUse": [
+        "You need a vector store for RAG at large scale with low latency.",
+        "You need full-text search and vector search together.",
+        "You analyze logs."
+      ],
+      "whenNotToUse": [
+        "The data is relational and you already use PostgreSQL. Use pgvector on Aurora or RDS.",
+        "You need to follow relationships between things. Use Amazon Neptune."
+      ],
+      "similar": [
+        "S-aurora",
+        "S-rds",
+        "S-neptune",
+        "S-documentdb"
+      ],
+      "clues": [
+        "\"hybrid search\"",
+        "\"vector database for semantic search\"",
+        "\"full-text search\""
+      ]
+    },
+    {
+      "id": "S-quick",
+      "objectiveIds": [
+        "2.3.1",
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Quick",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "An AI workspace for business users: dashboards, chat with company data, research and automation. **AWS renamed it AWS Quick on 9 November 2026.** The exam guide still says Amazon Quick.",
+      "whenToUse": [
+        "Business users want dashboards, or want to ask questions about company data in everyday language.",
+        "A team wants to automate office tasks without code."
+      ],
+      "whenNotToUse": [
+        "Developers build their own application on a model. Use Amazon Bedrock.",
+        "Developers want help with code. Use Kiro."
+      ],
+      "similar": [
+        "S-bedrock",
+        "S-kiro",
+        "S-redshift",
+        "S-q-business"
+      ],
+      "clues": [
+        "\"business users\", \"dashboards\"",
+        "\"ask questions about data in natural language\"",
+        "\"QuickSight\" in older material: it is now a part of Quick"
+      ]
+    },
+    {
+      "id": "S-redshift",
+      "objectiveIds": [
+        "1.1.4",
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Redshift",
+      "category": "Analytics",
+      "listStatus": "in-scope",
+      "purpose": "A data warehouse for fast SQL analysis of large amounts of structured data.",
+      "whenToUse": [
+        "You run SQL reports on data from many systems.",
+        "You analyze years of sales history."
+      ],
+      "whenNotToUse": [
+        "You need a database for an application with many small reads and writes. Use Amazon Aurora or Amazon DynamoDB.",
+        "You keep raw images or audio. Use Amazon S3."
+      ],
+      "similar": [
+        "S-emr",
+        "S-aurora",
+        "S-quick"
+      ],
+      "clues": [
+        "\"data warehouse\"",
+        "\"SQL analytics on terabytes\""
+      ]
+    },
+    {
+      "id": "S-aurora",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Aurora",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed relational database that works like MySQL or PostgreSQL. The PostgreSQL edition stores vectors with pgvector.",
+      "whenToUse": [
+        "You need a relational database with high performance and several read copies.",
+        "You already use PostgreSQL and want vectors in the same database."
+      ],
+      "whenNotToUse": [
+        "You need Oracle or SQL Server. Use Amazon RDS.",
+        "You need a flexible key-value table at any scale. Use Amazon DynamoDB."
+      ],
+      "similar": [
+        "S-rds",
+        "S-opensearch-service",
+        "S-dynamodb"
+      ],
+      "clues": [
+        "\"MySQL and PostgreSQL compatible\"",
+        "\"SQL and vector search together\"",
+        "\"pgvector\""
+      ]
+    },
+    {
+      "id": "S-documentdb",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon DocumentDB (with MongoDB compatibility)",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed document database that works with MongoDB tools. It also supports vector search.",
+      "whenToUse": [
+        "Your application uses MongoDB and you want a managed service.",
+        "You store JSON documents and want vector search on them."
+      ],
+      "whenNotToUse": [
+        "You need SQL tables. Use Amazon RDS or Amazon Aurora.",
+        "You have no link to MongoDB and need simple keys and values. Use Amazon DynamoDB."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-opensearch-service"
+      ],
+      "clues": [
+        "\"MongoDB compatible\"",
+        "\"JSON documents\""
+      ]
+    },
+    {
+      "id": "S-dynamodb",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon DynamoDB",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A serverless key-value and document database with response times of a few milliseconds at any scale.",
+      "whenToUse": [
+        "You need fast reads and writes by key, for example session data or chat history.",
+        "Traffic changes a lot and you want no servers."
+      ],
+      "whenNotToUse": [
+        "You need joins and complex SQL. Use Amazon Aurora or Amazon RDS.",
+        "You need similarity search on vectors. Use a store that is made for it, such as OpenSearch Service."
+      ],
+      "similar": [
+        "S-documentdb",
+        "S-elasticache",
+        "S-aurora"
+      ],
+      "clues": [
+        "\"key-value\"",
+        "\"single-digit millisecond\"",
+        "\"store the conversation history\""
+      ]
+    },
+    {
+      "id": "S-elasticache",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon ElastiCache",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed in-memory cache that works with Valkey, Redis OSS and Memcached.",
+      "whenToUse": [
+        "The same data is read very often and must come back at once.",
+        "You want to reduce the load on a database."
+      ],
+      "whenNotToUse": [
+        "The data must be stored safely for years. Use a database or Amazon S3.",
+        "You want Bedrock to reuse a long prompt. That is prompt caching, a feature of Amazon Bedrock."
+      ],
+      "similar": [
+        "S-dynamodb",
+        "S-rds"
+      ],
+      "clues": [
+        "\"in-memory cache\"",
+        "\"reduce database load\"",
+        "\"Redis\""
+      ]
+    },
+    {
+      "id": "S-neptune",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Neptune",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "A managed graph database for data where the relationships matter. Neptune Analytics adds vector search.",
+      "whenToUse": [
+        "You ask how things are connected: fraud rings, social networks, supply chains.",
+        "You want GraphRAG: retrieval that also follows relationships."
+      ],
+      "whenNotToUse": [
+        "You have simple tables. Use Amazon RDS.",
+        "You only need similar texts, with no relationships. Use OpenSearch Service."
+      ],
+      "similar": [
+        "S-opensearch-service",
+        "S-aurora"
+      ],
+      "clues": [
+        "\"graph\"",
+        "\"highly connected data\", \"relationships\"",
+        "\"GraphRAG\""
+      ]
+    },
+    {
+      "id": "S-rds",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon RDS",
+      "category": "Database",
+      "listStatus": "in-scope",
+      "purpose": "Managed relational databases: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Db2. RDS for PostgreSQL supports pgvector.",
+      "whenToUse": [
+        "You want a standard relational database without patching and backups by hand.",
+        "You run RDS for PostgreSQL and want to add vectors."
+      ],
+      "whenNotToUse": [
+        "You need the highest performance for MySQL or PostgreSQL. Compare with Amazon Aurora.",
+        "The data is a graph or a set of documents."
+      ],
+      "similar": [
+        "S-aurora",
+        "S-opensearch-service"
+      ],
+      "clues": [
+        "\"managed relational database\"",
+        "\"existing PostgreSQL database, add embeddings\""
+      ]
+    },
+    {
+      "id": "S-ec2",
+      "objectiveIds": [
+        "1.3.3",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon EC2",
+      "category": "Compute and containers",
+      "listStatus": "in-scope",
+      "purpose": "Virtual servers in the cloud, including types with GPUs or AWS AI chips.",
+      "whenToUse": [
+        "You need full control of the operating system and the model server.",
+        "You host your own model and accept the work of running it."
+      ],
+      "whenNotToUse": [
+        "You want the least operational work. Use Amazon Bedrock or AWS Lambda.",
+        "You want managed model hosting. Use Amazon SageMaker AI."
+      ],
+      "similar": [
+        "S-lambda",
+        "S-ecs",
+        "S-eks",
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"full control of the server\"",
+        "\"virtual machines\", \"GPU instances\""
+      ]
+    },
+    {
+      "id": "S-lambda",
+      "objectiveIds": [
+        "1.2.2",
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Lambda",
+      "category": "Compute and containers",
+      "listStatus": "in-scope",
+      "purpose": "Runs your code when something happens, with no servers to manage. You pay for the compute time you use.",
+      "whenToUse": [
+        "You connect services: a file arrives in S3, and your code calls Bedrock.",
+        "You give an agent a tool that runs a small piece of code.",
+        "A fixed rule or a simple calculation is enough, with no ML."
+      ],
+      "whenNotToUse": [
+        "The job runs for hours, or needs a GPU. Use Amazon EC2, a container service or SageMaker AI."
+      ],
+      "similar": [
+        "S-ec2",
+        "S-ecs",
+        "S-bedrock-agentcore"
+      ],
+      "clues": [
+        "\"run code without servers\"",
+        "\"event-driven\"",
+        "\"pay only when it runs\""
+      ]
+    },
+    {
+      "id": "S-ecs",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon ECS",
+      "category": "Compute and containers",
+      "listStatus": "in-scope",
+      "purpose": "Runs containers with AWS's own, simpler orchestrator.",
+      "whenToUse": [
+        "You have containers and want an easy way to run them on AWS.",
+        "You do not need Kubernetes."
+      ],
+      "whenNotToUse": [
+        "Your team already uses Kubernetes tools. Use Amazon EKS.",
+        "You only need small functions. Use AWS Lambda."
+      ],
+      "similar": [
+        "S-eks",
+        "S-ec2",
+        "S-lambda"
+      ],
+      "clues": [
+        "\"containers\", \"Docker\"",
+        "\"no Kubernetes knowledge\""
+      ]
+    },
+    {
+      "id": "S-eks",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon EKS",
+      "category": "Compute and containers",
+      "listStatus": "in-scope",
+      "purpose": "Runs Kubernetes on AWS, with a managed control plane.",
+      "whenToUse": [
+        "Your team knows Kubernetes and hosts its own models in containers.",
+        "You want the same tools on AWS and in your own data centre."
+      ],
+      "whenNotToUse": [
+        "You want the simplest way to run containers. Use Amazon ECS.",
+        "You want no hosting at all. Use Amazon Bedrock."
+      ],
+      "similar": [
+        "S-ecs",
+        "S-ec2",
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"Kubernetes\"",
+        "\"existing Kubernetes team hosts its own model\""
+      ]
+    },
+    {
+      "id": "S-artifact",
+      "objectiveIds": [
+        "5.2.1",
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Artifact",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "A free download page for AWS compliance reports (SOC, ISO, PCI) and agreements.",
+      "whenToUse": [
+        "An auditor asks for proof that AWS itself is compliant.",
+        "You must accept an agreement with AWS, such as a BAA for health data."
+      ],
+      "whenNotToUse": [
+        "You must check your own resources. Use AWS Config.",
+        "You must find weak software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-config",
+        "S-inspector",
+        "S-audit-manager"
+      ],
+      "clues": [
+        "\"download the SOC 2 report\"",
+        "\"AWS compliance documents\"",
+        "\"agreements with AWS\""
+      ]
+    },
+    {
+      "id": "S-iam",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "Controls who can do what in AWS, with users, roles and policies.",
+      "whenToUse": [
+        "You decide which application may call which model.",
+        "You give a service temporary permissions with a role.",
+        "You apply least privilege: only the permissions that are needed."
+      ],
+      "whenNotToUse": [
+        "You need to store a password or an API key. Use AWS Secrets Manager.",
+        "You need encryption keys. Use AWS KMS.",
+        "You must filter harmful text. Use Bedrock Guardrails."
+      ],
+      "similar": [
+        "S-secrets-manager",
+        "S-kms",
+        "S-lake-formation"
+      ],
+      "clues": [
+        "\"least privilege\"",
+        "\"who can access\"",
+        "\"role\", \"policy\", \"temporary credentials\""
+      ]
+    },
+    {
+      "id": "S-inspector",
+      "objectiveIds": [
+        "5.2.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Inspector",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "Scans EC2 instances, container images in Amazon ECR and Lambda functions for software vulnerabilities and unwanted network exposure.",
+      "whenToUse": [
+        "You want automatic, continuous checks for known weaknesses in software."
+      ],
+      "whenNotToUse": [
+        "You must find personal data in S3. Use Amazon Macie.",
+        "You must check settings against rules. Use AWS Config.",
+        "You look for attacks that are happening now. That is Amazon GuardDuty."
+      ],
+      "similar": [
+        "S-macie",
+        "S-config",
+        "S-trusted-advisor",
+        "S-guardduty"
+      ],
+      "clues": [
+        "\"software vulnerabilities\", \"CVE\"",
+        "\"scan container images\"",
+        "\"unintended network exposure\""
+      ]
+    },
+    {
+      "id": "S-kms",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Key Management Service (AWS KMS)",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "Creates and controls the keys that encrypt your data in AWS services.",
+      "whenToUse": [
+        "You need encryption at rest with your own key.",
+        "You need to control and log who uses a key."
+      ],
+      "whenNotToUse": [
+        "You need to store a database password. Use AWS Secrets Manager.",
+        "You need encryption in transit. That is TLS."
+      ],
+      "similar": [
+        "S-secrets-manager",
+        "S-iam"
+      ],
+      "clues": [
+        "\"encryption keys\"",
+        "\"customer managed key\"",
+        "\"encrypt data at rest\""
+      ]
+    },
+    {
+      "id": "S-macie",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Macie",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "Uses ML to find sensitive data, such as personal data, in Amazon S3 buckets.",
+      "whenToUse": [
+        "Before training, you must know if the S3 data contains personal data.",
+        "You want alerts about S3 buckets that are public or shared."
+      ],
+      "whenNotToUse": [
+        "The text is not in S3, or you must redact it in an application. Use Amazon Comprehend or Bedrock Guardrails.",
+        "You need to scan software. Use Amazon Inspector."
+      ],
+      "similar": [
+        "S-comprehend",
+        "S-inspector",
+        "S-lake-formation"
+      ],
+      "clues": [
+        "\"sensitive data in S3\"",
+        "\"discover PII in buckets\""
+      ]
+    },
+    {
+      "id": "S-secrets-manager",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Secrets Manager",
+      "category": "Security",
+      "listStatus": "in-scope",
+      "purpose": "Stores passwords, API keys and tokens, and can change them automatically.",
+      "whenToUse": [
+        "An application needs a database password or an outside API key.",
+        "You want secrets to change (rotate) on a schedule."
+      ],
+      "whenNotToUse": [
+        "You need keys for encryption. Use AWS KMS.",
+        "You need permissions for AWS actions. Use IAM."
+      ],
+      "similar": [
+        "S-kms",
+        "S-iam"
+      ],
+      "clues": [
+        "\"rotate credentials automatically\"",
+        "\"no hard-coded passwords\""
+      ]
+    },
+    {
+      "id": "S-cloudtrail",
+      "objectiveIds": [
+        "5.2.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS CloudTrail",
+      "category": "Management",
+      "listStatus": "in-scope",
+      "purpose": "Records who did what and when in your AWS account.",
+      "whenToUse": [
+        "An audit asks who changed or called something.",
+        "You investigate a security event."
+      ],
+      "whenNotToUse": [
+        "You need performance metrics or alarms. Use Amazon CloudWatch.",
+        "You need the history of the settings of a resource. Use AWS Config.",
+        "New customers cannot start with CloudTrail Lake (since 31 May 2026). Trails and Event history are not affected."
+      ],
+      "similar": [
+        "S-cloudwatch",
+        "S-config"
+      ],
+      "clues": [
+        "\"who made the API call\"",
+        "\"audit trail\"",
+        "\"user activity\""
+      ]
+    },
+    {
+      "id": "S-cloudwatch",
+      "objectiveIds": [
+        "5.2.2",
+        "1.3.5",
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon CloudWatch",
+      "category": "Management",
+      "listStatus": "in-scope",
+      "purpose": "Collects metrics and logs, shows dashboards and sends alarms.",
+      "whenToUse": [
+        "You want an alarm when latency, errors or token use goes above a limit.",
+        "You want to keep and search application logs."
+      ],
+      "whenNotToUse": [
+        "You need to know who made a change. Use AWS CloudTrail.",
+        "You need to analyze cost. Use AWS Cost Explorer."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-config",
+        "S-budgets"
+      ],
+      "clues": [
+        "\"metrics\", \"alarms\", \"dashboards\"",
+        "\"monitor performance in near real time\""
+      ]
+    },
+    {
+      "id": "S-config",
+      "objectiveIds": [
+        "5.2.1",
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Config",
+      "category": "Management",
+      "listStatus": "in-scope",
+      "purpose": "Records the settings of your AWS resources over time and checks them against rules.",
+      "whenToUse": [
+        "You must prove that all buckets are encrypted.",
+        "You want to know how a resource was configured last month."
+      ],
+      "whenNotToUse": [
+        "You need to know who made the change. Use AWS CloudTrail.",
+        "You need AWS's own compliance reports. Use AWS Artifact."
+      ],
+      "similar": [
+        "S-cloudtrail",
+        "S-cloudwatch",
+        "S-trusted-advisor",
+        "S-artifact"
+      ],
+      "clues": [
+        "\"configuration history\"",
+        "\"noncompliant resources\"",
+        "\"evaluate against rules\""
+      ]
+    },
+    {
+      "id": "S-trusted-advisor",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Trusted Advisor",
+      "category": "Management",
+      "listStatus": "in-scope",
+      "purpose": "Looks at your account and recommends ways to save money, improve speed, close security gaps and stay inside service limits.",
+      "whenToUse": [
+        "You want quick best-practice tips for the whole account.",
+        "You want to find unused resources."
+      ],
+      "whenNotToUse": [
+        "You need a deep scan for weak software. Use Amazon Inspector.",
+        "You need custom compliance rules. Use AWS Config.",
+        "The full set of checks needs a higher AWS Support plan. Basic Support gives only some."
+      ],
+      "similar": [
+        "S-inspector",
+        "S-config",
+        "S-well-architected-tool",
+        "S-cost-explorer"
+      ],
+      "clues": [
+        "\"best practice recommendations\"",
+        "\"service limits (quotas)\"",
+        "\"cost, performance and security checks in one place\""
+      ]
+    },
+    {
+      "id": "S-well-architected-tool",
+      "objectiveIds": [
+        "5.2.3",
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Well-Architected Tool",
+      "category": "Management",
+      "listStatus": "in-scope",
+      "purpose": "A guided review: you answer questions about a workload, and it compares your design with AWS best practices.",
+      "whenToUse": [
+        "You review the design of an AI application before the launch.",
+        "You want a list of risks and a plan to improve."
+      ],
+      "whenNotToUse": [
+        "You want automatic checks of the running account. Use AWS Trusted Advisor."
+      ],
+      "similar": [
+        "S-trusted-advisor",
+        "S-config"
+      ],
+      "clues": [
+        "\"review the architecture\"",
+        "\"compare a workload with best practices\"",
+        "\"lens\""
+      ]
+    },
+    {
+      "id": "S-budgets",
+      "objectiveIds": [
+        "2.3.4",
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Budgets",
+      "category": "Cost",
+      "listStatus": "in-scope",
+      "purpose": "Warns you when cost or usage passes a limit that you set, or is forecast to pass it.",
+      "whenToUse": [
+        "You want an email before the Bedrock bill gets too high.",
+        "You want an automatic action when the limit is reached."
+      ],
+      "whenNotToUse": [
+        "You want to study where the money went. Use AWS Cost Explorer.",
+        "You need an instant stop. Budget data updates only a few times a day."
+      ],
+      "similar": [
+        "S-cost-explorer",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"alert when spending exceeds a threshold\"",
+        "\"forecasted to exceed\""
+      ]
+    },
+    {
+      "id": "S-cost-explorer",
+      "objectiveIds": [
+        "2.3.4",
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Cost Explorer",
+      "category": "Cost",
+      "listStatus": "in-scope",
+      "purpose": "Shows and analyzes your AWS costs over time, with filters and a forecast.",
+      "whenToUse": [
+        "You want to see which service or team caused the cost.",
+        "You want to compare this month with earlier months."
+      ],
+      "whenNotToUse": [
+        "You want a warning at a limit. Use AWS Budgets."
+      ],
+      "similar": [
+        "S-budgets",
+        "S-trusted-advisor"
+      ],
+      "clues": [
+        "\"analyze spending over time\"",
+        "\"visualize costs by service\""
+      ]
+    },
+    {
+      "id": "S-cloudfront",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon CloudFront",
+      "category": "Network and storage",
+      "listStatus": "in-scope",
+      "purpose": "A content delivery network (CDN). It keeps copies of content near the users, all over the world.",
+      "whenToUse": [
+        "Users in many countries must load images, video or web pages quickly."
+      ],
+      "whenNotToUse": [
+        "You need a private connection to a service. Use AWS PrivateLink with Amazon VPC.",
+        "You want a model to answer faster. Look at a smaller model, streaming or prompt caching first."
+      ],
+      "similar": [
+        "S-s3",
+        "S-vpc"
+      ],
+      "clues": [
+        "\"CDN\", \"edge locations\"",
+        "\"low latency for users around the world\""
+      ]
+    },
+    {
+      "id": "S-vpc",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.4",
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon VPC",
+      "category": "Network and storage",
+      "listStatus": "in-scope",
+      "purpose": "Your own private network in AWS. With AWS PrivateLink, traffic to services such as Bedrock stays off the public internet.",
+      "whenToUse": [
+        "An application must call Bedrock without the public internet.",
+        "You separate public and private parts of a system."
+      ],
+      "whenNotToUse": [
+        "You need to control permissions of users. Use IAM.",
+        "You need faster delivery to users worldwide. Use Amazon CloudFront."
+      ],
+      "similar": [
+        "S-privatelink",
+        "S-cloudfront",
+        "S-iam"
+      ],
+      "clues": [
+        "\"traffic must not cross the public internet\"",
+        "\"private subnet\", \"VPC endpoint\""
+      ]
+    },
+    {
+      "id": "S-s3",
+      "objectiveIds": [
+        "1.1.4",
+        "3.1.3",
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon S3",
+      "category": "Network and storage",
+      "listStatus": "in-scope",
+      "purpose": "Stores files of any type and size. It is the usual home for training data, documents for RAG and model files. The S3 Vectors feature stores embeddings at low cost.",
+      "whenToUse": [
+        "You store training data, documents, images or audio.",
+        "You need the input and output place for batch jobs.",
+        "You keep a large set of vectors that is not searched all the time (S3 Vectors)."
+      ],
+      "whenNotToUse": [
+        "You need SQL transactions. Use Amazon RDS or Amazon Aurora.",
+        "You keep data for years and almost never read it. Use the S3 Glacier storage classes."
+      ],
+      "similar": [
+        "S-s3-glacier",
+        "S-lake-formation",
+        "S-opensearch-service"
+      ],
+      "clues": [
+        "\"object storage\"",
+        "\"store large amounts of unstructured data\"",
+        "\"data lake\""
+      ]
+    },
+    {
+      "id": "S-s3-glacier",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+        "https://aws.amazon.com/s3/glacier/pricing/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon S3 Glacier",
+      "category": "Network and storage",
+      "listStatus": "in-scope",
+      "purpose": "Very cheap Amazon S3 storage classes for archives: Instant Retrieval, Flexible Retrieval and Deep Archive.",
+      "whenToUse": [
+        "Rules say that logs or records must be kept for years.",
+        "You can wait minutes or hours to read the data. Only Instant Retrieval gives it at once."
+      ],
+      "whenNotToUse": [
+        "The data is used every day. Use S3 Standard.",
+        "The older, separate Amazon Glacier service with vaults: it takes no new customers since 15 December 2025. Use the S3 storage classes."
+      ],
+      "similar": [
+        "S-s3"
+      ],
+      "clues": [
+        "\"archive\", \"long-term retention\"",
+        "\"LOWEST storage cost, rarely accessed\""
+      ]
+    },
+    {
+      "id": "S-privatelink",
+      "objectiveIds": [
+        "5.1.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS PrivateLink",
+      "category": "Network and storage",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "A private connection from your VPC to AWS services, so traffic does not cross the public internet. The exam guide names it in objective 5.1.1.",
+      "whenToUse": [
+        "A bank must call Amazon Bedrock without using the public internet."
+      ],
+      "whenNotToUse": [
+        "You need to encrypt stored data. Use AWS KMS.",
+        "You need to decide who may call the model. Use IAM."
+      ],
+      "similar": [
+        "S-vpc"
+      ],
+      "clues": [
+        "\"private connectivity\"",
+        "\"VPC endpoint\"",
+        "\"no internet gateway\""
+      ]
+    },
+    {
+      "id": "S-bedrock-agents-classic",
+      "objectiveIds": [
+        "2.1.6",
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Bedrock Agents Classic",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "The older managed way to build agents in Bedrock. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if your account already uses it."
+      ],
+      "whenNotToUse": [
+        "New projects. AWS recommends Amazon Bedrock AgentCore."
+      ],
+      "similar": [
+        "S-bedrock-agentcore",
+        "S-strands-agents"
+      ],
+      "clues": [
+        "\"Bedrock Agents\" or \"action groups\" in older study material"
+      ]
+    },
+    {
+      "id": "S-q-business",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Q Business",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "An older AI assistant for employees. Closed to new customers since July 2026. AWS names Amazon Quick as the next step.",
+      "whenToUse": [
+        "Only if your company already uses it."
+      ],
+      "whenNotToUse": [
+        "New projects. Use Amazon Quick."
+      ],
+      "similar": [
+        "S-quick"
+      ],
+      "clues": [
+        "\"Amazon Q\" for employees in older study material"
+      ]
+    },
+    {
+      "id": "S-q-developer",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Q Developer",
+      "category": "Developer tools",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "An older AI coding assistant. New sign-ups for the IDE plugins and subscriptions ended on 15 May 2026. Kiro replaces it.",
+      "whenToUse": [
+        "Only if your team already uses it."
+      ],
+      "whenNotToUse": [
+        "New projects. Use Kiro."
+      ],
+      "similar": [
+        "S-kiro"
+      ],
+      "clues": [
+        "\"Amazon Q\" for developers in older study material"
+      ]
+    },
+    {
+      "id": "S-kendra",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Kendra",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "An older enterprise search service. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New RAG projects. Use Bedrock Knowledge Bases."
+      ],
+      "similar": [
+        "S-bedrock",
+        "S-opensearch-service"
+      ],
+      "clues": [
+        "\"enterprise search\" in older study material"
+      ]
+    },
+    {
+      "id": "S-sagemaker-clarify",
+      "objectiveIds": [
+        "4.1.7",
+        "4.1.2",
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker Clarify",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Measures bias in data and models, and explains predictions. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if you already use it. Old questions about \"detect bias\" point to it."
+      ],
+      "whenNotToUse": [
+        "New projects. For the evaluation of foundation models, AWS points to Bedrock Evaluations and the open source fmeval library."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-bedrock"
+      ],
+      "clues": [
+        "\"detect bias\", \"feature importance\" in older study material"
+      ]
+    },
+    {
+      "id": "S-sagemaker-ground-truth",
+      "objectiveIds": [
+        "3.3.3",
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker Ground Truth",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Helps people label training data. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New projects. Choose another labeling tool."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-sagemaker-a2i"
+      ],
+      "clues": [
+        "\"label training data with human workers\" in older study material"
+      ]
+    },
+    {
+      "id": "S-sagemaker-model-monitor",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon SageMaker Model Monitor",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Checks data and model quality in production and finds drift. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New projects. AWS suggests open source monitoring with MLflow, and Amazon CloudWatch."
+      ],
+      "similar": [
+        "S-sagemaker-ai",
+        "S-cloudwatch"
+      ],
+      "clues": [
+        "\"detect data drift in production\" in older study material"
+      ]
+    },
+    {
+      "id": "S-sagemaker-a2i",
+      "objectiveIds": [
+        "3.4.1",
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Augmented AI (A2I)",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Sends uncertain predictions to people for review. Closed to new customers since 30 July 2026.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New projects. Build the human review step in your own workflow."
+      ],
+      "similar": [
+        "S-sagemaker-ground-truth",
+        "S-textract"
+      ],
+      "clues": [
+        "\"human review of low-confidence predictions\" in older study material"
+      ]
+    },
+    {
+      "id": "S-fraud-detector",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Fraud Detector",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Ready-made fraud models. Closed to new customers since 7 November 2025.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New projects. Train a classification model in SageMaker AI."
+      ],
+      "similar": [
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"online fraud, no ML skills\" in older study material"
+      ]
+    },
+    {
+      "id": "S-forecast",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/forecast/latest/dg/doc-history.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon Forecast",
+      "category": "AI and ML",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Ready-made time-series forecasting. Closed to new customers.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "New projects. AWS points to SageMaker Canvas."
+      ],
+      "similar": [
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"predict demand from historical data\" in older study material"
+      ]
+    },
+    {
+      "id": "S-audit-manager",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Audit Manager",
+      "category": "Security",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Collects evidence from your account for audits. Closed to new customers since 30 April 2026. It is not in the exam list, but it can appear as a wrong option.",
+      "whenToUse": [
+        "Only if you already use it."
+      ],
+      "whenNotToUse": [
+        "You need AWS's own reports. Use AWS Artifact.",
+        "You need checks of resource settings. Use AWS Config."
+      ],
+      "similar": [
+        "S-artifact",
+        "S-config"
+      ],
+      "clues": [
+        "\"collect audit evidence automatically\""
+      ]
+    },
+    {
+      "id": "S-guardduty",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "Amazon GuardDuty",
+      "category": "Security",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Watches your account all the time for signs of attacks. It is not in the exam list, but \"threat detection\" is a topic and it can appear as an option.",
+      "whenToUse": [
+        "You want to detect strange activity, such as stolen credentials."
+      ],
+      "whenNotToUse": [
+        "You want to find weak software before an attack. Use Amazon Inspector.",
+        "You want to find personal data. Use Amazon Macie."
+      ],
+      "similar": [
+        "S-inspector",
+        "S-macie",
+        "S-cloudtrail"
+      ],
+      "clues": [
+        "\"threat detection\"",
+        "\"malicious activity\"",
+        "\"unusual API calls\""
+      ]
+    },
+    {
+      "id": "S-security-hub",
+      "objectiveIds": [
+        "5.1.4",
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Security Hub",
+      "category": "Security",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Brings security findings from several AWS services into one place. It is not in the exam list.",
+      "whenToUse": [
+        "You use several security services and want one view."
+      ],
+      "whenNotToUse": [
+        "You need one special scan. Use the service that does it, such as Amazon Inspector."
+      ],
+      "similar": [
+        "S-guardduty",
+        "S-inspector",
+        "S-macie"
+      ],
+      "clues": [
+        "\"one view of security findings\""
+      ]
+    },
+    {
+      "id": "S-trainium-inferentia",
+      "objectiveIds": [
+        "2.3.4",
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ai/machine-learning/trainium/",
+        "https://aws.amazon.com/ai/machine-learning/inferentia/",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Trainium and AWS Inferentia",
+      "category": "Compute and containers",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "AI chips made by AWS, used through special Amazon EC2 instances. They are not in the exam list.",
+      "whenToUse": [
+        "You train large models (Trainium) or run many predictions (Inferentia) and want lower cost or energy use."
+      ],
+      "whenNotToUse": [
+        "You use models through Amazon Bedrock. AWS chooses the hardware for you."
+      ],
+      "similar": [
+        "S-ec2",
+        "S-sagemaker-ai"
+      ],
+      "clues": [
+        "\"purpose-built chips\"",
+        "\"lower cost of training deep learning models\""
+      ]
+    },
+    {
+      "id": "S-clean-rooms",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "name": "AWS Clean Rooms",
+      "category": "Analytics",
+      "listStatus": "legacy-or-unlisted",
+      "purpose": "Lets companies analyze their data together without showing the raw data to each other. It is not in the exam list.",
+      "whenToUse": [
+        "Two companies want joint results and must protect the data of their customers."
+      ],
+      "whenNotToUse": [
+        "You want to buy data. Use AWS Data Exchange."
+      ],
+      "similar": [
+        "S-data-exchange",
+        "S-lake-formation"
+      ],
+      "clues": [
+        "\"collaborate without sharing raw data\"",
+        "\"differential privacy\""
+      ]
+    }
+  ]
 }

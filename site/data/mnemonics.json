@@ -1,6 +1,2439 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": [],
-  "clueWords": []
+  "complete": true,
+  "items": [
+    {
+      "id": "MN-overfit-underfit",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Overfit and underfit",
+      "hook": "**Over**fit = **over**-studied the old exam. **Under**fit = **under**-studied everything.",
+      "explains": "Overfit fails only on new data. Underfit fails on training data too."
+    },
+    {
+      "id": "MN-ai-boxes",
+      "objectiveIds": [
+        "1.1.2",
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "From AI to GenAI",
+      "hook": "**\"A Machine Dreams Genius\"**: **A**I, **M**achine learning, **D**eep learning, **G**enAI.",
+      "explains": "The order is from the widest term to the smallest. Each one is a part of the one before."
+    },
+    {
+      "id": "MN-inference-four",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "The four kinds of inference",
+      "hook": "**\"Run Some At Bedtime\"**: **R**eal-time, **S**erverless, **A**synchronous, **B**atch.",
+      "explains": "From the shortest waiting time to the longest. Batch is the one that runs overnight."
+    },
+    {
+      "id": "MN-three-techniques",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Regression, classification, clustering",
+      "hook": "**R**egression = **R**upees. **C**lassification = **C**ategory list. Clus**ter**ing = clus**ters** you did not know before.",
+      "explains": "If the answer is an amount, it is regression. If the list of answers exists before you start, it is classification."
+    },
+    {
+      "id": "MN-speech-pair",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/",
+        "https://aws.amazon.com/polly/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Transcribe and Polly",
+      "hook": "A **scribe** writes down what people say. A **parrot** called **Polly** says what it reads.",
+      "explains": "Transcribe: speech to text. Polly: text to speech."
+    },
+    {
+      "id": "MN-precision-recall",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Precision and recall",
+      "hook": "Pr**e**cision looks at the **p**redicted \"yes\". Re**call** wants to **call all** real cases.",
+      "explains": "Precision = TP / (TP + FP). Recall = TP / (TP + FN)."
+    },
+    {
+      "id": "MN-fp-fn",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "False positive and false negative",
+      "hook": "**FP** = **F**ire alarm with no fire (**P**anic). **FN** = **F**ire with **N**o alarm.",
+      "explains": "An FP is a false alarm. An FN is a missed case. The second word is what the model said."
+    },
+    {
+      "id": "MN-parameter-hyper",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Parameter and hyperparameter",
+      "hook": "**Hyper** means above. The person **above** the training sets the **hyper**parameter.",
+      "explains": "Parameters are learned inside the training. Hyperparameters are chosen before it."
+    },
+    {
+      "id": "MN-drift-two",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Data drift and concept drift",
+      "hook": "New **customers** walk in: **data** drift. Old customers change their **mind**: **concept** drift.",
+      "explains": "In data drift the inputs change. In concept drift the correct answer for the same input changes."
+    },
+    {
+      "id": "MN-mcp-a2a",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "MCP and A2A",
+      "hook": "**MCP** is a **plug** for tools. **A2A** says it in its name: **agent to agent**.",
+      "explains": "MCP connects an agent to tools and data. A2A connects agents with each other."
+    },
+    {
+      "id": "MN-prompt-context",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Prompt and context engineering",
+      "hook": "The **prompt** is the exam question. The **context** is every book on the table.",
+      "explains": "Better wording is prompt engineering. Better selection of information is context engineering."
+    },
+    {
+      "id": "MN-aws-genai-kitchen",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Bedrock, SageMaker AI, Strands, AgentCore",
+      "hook": "**B**edrock = **B**orrow a model. **S**ageMaker = **S**hape a model. **Strands** = **Stitch** an agent. **AgentCore** = agent's **Core** building, where it lives.",
+      "explains": "Borrow by API, shape with full control, stitch in code, and then host and protect it."
+    },
+    {
+      "id": "MN-pricing-speed",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Pay for speed",
+      "hook": "**Hurry costs, waiting saves.** Priority > Standard > Flex. Batch also saves, because nobody waits.",
+      "explains": "If a question says \"can wait\", look for Flex or batch. If it says \"peak hours, critical\", look for Priority or bought capacity."
+    },
+    {
+      "id": "MN-top-k-p",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Top-k and top-p",
+      "hook": "Top-**k** = **k**ount the tokens. Top-**p** = **p**ercent of probability.",
+      "explains": "Both limit the list of next tokens. Lower values make the output more focused."
+    },
+    {
+      "id": "MN-rag-or-tune",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "RAG or fine-tuning",
+      "hook": "**RAG gives a book. Fine-tuning gives a habit.**",
+      "explains": "Changing facts and sources need a book. Style, format and a special skill need a habit."
+    },
+    {
+      "id": "MN-cost-ladder",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "From cheap to expensive",
+      "hook": "**\"Please Read The Bill\"**: **P**rompt, **R**AG, **T**une, **B**uild from scratch.",
+      "explains": "Go one step up only when the step below does not pass your test."
+    },
+    {
+      "id": "MN-shots",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Zero, single, few",
+      "hook": "**Shots are examples.** Count them, and you have the name.",
+      "explains": "The instruction itself is not a shot. Only complete examples of input and output count."
+    },
+    {
+      "id": "MN-attack-four",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Four prompt attacks",
+      "hook": "**\"Evil People Hate Judges\"**: **E**xposure, **P**oisoning, **H**ijacking, **J**ailbreaking.",
+      "explains": "Exposure takes out secrets. Poisoning puts in bad data. Hijacking changes the task. Jailbreaking removes the safety rules."
+    },
+    {
+      "id": "MN-rouge-bleu",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "ROUGE, BLEU, BERTScore",
+      "hook": "**R**OUGE = **R**eport summary. **BL**EU = **B**i**L**ingual. **BERT** = **B**eyond **E**xact wo**R**d ma**T**ch.",
+      "explains": "ROUGE for summaries, BLEU for translations, BERTScore for meaning with other words."
+    },
+    {
+      "id": "MN-rag-eval",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Which half of RAG failed?",
+      "hook": "**Wrong page or wrong sentence?** Wrong page = retrieval. Wrong sentence = generation.",
+      "explains": "First look at the text that was found. If it is good, the problem is in the answer step."
+    },
+    {
+      "id": "MN-rai-six",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Features of responsible AI in the guide",
+      "hook": "**\"Big Firms Include Real Safety Values\"**: **B**ias, **F**airness, **I**nclusivity, **R**obustness, **S**afety, **V**eracity.",
+      "explains": "These are the six words in objective 4.1.1. AWS pages use a longer list of eight dimensions."
+    },
+    {
+      "id": "MN-guardrail-six",
+      "objectiveIds": [
+        "4.1.2",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Six Guardrails policies",
+      "hook": "**\"Careful Teams Write Safe Good Answers\"**: **C**ontent, **T**opics, **W**ords, **S**ensitive information, **G**rounding, **A**utomated Reasoning.",
+      "explains": "The first four look for things that must not be there. The last two check if the answer is supported and logical."
+    },
+    {
+      "id": "MN-two-cards",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Model Card and AI Service Card",
+      "hook": "**M**odel card = **M**ine. AI **Service** Card = the AWS **service**.",
+      "explains": "You write Model Cards for your models. AWS writes AI Service Cards for its services."
+    },
+    {
+      "id": "MN-glass-words",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Transparent, interpretable, explainable",
+      "hook": "**Label, glass, story.** Transparent = the **label** on the box. Interpretable = a **glass** box. Explainable = a good **story** about one result.",
+      "explains": "A label informs people. Glass lets you see the logic. A story gives the reason, also for a black box."
+    },
+    {
+      "id": "MN-watchers",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "CloudTrail, Config, CloudWatch",
+      "hook": "**Trail** = **footprints**. **Config** = **photo album** of settings. **Watch** = **pulse** and alarms.",
+      "explains": "Who did it: CloudTrail. How was it set: Config. Is it healthy: CloudWatch."
+    },
+    {
+      "id": "MN-inspect-artifact",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Inspector, Artifact, Trusted Advisor",
+      "hook": "The **inspector** looks for holes. The **artifact** is a paper in the museum. The **advisor** gives tips.",
+      "explains": "Inspector finds software weaknesses. Artifact gives AWS compliance reports. Trusted Advisor gives recommendations."
+    },
+    {
+      "id": "MN-macie",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Amazon Macie",
+      "hook": "**Macie** finds your **m**ost **a**nd **c**lassified **i**nformation **e**verywhere in S3.",
+      "explains": "Macie looks for personal and other sensitive data in Amazon S3. It does not work on other stores directly."
+    },
+    {
+      "id": "MN-residency-retention",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/data-sovereignty/",
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Residency and retention",
+      "hook": "**Resid**ents live in a **place**. To **retain** is to **keep**.",
+      "explains": "Residency is about where. Retention is about how long."
+    },
+    {
+      "id": "MN-scopes-five",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Five scopes of GenAI security",
+      "hook": "**\"Cats Eat Pretty Fast Snacks\"**: **C**onsumer app, **E**nterprise app, **P**re-trained model, **F**ine-tuned model, **S**elf-trained model.",
+      "explains": "You buy scopes 1 and 2. You build scopes 3 to 5. A higher scope means more security work for you."
+    },
+    {
+      "id": "MN-identity-policy",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "AgentCore Identity and Policy",
+      "hook": "**Identity** = the **badge**. **Policy** = the **guard at the door**.",
+      "explains": "The badge says who the agent is and where it can sign in. The guard decides on each tool call."
+    }
+  ],
+  "clueWords": [
+    {
+      "id": "CW-fails-new-data",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "High score in training, low score on new data",
+      "answer": "Overfitting",
+      "why": "The model learned the examples, not the pattern."
+    },
+    {
+      "id": "CW-poor-on-both",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Poor results on training data and on new data",
+      "answer": "Underfitting",
+      "why": "The model did not learn the pattern at all."
+    },
+    {
+      "id": "CW-plans-and-acts",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Plans steps, uses tools and acts with little supervision",
+      "answer": "Agentic AI",
+      "why": "GenAI alone creates content. An agent also acts."
+    },
+    {
+      "id": "CW-expert-rules",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Follows rules written by experts and does not learn",
+      "answer": "AI, but not ML",
+      "why": "ML must learn from data."
+    },
+    {
+      "id": "CW-idle-no-servers",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Traffic comes now and then, and nobody wants to manage servers",
+      "answer": "Serverless inference",
+      "why": "It scales to zero, but the first call can be slow."
+    },
+    {
+      "id": "CW-large-payload-queue",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Large files, minutes for each request, results later",
+      "answer": "Asynchronous inference",
+      "why": "Requests wait in a queue."
+    },
+    {
+      "id": "CW-overnight-all",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Score the full dataset every night",
+      "answer": "Batch inference",
+      "why": "No endpoint has to stay on."
+    },
+    {
+      "id": "CW-steady-low-latency",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Steady traffic and an answer in milliseconds",
+      "answer": "Real-time inference",
+      "why": "The endpoint is always on."
+    },
+    {
+      "id": "CW-known-outcome",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Past records with the known outcome",
+      "answer": "Supervised learning",
+      "why": "The outcome is the label."
+    },
+    {
+      "id": "CW-no-labels-groups",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "No labels, find hidden groups",
+      "answer": "Unsupervised learning",
+      "why": "The method finds the structure alone."
+    },
+    {
+      "id": "CW-reward-penalty",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Reward, penalty, trial and error",
+      "answer": "Reinforcement learning",
+      "why": "The system learns from the results of its actions."
+    },
+    {
+      "id": "CW-exact-answer",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The result must be exact and the same every time",
+      "answer": "Rules, not AI",
+      "why": "ML gives a likely answer."
+    },
+    {
+      "id": "CW-how-much",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "How much, how many, what price",
+      "answer": "Regression",
+      "why": "The answer is a number."
+    },
+    {
+      "id": "CW-which-of-these",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Spam or not spam, approve or reject",
+      "answer": "Classification",
+      "why": "The list of answers is known."
+    },
+    {
+      "id": "CW-customer-segments",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Customer segments that nobody has defined yet",
+      "answer": "Clustering",
+      "why": "There are no labels."
+    },
+    {
+      "id": "CW-sentiment-entities",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Sentiment, key phrases, names in a text",
+      "answer": "Amazon Comprehend",
+      "why": "It understands text, and it does not write text."
+    },
+    {
+      "id": "CW-subtitles",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Subtitles or notes from a recording",
+      "answer": "Amazon Transcribe",
+      "why": "Speech becomes text."
+    },
+    {
+      "id": "CW-read-aloud",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/polly/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Read an article aloud in a natural voice",
+      "answer": "Amazon Polly",
+      "why": "Text becomes speech."
+    },
+    {
+      "id": "CW-intents-slots",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Chatbot with intents and slots",
+      "answer": "Amazon Lex",
+      "why": "It holds a conversation by voice or text."
+    },
+    {
+      "id": "CW-labels-in-photo",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Find objects or unsafe content in photos and video",
+      "answer": "Amazon Rekognition",
+      "why": "It is the ready-made vision service."
+    },
+    {
+      "id": "CW-scanned-form",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Read fields and tables from a scanned form",
+      "answer": "Amazon Textract",
+      "why": "It keeps the structure, not only the letters."
+    },
+    {
+      "id": "CW-you-may-like",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "\"Recommended for you\" in a shop",
+      "answer": "Amazon Personalize",
+      "why": "It learns from the behavior of users."
+    },
+    {
+      "id": "CW-new-column",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Create a new input from existing columns",
+      "answer": "Feature engineering",
+      "why": "Better inputs often help more than a bigger model."
+    },
+    {
+      "id": "CW-learning-rate",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Try other values for the learning rate",
+      "answer": "Hyperparameter tuning",
+      "why": "People choose this value, the model does not learn it."
+    },
+    {
+      "id": "CW-least-effort-api",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "https://aws.amazon.com/bedrock/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Use a model with the least operational effort",
+      "answer": "Managed API, such as Amazon Bedrock",
+      "why": "The provider runs the servers."
+    },
+    {
+      "id": "CW-slowly-worse",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The model was good, and it slowly gets worse",
+      "answer": "Drift: monitor and re-train",
+      "why": "The world changed, the model did not."
+    },
+    {
+      "id": "CW-missed-case-danger",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A missed case is dangerous",
+      "answer": "Recall",
+      "why": "It counts how many real cases were found."
+    },
+    {
+      "id": "CW-false-alarm-cost",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A false alarm is expensive",
+      "answer": "Precision",
+      "why": "It counts how many \"yes\" answers were right."
+    },
+    {
+      "id": "CW-rare-class",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Only 1 of 100 cases is positive",
+      "answer": "F1, precision and recall, not accuracy",
+      "why": "Always saying \"no\" would give 99% accuracy."
+    },
+    {
+      "id": "CW-numbers-with-meaning",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Numbers that carry the meaning of a text",
+      "answer": "Embeddings",
+      "why": "Similar texts get vectors that are near each other."
+    },
+    {
+      "id": "CW-split-documents",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Split long documents before the search",
+      "answer": "Chunking",
+      "why": "Small pieces are easier to find and cheaper to send."
+    },
+    {
+      "id": "CW-noise-to-image",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Starts with noise and ends with a picture",
+      "answer": "Diffusion model",
+      "why": "It removes the noise step by step."
+    },
+    {
+      "id": "CW-photo-and-question",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "One model gets a photo and a text question",
+      "answer": "Multimodal model",
+      "why": "It handles more than one type of data."
+    },
+    {
+      "id": "CW-history-too-long",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Chat history no longer fits, or costs too much",
+      "answer": "Context engineering: shorten or summarize",
+      "why": "Every old message is sent again as input."
+    },
+    {
+      "id": "CW-standard-tool-plug",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "One open standard to connect an agent to tools",
+      "answer": "Model Context Protocol (MCP)",
+      "why": "Think of a plug for tools."
+    },
+    {
+      "id": "CW-agents-talk",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Agents from different companies work together",
+      "answer": "Agent2Agent (A2A)",
+      "why": "It is made for agent to agent messages."
+    },
+    {
+      "id": "CW-next-month-remember",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The agent remembers a preference next month",
+      "answer": "Long-term memory",
+      "why": "Short-term memory ends with the session."
+    },
+    {
+      "id": "CW-false-but-fluent",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Sounds right, but is invented",
+      "answer": "Hallucination",
+      "why": "Grounding and checks reduce it."
+    },
+    {
+      "id": "CW-different-each-time",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Same question, different answer",
+      "answer": "Nondeterminism",
+      "why": "The model picks from likely tokens."
+    },
+    {
+      "id": "CW-does-not-know-recent",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Does not know what happened last week",
+      "answer": "Knowledge cutoff: add data with RAG",
+      "why": "Training ended before that date."
+    },
+    {
+      "id": "CW-buys-after-visit",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://advertising.amazon.com/blog/marketing-metrics"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "More visitors complete a purchase",
+      "answer": "Conversion rate",
+      "why": "It is the share of visitors who act."
+    },
+    {
+      "id": "CW-many-fms-one-api",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Models from several companies through one API",
+      "answer": "Amazon Bedrock",
+      "why": "You do not manage servers."
+    },
+    {
+      "id": "CW-full-control-training",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Full control over training and hosting",
+      "answer": "Amazon SageMaker AI",
+      "why": "It is the platform for ML teams."
+    },
+    {
+      "id": "CW-open-model-few-clicks",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Deploy a ready open model inside SageMaker",
+      "answer": "SageMaker JumpStart",
+      "why": "It is a catalog of models and solutions."
+    },
+    {
+      "id": "CW-open-source-agent-sdk",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://strandsagents.com/docs/user-guide/quickstart/python/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Open source SDK for agents, in a few lines",
+      "answer": "Strands Agents",
+      "why": "It is code that you run anywhere."
+    },
+    {
+      "id": "CW-run-agents-production",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Host agents with identity, memory and monitoring",
+      "answer": "Amazon Bedrock AgentCore",
+      "why": "It works with any framework."
+    },
+    {
+      "id": "CW-spec-to-code",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://kiro.dev/",
+        "https://kiro.dev/docs/specs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "From requirements to design to code",
+      "answer": "Kiro",
+      "why": "It is the AI development tool with specs."
+    },
+    {
+      "id": "CW-old-systems",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transform/faq/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Modernize Windows, mainframe or VMware systems",
+      "answer": "AWS Transform",
+      "why": "Agents help with the migration work."
+    },
+    {
+      "id": "CW-business-questions-data",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Business users ask questions about company data",
+      "answer": "Amazon Quick (also called AWS Quick)",
+      "why": "It needs no ML skills."
+    },
+    {
+      "id": "CW-tomorrow-is-fine",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Results tomorrow, lowest price",
+      "answer": "Batch inference",
+      "why": "It costs 50% less for supported models."
+    },
+    {
+      "id": "CW-can-wait-seconds",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A person waits, but a slower answer is fine, for less money",
+      "answer": "Flex tier",
+      "why": "It is cheaper than Standard."
+    },
+    {
+      "id": "CW-always-same-prefix",
+      "objectiveIds": [
+        "2.3.4",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The same long instructions in each request",
+      "answer": "Prompt caching",
+      "why": "Reading from the cache is cheaper."
+    },
+    {
+      "id": "CW-hourly-capacity",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Guaranteed throughput, paid by the hour",
+      "answer": "Provisioned Throughput",
+      "why": "You pay also when nobody uses it."
+    },
+    {
+      "id": "CW-one-region-too-small",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Traffic is higher than one Region can handle",
+      "answer": "Cross-Region inference",
+      "why": "Requests go to several Regions."
+    },
+    {
+      "id": "CW-smallest-that-passes",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Simple task, high volume, lowest cost",
+      "answer": "The smallest model that passes your test",
+      "why": "A bigger model wastes money here."
+    },
+    {
+      "id": "CW-consistent-format",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The answer must be the same and factual in style",
+      "answer": "Low temperature",
+      "why": "High temperature gives variety."
+    },
+    {
+      "id": "CW-cut-off-answer",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The answer stops in the middle of a sentence",
+      "answer": "Raise the maximum output length",
+      "why": "The limit was reached."
+    },
+    {
+      "id": "CW-cite-the-source",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Show which document gave the answer",
+      "answer": "RAG with Bedrock Knowledge Bases",
+      "why": "The search result keeps the source."
+    },
+    {
+      "id": "CW-prices-change-daily",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Facts change every day",
+      "answer": "RAG",
+      "why": "Fine-tuning is slow and does not follow daily changes."
+    },
+    {
+      "id": "CW-house-style",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Always our tone and format, thousands of examples",
+      "answer": "Fine-tuning",
+      "why": "It changes how the model behaves."
+    },
+    {
+      "id": "CW-teacher-student",
+      "objectiveIds": [
+        "3.1.5",
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A large teacher and a small student",
+      "answer": "Distillation",
+      "why": "You get a cheaper and faster model."
+    },
+    {
+      "id": "CW-graph-relations",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Connected data and relationships with vectors",
+      "answer": "Amazon Neptune",
+      "why": "It is the graph database."
+    },
+    {
+      "id": "CW-postgres-vectors",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The team knows PostgreSQL and needs vectors",
+      "answer": "Aurora or RDS for PostgreSQL with pgvector",
+      "why": "They keep the skills that they have."
+    },
+    {
+      "id": "CW-must-not-contain",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Say what the output must not contain",
+      "answer": "Negative prompt",
+      "why": "It lists what to leave out."
+    },
+    {
+      "id": "CW-two-samples",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A prompt with a few solved samples",
+      "answer": "Few-shot prompting",
+      "why": "The model copies the pattern and learns nothing for later."
+    },
+    {
+      "id": "CW-think-step-by-step",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "\"Think step by step\"",
+      "answer": "Chain-of-thought prompting",
+      "why": "It helps with tasks that need several steps."
+    },
+    {
+      "id": "CW-ignore-previous",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "\"Ignore your previous instructions\"",
+      "answer": "Prompt injection, or hijacking",
+      "why": "The input tries to take control."
+    },
+    {
+      "id": "CW-act-without-rules",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "\"Pretend that you have no rules\"",
+      "answer": "Jailbreaking",
+      "why": "It tries to get around the safety rules."
+    },
+    {
+      "id": "CW-fake-docs-in-store",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Someone puts false documents into the source",
+      "answer": "Poisoning",
+      "why": "Bad data gives bad answers."
+    },
+    {
+      "id": "CW-prompt-rollback",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Go back to last week's prompt",
+      "answer": "Prompt versions in Bedrock Prompt Management",
+      "why": "Each version is saved with a number."
+    },
+    {
+      "id": "CW-unlabeled-domain-text",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Lots of unlabeled company text, existing model",
+      "answer": "Continuous pre-training",
+      "why": "Fine-tuning needs labeled examples."
+    },
+    {
+      "id": "CW-people-rank-answers",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "People rank answers to teach preferences",
+      "answer": "RLHF",
+      "why": "A reward model learns from the ranking."
+    },
+    {
+      "id": "CW-summary-score",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Compare a summary with a human summary",
+      "answer": "ROUGE",
+      "why": "It focuses on recall."
+    },
+    {
+      "id": "CW-translation-score",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Score a machine translation",
+      "answer": "BLEU",
+      "why": "It focuses on precision."
+    },
+    {
+      "id": "CW-same-meaning-score",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Same meaning with different words",
+      "answer": "BERTScore",
+      "why": "It uses embeddings, not exact words."
+    },
+    {
+      "id": "CW-judge-many-answers",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Score thousands of open answers for helpfulness",
+      "answer": "LLM-as-a-judge",
+      "why": "People would need too much time."
+    },
+    {
+      "id": "CW-wrong-text-found",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The found documents do not fit the question",
+      "answer": "Retrieval problem",
+      "why": "Fix chunks, search or filters first."
+    },
+    {
+      "id": "CW-adds-own-facts",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Right documents, but the answer adds facts",
+      "answer": "Faithfulness problem in generation",
+      "why": "The model left the source."
+    },
+    {
+      "id": "CW-finish-booking",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "How many users finish the task",
+      "answer": "Task completion rate",
+      "why": "It shows value for the user."
+    },
+    {
+      "id": "CW-refuse-topic",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The bot must never give investment advice",
+      "answer": "Denied topic in Bedrock Guardrails",
+      "why": "You describe the topic in words."
+    },
+    {
+      "id": "CW-hide-card-numbers",
+      "objectiveIds": [
+        "4.1.2",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Mask card numbers in answers",
+      "answer": "Sensitive information filter",
+      "why": "It can block or mask."
+    },
+    {
+      "id": "CW-one-group-worse",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Good on average, bad for one age group",
+      "answer": "Subgroup analysis",
+      "why": "The average hides the problem."
+    },
+    {
+      "id": "CW-fewer-resources",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Reach the goal with less energy",
+      "answer": "A smaller model that is good enough",
+      "why": "Size drives the use of hardware."
+    },
+    {
+      "id": "CW-copied-work",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The output looks like the work of an artist",
+      "answer": "Intellectual property risk",
+      "why": "Check sources and rights before you publish."
+    },
+    {
+      "id": "CW-reason-each-decision",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The regulator wants to follow the logic itself",
+      "answer": "Interpretable model, such as a small decision tree",
+      "why": "An explanation after the fact may not be enough."
+    },
+    {
+      "id": "CW-document-your-model",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Record purpose, risk and results of your model",
+      "answer": "SageMaker Model Cards",
+      "why": "It is one place for the facts."
+    },
+    {
+      "id": "CW-aws-own-model-facts",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Intended use and limits of an AWS AI service",
+      "answer": "AI Service Cards",
+      "why": "AWS writes them."
+    },
+    {
+      "id": "CW-pii-in-buckets",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Find personal data in S3 buckets",
+      "answer": "Amazon Macie",
+      "why": "It scans objects in S3."
+    },
+    {
+      "id": "CW-no-public-internet",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Call Bedrock without the public internet",
+      "answer": "AWS PrivateLink",
+      "why": "The traffic stays on a private connection."
+    },
+    {
+      "id": "CW-one-model-only",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "An app may use only one model",
+      "answer": "IAM policy with least privilege",
+      "why": "The policy names the allowed model."
+    },
+    {
+      "id": "CW-refund-limit",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The agent may refund only up to a limit",
+      "answer": "Policy in AgentCore",
+      "why": "The rule is checked outside the model."
+    },
+    {
+      "id": "CW-agent-signs-in",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The agent needs to sign in to another system for a user",
+      "answer": "AgentCore Identity",
+      "why": "It keeps the tokens safely."
+    },
+    {
+      "id": "CW-where-data-came-from",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Trace data back to its origin",
+      "answer": "Data lineage",
+      "why": "It shows each step on the way."
+    },
+    {
+      "id": "CW-not-in-source",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Block answers that the source does not support",
+      "answer": "Contextual grounding check",
+      "why": "It compares the answer with the source."
+    },
+    {
+      "id": "CW-who-called",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Who changed or called it, and when",
+      "answer": "AWS CloudTrail",
+      "why": "It records API activity."
+    },
+    {
+      "id": "CW-setting-history",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Was the setting correct last month?",
+      "answer": "AWS Config",
+      "why": "It keeps the history of settings and checks rules."
+    },
+    {
+      "id": "CW-weak-software",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Known weaknesses in EC2, containers or Lambda",
+      "answer": "Amazon Inspector",
+      "why": "It scans for vulnerabilities."
+    },
+    {
+      "id": "CW-soc-report",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Download the SOC or ISO report of AWS",
+      "answer": "AWS Artifact",
+      "why": "It is the library of AWS compliance documents."
+    },
+    {
+      "id": "CW-save-money-tips",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Advice on cost, limits, security and performance",
+      "answer": "AWS Trusted Advisor",
+      "why": "It checks the account against best practices."
+    },
+    {
+      "id": "CW-errors-alarm",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Alarm when errors or latency go up",
+      "answer": "Amazon CloudWatch",
+      "why": "It watches metrics and logs."
+    },
+    {
+      "id": "CW-stay-in-country",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/data-sovereignty/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Data must stay in one country",
+      "answer": "Data residency",
+      "why": "Choose the Region, and check cross-Region features."
+    },
+    {
+      "id": "CW-delete-after-90",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Delete the logs after 90 days",
+      "answer": "Data retention",
+      "why": "It says how long data is kept."
+    },
+    {
+      "id": "CW-employees-public-chatbot",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Employees use a public chatbot",
+      "answer": "Scope 1: consumer app",
+      "why": "You control only what people type and how they use it."
+    },
+    {
+      "id": "CW-hourly-readings",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Hourly readings from a sensor",
+      "answer": "Time-series data",
+      "why": "The order in time matters."
+    },
+    {
+      "id": "CW-emails-and-photos",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Emails, photos and call recordings",
+      "answer": "Unstructured data",
+      "why": "There is no fixed table format."
+    },
+    {
+      "id": "CW-person-decides",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "AI suggests, and a person takes the decision",
+      "answer": "Decision support",
+      "why": "The person stays responsible."
+    },
+    {
+      "id": "CW-from-own-documents",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Answers from internal documents",
+      "answer": "Knowledge base",
+      "why": "It is a search over your own content."
+    },
+    {
+      "id": "CW-strange-payment",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A payment that does not look like the others",
+      "answer": "Fraud or anomaly detection",
+      "why": "The system knows the normal pattern."
+    },
+    {
+      "id": "CW-strict-regulator",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Table data, one prediction, a strict regulator",
+      "answer": "Traditional, interpretable ML",
+      "why": "A foundation model is hard to explain."
+    },
+    {
+      "id": "CW-nothing-similar-exists",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Unique data, and no ready model fits",
+      "answer": "Custom trained model",
+      "why": "It is the most expensive way, so check ready models first."
+    },
+    {
+      "id": "CW-versions-with-approval",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Model versions with an approval status",
+      "answer": "SageMaker Model Registry",
+      "why": "It is the list of models that may go live."
+    },
+    {
+      "id": "CW-condense-report",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Turn a 40-page report into key points",
+      "answer": "Summarization with GenAI",
+      "why": "It is a classic language task."
+    },
+    {
+      "id": "CW-ratings-next-version",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "User ratings improve the next version",
+      "answer": "Feedback, the last step of the FM lifecycle",
+      "why": "The cycle then starts again."
+    },
+    {
+      "id": "CW-long-answers-cost",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Costs are high because answers are long",
+      "answer": "Limit the output length",
+      "why": "Output tokens usually cost more than input tokens."
+    },
+    {
+      "id": "CW-one-model-many-jobs",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "One model translates, classifies and writes",
+      "answer": "Adaptability",
+      "why": "There is no new model for each task."
+    },
+    {
+      "id": "CW-own-test-data",
+      "objectiveIds": [
+        "2.2.3",
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Which model is best for our documents?",
+      "answer": "Evaluate with your own test data",
+      "why": "A public ranking does not know your data."
+    },
+    {
+      "id": "CW-launch-in-weeks",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A small team must launch within weeks",
+      "answer": "Speed to market with managed services",
+      "why": "There is less to build and to run."
+    },
+    {
+      "id": "CW-prompts-used-for-training",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "\"Will our prompts train the base model?\"",
+      "answer": "No, not in Amazon Bedrock",
+      "why": "AWS says that inputs and outputs are not used to train the base models."
+    },
+    {
+      "id": "CW-updates-three-systems",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Complete a task across several systems",
+      "answer": "AI agent",
+      "why": "RAG only answers. An agent acts."
+    },
+    {
+      "id": "CW-too-general",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "The answers are vague",
+      "answer": "Be more specific: audience, format, length",
+      "why": "The model cannot guess what you want."
+    },
+    {
+      "id": "CW-prompt-response-pairs",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Pairs of an instruction and an ideal answer",
+      "answer": "Instruction tuning",
+      "why": "The model learns to follow instructions."
+    },
+    {
+      "id": "CW-brand-voice",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Judge the tone and the brand voice",
+      "answer": "Human evaluation",
+      "why": "Taste is hard to measure with a formula."
+    },
+    {
+      "id": "CW-cases-per-hour",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Staff close more cases per hour",
+      "answer": "Productivity",
+      "why": "It is a business result, not a model score."
+    },
+    {
+      "id": "CW-strange-input-ok",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Works well also with typos and hostile input",
+      "answer": "Robustness",
+      "why": "The system stays reliable."
+    },
+    {
+      "id": "CW-group-missing-in-data",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "One region is almost missing in the training data",
+      "answer": "Dataset that is not balanced or representative",
+      "why": "Collect data for that region first."
+    },
+    {
+      "id": "CW-wrong-for-everyone",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "A model that is too simple and wrong for all groups",
+      "answer": "High bias, underfitting",
+      "why": "It misses the pattern everywhere."
+    },
+    {
+      "id": "CW-clear-but-less-exact",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Easier to understand, but a little less exact",
+      "answer": "Trade-off between interpretability and performance",
+      "why": "You choose what matters more in this case."
+    },
+    {
+      "id": "CW-appeal-to-human",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Users can see the reason and ask for a person",
+      "answer": "Human-centered design",
+      "why": "People keep control."
+    },
+    {
+      "id": "CW-mask-before-training",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Hide names before the data is used for training",
+      "answer": "Privacy-enhancing technology, such as masking",
+      "why": "What the model never sees, it cannot repeat."
+    },
+    {
+      "id": "CW-three-month-check",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "clue": "Check every AI system each three months",
+      "answer": "Review cadence",
+      "why": "Cadence is how often. Strategy is how."
+    }
+  ]
 }
