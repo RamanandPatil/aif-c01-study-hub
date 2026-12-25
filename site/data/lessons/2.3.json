@@ -616,8 +616,8 @@
             },
             {
               "id": "d",
-              "text": "Longer training time",
-              "explanation": "No training is needed, and a longer time would not be an advantage."
+              "text": "More control over the hardware",
+              "explanation": "It is the other way round. With a managed API, AWS chooses and runs the hardware."
             }
           ],
           "correct": [
@@ -649,18 +649,18 @@
             },
             {
               "id": "b",
-              "text": "It gives the charity its own private GPU servers",
-              "explanation": "On-demand is serverless. The charity gets no servers of its own."
+              "text": "It gives the charity its own reserved capacity",
+              "explanation": "On-demand capacity is shared. Reserved capacity is a different option and is paid for even when idle."
             },
             {
               "id": "c",
-              "text": "It trains a new model for each yearly campaign",
-              "explanation": "On-demand inference does not train models."
+              "text": "It tunes the model with the donation data",
+              "explanation": "On-demand inference does not change the model. Tuning is a separate step."
             },
             {
               "id": "d",
-              "text": "It makes sure that every visitor will donate",
-              "explanation": "No technology can guarantee this."
+              "text": "It has one fixed price for the whole year",
+              "explanation": "On-demand has no yearly price. The bill follows the tokens that are used."
             }
           ],
           "correct": [
@@ -1073,7 +1073,8 @@
         "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1167,6 +1168,10 @@
         {
           "term": "Service tier",
           "meaning": "A choice for each request between price and speed: Priority, Standard or Flex. The Reserved tier uses capacity that you bought before."
+        },
+        {
+          "term": "Intelligent Prompt Routing",
+          "meaning": "An Amazon Bedrock feature. One endpoint sends each request to one of two models of the same family, to balance quality and cost. It is optimized for English prompts."
         }
       ],
       "analogy": "You already know this from **Amazon EC2**. On-demand tokens are like On-Demand Instances: flexible, with no commitment. Reserved capacity is like a commitment: cheaper per unit if you really use it, wasted if you do not. Batch and Flex are close to the idea of Spot: a lower price because you accept to wait. Cross-Region inference is like a load balancer over several Regions. And the first rule is the same too: right-size before you commit.",

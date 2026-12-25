@@ -205,12 +205,12 @@
         },
         {
           "id": "c",
-          "text": "Visitors receive the same recorded text at each painting",
+          "text": "Visitors receive the same recorded text at each painting in the room",
           "explanation": "A recording is not a dialogue. It does not react to the visitor."
         },
         {
           "id": "d",
-          "text": "Visitors type a painting number to start an audio file",
+          "text": "Visitors type the number of a painting to start the matching audio file",
           "explanation": "This is a fixed menu. It works without GenAI."
         },
         {
@@ -466,7 +466,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The change happened after the model's training data was collected",
+          "text": "The change is newer than the model's training data",
           "explanation": "A model does not know later events by itself. Current facts must be added to the context."
         },
         {
@@ -735,13 +735,13 @@
         },
         {
           "id": "c",
-          "text": "The model should have a name that customers can remember",
-          "explanation": "Users see the car maker's product. The model name does not matter."
+          "text": "The model should rank first in a public benchmark",
+          "explanation": "A benchmark helps to make a short list. A model in fifth place can still be the right one."
         },
         {
           "id": "d",
-          "text": "The provider should publish a new model every single month",
-          "explanation": "Frequent releases are not needed for this product, and each change needs a new test."
+          "text": "The model should support fine-tuning for later versions",
+          "explanation": "This is useful to have, but the product can start without it."
         },
         {
           "id": "e",
@@ -754,6 +754,49 @@
         "b"
       ],
       "clue": "A hard limit is something that makes the product illegal or unusable if it fails."
+    },
+    {
+      "id": "Q-2.2.3-07",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/industries/opportunities-for-telecoms-with-small-language-models/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-model-selection.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Forest workers need a language assistant on a handheld device. It answers simple questions about 80 plant species. There is often no network, and the device has little memory. Which model choice is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A small language model that runs on the device",
+          "explanation": "It needs little compute and memory, works without a network and can handle a narrow task."
+        },
+        {
+          "id": "b",
+          "text": "A large language model behind a cloud API",
+          "explanation": "It would not answer where there is no network."
+        },
+        {
+          "id": "c",
+          "text": "A large reasoning model with high effort",
+          "explanation": "Deep step-by-step thinking is not needed for simple questions, and it needs far more compute."
+        },
+        {
+          "id": "d",
+          "text": "An image generation model on the device",
+          "explanation": "It creates pictures. The workers need answers in text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No network\" and \"little memory\" are hard limits, and the task is narrow."
     },
     {
       "id": "Q-2.2.4-01",
@@ -805,7 +848,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "https://www.business.qld.gov.au/running-business/finance/improve-performance/calculators/return-on-investment"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1004,13 +1048,13 @@
         },
         {
           "id": "d",
-          "text": "The temperature value that the developers have chosen",
-          "explanation": "This is a technical setting."
+          "text": "The number of tokens that the assistant uses each day",
+          "explanation": "This is a usage number. It helps to explain the cost but does not show value."
         },
         {
           "id": "e",
-          "text": "The number of GPUs that the model provider owns",
-          "explanation": "This has no link to the hotel's results."
+          "text": "The score of the model in a public benchmark",
+          "explanation": "A benchmark shows general skill. It says nothing about bookings or profit."
         }
       ],
       "correct": [

@@ -24,9 +24,11 @@
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
-        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/",
+        "https://aws.amazon.com/what-is/recurrent-neural-network/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Core AI terms",
       "minutes": 15,
@@ -139,6 +141,14 @@
         {
           "term": "Agentic AI",
           "meaning": "AI that works towards a goal with little supervision: it plans steps, uses tools and acts."
+        },
+        {
+          "term": "Convolutional neural network (CNN)",
+          "meaning": "A neural network that finds features in images, such as edges and shapes. It is used to classify images and find objects."
+        },
+        {
+          "term": "Recurrent neural network (RNN)",
+          "meaning": "A neural network that reads a sequence step by step, such as words or time series. Transformers have largely replaced it, because they process a sequence in parallel."
         }
       ],
       "analogy": "Think of a build pipeline. The **algorithm** is the compiler, the **data** is the source code, and **training** is the build job. The **model** is the artifact that comes out, and **inference** is serving requests with that artifact. Overfitting is like code that passes your unit tests only because it hard-codes the test values. The analogy stops in one place: a compiler gives exact results, while a model gives likely ones.",
@@ -260,7 +270,7 @@
             "https://aws.amazon.com/what-is/artificial-intelligence/",
             "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -303,7 +313,7 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
             "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -345,7 +355,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/what-is/overfitting/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -397,7 +407,7 @@
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "How AI, ML, deep learning, GenAI and agentic AI compare",
       "minutes": 12,
@@ -433,16 +443,16 @@
         "diagram": {
           "alt": "Nested boxes: AI contains ML, ML contains deep learning, and GenAI is built on deep learning. Agentic AI combines a model with planning and tools.",
           "lines": [
-            "+-- AI ----------------------------+",
-            "| hand-written rules               |",
-            "| +-- ML ------------------------+ |",
-            "| | learns from data             | |",
-            "| | +-- Deep learning ---------+ | |",
-            "| | | many-layer networks      | | |",
-            "| | | GenAI: creates content   | | |",
-            "| | +--------------------------+ | |",
-            "| +------------------------------+ |",
-            "+----------------------------------+",
+            "+-- AI --------------------------+",
+            "| hand-written rules             |",
+            "| +-- ML ----------------------+ |",
+            "| | learns from data           | |",
+            "| | +-- Deep learning -------+ | |",
+            "| | | many-layer networks    | | |",
+            "| | | GenAI: creates content | | |",
+            "| | +------------------------+ | |",
+            "| +----------------------------+ |",
+            "+--------------------------------+",
             "Agentic AI = model + plan + tools"
           ]
         }
@@ -576,7 +586,7 @@
             "https://aws.amazon.com/what-is/neural-network/",
             "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -619,7 +629,7 @@
             "https://aws.amazon.com/what-is/artificial-intelligence/",
             "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -662,7 +672,7 @@
             "https://aws.amazon.com/what-is/agentic-ai/",
             "https://aws.amazon.com/what-is/generative-ai/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -711,7 +721,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
         "https://aws.amazon.com/sagemaker/ai/pricing/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Types of inference",
       "minutes": 14,
@@ -749,15 +759,17 @@
           "lines": [
             "Is someone waiting for the answer?",
             " |",
-            " +-- no, all data is ready --> BATCH",
+            " +-- no, all data ready --> BATCH",
             " |",
             " +-- can wait, input is",
-            " |   large or slow ----> ASYNCHRONOUS",
+            " |   large or slow --> ASYNCHRONOUS",
             " |",
             " +-- yes, right now",
             "      |",
-            "      +-- steady traffic -> REAL-TIME",
-            "      +-- idle periods --> SERVERLESS"
+            "      +-- steady traffic",
+            "      |        --> REAL-TIME",
+            "      +-- idle periods",
+            "               --> SERVERLESS"
           ]
         }
       },
@@ -884,7 +896,7 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -927,12 +939,12 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "An architecture firm sends 3D scans of about 700 MB to a model as they are finished. Each scan takes 20 minutes to process, and staff are happy to get a message when the result is ready. Which inference type fits BEST?",
+          "stem": "A podcast platform sends each new recording to a model that cleans the sound. A file can be 800 MB and needs about 25 minutes. Creators upload at any hour and get an email when the file is done. Which inference type fits BEST?",
           "options": [
             {
               "id": "a",
@@ -947,18 +959,18 @@
             {
               "id": "c",
               "text": "Real-time",
-              "explanation": "It is made for small, fast requests. A request of 700 MB that takes 20 minutes is far over its limits."
+              "explanation": "It is made for small, fast requests. A file of 800 MB that takes 25 minutes is far over its limits."
             },
             {
               "id": "d",
               "text": "Batch",
-              "explanation": "Batch suits a dataset that is ready in advance. Here, single scans arrive at different times."
+              "explanation": "Batch suits a dataset that is ready in advance. Here, single files arrive at different times."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"About 700 MB\", \"20 minutes\" and \"a message when the result is ready\" describe a queue."
+          "clue": "\"800 MB\", \"25 minutes\" and \"an email when the file is done\" describe a queue for single large requests."
         },
         {
           "id": "C-1.1.3-03",
@@ -970,7 +982,7 @@
             "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1021,9 +1033,10 @@
         "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
-        "https://aws.amazon.com/sagemaker/ai/features/"
+        "https://aws.amazon.com/sagemaker/ai/features/",
+        "https://aws.amazon.com/blogs/machine-learning/time-series-forecasting-with-amazon-sagemaker-automl/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Types of data in AI models",
       "minutes": 12,
@@ -1059,14 +1072,14 @@
         "diagram": {
           "alt": "A grid of two questions. Structured and labeled: loans with a repaid column. Structured and unlabeled: shop visits per client. Unstructured and labeled: photos with a tag. Unstructured and unlabeled: raw call recordings.",
           "lines": [
-            "            labeled      unlabeled",
-            "          +------------+------------+",
-            "structured| loans with | shop visits|",
-            "          | \"repaid?\"  | per client |",
-            "          +------------+------------+",
-            "unstruct- | photos with| raw call   |",
-            "ured      | a tag      | recordings |",
-            "          +------------+------------+"
+            "          labeled     unlabeled",
+            "        +-----------+-----------+",
+            "struc-  | loans,    | shop      |",
+            "tured   | \"repaid?\" | visits    |",
+            "        +-----------+-----------+",
+            "unstruc-| photos    | raw call  |",
+            "tured   | with tag  | recordings|",
+            "        +-----------+-----------+"
           ]
         }
       },
@@ -1216,7 +1229,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/what-is/machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1259,7 +1272,7 @@
             "https://aws.amazon.com/what-is/structured-data/",
             "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1302,7 +1315,7 @@
             "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
             "https://aws.amazon.com/what-is/machine-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1347,9 +1360,11 @@
         "https://aws.amazon.com/what-is/machine-learning/",
         "https://aws.amazon.com/what-is/unsupervised-learning/",
         "https://aws.amazon.com/what-is/reinforcement-learning/",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Types of learning",
       "minutes": 13,
@@ -1385,12 +1400,12 @@
         "diagram": {
           "alt": "Data with answers leads to supervised learning: classification for a category, regression for a number. Data without answers leads to unsupervised learning, such as clustering. Actions with rewards lead to reinforcement learning.",
           "lines": [
-            "data with answers ----> SUPERVISED",
+            "data with answers ---> SUPERVISED",
             "   category --> classification",
             "   number ----> regression",
-            "data, no answers -----> UNSUPERVISED",
+            "data, no answers ----> UNSUPERVISED",
             "   groups ----> clustering",
-            "actions + rewards ----> REINFORCEMENT",
+            "actions + rewards --> REINFORCEMENT",
             "   agent <----> environment"
           ]
         }
@@ -1419,6 +1434,10 @@
         {
           "term": "Reward",
           "meaning": "The score that tells the agent how good an action was."
+        },
+        {
+          "term": "Self-supervised learning",
+          "meaning": "The model creates labels from the unlabeled data itself, for example by hiding the next word and guessing it. Foundation models are pre-trained this way."
         }
       ],
       "analogy": "Supervised learning is like tests with expected values: each run shows how wrong you are. Unsupervised learning is like grouping a million log lines by similarity, with nobody telling you the categories. Reinforcement learning is like an autoscaler that tries settings, sees cost and latency as its score, and slowly finds a good policy.",
@@ -1517,7 +1536,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/what-is/reinforcement-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -1560,7 +1579,7 @@
             "https://aws.amazon.com/what-is/machine-learning/",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1603,7 +1622,7 @@
             "https://aws.amazon.com/what-is/unsupervised-learning/",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",

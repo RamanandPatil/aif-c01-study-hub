@@ -541,13 +541,13 @@
             },
             {
               "id": "b",
-              "text": "High responsiveness",
-              "explanation": "Quick answers are an advantage. They do not stop the lender from explaining a decision."
+              "text": "Hallucination",
+              "explanation": "Invented facts are a real risk of LLMs, but the story asks for reasons behind a decision."
             },
             {
               "id": "c",
-              "text": "Limited languages",
-              "explanation": "The story does not mention any language problem."
+              "text": "Nondeterminism",
+              "explanation": "Different answers to the same input are a real risk too. Here the problem is that nobody can show how one decision was made."
             },
             {
               "id": "d",
@@ -618,7 +618,9 @@
         "https://aws.amazon.com/bedrock/model-choice/",
         "https://aws.amazon.com/bedrock/pricing/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
-        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://aws.amazon.com/blogs/industries/opportunities-for-telecoms-with-small-language-models/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -706,6 +708,14 @@
         {
           "term": "Benchmark",
           "meaning": "A public test with fixed tasks, used to compare models in a general way."
+        },
+        {
+          "term": "Small language model (SLM)",
+          "meaning": "A smaller version of an LLM. It needs much less compute and memory, so it can run on a phone or another edge device. It suits narrow tasks."
+        },
+        {
+          "term": "Reasoning model",
+          "meaning": "A model that can think step by step before it answers. It helps with hard, multi-step problems, but it uses more tokens."
         }
       ],
       "analogy": "It is like choosing a **database engine or an instance type**. You do not start with the biggest one. You start with the access pattern and the limits: consistency, latency, Region, budget. Then you run a load test with your own queries, because public benchmark numbers rarely match your workload. The same discipline works for models.",
@@ -948,7 +958,8 @@
         "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/",
         "https://aws.amazon.com/blogs/apn/delivering-business-value-through-generative-ai-use-cases-and-insights-for-cxos/",
         "https://advertising.amazon.com/blog/marketing-metrics",
-        "https://www.appsflyer.com/glossary/arpu/"
+        "https://www.appsflyer.com/glossary/arpu/",
+        "https://www.business.qld.gov.au/running-business/finance/improve-performance/calculators/return-on-investment"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

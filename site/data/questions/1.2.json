@@ -12,7 +12,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -54,7 +54,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -97,7 +97,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -140,7 +140,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -183,7 +183,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "recall",
@@ -232,7 +232,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -275,7 +275,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -318,7 +318,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -362,7 +362,7 @@
         "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -405,7 +405,7 @@
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "recall",
@@ -453,7 +453,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -495,7 +495,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -538,7 +538,7 @@
         "https://aws.amazon.com/what-is/unsupervised-learning/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -581,7 +581,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -623,7 +623,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -672,7 +672,7 @@
         "https://docs.aws.amazon.com/forecast/latest/dg/doc-history.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -714,7 +714,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -757,7 +757,7 @@
         "https://aws.amazon.com/transcribe/features/",
         "https://aws.amazon.com/what-is/nlp/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -800,7 +800,7 @@
         "https://aws.amazon.com/what-is/agentic-ai/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -842,7 +842,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/computer-vision/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -890,7 +890,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -933,7 +933,7 @@
         "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/translate/latest/dg/what-is-languages.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -975,7 +975,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/polly/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1018,7 +1018,7 @@
         "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1061,7 +1061,7 @@
         "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
         "https://aws.amazon.com/transcribe/features/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1110,7 +1110,7 @@
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -1153,7 +1153,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1196,7 +1196,7 @@
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1239,7 +1239,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1283,7 +1283,7 @@
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",

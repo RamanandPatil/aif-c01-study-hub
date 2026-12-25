@@ -252,33 +252,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "What is an embedding in generative AI?",
+          "stem": "A bookshop turns each book description into an embedding. Two books have embeddings that are very close to each other. What does this show?",
           "options": [
             {
               "id": "a",
-              "text": "A list of numbers that captures the meaning of an item",
-              "explanation": "An embedding is a vector. Items with similar meaning get vectors that are close together, so software can compare them."
+              "text": "Their descriptions have a similar meaning",
+              "explanation": "An embedding is a vector that holds meaning. Similar meaning gives vectors that are close together."
             },
             {
               "id": "b",
-              "text": "A short instruction that tells the model how to answer",
-              "explanation": "That is part of a prompt. An embedding is numerical and is not written as an instruction."
+              "text": "Their descriptions have the same number of words",
+              "explanation": "Length is not what a vector compares. A short and a long text can mean the same."
             },
             {
               "id": "c",
-              "text": "A piece of a long document that is prepared for search",
-              "explanation": "That is a chunk. A chunk is still text. The embedding is made from the chunk."
+              "text": "Their descriptions were written by one author",
+              "explanation": "An embedding does not record who wrote a text."
             },
             {
               "id": "d",
-              "text": "A rule that blocks harmful content in a model's answer",
-              "explanation": "That describes a safety filter. Embeddings represent meaning and do not block anything."
+              "text": "Their descriptions were added on the same day",
+              "explanation": "A date is stored as metadata. It does not decide how close two vectors are."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"What is\" asks for the form of the thing. An embedding is always numerical."
+          "clue": "\"Close to each other\" is about distance between vectors, and distance stands for difference in meaning."
         },
         {
           "id": "C-2.1.1-02",
@@ -308,8 +308,8 @@
             },
             {
               "id": "c",
-              "text": "Add random noise to each page",
-              "explanation": "Adding noise is part of training a diffusion model. It would damage the documents."
+              "text": "Convert them into one large image",
+              "explanation": "This would hide the text from a text search and would not make the unit smaller."
             },
             {
               "id": "d",
@@ -1047,7 +1047,8 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html",
         "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
-        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1124,6 +1125,10 @@
         {
           "term": "Prompt caching",
           "meaning": "Reusing a repeated start of a prompt, so that it is cheaper and faster to read again."
+        },
+        {
+          "term": "Reasoning tokens (extended thinking)",
+          "meaning": "Tokens that some models use to think step by step before the answer. In Amazon Nova 2 they are billed as output tokens, even when you do not see the thinking."
         }
       ],
       "analogy": "It is like a **metered API that charges for both request size and response size**, with a higher rate for the response. You would remove unused fields from the payload, cache what repeats, page the results and move reports to a night job. The same habits work here: shorter prompts, prompt caching, an output limit and batch inference.",
@@ -1777,6 +1782,10 @@
         {
           "term": "Workflow orchestration",
           "meaning": "Coordinating the steps, tools and agents, in the right order and with error handling."
+        },
+        {
+          "term": "Human in the loop",
+          "meaning": "A step where a person checks or approves what an agent wants to do. It is useful for risky actions, such as payments."
         }
       ],
       "analogy": "You already know this design from distributed systems. An **agent** is a service with a control loop, like a Kubernetes controller that works towards a desired state. **MCP** is like a standard driver interface: one connector shape for many tools. **A2A** is service-to-service communication between agents. A **supervisor** is an orchestrator, a **swarm** is closer to choreography, and a **graph** is a state machine. The big difference: a language model chooses the next step, so two runs can take different paths.",
@@ -1896,33 +1905,33 @@
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "What is the role of the Model Context Protocol (MCP) in agentic AI?",
+          "stem": "A vendor says that its ticket system now has an MCP server. What does this mean for a team that builds AI agents?",
           "options": [
             {
               "id": "a",
-              "text": "It gives agents a standard way to connect to tools and data",
-              "explanation": "MCP is an open standard. A tool that supports it can be used by many agents without a custom connector."
+              "text": "Any agent that supports MCP can use the ticket system",
+              "explanation": "MCP is an open standard. The team does not need to write a special connector for each agent."
             },
             {
               "id": "b",
-              "text": "It trains agents on labeled examples of good conversations",
-              "explanation": "Training changes a model. MCP is about connections and does not train anything."
+              "text": "The ticket system now trains the agents of the team",
+              "explanation": "MCP is about connections. It does not train a model."
             },
             {
               "id": "c",
-              "text": "It stores embeddings and finds the most similar documents",
-              "explanation": "That is the job of a vector store. An agent could reach one through MCP."
+              "text": "The tickets are now stored as vectors for similarity search",
+              "explanation": "That is the job of a vector store. MCP does not change how data is stored."
             },
             {
               "id": "d",
-              "text": "It blocks harmful content in the answers of an agent",
+              "text": "The answers of the agents are now checked for harmful text",
               "explanation": "That is the job of a guardrail. MCP does not filter content."
             }
           ],
           "correct": [
             "a"
           ],
-          "clue": "\"Protocol\" is a rule for communication, here between agents and outside systems."
+          "clue": "\"MCP server\" means that a tool offers itself through the common standard."
         },
         {
           "id": "C-2.1.6-02",

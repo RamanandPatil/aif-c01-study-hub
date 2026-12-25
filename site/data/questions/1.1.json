@@ -14,7 +14,7 @@
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
         "https://aws.amazon.com/what-is/neural-network/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -57,7 +57,7 @@
         "https://aws.amazon.com/what-is/nlp/",
         "https://aws.amazon.com/what-is/artificial-intelligence/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -100,7 +100,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
         "https://aws.amazon.com/what-is/overfitting/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -143,7 +143,7 @@
         "https://aws.amazon.com/what-is/agentic-ai/",
         "https://aws.amazon.com/what-is/generative-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -187,7 +187,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
         "https://aws.amazon.com/what-is/large-language-model/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -227,6 +227,50 @@
       "clue": "Training builds or changes the model. Inferencing only uses it."
     },
     {
+      "id": "Q-1.1.1-06",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/",
+        "https://aws.amazon.com/what-is/recurrent-neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which type of neural network is MOST closely linked to image classification?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Convolutional neural network (CNN)",
+          "explanation": "Its convolutional layers extract features from an image, such as edges and shapes, and use them to classify it."
+        },
+        {
+          "id": "b",
+          "text": "Recurrent neural network (RNN)",
+          "explanation": "It processes sequences, such as words or time series, one step after another."
+        },
+        {
+          "id": "c",
+          "text": "Large language model (LLM)",
+          "explanation": "It is trained on huge amounts of text and works mainly with language."
+        },
+        {
+          "id": "d",
+          "text": "Linear regression model",
+          "explanation": "It predicts a number from input values and has no layers that find shapes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Link the names to the data: convolutional with images, recurrent with sequences."
+    },
+    {
       "id": "Q-1.1.2-01",
       "objectiveIds": [
         "1.1.2"
@@ -236,7 +280,7 @@
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
         "https://aws.amazon.com/what-is/neural-network/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -279,7 +323,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -322,7 +366,7 @@
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://aws.amazon.com/what-is/agentic-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -365,7 +409,7 @@
         "https://aws.amazon.com/what-is/agentic-ai/",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -409,7 +453,7 @@
         "https://aws.amazon.com/what-is/large-language-model/",
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "recall",
@@ -457,7 +501,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -500,7 +544,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -543,7 +587,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -586,7 +630,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -629,7 +673,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "comparison",
@@ -678,7 +722,7 @@
         "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
         "https://aws.amazon.com/what-is/structured-data/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -687,12 +731,12 @@
       "options": [
         {
           "id": "a",
-          "text": "A database table of orders with fixed columns",
+          "text": "A database table of orders",
           "explanation": "The columns are a fixed schema, and each row follows it. That is structured data."
         },
         {
           "id": "b",
-          "text": "A set of recorded customer calls",
+          "text": "A set of recorded customer calls to a hotline",
           "explanation": "Audio has no fixed schema, so it is unstructured."
         },
         {
@@ -721,7 +765,7 @@
         "https://aws.amazon.com/what-is/machine-learning/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -762,9 +806,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/blogs/machine-learning/create-train-test-and-validation-splits-on-your-data-for-machine-learning-with-amazon-sagemaker-data-wrangler/",
-        "https://aws.amazon.com/what-is/overfitting/"
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://aws.amazon.com/blogs/machine-learning/time-series-forecasting-with-amazon-sagemaker-automl/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -807,7 +852,7 @@
         "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -849,7 +894,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -898,7 +943,7 @@
         "https://aws.amazon.com/what-is/unsupervised-learning/",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -940,7 +985,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/reinforcement-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -983,7 +1028,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1027,7 +1072,7 @@
         "https://aws.amazon.com/what-is/machine-learning/",
         "https://aws.amazon.com/what-is/unsupervised-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1070,7 +1115,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
         "https://aws.amazon.com/what-is/machine-learning/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1108,6 +1153,49 @@
         "b"
       ],
       "clue": "Look for problems where a known result can be attached to each past example."
+    },
+    {
+      "id": "Q-1.1.5-06",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/deep-learning-in-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A provider trains a foundation model on billions of web pages. No person labels them. The training hides a part of each text, and the hidden part is the correct answer that the model must guess. Which term BEST describes this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Self-supervised learning",
+          "explanation": "The labels come from the data itself. This is how foundation models learn from huge unlabeled text."
+        },
+        {
+          "id": "b",
+          "text": "Supervised learning",
+          "explanation": "This needs labels that are supplied with the data, often by people. Here nobody labels the pages."
+        },
+        {
+          "id": "c",
+          "text": "Reinforcement learning",
+          "explanation": "This uses actions and rewards in an environment. The story has a hidden text and a correct answer."
+        },
+        {
+          "id": "d",
+          "text": "Clustering",
+          "explanation": "This finds groups of similar items. The model here predicts missing text and forms no groups."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The correct answer is taken from the text itself, so the data supplies its own labels."
     }
   ]
 }
