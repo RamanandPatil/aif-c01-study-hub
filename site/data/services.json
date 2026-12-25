@@ -2193,7 +2193,7 @@
       "name": "Amazon GuardDuty",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Watches your account all the time for signs of attacks. It is not in the exam list, but \"threat detection\" is a topic and it can appear as an option.",
+      "purpose": "Watches your account all the time for signs of attacks. AWS lists it as out of scope for this exam, but \"threat detection\" is a topic and it can appear as an option.",
       "whenToUse": [
         "You want to detect strange activity, such as stolen credentials.",
         "You want to see unusual calls to models in Bedrock or SageMaker AI (AI Protection)."
@@ -2228,7 +2228,7 @@
       "name": "AWS Security Hub",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Brings security findings from several AWS services into one place and checks your account against best practices. AWS pages also call it AWS Security Hub CSPM. It is not in the exam list.",
+      "purpose": "Brings security findings from several AWS services into one place and checks your account against best practices. AWS pages also call it AWS Security Hub CSPM. AWS lists it as out of scope for this exam.",
       "whenToUse": [
         "You use several security services and want one view."
       ],
@@ -2292,7 +2292,7 @@
       "name": "AWS Clean Rooms",
       "category": "Analytics",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Lets companies analyze their data together without showing the raw data to each other. It is not in the exam list.",
+      "purpose": "Lets companies analyze their data together without showing the raw data to each other. AWS lists it as out of scope for this exam.",
       "whenToUse": [
         "Two companies want joint results and must protect the data of their customers."
       ],
@@ -2389,7 +2389,7 @@
       "name": "AWS WAF",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "A firewall for web applications and APIs. It blocks common web attacks and can limit how many requests one client sends. It is not in the exam list.",
+      "purpose": "A firewall for web applications and APIs. It blocks common web attacks and can limit how many requests one client sends. AWS lists it as out of scope for this exam.",
       "whenToUse": [
         "Your AI application is open to the internet, and one client must not send thousands of requests."
       ],
@@ -2421,7 +2421,7 @@
       "name": "Amazon Cognito",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Adds sign-up and sign-in for the users of a web or mobile application. It is not in the exam list.",
+      "purpose": "Adds sign-up and sign-in for the users of a web or mobile application. AWS lists it as out of scope for this exam.",
       "whenToUse": [
         "Customers must log in to your chatbot application."
       ],

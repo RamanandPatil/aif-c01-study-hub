@@ -358,6 +358,21 @@
       "kind": "scenario",
       "front": "Why must evaluation examples stay out of the training data?",
       "back": "The model has seen them, so the score looks too good and does not predict results on new data."
+    },
+    {
+      "id": "F-3.3.3-08",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/fine-tune-large-language-models-with-reinforcement-learning-from-human-or-ai-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] RLHF or RLAIF: who gives the feedback?",
+      "back": "RLHF: people. RLAIF: mostly another AI model."
     }
   ]
 }

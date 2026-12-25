@@ -483,6 +483,21 @@
       "kind": "difference",
       "front": "How does a swarm differ from a graph in multi-agent systems?",
       "back": "In a swarm, agents decide together who works next. In a graph, the paths between agents are defined in advance."
+    },
+    {
+      "id": "F-2.1.6-07",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] Episodic or semantic memory of an agent: what is the difference?",
+      "back": "Episodic: past events. Semantic: general facts."
     }
   ]
 }

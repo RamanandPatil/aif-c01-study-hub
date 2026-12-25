@@ -24,7 +24,7 @@ export const PAGES = [
   { id: 'final48', title: 'Final 48 hours', group: 'Track', about: 'Top traps, cheat sheets, your weakest cards and an exam-day checklist.' },
   { id: 'settings', title: 'Settings', group: 'Track', about: 'Exam date, weekly hours, theme, and export, import or reset of progress.' },
   // In the search box, not in the menu.
-  { id: 'search', title: 'Search', group: null, about: 'One search over lessons, services, glossary terms and cards.' },
+  { id: 'search', title: 'Glossary and search', group: 'Reference', about: 'All terms from A to Z, and one search over lessons, services, terms and cards.' },
 ];
 
 export const DEFAULT_PAGE = 'today';

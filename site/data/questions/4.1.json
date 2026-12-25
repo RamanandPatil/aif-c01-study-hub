@@ -1054,6 +1054,49 @@
       "clue": "The text is confidential, and the tool is a free consumer service."
     },
     {
+      "id": "Q-4.1.4-07",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which term describes a fluent answer from a model that is not true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hallucination",
+          "explanation": "The model writes text that sounds right, but it is false or has no source."
+        },
+        {
+          "id": "b",
+          "text": "Overfitting",
+          "explanation": "An overfitted model works well on training data and badly on new data."
+        },
+        {
+          "id": "c",
+          "text": "Data drift",
+          "explanation": "Data drift means that new input data differs from the training data."
+        },
+        {
+          "id": "d",
+          "text": "Toxicity",
+          "explanation": "Toxic output is insulting or harmful. It can be true or false."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The model \"sees\" something that does not exist."
+    },
+    {
       "id": "Q-4.1.5-01",
       "objectiveIds": [
         "4.1.5"
@@ -1316,6 +1359,49 @@
         "a"
       ],
       "clue": "The technique must change how much each group counts."
+    },
+    {
+      "id": "Q-4.1.5-07",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is a curated data source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A source that collects all public web pages without any filter",
+          "explanation": "Without checks, errors and harmful content stay in the data."
+        },
+        {
+          "id": "b",
+          "text": "A source that only the model provider is allowed to read or change",
+          "explanation": "Access rights say nothing about quality."
+        },
+        {
+          "id": "c",
+          "text": "A source that a program fills with random numbers for a first test",
+          "explanation": "Random numbers do not describe the real world."
+        },
+        {
+          "id": "d",
+          "text": "A source that people chose, checked and cleaned for a purpose",
+          "explanation": "The origin and the quality are known."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A museum curator selects each item with care."
     },
     {
       "id": "Q-4.1.6-01",

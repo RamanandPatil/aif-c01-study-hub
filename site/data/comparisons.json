@@ -3570,6 +3570,1439 @@
           "clue": "Think about how capacity is bought and what happens at night."
         }
       ]
+    },
+    {
+      "id": "CMP-learning-types",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/",
+        "https://aws.amazon.com/what-is/reinforcement-learning/",
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Supervised, unsupervised, self-supervised, reinforcement learning",
+      "columns": [
+        "Supervised",
+        "Unsupervised",
+        "Self-supervised",
+        "Reinforcement"
+      ],
+      "rows": [
+        {
+          "aspect": "Learns from",
+          "values": [
+            "Examples with the right answer",
+            "Examples without answers",
+            "Unlabeled data that makes its own labels",
+            "Rewards and penalties for actions"
+          ]
+        },
+        {
+          "aspect": "Typical result",
+          "values": [
+            "A category or a number",
+            "Groups, unusual items",
+            "A foundation model",
+            "A strategy for decisions in a row"
+          ]
+        },
+        {
+          "aspect": "Example",
+          "values": [
+            "Is this payment fraud?",
+            "Which customers are similar?",
+            "Guess the hidden next word",
+            "A robot learns to walk"
+          ]
+        },
+        {
+          "aspect": "What you must supply",
+          "values": [
+            "Labels, often made by people",
+            "A lot of data, and people who judge the groups",
+            "A very large amount of raw data",
+            "An environment and a reward"
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "Labels can be wrong or biased",
+            "It cannot name the groups for you",
+            "It is not the same as fine-tuning",
+            "It does not learn from a fixed list of answers"
+          ]
+        }
+      ],
+      "decidingClue": "Ask what tells the model that it was right. A label = supervised. Nothing = unsupervised. The data itself = self-supervised. A reward = reinforcement.",
+      "questions": [
+        {
+          "id": "CQ-learning-types-01",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/",
+            "https://aws.amazon.com/what-is/reinforcement-learning/",
+            "https://aws.amazon.com/what-is/foundation-models/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A lift company wants software that decides which lift goes to which floor. The software may try many plans in a simulator and gets points for short waiting times. Which type of learning is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Supervised learning",
+              "explanation": "There is no list of examples with the correct plan."
+            },
+            {
+              "id": "b",
+              "text": "Unsupervised learning",
+              "explanation": "The goal is not to find groups in data."
+            },
+            {
+              "id": "c",
+              "text": "Reinforcement learning",
+              "explanation": "It takes actions in an environment and gets a reward."
+            },
+            {
+              "id": "d",
+              "text": "Self-supervised learning",
+              "explanation": "The model does not predict hidden parts of its own data."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "Points for good actions."
+        },
+        {
+          "id": "CQ-learning-types-02",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/",
+            "https://aws.amazon.com/what-is/reinforcement-learning/",
+            "https://aws.amazon.com/what-is/foundation-models/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A museum has 80,000 photos of old coins. Nobody has written what is on them. The museum wants to see which coins look alike. Which type of learning fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unsupervised learning",
+              "explanation": "The photos have no labels, and the aim is to find similar items."
+            },
+            {
+              "id": "b",
+              "text": "Supervised learning",
+              "explanation": "This needs labels, and the museum has none."
+            },
+            {
+              "id": "c",
+              "text": "Reinforcement learning",
+              "explanation": "There are no actions and no rewards."
+            },
+            {
+              "id": "d",
+              "text": "Transfer learning with labeled coin types",
+              "explanation": "This also needs labels for the new task."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "No descriptions, and the word \"alike\"."
+        },
+        {
+          "id": "CQ-learning-types-03",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/",
+            "https://aws.amazon.com/what-is/reinforcement-learning/",
+            "https://aws.amazon.com/what-is/foundation-models/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Team 1 pre-trains a model that hides words in raw text and guesses them. Team 2 trains a model with 5,000 emails that employees marked as \"urgent\" or \"normal\". Which types of learning are these?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: supervised. 2: self-supervised.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "b",
+              "text": "1: reinforcement. 2: unsupervised.",
+              "explanation": "Nobody gives rewards in team 1, and team 2 has labels."
+            },
+            {
+              "id": "c",
+              "text": "1: unsupervised. 2: reinforcement.",
+              "explanation": "Team 2 uses labels, not rewards."
+            },
+            {
+              "id": "d",
+              "text": "1: self-supervised. 2: supervised.",
+              "explanation": "The hidden word is a label that comes from the text itself. The marks in team 2 come from people."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "Who makes the answer: the data or a person?"
+        }
+      ]
+    },
+    {
+      "id": "CMP-regression-classification-clustering",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Regression, classification, clustering",
+      "columns": [
+        "Regression",
+        "Classification",
+        "Clustering"
+      ],
+      "rows": [
+        {
+          "aspect": "Answer",
+          "values": [
+            "A number",
+            "A category from a known list",
+            "Groups that you did not know before"
+          ]
+        },
+        {
+          "aspect": "Needs labels?",
+          "values": [
+            "Yes",
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "aspect": "Example",
+          "values": [
+            "How many ice creams will we sell?",
+            "Will this customer leave: yes or no?",
+            "Which customers behave alike?"
+          ]
+        },
+        {
+          "aspect": "Measure",
+          "values": [
+            "Size of the error, such as RMSE",
+            "Accuracy, precision, recall, F1",
+            "People judge if the groups are useful"
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "\"Predict\" does not always mean regression",
+            "A yes/no answer is also a category",
+            "It does not give names to the groups"
+          ]
+        }
+      ],
+      "decidingClue": "Look at the answer that the business wants. A number = regression. A name from a list = classification. New groups = clustering.",
+      "questions": [
+        {
+          "id": "CQ-regression-classification-clustering-01",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "easy",
+          "stem": "A bakery wants to know how many loaves it will sell tomorrow. It has sales numbers from three years. Which technique fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clustering",
+              "explanation": "This makes groups. It does not predict a number."
+            },
+            {
+              "id": "b",
+              "text": "Regression",
+              "explanation": "The answer is a number, and past examples have the right number."
+            },
+            {
+              "id": "c",
+              "text": "Binary classification",
+              "explanation": "This gives one of two categories."
+            },
+            {
+              "id": "d",
+              "text": "Multiclass classification",
+              "explanation": "This gives a category from a list, not a number."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "\"How many\" asks for a number."
+        },
+        {
+          "id": "CQ-regression-classification-clustering-02",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A streaming service wants to discover types of viewers from their watching habits. It has no types in mind. Which technique fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Classification",
+              "explanation": "This needs a known list of types and labeled viewers."
+            },
+            {
+              "id": "b",
+              "text": "Regression",
+              "explanation": "This predicts a number."
+            },
+            {
+              "id": "c",
+              "text": "Clustering",
+              "explanation": "It finds groups in data without labels."
+            },
+            {
+              "id": "d",
+              "text": "Rules written by experts",
+              "explanation": "The service does not know the types, so nobody can write the rules."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "No list of types exists yet."
+        },
+        {
+          "id": "CQ-regression-classification-clustering-03",
+          "objectiveIds": [
+            "1.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://aws.amazon.com/what-is/unsupervised-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Request 1: \"Tell us if a machine will fail in the next week, yes or no.\" Request 2: \"Tell us how many hours the machine will still run.\" Which techniques fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: classification. 2: regression.",
+              "explanation": "Yes or no is a category. Hours are a number."
+            },
+            {
+              "id": "b",
+              "text": "1: regression. 2: classification.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "1: clustering. 2: regression.",
+              "explanation": "Request 1 has a known list of two answers, so it is not clustering."
+            },
+            {
+              "id": "d",
+              "text": "1: classification. 2: clustering.",
+              "explanation": "Request 2 asks for a number, not for groups."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The same machine, but two kinds of answer."
+        }
+      ]
+    },
+    {
+      "id": "CMP-vector-stores-on-aws",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "OpenSearch Service, Aurora, RDS for PostgreSQL, Neptune for vectors",
+      "columns": [
+        "OpenSearch Service",
+        "Aurora PostgreSQL",
+        "RDS for PostgreSQL",
+        "Neptune"
+      ],
+      "rows": [
+        {
+          "aspect": "Kind of store",
+          "values": [
+            "Search engine",
+            "Relational database made by AWS",
+            "Standard managed PostgreSQL",
+            "Graph database"
+          ]
+        },
+        {
+          "aspect": "Vectors through",
+          "values": [
+            "Built-in vector search",
+            "The pgvector extension",
+            "The pgvector extension",
+            "Neptune Analytics"
+          ]
+        },
+        {
+          "aspect": "Strong point",
+          "values": [
+            "Keyword and vector search together, large scale",
+            "Vectors next to business data, high performance",
+            "Vectors in a database that you already run",
+            "Follows relationships between things"
+          ]
+        },
+        {
+          "aspect": "Clue words",
+          "values": [
+            "\"Hybrid search\", \"full-text\"",
+            "\"Relational\", \"SQL joins\", \"high performance\"",
+            "\"We already use RDS for PostgreSQL\"",
+            "\"Relationships\", \"graph\", \"GraphRAG\""
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "Not a replacement for a transaction database",
+            "Not every Aurora edition uses pgvector",
+            "Not for every RDS engine",
+            "Not needed when data has no important links"
+          ]
+        }
+      ],
+      "decidingClue": "Look at the data that the company already has. PostgreSQL = add pgvector. Text search and vectors = OpenSearch Service. Relationships = Neptune.",
+      "questions": [
+        {
+          "id": "CQ-vector-stores-on-aws-01",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+            "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A clinic group runs its booking system on Amazon RDS for PostgreSQL. It wants to add a small semantic search over notes in the same database, with as little new infrastructure as possible. What should it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Move all bookings to Amazon Neptune",
+              "explanation": "A graph database is not needed for this task, and moving is a large project."
+            },
+            {
+              "id": "b",
+              "text": "Build a new search cluster with OpenSearch Service",
+              "explanation": "This works, but it adds a second system to run."
+            },
+            {
+              "id": "c",
+              "text": "Store the notes in Amazon S3 Glacier",
+              "explanation": "This is archive storage without search by meaning."
+            },
+            {
+              "id": "d",
+              "text": "Use the pgvector extension in the current database",
+              "explanation": "The vectors stay next to the data, and no new system is needed."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "The database is already there."
+        },
+        {
+          "id": "CQ-vector-stores-on-aws-02",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+            "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A news archive needs one search over 90 million articles. Users type exact names and also free questions, and results must combine both kinds of search. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Neptune",
+              "explanation": "This is for questions about relationships."
+            },
+            {
+              "id": "b",
+              "text": "Amazon OpenSearch Service",
+              "explanation": "It combines keyword search and vector search, also at large scale."
+            },
+            {
+              "id": "c",
+              "text": "Amazon DynamoDB",
+              "explanation": "This is a key-value database for fast access with a known key."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Redshift",
+              "explanation": "This is a data warehouse for analytics."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "Exact words and meaning in one search."
+        },
+        {
+          "id": "CQ-vector-stores-on-aws-03",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+            "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Project 1 asks: \"Which suppliers are linked to this broken part through other companies?\" Project 2 asks: \"Which product texts mean something similar, for products with stock above 10 in our Aurora tables?\" Which stores fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: Aurora PostgreSQL with pgvector. 2: Neptune.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "b",
+              "text": "1: Amazon S3 Glacier. 2: Neptune.",
+              "explanation": "An archive cannot follow links, and stock numbers are relational data."
+            },
+            {
+              "id": "c",
+              "text": "1: Neptune. 2: Aurora PostgreSQL with pgvector.",
+              "explanation": "Links between companies are a graph. Project 2 combines vectors with a condition on relational data."
+            },
+            {
+              "id": "d",
+              "text": "1: OpenSearch Service. 2: Amazon Macie.",
+              "explanation": "Macie finds sensitive data. It is not a database."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "One question follows links, one uses tables."
+        }
+      ]
+    },
+    {
+      "id": "CMP-quick-kiro-strands-transform",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://kiro.dev/",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/transform/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Amazon Quick, Kiro, Strands Agents, AWS Transform",
+      "columns": [
+        "Amazon Quick",
+        "Kiro",
+        "Strands Agents",
+        "AWS Transform"
+      ],
+      "rows": [
+        {
+          "aspect": "Who uses it",
+          "values": [
+            "Business users",
+            "Developers who write software",
+            "Developers who build agents",
+            "Teams that modernize old systems"
+          ]
+        },
+        {
+          "aspect": "Main job",
+          "values": [
+            "Chat with company data, dashboards, automation",
+            "From an idea to a spec, code and tests",
+            "An open source SDK to build agents",
+            "Move and update old applications"
+          ]
+        },
+        {
+          "aspect": "Code needed?",
+          "values": [
+            "No",
+            "It helps you to write code",
+            "Yes",
+            "AI agents do much of the work, people check it"
+          ]
+        },
+        {
+          "aspect": "Clue words",
+          "values": [
+            "\"Employees\", \"dashboards\", \"no code\"",
+            "\"IDE\", \"spec\", \"code\"",
+            "\"SDK\", \"open source\", \"multi-agent\"",
+            "\"Mainframe\", \"VMware\", \".NET\""
+          ]
+        },
+        {
+          "aspect": "Older name in study material",
+          "values": [
+            "Amazon Q Business, QuickSight",
+            "Amazon Q Developer",
+            "None",
+            "None"
+          ]
+        }
+      ],
+      "decidingClue": "Ask who the user is. Office staff = Quick. A programmer in an IDE = Kiro. A programmer who builds an agent = Strands Agents. An old system that must move = Transform.",
+      "questions": [
+        {
+          "id": "CQ-quick-kiro-strands-transform-01",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+            "https://kiro.dev/",
+            "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+            "https://aws.amazon.com/transform/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An insurance company runs a mainframe application from 1988. It wants to move it to a modern platform with the help of AI agents. Which AWS service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS Transform",
+              "explanation": "It uses AI agents to modernize older applications, such as mainframe systems."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Quick",
+              "explanation": "This is a workspace for business users."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Polly",
+              "explanation": "This turns text into speech."
+            },
+            {
+              "id": "d",
+              "text": "Strands Agents",
+              "explanation": "This is an SDK to build your own agents. The company wants a ready service for the move."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Old system, modern platform."
+        },
+        {
+          "id": "CQ-quick-kiro-strands-transform-02",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+            "https://kiro.dev/",
+            "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+            "https://aws.amazon.com/transform/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "easy",
+          "stem": "Sales managers want to ask questions about company numbers in everyday language and see dashboards. They do not write code. Which service fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kiro",
+              "explanation": "This helps developers to write software."
+            },
+            {
+              "id": "b",
+              "text": "Strands Agents",
+              "explanation": "This needs programming."
+            },
+            {
+              "id": "c",
+              "text": "Amazon SageMaker AI",
+              "explanation": "This is for teams that build and host models."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Quick",
+              "explanation": "It gives business users dashboards and chat with company data."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "Look at the job of the users."
+        },
+        {
+          "id": "CQ-quick-kiro-strands-transform-03",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+            "https://kiro.dev/",
+            "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+            "https://aws.amazon.com/transform/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Developer 1 wants AI help that writes a spec first and then the code of a web shop. Developer 2 wants a library to program an agent with tools and a model. Which products fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: Strands Agents. 2: Kiro.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "b",
+              "text": "1: Kiro. 2: Strands Agents.",
+              "explanation": "Kiro works from a spec to code. Strands Agents is an SDK for agents."
+            },
+            {
+              "id": "c",
+              "text": "1: Amazon Quick. 2: AWS Transform.",
+              "explanation": "Quick is for business users, and Transform is for old systems."
+            },
+            {
+              "id": "d",
+              "text": "1: AWS Transform. 2: Amazon Quick.",
+              "explanation": "A new web shop is not an old system, and Quick is not a library."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "One writes software with AI, one builds software that contains an agent."
+        }
+      ]
+    },
+    {
+      "id": "CMP-iam-kms-secrets-privatelink",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "IAM, KMS, Secrets Manager, PrivateLink",
+      "columns": [
+        "IAM",
+        "AWS KMS",
+        "Secrets Manager",
+        "AWS PrivateLink"
+      ],
+      "rows": [
+        {
+          "aspect": "Question it answers",
+          "values": [
+            "Who may do what?",
+            "Who can decrypt the data?",
+            "Where is the password kept?",
+            "Which way does the traffic go?"
+          ]
+        },
+        {
+          "aspect": "Protects",
+          "values": [
+            "Access to services and resources",
+            "Stored data, with keys",
+            "Passwords, API keys, tokens",
+            "The network path"
+          ]
+        },
+        {
+          "aspect": "AI example",
+          "values": [
+            "A role that may call only one model",
+            "Encrypt training data in S3 with your key",
+            "The API key that an agent uses for an outside tool",
+            "A VPC calls Bedrock without the public internet"
+          ]
+        },
+        {
+          "aspect": "Clue words",
+          "values": [
+            "\"Permissions\", \"role\", \"least privilege\"",
+            "\"Encryption key\", \"at rest\"",
+            "\"Rotate\", \"credentials\", \"not in the code\"",
+            "\"Private\", \"no public internet\""
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "It does not encrypt",
+            "It does not store passwords",
+            "It does not manage encryption keys for S3",
+            "It does not decide who has access"
+          ]
+        }
+      ],
+      "decidingClue": "Find the noun: permission = IAM, key for encryption = KMS, password = Secrets Manager, network path = PrivateLink.",
+      "questions": [
+        {
+          "id": "CQ-iam-kms-secrets-privatelink-01",
+          "objectiveIds": [
+            "5.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A developer wrote the password of a weather API into the code of an AI agent. The company wants to store it safely and change it every month without a new release. Which service fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS KMS",
+              "explanation": "This manages encryption keys. It is not a place for application passwords."
+            },
+            {
+              "id": "b",
+              "text": "AWS PrivateLink",
+              "explanation": "This gives a private network path."
+            },
+            {
+              "id": "c",
+              "text": "AWS Secrets Manager",
+              "explanation": "It stores the secret outside the code and supports rotation."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Macie",
+              "explanation": "This finds sensitive data in S3."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "A password that must change regularly."
+        },
+        {
+          "id": "CQ-iam-kms-secrets-privatelink-02",
+          "objectiveIds": [
+            "5.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Rule 1: \"Only the billing application may call the model.\" Rule 2: \"The call must not travel over the public internet.\" Which pair meets the rules?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: IAM. 2: AWS PrivateLink.",
+              "explanation": "A policy decides who may call the model. PrivateLink keeps the traffic private."
+            },
+            {
+              "id": "b",
+              "text": "1: AWS PrivateLink. 2: IAM.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "1: AWS KMS. 2: AWS Secrets Manager.",
+              "explanation": "These protect keys and passwords. They do not meet the two rules."
+            },
+            {
+              "id": "d",
+              "text": "1: AWS Artifact. 2: AWS KMS.",
+              "explanation": "Artifact has compliance reports, and KMS does not change the network path."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One rule is about who, one is about the way."
+        },
+        {
+          "id": "CQ-iam-kms-secrets-privatelink-03",
+          "objectiveIds": [
+            "5.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+            "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A health company stores fine-tuning data in Amazon S3. It must control the encryption key itself and be able to see each use of the key. Which service should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AWS IAM with a strong password policy",
+              "explanation": "A password rule does not encrypt data."
+            },
+            {
+              "id": "b",
+              "text": "AWS Secrets Manager with monthly rotation",
+              "explanation": "This is for passwords and tokens, not for encrypting S3 objects."
+            },
+            {
+              "id": "c",
+              "text": "AWS PrivateLink with a VPC endpoint",
+              "explanation": "This changes the network path only."
+            },
+            {
+              "id": "d",
+              "text": "AWS KMS with a customer managed key",
+              "explanation": "The company controls the key, and AWS CloudTrail records its use."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "The noun in the story is \"encryption key\"."
+        }
+      ]
+    },
+    {
+      "id": "CMP-lineage-catalog-modelcard-citation",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Data lineage, data catalog, Model Card, source citation",
+      "columns": [
+        "Data lineage",
+        "Data catalog",
+        "Model Card",
+        "Source citation"
+      ],
+      "rows": [
+        {
+          "aspect": "Question it answers",
+          "values": [
+            "Where did this data come from, and what changed it?",
+            "Which data do we have, and what does it mean?",
+            "What is this model for, and how good is it?",
+            "Which document supports this answer?"
+          ]
+        },
+        {
+          "aspect": "Describes",
+          "values": [
+            "The path of data",
+            "Datasets",
+            "One model",
+            "One answer"
+          ]
+        },
+        {
+          "aspect": "Think of it as",
+          "values": [
+            "A family tree",
+            "A library catalog",
+            "A product information sheet",
+            "A footnote"
+          ]
+        },
+        {
+          "aspect": "On AWS",
+          "values": [
+            "Lineage in the AWS Glue Data Catalog and SageMaker",
+            "AWS Glue Data Catalog",
+            "Amazon SageMaker Model Cards",
+            "Amazon Bedrock Knowledge Bases"
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "It does not say if the data is good",
+            "It does not show each change",
+            "It does not explain one single prediction",
+            "A citation can still be misread by the model"
+          ]
+        }
+      ],
+      "decidingClue": "Ask what is described: the path of data, the list of data, the model, or the answer.",
+      "questions": [
+        {
+          "id": "CQ-lineage-catalog-modelcard-citation-01",
+          "objectiveIds": [
+            "5.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A price table contained errors for two days. A bank wants to find every dataset and model that used this table. What helps MOST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Source citation",
+              "explanation": "This shows the document behind one answer."
+            },
+            {
+              "id": "b",
+              "text": "Data lineage",
+              "explanation": "It shows where the data went after the table."
+            },
+            {
+              "id": "c",
+              "text": "A Model Card",
+              "explanation": "This describes one model. It does not follow each table."
+            },
+            {
+              "id": "d",
+              "text": "A prompt template",
+              "explanation": "This is a reusable prompt."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "Follow the path forward."
+        },
+        {
+          "id": "CQ-lineage-catalog-modelcard-citation-02",
+          "objectiveIds": [
+            "5.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "easy",
+          "stem": "New analysts at a railway ask each week: \"Do we have data about delays, and who owns it?\" What should the company offer them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A model card",
+              "explanation": "This describes a model."
+            },
+            {
+              "id": "b",
+              "text": "Source citations",
+              "explanation": "These belong to the answers of an assistant."
+            },
+            {
+              "id": "c",
+              "text": "A data catalog",
+              "explanation": "It lists the datasets with a description and an owner."
+            },
+            {
+              "id": "d",
+              "text": "Model distillation",
+              "explanation": "This makes a smaller model."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "They search in a list."
+        },
+        {
+          "id": "CQ-lineage-catalog-modelcard-citation-03",
+          "objectiveIds": [
+            "5.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Person 1 reads a chatbot answer and wants to check it in the original manual. Person 2 must approve a model and wants to read its intended use and test results. What does each person need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: a source citation. 2: a Model Card.",
+              "explanation": "A citation leads to the manual. A Model Card has the facts about the model."
+            },
+            {
+              "id": "b",
+              "text": "1: a Model Card. 2: a source citation.",
+              "explanation": "This is the wrong way around."
+            },
+            {
+              "id": "c",
+              "text": "1: a data catalog. 2: data lineage.",
+              "explanation": "A catalog lists datasets, and lineage shows a path. Neither gives the intended use of a model."
+            },
+            {
+              "id": "d",
+              "text": "1: an encryption key. 2: a data catalog.",
+              "explanation": "A key does not show a source, and a catalog does not approve models."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One needs proof for an answer, one needs facts about a model."
+        }
+      ]
+    },
+    {
+      "id": "CMP-prompt-techniques",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Zero-shot, single-shot, few-shot, chain-of-thought, prompt template",
+      "columns": [
+        "Zero-shot",
+        "Single-shot",
+        "Few-shot",
+        "Chain-of-thought",
+        "Prompt template"
+      ],
+      "rows": [
+        {
+          "aspect": "What you add",
+          "values": [
+            "Only the instruction",
+            "One example",
+            "A few examples",
+            "\"Think step by step\"",
+            "Variables in a fixed text"
+          ]
+        },
+        {
+          "aspect": "Choose it when",
+          "values": [
+            "The task is common",
+            "One example shows the format",
+            "You have special labels or edge cases",
+            "The task needs several steps of logic",
+            "Many people or calls use the same prompt"
+          ]
+        },
+        {
+          "aspect": "Cost in tokens",
+          "values": [
+            "Lowest",
+            "Low",
+            "Higher",
+            "Higher, because the output is longer",
+            "Depends on the text inside"
+          ]
+        },
+        {
+          "aspect": "Clue words",
+          "values": [
+            "\"No examples\"",
+            "\"Exactly one example\"",
+            "\"Several examples in the prompt\"",
+            "\"Reasoning\", \"multi-step\"",
+            "\"Reuse\", \"consistent\", \"placeholder\""
+          ]
+        },
+        {
+          "aspect": "Common trap",
+          "values": [
+            "It is not training",
+            "It does not change the model",
+            "It is not fine-tuning",
+            "It does not guarantee a correct answer",
+            "It is not a technique for better logic"
+          ]
+        }
+      ],
+      "decidingClue": "Count the examples: 0, 1 or a few. Reasoning steps = chain-of-thought. Reuse = template.",
+      "questions": [
+        {
+          "id": "CQ-prompt-techniques-01",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+            "https://aws.amazon.com/what-is/prompt-engineering/",
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "easy",
+          "stem": "A prompt says: \"Translate to French: Good morning.\" It contains nothing else. Which technique is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Few-shot prompting",
+              "explanation": "This needs a few examples in the prompt."
+            },
+            {
+              "id": "b",
+              "text": "Chain-of-thought prompting",
+              "explanation": "This asks for reasoning steps."
+            },
+            {
+              "id": "c",
+              "text": "Instruction tuning",
+              "explanation": "This is training with many prompt and response pairs."
+            },
+            {
+              "id": "d",
+              "text": "Zero-shot prompting",
+              "explanation": "There is an instruction and no example."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "Count the examples."
+        },
+        {
+          "id": "CQ-prompt-techniques-02",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+            "https://aws.amazon.com/what-is/prompt-engineering/",
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "Forty shops of a chain send the same request to a model. Only the shop name and the date are different. The company wants the same tested wording everywhere. What should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Chain-of-thought prompting",
+              "explanation": "This helps with reasoning, not with reuse."
+            },
+            {
+              "id": "b",
+              "text": "A prompt template with variables",
+              "explanation": "The text stays the same, and the name and date are filled in."
+            },
+            {
+              "id": "c",
+              "text": "A higher temperature for each shop",
+              "explanation": "This makes the answers more different from each other."
+            },
+            {
+              "id": "d",
+              "text": "Fine-tuning a model for each shop",
+              "explanation": "This is expensive and not needed for two changing words."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "Same text, two gaps."
+        },
+        {
+          "id": "CQ-prompt-techniques-03",
+          "objectiveIds": [
+            "3.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+            "https://aws.amazon.com/what-is/prompt-engineering/",
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "Problem 1: a model does not use the special label names of a company. Problem 2: a model gives wrong results for a calculation with four steps. Which technique should the team try FIRST for each problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1: chain-of-thought. 2: few-shot.",
+              "explanation": "This is the wrong way around. Steps do not teach label names."
+            },
+            {
+              "id": "b",
+              "text": "1: pre-training. 2: zero-shot.",
+              "explanation": "Pre-training is far too expensive here, and zero-shot adds no help."
+            },
+            {
+              "id": "c",
+              "text": "1: few-shot. 2: chain-of-thought.",
+              "explanation": "Examples show the label names. Written steps help with a long calculation."
+            },
+            {
+              "id": "d",
+              "text": "1: zero-shot. 2: a prompt template.",
+              "explanation": "Neither adds examples or reasoning steps."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "One needs examples, one needs steps."
+        }
+      ]
     }
   ]
 }

@@ -173,6 +173,16 @@ add('search finds lessons, services, glossary terms and cards', async () => {
   await page.context().close();
 });
 
+add('glossary: browse by letter without a search', async () => {
+  const page = await open();
+  await go(page, '#/search');
+  await page.getByRole('heading', { name: `Glossary (${files['glossary.json'].items.length})` }).waitFor();
+  await page.locator('.letter summary').first().click();
+  await page.locator('.letter[open] dt').first().waitFor();
+  await look(page, 'glossary');
+  await page.context().close();
+});
+
 add('search still works when one file is broken', async () => {
   const page = await open({}, true);
   await page.route('**/glossary.json', (route) => route.fulfill({ status: 200, body: '{' }));

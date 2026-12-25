@@ -59,7 +59,7 @@ export async function render(root, { page, params, query }) {
     else if (searching) list.append(...found.map((service) => { const item = row(service); if (groupOf(service) === LEGACY) item.querySelector('strong').after(' ', h('span', { class: 'badge' }, LEGACY)); return item; }));
     else for (const name of groups.filter((entry) => found.some((service) => groupOf(service) === entry))) {
       list.append(h('section', {}, h('h2', { class: 'group-title' }, name),
-        name === LEGACY && h('p', {}, 'Not in the exam guide\'s service list. Older study material uses these names, so you should recognise them.'),
+        name === LEGACY && h('p', {}, 'Not in the exam guide\'s service list. Some are old names, some are only options that can appear in a question. AWS says that a few are out of scope for this exam, and the text of the service tells you so. Learn to recognise the name, not the details.'),
         found.filter((service) => groupOf(service) === name).map(row)));
     }
   }

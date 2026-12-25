@@ -315,6 +315,48 @@
       "clue": "The model was good at general tasks before, and \"became worse\" after training on one field."
     },
     {
+      "id": "Q-3.3.1-08",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "In model distillation, what is the role of the teacher model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It checks the login of each user of the smaller model",
+          "explanation": "Access is managed with IAM, not with a teacher model."
+        },
+        {
+          "id": "b",
+          "text": "It creates answers from which a smaller model learns",
+          "explanation": "The smaller model is called the student. It becomes cheaper and faster to run."
+        },
+        {
+          "id": "c",
+          "text": "It stores the documents that the smaller model reads",
+          "explanation": "Documents belong in a data source, for example for RAG."
+        },
+        {
+          "id": "d",
+          "text": "It replaces the smaller model when traffic is high",
+          "explanation": "The two models do not share traffic in this method."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Think of a classroom: one gives examples, one learns."
+    },
+    {
       "id": "Q-3.3.2-01",
       "objectiveIds": [
         "3.3.2"
@@ -977,6 +1019,48 @@
         "a"
       ],
       "clue": "The test questions \"were also in the training file\"."
+    },
+    {
+      "id": "Q-3.3.3-08",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What do people do in reinforcement learning from human feedback (RLHF)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They write the code of the neural network",
+          "explanation": "RLHF does not need people to change the network code."
+        },
+        {
+          "id": "b",
+          "text": "They choose the hardware for each training step",
+          "explanation": "Hardware is an infrastructure choice."
+        },
+        {
+          "id": "c",
+          "text": "They rate or rank the answers of the model",
+          "explanation": "These preferences train a reward model, which then guides the main model."
+        },
+        {
+          "id": "d",
+          "text": "They delete the weights that look too large",
+          "explanation": "Removing weights is pruning, and it is not done by hand."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Feedback\" means an opinion about an answer."
     }
   ]
 }

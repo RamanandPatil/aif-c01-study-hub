@@ -313,6 +313,21 @@
       "kind": "difference",
       "front": "[BEYOND EXAM] What does the Agentic AI Security Scoping Matrix sort by?",
       "back": "By the agency of the agent: no agency, prescribed, supervised and full agency."
+    },
+    {
+      "id": "F-5.2.3-08",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/shadow-generative-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "[BEYOND EXAM] Employees use free AI apps without approval. What is this called, and what helps first?",
+      "back": "Shadow AI. Offer an approved tool, then add rules and training."
     }
   ]
 }

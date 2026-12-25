@@ -871,7 +871,7 @@
         {
           "service": "AWS Clean Rooms",
           "listStatus": "legacy-or-unlisted",
-          "what": "Companies analyze shared data without showing each other the raw data. Supports differential privacy.",
+          "what": "Companies analyze shared data without showing each other the raw data. Supports differential privacy. AWS lists it as out of scope for this exam.",
           "chooseWhen": "You work with partners on sensitive data."
         }
       ],
@@ -1128,7 +1128,7 @@
           },
           {
             "title": "Threat detection",
-            "text": "Watch for attacks and unusual activity. **Amazon GuardDuty** does this, and its AI Protection covers calls to Bedrock and SageMaker AI models."
+            "text": "Watch for attacks and unusual activity while they happen. On AWS, **Amazon GuardDuty** does this. Its AI Protection covers calls to Bedrock and SageMaker AI models. AWS lists GuardDuty as out of scope for this exam, so learn the idea first and the name second."
           },
           {
             "title": "Prompt injection",
@@ -1260,13 +1260,13 @@
         {
           "service": "Amazon GuardDuty",
           "listStatus": "legacy-or-unlisted",
-          "what": "Threat detection. AI Protection finds unusual model use. For prompt injection attempts it needs Bedrock Guardrails.",
+          "what": "Threat detection. AWS lists it as out of scope for this exam. AI Protection finds unusual model use. For prompt injection attempts it needs Bedrock Guardrails.",
           "chooseWhen": "You want to find attacks in your account."
         },
         {
           "service": "AWS WAF",
           "listStatus": "legacy-or-unlisted",
-          "what": "A firewall for web applications. It can limit the number of requests.",
+          "what": "A firewall for web applications. It can limit the number of requests. AWS lists it as out of scope for this exam.",
           "chooseWhen": "Your AI application is open to the internet."
         }
       ],
@@ -1304,7 +1304,7 @@
           },
           {
             "clue": "\"unusual API activity\", \"threat detection\"",
-            "pointsTo": "Amazon GuardDuty"
+            "pointsTo": "Threat detection (on AWS: Amazon GuardDuty, out of scope for this exam)"
           },
           {
             "clue": "\"who called the model, and when?\"",
@@ -1325,8 +1325,8 @@
         ],
         "traps": [
           {
-            "trap": "Mixing up Inspector and GuardDuty.",
-            "truth": "Inspector finds weak points **before** an attack. GuardDuty finds suspicious activity **during** an attack."
+            "trap": "Mixing up vulnerability management and threat detection.",
+            "truth": "Vulnerability management finds weak points **before** an attack (Amazon Inspector). Threat detection finds suspicious activity **during** an attack (Amazon GuardDuty)."
           },
           {
             "trap": "Using encryption against prompt injection.",
@@ -1449,34 +1449,33 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
-            "https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html",
-            "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
           ],
           "lastVerified": "2026-12-25",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
           "difficulty": "medium",
-          "stem": "What is the difference between Amazon Inspector and Amazon GuardDuty?",
+          "stem": "What is the difference between vulnerability management and threat detection?",
           "options": [
             {
               "id": "a",
-              "text": "Inspector finds software vulnerabilities, and GuardDuty finds suspicious activity",
-              "explanation": "One looks for weak points that need a patch. The other looks for signs of an attack."
+              "text": "The first finds weak points, and the second finds signs of an attack",
+              "explanation": "A weak point needs a patch. A sign of an attack needs a fast reaction. Amazon Inspector helps with the first."
             },
             {
               "id": "b",
-              "text": "Inspector finds suspicious activity, and GuardDuty finds software vulnerabilities",
+              "text": "The first finds signs of an attack, and the second finds weak points",
               "explanation": "This is the wrong way around."
             },
             {
               "id": "c",
-              "text": "Inspector filters model output, and GuardDuty encrypts the stored prompts",
-              "explanation": "Filtering is done by Guardrails, and keys come from KMS."
+              "text": "The first filters the model output, and the second encrypts the prompts",
+              "explanation": "Filtering is done by guardrails, and encryption uses keys, for example from AWS KMS."
             },
             {
               "id": "d",
-              "text": "Inspector stores compliance reports, and GuardDuty records all configurations",
+              "text": "The first stores compliance reports, and the second records all settings",
               "explanation": "These are tasks of AWS Artifact and AWS Config."
             }
           ],

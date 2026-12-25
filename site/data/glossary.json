@@ -61,6 +61,20 @@
       "meaning": "Software that gets a goal, plans steps and uses tools to reach it."
     },
     {
+      "id": "G-agent-swarm",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Agent swarm",
+      "meaning": "Agents that work on a problem side by side, without one central supervisor. [BEYOND EXAM]"
+    },
+    {
       "id": "G-agent2agent-a2a",
       "objectiveIds": [
         "2.1.6"
@@ -195,6 +209,20 @@
       "meaning": "The method that learns from data. The result of the learning is the model."
     },
     {
+      "id": "G-algorithm-bias",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Algorithm bias",
+      "meaning": "The design or the settings of the model cause unfair results. [BEYOND EXAM]"
+    },
+    {
       "id": "G-anomaly-detection",
       "objectiveIds": [
         "1.2.3"
@@ -221,6 +249,21 @@
       "guideVersion": "1.2",
       "term": "Application security",
       "meaning": "Protecting the application itself, for example with input checks and a web firewall."
+    },
+    {
+      "id": "G-approximate-nearest-neighbor",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Approximate nearest neighbor (ANN)",
+      "meaning": "A fast vector search that does not compare every vector. It can miss a few good results. [BEYOND EXAM]"
     },
     {
       "id": "G-artificial-intelligence-ai",
@@ -321,6 +364,20 @@
       "guideVersion": "1.2",
       "term": "Average revenue per user (ARPU)",
       "meaning": "Total revenue in a period divided by the number of users in that period."
+    },
+    {
+      "id": "G-cloud-adoption-framework",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cloud-adoption-framework/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "AWS Cloud Adoption Framework (CAF)",
+      "meaning": "AWS advice for moving to the cloud, in six perspectives. There is also a version for AI. [BEYOND EXAM]"
     },
     {
       "id": "G-aws-privatelink",
@@ -442,6 +499,21 @@
       "meaning": "A metric that counts shared words with a focus on precision. Mostly for translations."
     },
     {
+      "id": "G-blue-green-deployment",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Blue/green deployment",
+      "meaning": "The new version runs next to the old one. Traffic moves over, and it can move back at once. [BEYOND EXAM]"
+    },
+    {
       "id": "G-business-metric",
       "objectiveIds": [
         "1.3.6"
@@ -454,6 +526,21 @@
       "guideVersion": "1.2",
       "term": "Business metric",
       "meaning": "A number that shows value for the company, such as cost per user or ROI."
+    },
+    {
+      "id": "G-canary-deployment",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Canary deployment",
+      "meaning": "A small part of the traffic goes to the new version first. The rest follows if there are no problems. [BEYOND EXAM]"
     },
     {
       "id": "G-catastrophic-forgetting",
@@ -572,6 +659,20 @@
       "guideVersion": "1.2",
       "term": "Compliance",
       "meaning": "Following the laws, standards and company rules that apply to you."
+    },
+    {
+      "id": "G-computer-use",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/computer-use.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Computer use",
+      "meaning": "A model controls a screen: it looks at screenshots, clicks and types. [BEYOND EXAM]"
     },
     {
       "id": "G-computer-vision",
@@ -760,6 +861,21 @@
       "meaning": "A neural network that finds features in images, such as edges and shapes."
     },
     {
+      "id": "G-cosine-similarity",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Cosine similarity",
+      "meaning": "A way to compare two vectors by their direction. A small angle means a similar meaning. [BEYOND EXAM]"
+    },
+    {
       "id": "G-cost-per-interaction",
       "objectiveIds": [
         "3.4.5"
@@ -872,6 +988,20 @@
       "guideVersion": "1.2",
       "term": "Data access control",
       "meaning": "Rules that say who may read or change which data."
+    },
+    {
+      "id": "G-data-augmentation",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Data augmentation",
+      "meaning": "Creating more training data from the data that you have, for example rotated photos. [BEYOND EXAM]"
     },
     {
       "id": "G-data-catalog",
@@ -1135,6 +1265,20 @@
       "meaning": "ML that uses neural networks with many layers."
     },
     {
+      "id": "G-deepar",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "DeepAR",
+      "meaning": "A supervised algorithm that forecasts values over time, such as sales per day. [BEYOND EXAM]"
+    },
+    {
       "id": "G-denied-topic",
       "objectiveIds": [
         "4.1.2"
@@ -1204,6 +1348,21 @@
       "guideVersion": "1.2",
       "term": "Diffusion model",
       "meaning": "A model that starts with noise and removes it step by step to create an image."
+    },
+    {
+      "id": "G-dimensionality-reduction",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Dimensionality reduction",
+      "meaning": "Using fewer features to describe the same data. [BEYOND EXAM]"
     },
     {
       "id": "G-direct-preference-optimization-dpo",
@@ -1376,6 +1535,20 @@
       "meaning": "Several models work together, and their answers are combined. [BEYOND EXAM]"
     },
     {
+      "id": "G-episodic-memory",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Episodic memory",
+      "meaning": "Agent memory about past events, such as an earlier support case. [BEYOND EXAM]"
+    },
+    {
       "id": "G-epoch",
       "objectiveIds": [
         "3.3.1"
@@ -1402,6 +1575,20 @@
       "guideVersion": "1.2",
       "term": "Excessive agency",
       "meaning": "An AI system has more permissions or freedom than it needs, so a mistake does more damage. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-exclusion-bias",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Exclusion bias",
+      "meaning": "Important data was left out of the dataset. [BEYOND EXAM]"
     },
     {
       "id": "G-experiment-tracking",
@@ -1647,6 +1834,20 @@
       "meaning": "Finding payments or accounts that look dishonest, by learning from past cases."
     },
     {
+      "id": "G-gdpr",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-compliance/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "GDPR",
+      "meaning": "The data protection law of the European Union. [BEYOND EXAM]"
+    },
+    {
       "id": "G-generative-adversarial-network-gan",
       "objectiveIds": [
         "2.1.1"
@@ -1793,6 +1994,35 @@
       "meaning": "Text in the input takes over the model, so that it follows the attacker."
     },
     {
+      "id": "G-hipaa",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-compliance/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "HIPAA",
+      "meaning": "A law in the United States that protects health information. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-hnsw",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "HNSW",
+      "meaning": "A vector index in the form of a graph with several layers. Fast for searching. [BEYOND EXAM]"
+    },
+    {
       "id": "G-human-audit",
       "objectiveIds": [
         "4.1.7"
@@ -1878,6 +2108,20 @@
       "guideVersion": "1.2",
       "term": "IAM role",
       "meaning": "A set of permissions that a person or service takes for a short time."
+    },
+    {
+      "id": "G-imputation",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Imputation",
+      "meaning": "Filling missing values with a sensible value, for example the average. [BEYOND EXAM]"
     },
     {
       "id": "G-in-context-learning",
@@ -2054,6 +2298,20 @@
       "meaning": "How well people can see and understand the inner workings of a model."
     },
     {
+      "id": "G-ivfflat",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "IVFFlat",
+      "meaning": "A vector index that divides the vectors into regions and searches only some of them. [BEYOND EXAM]"
+    },
+    {
       "id": "G-jailbreaking",
       "objectiveIds": [
         "3.2.4"
@@ -2081,6 +2339,34 @@
       "guideVersion": "1.2",
       "term": "K-fold cross-validation",
       "meaning": "Splitting data into k parts and testing on each part once, for a more reliable result. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-k-means",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "K-means",
+      "meaning": "An unsupervised algorithm that puts data into a chosen number of groups. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-k-nearest-neighbors",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "k-nearest neighbors (k-NN)",
+      "meaning": "A supervised algorithm that looks at the most similar known examples to make a prediction. Not the same as k-means. [BEYOND EXAM]"
     },
     {
       "id": "G-knowledge-base",
@@ -2111,6 +2397,20 @@
       "guideVersion": "1.2",
       "term": "Knowledge cutoff",
       "meaning": "The date after which the model saw no training data."
+    },
+    {
+      "id": "G-label-bias",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Label bias",
+      "meaning": "The people who label the data add their own opinion without noticing it. [BEYOND EXAM]"
     },
     {
       "id": "G-label-quality-analysis",
@@ -2199,6 +2499,20 @@
       "meaning": "Giving only the permissions that are needed, and nothing more."
     },
     {
+      "id": "G-legacy-model-bedrock",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Legacy model (Amazon Bedrock)",
+      "meaning": "A model version with a planned end date. Move to a newer version before that date. [BEYOND EXAM]"
+    },
+    {
       "id": "G-licensing",
       "objectiveIds": [
         "4.2.2"
@@ -2212,6 +2526,21 @@
       "guideVersion": "1.2",
       "term": "Licensing",
       "meaning": "The terms that say how you may use, change and share a model or data."
+    },
+    {
+      "id": "G-linear-deployment",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Linear deployment",
+      "meaning": "Traffic moves to the new version in several equal steps. [BEYOND EXAM]"
     },
     {
       "id": "G-linear-regression",
@@ -2241,6 +2570,20 @@
       "guideVersion": "1.2",
       "term": "LLM-as-a-judge",
       "meaning": "A second LLM scores the answers with rules that you write."
+    },
+    {
+      "id": "G-long-term-memory-agent",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Long-term memory (agent)",
+      "meaning": "What an agent keeps between conversations. [BEYOND EXAM]"
     },
     {
       "id": "G-lora",
@@ -2330,6 +2673,20 @@
       "meaning": "The average size of the error when a model predicts numbers. [BEYOND EXAM]"
     },
     {
+      "id": "G-measurement-bias",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Measurement bias",
+      "meaning": "The data was collected or measured with errors. [BEYOND EXAM]"
+    },
+    {
       "id": "G-membership-inference",
       "objectiveIds": [
         "5.1.4"
@@ -2370,6 +2727,34 @@
       "guideVersion": "1.2",
       "term": "Metadata filter",
       "meaning": "A condition, such as \"country = India\", that limits which documents can be found."
+    },
+    {
+      "id": "G-mitre-atlas",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/threat-modeling-your-generative-ai-workload-to-evaluate-security-risk/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "MITRE ATLAS",
+      "meaning": "A public knowledge base of attacks on AI systems. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-mixture-of-experts",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/fine-tune-nvidia-nemotron-3-models-with-amazon-sagemaker-ai-serverless-model-customization/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Mixture of experts (MoE)",
+      "meaning": "A model design in which only a part of the parameters works on each token. This saves compute. [BEYOND EXAM]"
     },
     {
       "id": "G-mlops",
@@ -2529,6 +2914,20 @@
       "meaning": "Several agents with different roles work on one goal."
     },
     {
+      "id": "G-multi-factor-authentication-mfa",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Multi-factor authentication (MFA)",
+      "meaning": "A login with a second proof, such as a code from a phone. [BEYOND EXAM]"
+    },
+    {
       "id": "G-multilingual-model",
       "objectiveIds": [
         "3.1.1"
@@ -2570,6 +2969,20 @@
       "guideVersion": "1.2",
       "term": "Multiple comments (prompting)",
       "meaning": "Splitting instructions into several clear remarks or messages, not one big block. AWS gives no exact definition."
+    },
+    {
+      "id": "G-named-entity-recognition",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Named entity recognition",
+      "meaning": "Finding names in text, such as people, places and dates. On AWS: Amazon Comprehend. [BEYOND EXAM]"
     },
     {
       "id": "G-natural-language-processing-nlp",
@@ -2642,6 +3055,20 @@
       "meaning": "The same input can give different outputs."
     },
     {
+      "id": "G-normalization",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Normalization",
+      "meaning": "Changing numbers to the same range, often 0 to 1. [BEYOND EXAM]"
+    },
+    {
       "id": "G-on-demand-pricing",
       "objectiveIds": [
         "2.3.4"
@@ -2654,6 +3081,20 @@
       "guideVersion": "1.2",
       "term": "On-demand pricing",
       "meaning": "You pay for the tokens you use, with no commitment."
+    },
+    {
+      "id": "G-one-hot-encoding",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "One-hot encoding",
+      "meaning": "Turning a category into columns with 0 and 1, because models need numbers. [BEYOND EXAM]"
     },
     {
       "id": "G-opaque-model",
@@ -2713,6 +3154,20 @@
       "meaning": "A practical limit of the business or the system, such as budget, speed, team skills or location."
     },
     {
+      "id": "G-optical-character-recognition-ocr",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ocr/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Optical character recognition (OCR)",
+      "meaning": "Turning an image of text into text that a computer can use. On AWS: Amazon Textract. [BEYOND EXAM]"
+    },
+    {
       "id": "G-orchestration",
       "objectiveIds": [
         "2.1.6"
@@ -2725,6 +3180,20 @@
       "guideVersion": "1.2",
       "term": "Orchestration",
       "meaning": "Deciding which step, tool or agent comes next."
+    },
+    {
+      "id": "G-outlier",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Outlier",
+      "meaning": "A value that is very different from the others. It can be an error or a rare real case. [BEYOND EXAM]"
     },
     {
       "id": "G-output-validation",
@@ -2858,6 +3327,20 @@
       "meaning": "Of all \"yes\" answers, the share that is really \"yes\". TP / (TP + FP)."
     },
     {
+      "id": "G-principal-component-analysis",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Principal component analysis (PCA)",
+      "meaning": "An unsupervised method that reduces the number of features and keeps most of the information. [BEYOND EXAM]"
+    },
+    {
       "id": "G-privacy-enhancing-technology",
       "objectiveIds": [
         "5.1.3"
@@ -2884,6 +3367,20 @@
       "guideVersion": "1.2",
       "term": "Probabilistic",
       "meaning": "The output is a likely answer, with a chance of being wrong."
+    },
+    {
+      "id": "G-procedural-memory",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Procedural memory",
+      "meaning": "Agent memory about how to do a task. [BEYOND EXAM]"
     },
     {
       "id": "G-production-readiness",
@@ -3045,6 +3542,20 @@
       "meaning": "Storing the weights of a model with fewer digits, so it is smaller and faster. [BEYOND EXAM]"
     },
     {
+      "id": "G-random-cut-forest",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Random Cut Forest",
+      "meaning": "An unsupervised algorithm that finds unusual data points. [BEYOND EXAM]"
+    },
+    {
       "id": "G-re-training",
       "objectiveIds": [
         "1.3.5"
@@ -3058,6 +3569,20 @@
       "guideVersion": "1.2",
       "term": "Re-training",
       "meaning": "Training the model again with newer data, for example after drift."
+    },
+    {
+      "id": "G-react-pattern",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/strands-agents-and-the-model-driven-approach/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "ReAct",
+      "meaning": "An agent pattern: the model thinks, acts with a tool, looks at the result, and repeats. [BEYOND EXAM]"
     },
     {
       "id": "G-real-time-inference",
@@ -3359,6 +3884,20 @@
       "meaning": "What is checked in a review, who does it and how: technical, legal and responsible AI checks."
     },
     {
+      "id": "G-rlaif",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/fine-tune-large-language-models-with-reinforcement-learning-from-human-or-ai-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "RLAIF",
+      "meaning": "Like RLHF, but an AI model gives the feedback, not people. [BEYOND EXAM]"
+    },
+    {
       "id": "G-rlhf",
       "objectiveIds": [
         "3.3.3"
@@ -3429,6 +3968,34 @@
       "meaning": "Reducing harmful output and misuse."
     },
     {
+      "id": "G-savings-plan",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ec2-purchasing-options-aws-how-to-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Savings Plan",
+      "meaning": "A lower price if you commit to a level of use for one or three years. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-selection-bias",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Selection bias",
+      "meaning": "The training data does not represent the real population. [BEYOND EXAM]"
+    },
+    {
       "id": "G-self-hosted-api",
       "objectiveIds": [
         "1.3.3"
@@ -3455,6 +4022,20 @@
       "guideVersion": "1.2",
       "term": "Self-supervised learning",
       "meaning": "The model makes its own labels from unlabeled data, such as guessing a hidden word."
+    },
+    {
+      "id": "G-semantic-memory",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Semantic memory",
+      "meaning": "Agent memory about general facts. [BEYOND EXAM]"
     },
     {
       "id": "G-semantic-search",
@@ -3515,6 +4096,34 @@
       "meaning": "A choice between speed and price for on-demand requests: Priority, Standard, Flex, or Reserved."
     },
     {
+      "id": "G-shadow-ai",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/shadow-generative-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Shadow AI",
+      "meaning": "Employees use AI tools that the company did not approve or does not know about. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-shadow-deployment",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Shadow deployment",
+      "meaning": "The new version receives real requests, but users never see its answers. [BEYOND EXAM]"
+    },
+    {
       "id": "G-shared-responsibility-model",
       "objectiveIds": [
         "5.1.1",
@@ -3528,6 +4137,20 @@
       "guideVersion": "1.2",
       "term": "Shared responsibility model",
       "meaning": "AWS secures the cloud itself. You secure what you put in it."
+    },
+    {
+      "id": "G-short-term-memory-agent",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Short-term memory (agent)",
+      "meaning": "What an agent remembers in the current conversation or task. [BEYOND EXAM]"
     },
     {
       "id": "G-single-shot-prompting",
@@ -3570,6 +4193,21 @@
       "guideVersion": "1.2",
       "term": "Small language model (SLM)",
       "meaning": "A smaller language model for narrow tasks. It needs less compute and memory, so it can run on a device."
+    },
+    {
+      "id": "G-soc-report",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-compliance/",
+        "https://docs.aws.amazon.com/artifact/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "SOC report",
+      "meaning": "A report by an independent auditor about the controls of a company. AWS reports are in AWS Artifact. [BEYOND EXAM]"
     },
     {
       "id": "G-source-citation",
@@ -3615,6 +4253,34 @@
       "meaning": "Turning spoken words into text. The AWS service is Amazon Transcribe."
     },
     {
+      "id": "G-spot-instance",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ec2-purchasing-options-aws-how-to-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Spot Instance",
+      "meaning": "Unused Amazon EC2 capacity at a lower price. AWS can take it back after a short warning. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-standardization",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Standardization",
+      "meaning": "Changing numbers so that the average is 0 and the standard deviation is 1. [BEYOND EXAM]"
+    },
+    {
       "id": "G-stop-sequence",
       "objectiveIds": [
         "3.1.2"
@@ -3627,6 +4293,20 @@
       "guideVersion": "1.2",
       "term": "Stop sequence",
       "meaning": "A text that makes the model stop writing."
+    },
+    {
+      "id": "G-stride",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/threat-modeling-your-generative-ai-workload-to-evaluate-security-risk/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "STRIDE",
+      "meaning": "A checklist of six kinds of threats, used in threat modeling. [BEYOND EXAM]"
     },
     {
       "id": "G-structured-data",
@@ -3684,6 +4364,20 @@
       "guideVersion": "1.2",
       "term": "Supervised learning",
       "meaning": "Learning from labeled examples."
+    },
+    {
+      "id": "G-supervisor-agent",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Supervisor agent",
+      "meaning": "An agent that gives parts of the work to other agents. [BEYOND EXAM]"
     },
     {
       "id": "G-sustainability",
@@ -3842,6 +4536,20 @@
       "meaning": "Finding signs of an attack while it happens."
     },
     {
+      "id": "G-threat-modeling",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/threat-modeling-your-generative-ai-workload-to-evaluate-security-risk/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Threat modeling",
+      "meaning": "Thinking before the launch about what can go wrong and what to do about it. [BEYOND EXAM]"
+    },
+    {
       "id": "G-throughput",
       "objectiveIds": [
         "2.3.4"
@@ -3954,6 +4662,20 @@
       "guideVersion": "1.2",
       "term": "Top-p",
       "meaning": "The model chooses only among the most likely tokens whose chances add up to p."
+    },
+    {
+      "id": "G-topic-modeling",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Topic modeling",
+      "meaning": "Finding the topics in many documents without labels, for example with the LDA algorithm. [BEYOND EXAM]"
     },
     {
       "id": "G-toxicity",
@@ -4239,6 +4961,34 @@
       "guideVersion": "1.2",
       "term": "Vulnerability management",
       "meaning": "Finding and fixing known weaknesses in software."
+    },
+    {
+      "id": "G-word-error-rate-wer",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluating-an-automatic-speech-recognition-service/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "Word error rate (WER)",
+      "meaning": "The share of wrong words in a speech transcript. Lower is better. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-xgboost",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "term": "XGBoost",
+      "meaning": "An algorithm that combines many decision trees to predict a category or a number. It is supervised. [BEYOND EXAM]"
     },
     {
       "id": "G-zero-shot-prompting",
