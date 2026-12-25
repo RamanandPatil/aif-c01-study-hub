@@ -1,6 +1,1994 @@
 {
   "schemaVersion": 1,
   "taskId": "1.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-1.3.1",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Parts of an ML pipeline",
+      "minutes": 14,
+      "oneSentence": "An ML pipeline is the ordered path from a **business goal** to a **monitored model**, and it is a loop: what you learn in production sends you back to earlier steps.",
+      "whyItMatters": "Training is only a small part of an ML project. Most problems come from an unclear goal, poor data, or a model that nobody watches after its release.\n\nThe exam describes one activity, such as \"the team removes duplicate records\", and asks which stage it belongs to. It may also ask what comes next. So learn the order, and learn what each stage **produces**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Business goal",
+            "text": "Define the problem, the value and the measure of success. Example: \"reduce late deliveries by 10%\"."
+          },
+          {
+            "title": "ML problem framing",
+            "text": "Decide what the model predicts and from which inputs. Also decide if ML is needed at all."
+          },
+          {
+            "title": "Data collection",
+            "text": "Bring data together from databases, files and streams."
+          },
+          {
+            "title": "Exploratory data analysis (EDA)",
+            "text": "Look at the data with charts and statistics. Find missing values, strange values and imbalance."
+          },
+          {
+            "title": "Data preprocessing",
+            "text": "Clean the data, fill gaps, correct formats, and split it into training, validation and test sets."
+          },
+          {
+            "title": "Feature engineering",
+            "text": "Create and choose the inputs for the model. Example: turn a birth date into an age."
+          },
+          {
+            "title": "Model training and tuning",
+            "text": "Train the model, and then try different **hyperparameters**. These are settings that you choose before training, such as the number of layers."
+          },
+          {
+            "title": "Evaluation",
+            "text": "Measure the model on data it has not seen. Compare it with the business goal and the baseline."
+          },
+          {
+            "title": "Deployment",
+            "text": "Make the model available for inference, for example behind an endpoint."
+          },
+          {
+            "title": "Monitoring",
+            "text": "Watch quality and data in production. When the quality falls, go back to the data or train again."
+          }
+        ],
+        "diagram": {
+          "alt": "Eight stages: goal, framing, data, features, train and tune, evaluate, deploy, monitor. An arrow leads from monitoring back to the earlier stages when there is new data or drift.",
+          "lines": [
+            "1 goal --> 2 framing --> 3 data",
+            "                           |",
+            "5 train/tune <-- 4 features",
+            "   |",
+            "6 evaluate --> 7 deploy --> 8 monitor",
+            "   ^                          |",
+            "   +---- new data, drift <----+"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Exploratory data analysis (EDA)",
+          "meaning": "A first look at the data to understand it and to find problems."
+        },
+        {
+          "term": "Preprocessing",
+          "meaning": "Cleaning data and putting it into a usable form."
+        },
+        {
+          "term": "Feature",
+          "meaning": "One input of the model, such as age or distance."
+        },
+        {
+          "term": "Feature engineering",
+          "meaning": "Creating, changing and selecting features."
+        },
+        {
+          "term": "Hyperparameter",
+          "meaning": "A setting that people choose before training. Parameters are learned during training."
+        },
+        {
+          "term": "Validation set",
+          "meaning": "Data used to compare versions of the model during tuning."
+        },
+        {
+          "term": "Test set",
+          "meaning": "Data kept until the end, for a fair final check."
+        },
+        {
+          "term": "Drift",
+          "meaning": "A change in the data, or in the relation between input and result, that makes a model worse over time."
+        }
+      ],
+      "analogy": "It looks like a CI/CD pipeline with one important difference. In CI/CD, a new version is created when the **code** changes. In ML, the **data** can change while the code stays the same, and the model gets worse without any deployment. So monitoring is not only about errors and latency. It must also check if the answers are still right.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Covers the stages from data preparation to deployment.",
+          "chooseWhen": "You build your own model and want one platform for it."
+        },
+        {
+          "service": "AWS Glue",
+          "listStatus": "in-scope",
+          "what": "Collects, cleans and joins data from many sources.",
+          "chooseWhen": "Data preparation needs large or regular jobs."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores raw data, prepared data and model files.",
+          "chooseWhen": "Almost always, as the storage behind the pipeline."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics and sends alarms.",
+          "chooseWhen": "You must notice problems in production."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Data preparation takes much of the work. Skipping it moves the cost to later, when repairs are more expensive."
+        },
+        {
+          "aspect": "speed",
+          "text": "A simple first model through the whole pipeline teaches you more than a perfect model that never leaves the notebook."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Better data and better features often help more than a more complex algorithm."
+        },
+        {
+          "aspect": "risk",
+          "text": "If test data leaks into training, the results look great and the model fails in production."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"duplicates\", \"missing values\", \"wrong formats\"",
+            "pointsTo": "Data preprocessing"
+          },
+          {
+            "clue": "\"charts and statistics to understand the data\"",
+            "pointsTo": "Exploratory data analysis"
+          },
+          {
+            "clue": "\"creates a new input from existing columns\"",
+            "pointsTo": "Feature engineering"
+          },
+          {
+            "clue": "\"adjusts settings such as learning rate\"",
+            "pointsTo": "Hyperparameter tuning"
+          },
+          {
+            "clue": "\"quality has dropped since the release\"",
+            "pointsTo": "Monitoring, and then retraining"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up parameters and hyperparameters.",
+            "truth": "Parameters are learned during training. Hyperparameters are chosen before it."
+          },
+          {
+            "trap": "Mixing up EDA and preprocessing.",
+            "truth": "EDA looks at the data. Preprocessing changes it."
+          },
+          {
+            "trap": "Using the test set during tuning.",
+            "truth": "Then it is no longer unseen. Use the validation set for tuning."
+          },
+          {
+            "trap": "Thinking that deployment is the end.",
+            "truth": "Monitoring follows, and it can send you back to any earlier stage."
+          }
+        ]
+      },
+      "memoryHook": "**\"Good Farmers Clean Fields, Then Eat Dinner Merrily\"**: **G**oal, **F**raming, **C**ollect and clean, **F**eatures, **T**rain and tune, **E**valuate, **D**eploy, **M**onitor.",
+      "rememberThis": [
+        "Order: goal, framing, data, features, training, evaluation, deployment, monitoring.",
+        "EDA looks. Preprocessing cleans. Feature engineering creates inputs.",
+        "Hyperparameters are chosen before training. Parameters are learned.",
+        "Validation set for tuning, test set for the final check.",
+        "The pipeline is a loop, because data changes."
+      ],
+      "altExplanation": "Think of opening a restaurant. First you decide what success means: 80 guests an evening (**goal**). You choose what to serve (**framing**). You buy ingredients (**data collection**), check them (**EDA**), wash and cut them (**preprocessing**), and prepare a special sauce from simple items (**feature engineering**).\n\nYou cook and change the heat until it is right (**training and tuning**). A friend who has never tasted it gives an opinion (**evaluation**). You open the doors (**deployment**). Then you watch the plates that come back half full (**monitoring**). If tastes change, you change the recipe.",
+      "check": [
+        {
+          "id": "C-1.3.1-01",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In which stage of an ML pipeline are new model inputs created from existing data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Feature engineering",
+              "explanation": "This stage creates, changes and selects the inputs. Example: the day of the week, taken from a date."
+            },
+            {
+              "id": "b",
+              "text": "Exploratory data analysis",
+              "explanation": "This stage looks at the data to understand it. It does not create inputs for the model."
+            },
+            {
+              "id": "c",
+              "text": "Model evaluation",
+              "explanation": "This stage measures how good a trained model is."
+            },
+            {
+              "id": "d",
+              "text": "Model deployment",
+              "explanation": "This stage makes a finished model available for requests."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The inputs of a model have a special name."
+        },
+        {
+          "id": "C-1.3.1-02",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A team has collected two years of sales records. Before changing anything, an analyst draws charts, checks how the values are spread, and finds that one region has almost no data. Which stage is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Exploratory data analysis",
+              "explanation": "The analyst studies the data with charts and statistics, and changes nothing yet."
+            },
+            {
+              "id": "b",
+              "text": "Data preprocessing",
+              "explanation": "This would change the data, for example by removing duplicates or filling gaps."
+            },
+            {
+              "id": "c",
+              "text": "Hyperparameter tuning",
+              "explanation": "This changes the settings of the training, and there is no model yet."
+            },
+            {
+              "id": "d",
+              "text": "Model monitoring",
+              "explanation": "This checks a model in production. Nothing is deployed here."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Before changing anything\" separates looking at data from cleaning it."
+        },
+        {
+          "id": "C-1.3.1-03",
+          "objectiveIds": [
+            "1.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/hyperparameter-tuning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the difference between a parameter and a hyperparameter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A parameter is learned in training, and a hyperparameter is set before it",
+              "explanation": "The training finds the parameters. People, or a tuning tool, choose the hyperparameters."
+            },
+            {
+              "id": "b",
+              "text": "A parameter is set before training, and a hyperparameter is learned in it",
+              "explanation": "This is reversed."
+            },
+            {
+              "id": "c",
+              "text": "A parameter belongs to the data, and a hyperparameter belongs to the endpoint",
+              "explanation": "Both belong to the model and its training, not to data or hosting."
+            },
+            {
+              "id": "d",
+              "text": "A parameter is used in regression, and a hyperparameter in classification",
+              "explanation": "Both exist in both techniques."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask who chooses the value: the training process or a person?"
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.2",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/what-is-nova.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Where models come from",
+      "minutes": 11,
+      "oneSentence": "You can **take** a pre-trained model, **adapt** one with your own data, or **train** a custom model from zero, and each step gives more control for more money.",
+      "whyItMatters": "Training a large model from zero is very expensive and needs huge amounts of data. Most companies never need this. Good pre-trained models exist, and many can be downloaded.\n\nThe exam asks you to pick the source that meets the need with the least effort. It also checks if you know that \"open source\" does not mean \"no cost\" or \"no rules\".",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start with the need",
+            "text": "Is the task common, such as summarizing text, or special, such as finding faults in your own machines?"
+          },
+          {
+            "title": "Option 1: a pre-trained model as it is",
+            "text": "Somebody else has trained it. You send input and use the output. This is the fastest way."
+          },
+          {
+            "title": "Know the two kinds",
+            "text": "**Open source** models can be downloaded, and you can host them where you like. **Proprietary** models are owned by a company, and you use them through an API."
+          },
+          {
+            "title": "Option 2: adapt a pre-trained model",
+            "text": "Continue the training with your own examples. This is called fine-tuning. It needs far less data than training from zero."
+          },
+          {
+            "title": "Option 3: train a custom model from zero",
+            "text": "You choose the algorithm and use only your own data. For a small tabular model this is normal and cheap. For a foundation model it is extremely expensive."
+          },
+          {
+            "title": "Check the license and the origin",
+            "text": "Read what the license allows, and find out what is known about the training data."
+          },
+          {
+            "title": "Move up only when needed",
+            "text": "Try option 1 first. Go to the next one only if the quality is not good enough."
+          }
+        ],
+        "diagram": {
+          "alt": "A line from low to high effort, cost and control: use a pre-trained model as it is, fine-tune it with your examples, or train from zero with your data. Start on the left and move right only when the quality is too low.",
+          "lines": [
+            "effort, cost, control",
+            "low                            high",
+            " |------------|-----------------|",
+            "use as it is  fine-tune   train from",
+            "(pre-trained) (your       zero",
+            "              examples)   (your data)",
+            "Start on the left. Move right only",
+            "when the quality is too low."
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Pre-trained model",
+          "meaning": "A model that somebody has already trained on a large dataset."
+        },
+        {
+          "term": "Open source pre-trained model",
+          "meaning": "A pre-trained model that you can download, run and often change, under the terms of its license."
+        },
+        {
+          "term": "Proprietary model",
+          "meaning": "A model owned by a company. You usually use it through an API."
+        },
+        {
+          "term": "Custom trained model",
+          "meaning": "A model that you train on your own data, for your own task."
+        },
+        {
+          "term": "Fine-tuning",
+          "meaning": "More training of an existing model on your own examples."
+        }
+      ],
+      "analogy": "This is the choice between a library, a fork and your own code. A pre-trained model is a library that you use as it is. Fine-tuning is a fork with your changes. Training from zero is writing it yourself. As with libraries, \"open source\" still means that you check the license, the security and who will maintain it.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub of pre-trained models, many of them open source, that you can deploy and often fine-tune.",
+          "chooseWhen": "You want an existing model with control over hosting."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Foundation models from several companies through one API. It can also import some custom models.",
+          "chooseWhen": "You want to use a model without hosting it."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Trains custom models, from small ones to very large ones.",
+          "chooseWhen": "You need your own model."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "A family of foundation models made by Amazon.",
+          "chooseWhen": "You want an Amazon model in Amazon Bedrock."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Using a model as it is costs least at the start. Training a foundation model from zero costs most."
+        },
+        {
+          "aspect": "speed",
+          "text": "A pre-trained model can work today. A custom one takes weeks or months."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "For a special task, a model trained or tuned on your data can be better than a general one."
+        },
+        {
+          "aspect": "risk",
+          "text": "With open source, you are responsible for the license, security and updates. With a proprietary model, you depend on the provider."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"quickly\", \"general task\", \"no training data\"",
+            "pointsTo": "Pre-trained model"
+          },
+          {
+            "clue": "\"download the model\", \"run it in our own environment\"",
+            "pointsTo": "Open source model"
+          },
+          {
+            "clue": "\"our own words and style, with 2,000 examples\"",
+            "pointsTo": "Fine-tune a pre-trained model"
+          },
+          {
+            "clue": "\"unique data, nothing similar exists\"",
+            "pointsTo": "Custom trained model"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that open source models are free to run.",
+            "truth": "The download may be free, but the servers are not."
+          },
+          {
+            "trap": "Thinking that open source means no legal limits.",
+            "truth": "Each model has a license. Some limit commercial use."
+          },
+          {
+            "trap": "Training from zero to add company knowledge.",
+            "truth": "Fine-tuning or a knowledge base is almost always enough."
+          },
+          {
+            "trap": "Thinking that a custom model is always more accurate.",
+            "truth": "With little data, a pre-trained model is usually better."
+          }
+        ]
+      },
+      "memoryHook": "Think of clothes. **Pre-trained** is a jacket from the shop. **Fine-tuned** is the same jacket, changed by a tailor. **Custom trained** is cloth that you weave yourself.",
+      "rememberThis": [
+        "Three sources: use a pre-trained model, adapt one, or train your own.",
+        "Start with a pre-trained model. Do more only if the quality is too low.",
+        "Open source: you can host and change it, but check the license and pay for the servers.",
+        "Training a foundation model from zero is rarely the right answer.",
+        "Small custom models on business tables are normal and cheap."
+      ],
+      "altExplanation": "You want to serve pizza. You can buy a finished pizza and heat it: that is a **pre-trained model as it is**. You can buy a pizza base and add your own toppings: that is **fine-tuning**. You can grow the wheat, make the cheese and build the oven: that is **training from zero**.\n\nAn **open source** pizza comes with the recipe, so you can bake it in your own kitchen. But you still pay for the oven, and the recipe may say \"not for sale\".",
+      "check": [
+        {
+          "id": "C-1.3.2-01",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is a pre-trained model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A model that was already trained on a large dataset",
+              "explanation": "You can use it as it is, or adapt it with your own examples."
+            },
+            {
+              "id": "b",
+              "text": "A model that waits for its first training data",
+              "explanation": "A model without training cannot make useful predictions."
+            },
+            {
+              "id": "c",
+              "text": "A dataset that was prepared for training a model",
+              "explanation": "This is training data, not a model."
+            },
+            {
+              "id": "d",
+              "text": "A model that learns only while users send requests",
+              "explanation": "Sending requests is inference. It does not train the model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Pre-\" means \"before\": the training happened before you received it."
+        },
+        {
+          "id": "C-1.3.2-02",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A small hotel wants to summarize guest comments in English. It has no ML team and no labeled data, and it wants results this week. Which model source fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A pre-trained model used through an API",
+              "explanation": "Summarizing is a common task, and existing models do it well without more training."
+            },
+            {
+              "id": "b",
+              "text": "A custom model trained from zero",
+              "explanation": "This needs a lot of data, time and experts. The hotel has none of them."
+            },
+            {
+              "id": "c",
+              "text": "A pre-trained model with weeks of fine-tuning",
+              "explanation": "Fine-tuning needs good examples and time. Nothing shows that it is needed."
+            },
+            {
+              "id": "d",
+              "text": "A custom model bought from a research team",
+              "explanation": "This takes time and money for a task that existing models already do."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"No labeled data\" and \"this week\", for a very common task."
+        },
+        {
+          "id": "C-1.3.2-03",
+          "objectiveIds": [
+            "1.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company compares an open source model that it hosts itself with a proprietary model behind an API. Which statement is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The open source model gives more control, but the company must run it",
+              "explanation": "The company can choose the hosting and change the model, and it is responsible for servers and updates."
+            },
+            {
+              "id": "b",
+              "text": "The open source model has no costs, because its download is free",
+              "explanation": "The servers that run the model cost money, and so does the work to maintain them."
+            },
+            {
+              "id": "c",
+              "text": "The proprietary model gives more control, because the company can download it",
+              "explanation": "A proprietary model behind an API usually stays with the provider."
+            },
+            {
+              "id": "d",
+              "text": "The proprietary model has no rules, because the company pays for it",
+              "explanation": "Payment does not remove the terms of use."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare who runs the model and who can change it."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.3",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Ways to use a model in production",
+      "minutes": 11,
+      "oneSentence": "A model reaches your application in one of two ways: a **managed API**, where the provider runs the model, or a **self-hosted API**, where you run it on infrastructure that you control.",
+      "whyItMatters": "A model in a notebook helps nobody. An application must be able to call it safely, at any time and at a known cost. The choice between managed and self-hosted decides who repairs it at night, how you pay, and how much you can change.\n\nThe exam uses phrases such as \"least operational overhead\" or \"full control of the environment\". Each phrase points clearly to one of the two.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Managed API service",
+            "text": "You send a request to a service such as Amazon Bedrock. The provider runs the servers, scales them and updates them. For on-demand use you pay for tokens, which are small pieces of text."
+          },
+          {
+            "title": "Self-hosted API",
+            "text": "You put the model on infrastructure that you choose, and build an API in front of it. This can be a SageMaker AI endpoint, or containers on Amazon EC2, Amazon ECS or Amazon EKS."
+          },
+          {
+            "title": "Know the middle way",
+            "text": "A SageMaker AI endpoint is partly managed. AWS runs the machines, but you choose the model, the instance type and the scaling rules."
+          },
+          {
+            "title": "Compare the traffic",
+            "text": "With few or uneven requests, paying per use is cheap. With very high and steady traffic, your own instances can cost less per request."
+          },
+          {
+            "title": "Compare the control",
+            "text": "Do you need a special model, a special library or a fixed version? Then self-hosting may be necessary."
+          },
+          {
+            "title": "Compare the team",
+            "text": "Self-hosting needs people who can run, scale, secure and update the system."
+          },
+          {
+            "title": "Decide and measure",
+            "text": "Start with the simplest option that meets the rules. Change later if cost or control demands it."
+          }
+        ],
+        "diagram": {
+          "alt": "In both cases the app calls an API in front of a model on servers. With a managed API, the provider runs all of it. With a self-hosted API, you run it.",
+          "lines": [
+            "MANAGED API",
+            "app --> [ API | model | servers ]",
+            "         run by the provider",
+            "SELF-HOSTED API",
+            "app --> [ API | model | servers ]",
+            "         run by you",
+            "Same call. Different owner."
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Managed API service",
+          "meaning": "The provider hosts the model, and you call it."
+        },
+        {
+          "term": "Self-hosted API",
+          "meaning": "You host the model yourself, and your applications call your endpoint."
+        },
+        {
+          "term": "Operational overhead",
+          "meaning": "The work of running a system: updates, scaling, security and repairs."
+        },
+        {
+          "term": "Token",
+          "meaning": "A small piece of text. Many managed models are paid by the number of tokens."
+        }
+      ],
+      "analogy": "It is the same choice as Amazon DynamoDB against your own database on EC2. The managed one removes servers, updates and scaling from your list, and you accept its limits. Your own one gives you every setting, and also every alarm at 3 in the morning. The API that your application sees can look almost the same in both cases.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "A serverless API for foundation models.",
+          "chooseWhen": "You want the least operational work and the model you need is available there."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Hosts models on endpoints where you choose instances and scaling.",
+          "chooseWhen": "You have your own model, or need more control without managing servers directly."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Virtual servers, also with GPUs.",
+          "chooseWhen": "You need full control of the operating system and the software."
+        },
+        {
+          "service": "Amazon EKS",
+          "listStatus": "in-scope",
+          "what": "Runs containers with Kubernetes.",
+          "chooseWhen": "Your team already runs Kubernetes and wants to host models there."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A managed API has no idle cost with on-demand use, but each token costs money. Self-hosting costs money even when nobody uses it, and can win with high, steady traffic."
+        },
+        {
+          "aspect": "speed",
+          "text": "A managed API is ready in minutes. Self-hosting takes longer to build, but you can optimize the answer time."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The same model gives similar quality in both cases. Self-hosting lets you use a special or changed model."
+        },
+        {
+          "aspect": "risk",
+          "text": "With a managed API, you depend on the provider's models and limits. With self-hosting, security and availability are mostly your job."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"least operational overhead\", \"no infrastructure\"",
+            "pointsTo": "Managed API"
+          },
+          {
+            "clue": "\"uneven or low traffic\", \"pay per use\"",
+            "pointsTo": "Managed API"
+          },
+          {
+            "clue": "\"full control\", \"own container\", \"special model\"",
+            "pointsTo": "Self-hosted"
+          },
+          {
+            "clue": "\"existing Kubernetes team\"",
+            "pointsTo": "Self-hosted on Amazon EKS"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that self-hosting is always cheaper.",
+            "truth": "Servers cost money when they are idle, and people must run them."
+          },
+          {
+            "trap": "Thinking that a managed API means that your data is public.",
+            "truth": "Access is still controlled with your AWS permissions. Check the data rules of each service."
+          },
+          {
+            "trap": "Thinking that a managed API removes all your responsibility.",
+            "truth": "You still control who can call it, what you send, and how you use the answer."
+          },
+          {
+            "trap": "Seeing a SageMaker AI endpoint as the same thing as Bedrock.",
+            "truth": "On an endpoint you normally choose the model and the instances. In Bedrock you just call the model."
+          }
+        ]
+      },
+      "memoryHook": "**Hotel or house.** A managed API is a hotel: you arrive, use the room and pay for the nights. Self-hosting is your own house: you can paint every wall, and you also repair the roof.",
+      "rememberThis": [
+        "Managed API: the provider runs the model, and you call it.",
+        "Self-hosted API: you run the model and have more control and more work.",
+        "Least operational overhead points to a managed API such as Amazon Bedrock.",
+        "Full control or a special model points to self-hosting.",
+        "Low or uneven traffic: pay per use. High and steady traffic: compare the costs."
+      ],
+      "altExplanation": "You need clean clothes every week. You can use a laundry service: you give them the bag, pay by weight and get clean clothes back. That is a **managed API**. If you have few clothes, it is cheap and easy.\n\nOr you can buy your own washing machine. You choose the program and the soap, and nobody else touches your clothes. But you pay for the machine when it stands still, and you call the plumber when it breaks. That is **self-hosting**. If you wash for a whole hotel every day, your own machines may be cheaper.",
+      "check": [
+        {
+          "id": "C-1.3.3-01",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In a managed API service for models, who runs the servers that host the model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The service provider",
+              "explanation": "The provider hosts, scales and updates the system. The customer only calls the API."
+            },
+            {
+              "id": "b",
+              "text": "The customer's own team",
+              "explanation": "This describes a self-hosted API."
+            },
+            {
+              "id": "c",
+              "text": "The author of the open source model",
+              "explanation": "The author publishes the model, but does not run it for each user."
+            },
+            {
+              "id": "d",
+              "text": "The end users of the application",
+              "explanation": "End users only see the application."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Managed\" tells you who does the work."
+        },
+        {
+          "id": "C-1.3.3-02",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A start-up with three developers adds text summaries to its app. Traffic is low and hard to predict. The team does not want to manage any infrastructure. Which way of using a model is BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A managed API such as Amazon Bedrock",
+              "explanation": "There are no servers to run, and with on-demand use the start-up pays only for what it uses."
+            },
+            {
+              "id": "b",
+              "text": "A model on a group of Amazon EC2 instances",
+              "explanation": "The team would have to run the servers and pay for them when there is no traffic."
+            },
+            {
+              "id": "c",
+              "text": "A model on its own Amazon EKS cluster",
+              "explanation": "A Kubernetes cluster is a lot of work for three developers and low traffic."
+            },
+            {
+              "id": "d",
+              "text": "A model on a large endpoint that is always on",
+              "explanation": "The start-up would pay for many hours without requests."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Low and hard to predict\" and \"does not want to manage any infrastructure\"."
+        },
+        {
+          "id": "C-1.3.3-03",
+          "objectiveIds": [
+            "1.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "When is self-hosting a model a better choice than a managed API?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When the team needs a changed model and full control of its environment",
+              "explanation": "Control over the model and the software is the main reason to accept the extra work."
+            },
+            {
+              "id": "b",
+              "text": "When the team wants to start within one day and has no operations staff",
+              "explanation": "This points to a managed API. Self-hosting takes longer and needs staff."
+            },
+            {
+              "id": "c",
+              "text": "When the application has only a few requests on most days of the month",
+              "explanation": "A self-hosted model would be idle, and idle servers cost money."
+            },
+            {
+              "id": "d",
+              "text": "When the team wants the provider to install all updates automatically",
+              "explanation": "This is a benefit of a managed service."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Three of the needs ask for less work. One asks for more control."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.4",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/",
+        "https://aws.amazon.com/documentation-overview/kiro/",
+        "https://kiro.dev/docs/specs/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://aws.amazon.com/sagemaker/ai/features/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "AWS services for each pipeline stage",
+      "minutes": 14,
+      "oneSentence": "SageMaker AI covers the full path for **your own models**, Bedrock covers **ready foundation models**, Quick helps **business users** with data and answers, and Kiro helps **developers** write the software.",
+      "whyItMatters": "The exam guide names four services for this objective, and they work on different levels. Two are for models, one is for business people and one is for developers. If you know **who** uses each one and **at which stage**, most questions become easy.\n\nThis is also a place where old study material is wrong. Some SageMaker AI features are closed to new customers, and Amazon Quick has a new name.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Goal and first analysis",
+            "text": "Business users explore data and dashboards in **Amazon Quick**. No ML knowledge is needed."
+          },
+          {
+            "title": "Data preparation",
+            "text": "**AWS Glue** and **Amazon EMR** process large data. **SageMaker Data Wrangler**, a part of SageMaker Canvas, prepares tables with little code. **SageMaker Feature Store** keeps features so that teams can use them again."
+          },
+          {
+            "title": "Build and train your own model",
+            "text": "**SageMaker AI** runs training jobs and tuning. Its managed **MLflow** records experiments. **SageMaker JumpStart** offers pre-trained models as a start."
+          },
+          {
+            "title": "Use or adapt a foundation model",
+            "text": "**Amazon Bedrock** gives access through an API, and offers customization, evaluation, knowledge bases and guardrails."
+          },
+          {
+            "title": "Write the application and the pipeline code",
+            "text": "**Kiro** is a development environment with AI agents. It turns a request into a written plan, called a **spec**, and then into code and tests."
+          },
+          {
+            "title": "Approve and deploy",
+            "text": "**SageMaker Model Registry** stores model versions and their approval status. SageMaker AI endpoints or Bedrock serve the model."
+          },
+          {
+            "title": "Automate",
+            "text": "**SageMaker Pipelines** connects the steps, so that they run in the same way each time."
+          },
+          {
+            "title": "Monitor",
+            "text": "**Amazon CloudWatch** collects metrics and sends alarms. SageMaker Model Monitor did this for model quality, but it is closed to new customers."
+          }
+        ],
+        "diagram": {
+          "alt": "Stages and services: explore data with Quick; prepare data with Glue, EMR or Data Wrangler; train your own model with SageMaker AI; use a ready model with Bedrock; write code with Kiro; approve versions with Model Registry; automate with Pipelines; watch with CloudWatch.",
+          "lines": [
+            "explore data ....... Quick",
+            "prepare data ....... Glue, EMR,",
+            "                     Data Wrangler",
+            "train own model .... SageMaker AI",
+            "use ready model .... Bedrock",
+            "write the code ..... Kiro",
+            "approve versions ... Model Registry",
+            "automate steps ..... Pipelines",
+            "watch .............. CloudWatch"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon Bedrock",
+          "meaning": "Managed access to foundation models, with tools to adapt, evaluate and protect them."
+        },
+        {
+          "term": "Amazon SageMaker AI",
+          "meaning": "The platform to build, train, deploy and manage your own ML models."
+        },
+        {
+          "term": "Amazon Quick",
+          "meaning": "An AI workspace for business users: dashboards, research, answers from company data and automation. AWS renamed it AWS Quick in November 2026. The exam guide still says Amazon Quick."
+        },
+        {
+          "term": "Kiro",
+          "meaning": "An AI development environment. It plans, writes and tests code, based on specs."
+        },
+        {
+          "term": "Model registry",
+          "meaning": "A catalog of model versions with their approval status."
+        },
+        {
+          "term": "Feature store",
+          "meaning": "A shared store of prepared model inputs."
+        }
+      ],
+      "analogy": "You can map this to a normal software platform. **Kiro** is the IDE. **SageMaker Pipelines** is the CI/CD tool. **Model Registry** is the artifact repository with an approval step. **SageMaker endpoints** and **Bedrock** are the runtime. **CloudWatch** is the monitoring. **Quick** is the BI tool that the business opens in the morning.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Data preparation, training, deployment and automation for your own models.",
+          "chooseWhen": "You build or host a model yourself."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Foundation models by API, plus customization, evaluation and guardrails.",
+          "chooseWhen": "You build a GenAI application on an existing model."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Dashboards, research and automation for business users. It includes Quick Sight, earlier called QuickSight.",
+          "chooseWhen": "People without ML skills need answers from company data."
+        },
+        {
+          "service": "Kiro",
+          "listStatus": "in-scope",
+          "what": "Helps developers to plan, write and test code with AI agents.",
+          "chooseWhen": "You write the application or the pipeline code."
+        },
+        {
+          "service": "AWS Glue",
+          "listStatus": "in-scope",
+          "what": "Prepares and joins data at scale.",
+          "chooseWhen": "Data comes from many sources and needs regular jobs."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Metrics, logs and alarms.",
+          "chooseWhen": "You must see problems in production."
+        },
+        {
+          "service": "Amazon SageMaker Model Monitor",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Checks data and model quality in production. Closed to new customers since 30 July 2026. AWS suggests open source monitoring with MLflow and CloudWatch.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Bedrock on-demand has no idle cost. SageMaker AI training and endpoints are billed for the compute you use or keep running."
+        },
+        {
+          "aspect": "speed",
+          "text": "Bedrock and Quick can be used within hours. Your own pipeline in SageMaker AI takes longer to build."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Your own model can fit a special task better. A foundation model is better for general language tasks."
+        },
+        {
+          "aspect": "risk",
+          "text": "More services mean more permissions to control. Use the approval step in the registry, so that no untested model goes live."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"foundation models through one API\"",
+            "pointsTo": "Amazon Bedrock"
+          },
+          {
+            "clue": "\"build, train and deploy custom models\"",
+            "pointsTo": "Amazon SageMaker AI"
+          },
+          {
+            "clue": "\"business users\", \"dashboards\", \"no ML skills\"",
+            "pointsTo": "Amazon Quick"
+          },
+          {
+            "clue": "\"developers\", \"specs\", \"write code with AI\"",
+            "pointsTo": "Kiro"
+          },
+          {
+            "clue": "\"model versions\", \"approval\"",
+            "pointsTo": "SageMaker Model Registry"
+          },
+          {
+            "clue": "\"automate the ML workflow steps\"",
+            "pointsTo": "SageMaker Pipelines"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing Kiro to train a model.",
+            "truth": "Kiro helps to write the code. The training runs in SageMaker AI or Bedrock."
+          },
+          {
+            "trap": "Choosing SageMaker AI for a business user who wants a dashboard.",
+            "truth": "That is Amazon Quick. SageMaker AI is for people who build models."
+          },
+          {
+            "trap": "Thinking that Bedrock is only for prompts.",
+            "truth": "It also offers customization, evaluation, knowledge bases and guardrails."
+          },
+          {
+            "trap": "Mixing up Model Registry and Feature Store.",
+            "truth": "The registry stores model versions. The feature store holds the inputs of models."
+          },
+          {
+            "trap": "Trusting old lists of SageMaker features.",
+            "truth": "Model Monitor, Clarify and Ground Truth are closed to new customers."
+          }
+        ]
+      },
+      "memoryHook": "Four people in one room: the **data scientist** opens SageMaker AI, the **app builder** calls Bedrock, the **manager** asks Quick, and the **developer** writes with Kiro.",
+      "rememberThis": [
+        "SageMaker AI: build, train, deploy and automate your own models.",
+        "Bedrock: use, adapt, evaluate and protect foundation models.",
+        "Quick: business users get dashboards and answers. Its new name is AWS Quick.",
+        "Kiro: developers go from a spec to code and tests.",
+        "Registry = model versions. Feature Store = model inputs. Pipelines = automation."
+      ],
+      "altExplanation": "Think of building a house. **Kiro** is the assistant of the architect: it turns wishes into a written plan and then into detailed work. **SageMaker AI** is the full workshop where you make your own special doors and windows. **Bedrock** is the supplier who delivers excellent finished doors that you can still paint.\n\n**Quick** is the display at the entrance where the owner sees the energy use and asks \"why was March so expensive?\". The owner does not need to know how a door is made.",
+      "check": [
+        {
+          "id": "C-1.3.4-01",
+          "objectiveIds": [
+            "1.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/documentation-overview/kiro/",
+            "https://kiro.dev/docs/specs/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service is an AI development environment that turns requests into specs, code and tests?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kiro",
+              "explanation": "Kiro is made for developers. It plans the work in specs and then helps to write and test the code."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Bedrock",
+              "explanation": "Bedrock gives access to foundation models. It is not a development environment."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Quick",
+              "explanation": "Quick is a workspace for business users who work with data and documents."
+            },
+            {
+              "id": "d",
+              "text": "Amazon SageMaker AI",
+              "explanation": "SageMaker AI is a platform to build, train and deploy ML models."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Specs, code and tests\" are the daily work of developers."
+        },
+        {
+          "id": "C-1.3.4-02",
+          "objectiveIds": [
+            "1.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "Sales managers without technical skills want dashboards, and they want to ask questions about company data in normal language. Which AWS service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Quick",
+              "explanation": "Quick gives business users dashboards and answers from company data. No ML skills are needed."
+            },
+            {
+              "id": "b",
+              "text": "Kiro",
+              "explanation": "Kiro helps developers to write software."
+            },
+            {
+              "id": "c",
+              "text": "Amazon SageMaker AI",
+              "explanation": "This is for people who build and deploy models. Sales managers would find it too technical."
+            },
+            {
+              "id": "d",
+              "text": "AWS Glue",
+              "explanation": "Glue prepares and moves data. It is not a tool for dashboards or questions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Without technical skills\" and \"dashboards\" describe the user and the need."
+        },
+        {
+          "id": "C-1.3.4-03",
+          "objectiveIds": [
+            "1.3.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team trains its own fraud model on its own data. Another team builds a writing assistant on an existing large language model and wants no servers. Which services fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon SageMaker AI for fraud, and Amazon Bedrock for writing",
+              "explanation": "SageMaker AI is for your own models. Bedrock offers existing language models through a serverless API."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Bedrock for fraud, and Amazon SageMaker AI for writing",
+              "explanation": "This is reversed. It would add hosting work for the writing assistant."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Quick for fraud, and Kiro for writing",
+              "explanation": "Quick is for business data and answers. Kiro helps developers with code, not customers with texts."
+            },
+            {
+              "id": "d",
+              "text": "Kiro for fraud, and Amazon Quick for writing",
+              "explanation": "Kiro can help to write the code, but it does not train the model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One team builds a model. The other uses an existing one."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.5",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://aws.amazon.com/sagemaker/ai/features/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "MLOps basics",
+      "minutes": 13,
+      "oneSentence": "MLOps brings the discipline of DevOps to ML: every experiment is **recorded**, every step can be **repeated**, and every model in production is **watched and retrained**.",
+      "whyItMatters": "A model that works on one laptop is not a product. The person who made it may leave. Nobody may know which data was used. After some months the answers get worse, and nobody notices.\n\nMLOps solves this. For the exam, you must match a problem in the story with the right idea: experimentation, repeatable processes, scalable systems, technical debt, production readiness, monitoring or re-training.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Experimentation",
+            "text": "Try different data, features and settings, and **record** each run with its results. Then you can compare runs and explain why you chose a model."
+          },
+          {
+            "title": "Repeatable processes",
+            "text": "Put code, data versions and settings under version control, and automate the steps. The same input then gives the same kind of model, no matter who runs it."
+          },
+          {
+            "title": "Scalable systems",
+            "text": "Design the pipeline so that more data, more models and more requests do not need more manual work."
+          },
+          {
+            "title": "Managing technical debt",
+            "text": "Technical debt is the future work caused by quick solutions today, such as copied code or data steps that nobody wrote down. Reduce it a little all the time."
+          },
+          {
+            "title": "Production readiness",
+            "text": "Before the release, check quality, security, cost, speed, approval, and the way back to the old version."
+          },
+          {
+            "title": "Model monitoring",
+            "text": "Watch the system (errors, speed) **and** the model (quality, input data, fairness)."
+          },
+          {
+            "title": "Model re-training",
+            "text": "Train again with fresh data. The trigger can be a date, new data, lower quality or a change in the input data."
+          }
+        ],
+        "diagram": {
+          "alt": "A loop: experiment and record, run a repeatable pipeline, approve and deploy, monitor the system and the quality, then re-train because of a date, new data, lower quality or drift, and start again.",
+          "lines": [
+            "  +--> experiment (record it)",
+            "  |        |",
+            "  |        v",
+            "  |    pipeline (repeat it)",
+            "  |        |",
+            "  |        v",
+            "  |    approve, deploy",
+            "  |        |",
+            "  |        v",
+            "  |    monitor: system + quality",
+            "  |        |",
+            "  +--- re-train: date, new data,",
+            "       lower quality, drift"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "MLOps",
+          "meaning": "Practices that automate and standardize the building, release and operation of ML systems."
+        },
+        {
+          "term": "Experimentation",
+          "meaning": "Testing many versions in a structured way, with records."
+        },
+        {
+          "term": "Repeatable process",
+          "meaning": "The same steps give comparable results each time."
+        },
+        {
+          "term": "Technical debt",
+          "meaning": "Extra future work caused by quick solutions today."
+        },
+        {
+          "term": "Production readiness",
+          "meaning": "The model and everything around it are ready for real users."
+        },
+        {
+          "term": "Data drift",
+          "meaning": "The input data changes compared with the training data."
+        },
+        {
+          "term": "Concept drift",
+          "meaning": "The relation between input and correct answer changes."
+        },
+        {
+          "term": "Continuous training (CT)",
+          "meaning": "Automatic re-training of a model when it is needed."
+        }
+      ],
+      "analogy": "You know most of this already. Version control, CI/CD, monitoring and rollback are the same. ML adds two things. First, you must version **data and models**, not only code. Second, there is a third loop next to CI and CD: **continuous training**. A service without code changes stays correct. A model without code changes can slowly become wrong.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Includes Pipelines for automation, Model Registry for versions, and managed MLflow to record experiments.",
+          "chooseWhen": "You run your own models and want MLOps tools in one place."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics and logs and sends alarms.",
+          "chooseWhen": "You must notice errors, delays or changes in quality."
+        },
+        {
+          "service": "AWS CloudTrail",
+          "listStatus": "in-scope",
+          "what": "Records who did what in the AWS account.",
+          "chooseWhen": "You need an audit trail of changes."
+        },
+        {
+          "service": "Amazon SageMaker Model Monitor",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Finds changes in data and model quality. Closed to new customers since 30 July 2026.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Automation costs time at the start and saves time at each repetition. For one small model, simple steps may be enough."
+        },
+        {
+          "aspect": "speed",
+          "text": "Pipelines make releases faster and safer. The first setup takes longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Re-training keeps the quality high, but a new model must be tested before it replaces the old one."
+        },
+        {
+          "aspect": "risk",
+          "text": "Automatic re-training on bad data can release a worse model. Add tests and an approval step."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"cannot reproduce the result\"",
+            "pointsTo": "Repeatable processes, version control"
+          },
+          {
+            "clue": "\"compare many runs\"",
+            "pointsTo": "Experiment tracking"
+          },
+          {
+            "clue": "\"accuracy falls over time\"",
+            "pointsTo": "Monitoring and re-training"
+          },
+          {
+            "clue": "\"quick fixes make each change harder\"",
+            "pointsTo": "Technical debt"
+          },
+          {
+            "clue": "\"approval and rollback before release\"",
+            "pointsTo": "Production readiness"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that a good test result means production readiness.",
+            "truth": "Security, cost, speed, monitoring and a way back are needed too."
+          },
+          {
+            "trap": "Watching only CPU and error rates.",
+            "truth": "A model can answer quickly, without errors, and still be wrong."
+          },
+          {
+            "trap": "Retraining on a fixed date and not testing.",
+            "truth": "Each new version must be evaluated before it goes live."
+          },
+          {
+            "trap": "Thinking that MLOps is a tool.",
+            "truth": "It is a set of practices. Tools only support it."
+          }
+        ]
+      },
+      "memoryHook": "Think of a garden. You **try** plants and write down what grows (experimentation). You **repeat** the good plan (repeatable). You **pull weeds** early (technical debt). You **look** every day (monitoring). You **plant again** each season (re-training).",
+      "rememberThis": [
+        "MLOps = DevOps ideas for ML, plus versions of data and models, plus re-training.",
+        "Record each experiment, so that results can be compared and repeated.",
+        "Technical debt: quick solutions today, more work tomorrow.",
+        "Monitor the system and also the quality of the answers.",
+        "Re-train by schedule, on new data, on lower quality or on drift."
+      ],
+      "altExplanation": "Imagine that your grandmother makes the best soup in the village. It tastes different each time, and nobody has the recipe. Now a restaurant wants to sell it. First, you cook many versions and write each one down (**experimentation**). Then you write a clear recipe that any cook can follow (**repeatable process**). You buy bigger pots (**scalable system**).\n\nYou label the boxes in the kitchen before the mess grows (**technical debt**). You check hygiene before opening (**production readiness**). You taste the soup every day (**monitoring**). When the tomatoes change in winter, you adjust the recipe (**re-training**).",
+      "check": [
+        {
+          "id": "C-1.3.5-01",
+          "objectiveIds": [
+            "1.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/mlops/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is technical debt in an ML project?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Extra future work caused by quick solutions today",
+              "explanation": "Copied code and undocumented data steps save time now, but make every later change harder."
+            },
+            {
+              "id": "b",
+              "text": "Money that the company owes to the cloud provider",
+              "explanation": "This is a normal bill. Technical debt is about work, not about unpaid money."
+            },
+            {
+              "id": "c",
+              "text": "The time that a model needs to answer a request",
+              "explanation": "This is latency."
+            },
+            {
+              "id": "d",
+              "text": "The difference between training and test results",
+              "explanation": "A large difference shows overfitting."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Debt\" is a picture: you save effort now and pay later."
+        },
+        {
+          "id": "C-1.3.5-02",
+          "objectiveIds": [
+            "1.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/mlops/",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A data scientist left the company. The team wants to rebuild the best model, but nobody knows which data and settings were used. Which practice would have prevented this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Recording experiments, with versions of data and code",
+              "explanation": "The record would show exactly how the model was made, so the team could repeat it."
+            },
+            {
+              "id": "b",
+              "text": "Using a larger instance for the training",
+              "explanation": "More computing power does not tell anybody which data was used."
+            },
+            {
+              "id": "c",
+              "text": "Moving the model to a real-time endpoint",
+              "explanation": "This changes how the model is served, not what is known about its training."
+            },
+            {
+              "id": "d",
+              "text": "Asking the users for more feedback on the model",
+              "explanation": "Feedback helps to improve the model, but it does not show how it was built."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Nobody knows which data and settings were used\" describes missing records."
+        },
+        {
+          "id": "C-1.3.5-03",
+          "objectiveIds": [
+            "1.3.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
+            "https://aws.amazon.com/what-is/mlops/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A model endpoint shows no errors, normal CPU use and fast answers. But the number of wrong predictions has doubled in three months. What was missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Monitoring of the model's quality",
+              "explanation": "The team watched only the system. It also has to compare predictions with real results."
+            },
+            {
+              "id": "b",
+              "text": "Monitoring of the endpoint's speed",
+              "explanation": "The speed was measured, and it was good."
+            },
+            {
+              "id": "c",
+              "text": "More instances behind the endpoint",
+              "explanation": "More instances help with traffic, not with wrong answers."
+            },
+            {
+              "id": "d",
+              "text": "A second copy of the same model",
+              "explanation": "A copy would make the same wrong predictions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "All system numbers are fine, but the answers are wrong."
+        }
+      ]
+    },
+    {
+      "id": "L-1.3.6",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Model metrics and business metrics",
+      "minutes": 16,
+      "oneSentence": "Model metrics tell you **how often the model is right and in which way it is wrong**, and business metrics tell you **if that is worth the money**.",
+      "whyItMatters": "A model with 99% accuracy can be useless. If only 1% of payments are fraud, a model that always says \"no fraud\" is right 99% of the time and catches nothing.\n\nSo you must choose the metric that fits the cost of each mistake. After that, you must still show that the business gains something. The exam asks both: \"which metric?\" and \"does this project pay off?\".",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Count the four results",
+            "text": "**True positive (TP)**: the model says yes, and it is yes. **False positive (FP)**: a false alarm. **False negative (FN)**: a missed case. **True negative (TN)**: the model says no, and it is no. The table of these four numbers is the **confusion matrix**."
+          },
+          {
+            "title": "An example",
+            "text": "1,000 payments, 50 are fraud. The model marks 40 payments, and 30 of them are really fraud. So TP = 30, FP = 10, FN = 20, TN = 940."
+          },
+          {
+            "title": "Accuracy",
+            "text": "All correct answers divided by all answers: (30 + 940) / 1,000 = 97%. It looks great, but 20 frauds were missed."
+          },
+          {
+            "title": "Precision",
+            "text": "How many of the marked payments are really fraud? 30 / 40 = 75%. Use it when **false alarms** are expensive."
+          },
+          {
+            "title": "Recall",
+            "text": "How many of all frauds were found? 30 / 50 = 60%. Use it when **missed cases** are expensive."
+          },
+          {
+            "title": "F1 score",
+            "text": "One number that balances precision and recall: 2 x (0.75 x 0.60) / (0.75 + 0.60) = about 0.67. It is high only when both are high."
+          },
+          {
+            "title": "Add business metrics",
+            "text": "**Cost per user**, **development cost**, **customer feedback** and **ROI** (return on investment)."
+          },
+          {
+            "title": "Calculate the ROI",
+            "text": "(Gain - cost) / cost. A project costs 100,000 euros and brings 150,000 euros. The ROI is 50,000 / 100,000 = 50%."
+          }
+        ],
+        "diagram": {
+          "alt": "A confusion matrix with 30 true positives, 10 false positives, 20 false negatives and 940 true negatives. Precision is 75 percent, recall is 60 percent and accuracy is 97 percent.",
+          "lines": [
+            "              really     really",
+            "              fraud      fine",
+            "model: fraud  TP = 30    FP = 10",
+            "model: fine   FN = 20    TN = 940",
+            "precision = 30 / (30 + 10) = 75%",
+            "recall    = 30 / (30 + 20) = 60%",
+            "accuracy  = 970 / 1,000    = 97%"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Accuracy",
+          "meaning": "The share of all answers that are correct."
+        },
+        {
+          "term": "Precision",
+          "meaning": "The share of the positive answers that are really positive."
+        },
+        {
+          "term": "Recall",
+          "meaning": "The share of all real positives that the model finds."
+        },
+        {
+          "term": "F1 score",
+          "meaning": "The balance of precision and recall in one number."
+        },
+        {
+          "term": "Confusion matrix",
+          "meaning": "A table with TP, FP, FN and TN."
+        },
+        {
+          "term": "Cost per user",
+          "meaning": "The total running cost divided by the number of users."
+        },
+        {
+          "term": "Development cost",
+          "meaning": "The cost to build the solution: people, data and training."
+        },
+        {
+          "term": "Customer feedback",
+          "meaning": "What users say or show, such as ratings and complaints."
+        },
+        {
+          "term": "Return on investment (ROI)",
+          "meaning": "The net gain compared with the cost."
+        }
+      ],
+      "analogy": "Think of alerts in production. **Precision** asks: when the pager rings, is it a real incident? Low precision means that the team stops trusting the alerts. **Recall** asks: of all real incidents, how many made the pager ring? Low recall means that customers find the problem first. If you lower the threshold, you catch more incidents and also get more false alarms.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Calculates metrics when it trains and evaluates models, for example with Autopilot.",
+          "chooseWhen": "You compare versions of your own model."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics in production.",
+          "chooseWhen": "You want to follow the numbers over time."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Shows business metrics on dashboards.",
+          "chooseWhen": "Managers want to see cost, feedback and results."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows what you spend on AWS.",
+          "chooseWhen": "You need the cost side of ROI or cost per user."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Each type of mistake has a price. Put a number on a false alarm and on a missed case before you choose the metric."
+        },
+        {
+          "aspect": "speed",
+          "text": "A more accurate model can be slower and more expensive. The business may prefer the faster one."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "When you change the threshold to raise recall, precision usually falls, and the other way round."
+        },
+        {
+          "aspect": "risk",
+          "text": "One average number can hide poor results for one group. Check the metrics for each group."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"missing a case is dangerous\", \"find all\"",
+            "pointsTo": "Recall"
+          },
+          {
+            "clue": "\"false alarms are expensive\", \"only act when sure\"",
+            "pointsTo": "Precision"
+          },
+          {
+            "clue": "\"balance both\", \"one number\", \"rare class\"",
+            "pointsTo": "F1 score"
+          },
+          {
+            "clue": "\"classes of similar size, equal cost of mistakes\"",
+            "pointsTo": "Accuracy"
+          },
+          {
+            "clue": "\"is the investment worth it?\"",
+            "pointsTo": "ROI"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing accuracy when one class is rare.",
+            "truth": "A model that never finds the rare class can still have very high accuracy."
+          },
+          {
+            "trap": "Mixing up precision and recall.",
+            "truth": "Precision looks at what the model **marked**. Recall looks at what was **really there**."
+          },
+          {
+            "trap": "Thinking that 100% recall means a perfect model.",
+            "truth": "A model that marks everything has 100% recall and very poor precision."
+          },
+          {
+            "trap": "Thinking that a better model metric means better business.",
+            "truth": "If users do not use it, or it costs too much, the project still fails."
+          },
+          {
+            "trap": "Using accuracy for a predicted number.",
+            "truth": "Regression uses error measures, such as RMSE."
+          }
+        ]
+      },
+      "memoryHook": "**P**recision has a **P** for false **P**ositives. **Re**call: did you **re**ally find them all? For a doctor, think recall. For a spam filter that must not lose real mail, think precision.",
+      "rememberThis": [
+        "Precision = TP / (TP + FP). Use it when false alarms are expensive.",
+        "Recall = TP / (TP + FN). Use it when missed cases are expensive.",
+        "F1 balances both. It helps when one class is rare.",
+        "Accuracy is misleading when one class is rare.",
+        "Business metrics: cost per user, development cost, customer feedback and ROI."
+      ],
+      "altExplanation": "You go to the forest to collect mushrooms. There are 20 good mushrooms in the forest. You bring home 10, and 8 of them are good.\n\n**Precision** looks into your basket: 8 of 10 are good, so 80%. **Recall** looks at the forest: you found 8 of 20 good ones, so 40%. If you are afraid of poison, you want high precision. If you have many guests and an expert who checks each mushroom at home, you want high recall.\n\nThe **business metric** is another question: was the dinner worth the four hours in the forest?",
+      "check": [
+        {
+          "id": "C-1.3.6-01",
+          "objectiveIds": [
+            "1.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which metric shows how many of the real positive cases a model found?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Recall",
+              "explanation": "Recall is the number of positives found, divided by all real positives."
+            },
+            {
+              "id": "b",
+              "text": "Precision",
+              "explanation": "Precision shows how many of the cases marked by the model are really positive."
+            },
+            {
+              "id": "c",
+              "text": "Accuracy",
+              "explanation": "Accuracy shows the share of correct answers among all answers, positive and negative."
+            },
+            {
+              "id": "d",
+              "text": "ROI",
+              "explanation": "ROI compares the gain of a project with its cost. It says nothing about single predictions."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Of the real positive cases\" tells you what to divide by."
+        },
+        {
+          "id": "C-1.3.6-02",
+          "objectiveIds": [
+            "1.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A lab uses a model to find a dangerous infection in blood samples. Each positive result is checked again by a cheap second test. A missed infection can cost a life. Which metric is MOST important?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Recall",
+              "explanation": "Missed cases are the worst mistake, and recall measures how few are missed. The second test handles false alarms."
+            },
+            {
+              "id": "b",
+              "text": "Precision",
+              "explanation": "Precision is about false alarms. Here they are cheap to correct."
+            },
+            {
+              "id": "c",
+              "text": "Accuracy",
+              "explanation": "If infections are rare, accuracy can be high while many of them are missed."
+            },
+            {
+              "id": "d",
+              "text": "Development cost",
+              "explanation": "This is a business metric. It does not show missed infections."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"A missed infection can cost a life\", while false alarms get \"a cheap second test\"."
+        },
+        {
+          "id": "C-1.3.6-03",
+          "objectiveIds": [
+            "1.3.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A model marks 50 parcels as damaged. 45 of them are really damaged. In total, 90 parcels were damaged. What are the precision and the recall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Precision is 90%, and recall is 50%",
+              "explanation": "Precision is 45 of 50 marked parcels. Recall is 45 of 90 damaged parcels."
+            },
+            {
+              "id": "b",
+              "text": "Precision is 50%, and recall is 90%",
+              "explanation": "The two values are reversed."
+            },
+            {
+              "id": "c",
+              "text": "Precision is 90%, and recall is 90%",
+              "explanation": "The precision is right, but the model found only half of the damaged parcels."
+            },
+            {
+              "id": "d",
+              "text": "Precision is 50%, and recall is 50%",
+              "explanation": "The recall is right, but 45 of 50 marked parcels were really damaged."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Divide by the marked parcels for one metric, and by all damaged parcels for the other."
+        }
+      ]
+    }
+  ]
 }

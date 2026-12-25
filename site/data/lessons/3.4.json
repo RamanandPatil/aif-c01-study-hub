@@ -1,6 +1,1658 @@
 {
   "schemaVersion": 1,
   "taskId": "3.4",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-3.4.1",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+        "https://aws.amazon.com/bedrock/evaluations/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report-human-customer.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-jobs-management-create-human.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Ways to evaluate a foundation model",
+      "minutes": 14,
+      "oneSentence": "You can evaluate a foundation model with **benchmark datasets** and automatic scores, with **people**, or with **another model as the judge**, and Amazon Bedrock offers all three as managed jobs.",
+      "whyItMatters": "A public leaderboard does not tell you if a model works for **your** users. Two models can both look good in a demo and still differ a lot on your real questions.\n\nGenerated text often has many good answers, so a simple \"right or wrong\" test is not enough. You need to choose the evaluation that matches the question: fast and repeatable, or careful and human.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Define \"good\"",
+            "text": "Write down what matters: correct facts, tone, safety, speed, cost."
+          },
+          {
+            "title": "Collect test prompts",
+            "text": "Use real or realistic prompts. Add a reference answer (**ground truth**) where one exists."
+          },
+          {
+            "title": "Start with an automatic evaluation",
+            "text": "Run a **benchmark dataset**, public or your own, and calculate scores. It is fast, cheap and repeatable."
+          },
+          {
+            "title": "Use a judge model for open answers",
+            "text": "A second LLM scores each answer, for example for helpfulness, and explains its score."
+          },
+          {
+            "title": "Add people for what matters most",
+            "text": "Experts or users check tone, brand voice and risky topics. This is **human-in-the-loop** evaluation. It is slower and costs more."
+          },
+          {
+            "title": "Compare and decide",
+            "text": "Give every model the same prompts and the same rules. Choose the one that meets your needs, not the one with the best single score."
+          },
+          {
+            "title": "Repeat",
+            "text": "Evaluate again when the model, the prompt or the data changes."
+          }
+        ],
+        "diagram": {
+          "alt": "Three ways to evaluate: automatic with datasets is fastest, a judge model is in the middle, and people are slowest but best for judgement.",
+          "lines": [
+            "SAME PROMPTS FOR EVERY MODEL",
+            "            |",
+            "  +---------+----------+",
+            "  |         |          |",
+            "AUTOMATIC  JUDGE     PEOPLE",
+            "dataset +  second    experts,",
+            "metric     LLM       users",
+            "  |         |          |",
+            "fast,      scales,   best for",
+            "cheap,     explains  tone, trust,",
+            "repeatable scores    risk"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Human-in-the-loop evaluation",
+          "meaning": "People review or rate the output of a model as part of the evaluation."
+        },
+        {
+          "term": "Benchmark dataset",
+          "meaning": "A fixed set of prompts, often with reference answers, used to compare models in the same way."
+        },
+        {
+          "term": "Amazon Bedrock Model Evaluation",
+          "meaning": "Managed evaluation jobs in Amazon Bedrock: programmatic (automatic), human-based and judge-based. AWS also uses the name Amazon Bedrock Evaluations."
+        },
+        {
+          "term": "Ground truth",
+          "meaning": "The verified correct answer that you compare with."
+        },
+        {
+          "term": "Judge model (evaluator model)",
+          "meaning": "A second LLM that scores the answers of the model you test."
+        },
+        {
+          "term": "Robustness",
+          "meaning": "How stable the answers stay when the input changes a little, for example with typing mistakes."
+        },
+        {
+          "term": "Toxicity",
+          "meaning": "Harmful, insulting or offensive content in the output."
+        },
+        {
+          "term": "Benchmark contamination [BEYOND EXAM]",
+          "meaning": "The model saw the public benchmark during training, so its score is too high."
+        }
+      ],
+      "analogy": "It is like testing a service. **Benchmark datasets** are automated regression tests: run them on every change. A **judge model** is like a code review bot: it scales, but it can be wrong. **Human evaluation** is user acceptance testing: slow, but it decides if the release is really good.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Runs evaluation jobs with built-in or custom prompt datasets, your own reviewers or a judge model. It can also evaluate RAG systems and score answers that you bring from elsewhere.",
+          "chooseWhen": "You want to compare models or test one with little setup."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Hosts and trains models. The open source fmeval library can evaluate them in code.",
+          "chooseWhen": "Your model runs on SageMaker AI and you want evaluation in your own pipeline."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores custom prompt datasets and evaluation results.",
+          "chooseWhen": "You use your own prompts in an evaluation job."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Could evaluate foundation models and detect bias. Closed to new customers. AWS points to Amazon Bedrock Evaluations and fmeval instead.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Automatic is the cheapest. A judge model costs tokens. People cost the most."
+        },
+        {
+          "aspect": "speed",
+          "text": "Automatic and judge jobs can score thousands of answers quickly. People take much longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "People are the usual reference for quality, but two people can disagree. Automatic scores miss meaning and tone."
+        },
+        {
+          "aspect": "risk",
+          "text": "A public benchmark may not look like your use case. A judge model can have its own bias."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"brand voice\", \"tone\", \"subjective\", \"expert opinion\"",
+            "pointsTo": "Human evaluation"
+          },
+          {
+            "clue": "\"quickly\", \"repeatable\", \"standard dataset\", \"compare many models\"",
+            "pointsTo": "Automatic evaluation with a benchmark dataset"
+          },
+          {
+            "clue": "\"thousands of open answers\", \"no time for human reviewers\"",
+            "pointsTo": "LLM-as-a-judge"
+          },
+          {
+            "clue": "\"compare models in Bedrock with the LEAST operational overhead\"",
+            "pointsTo": "Amazon Bedrock Model Evaluation"
+          },
+          {
+            "clue": "\"company-specific questions\"",
+            "pointsTo": "Your own custom prompt dataset"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing the model at the top of a public leaderboard.",
+            "truth": "A benchmark shows general ability. Test with prompts from your own use case."
+          },
+          {
+            "trap": "Using human evaluation for everything.",
+            "truth": "It is slow and expensive. Use it for subjective or high-risk checks, after automatic tests."
+          },
+          {
+            "trap": "Confusing Bedrock Model Evaluation with Bedrock Guardrails.",
+            "truth": "Evaluation measures a model before or between releases. Guardrails filters inputs and outputs while users work."
+          },
+          {
+            "trap": "Thinking that human evaluation is always consistent.",
+            "truth": "People disagree. Clear instructions and more than one reviewer help."
+          }
+        ]
+      },
+      "memoryHook": "**A-J-H: \"A Judge Hears\"**. **A**utomatic first (fast), **J**udge model next (scales), **H**umans last (final word).",
+      "rememberThis": [
+        "Benchmark datasets: fast, repeatable, good for comparing models.",
+        "Human evaluation: best for tone, brand and high-risk content. Slow and costly.",
+        "LLM-as-a-judge: scales to many open answers, but can be biased.",
+        "Amazon Bedrock Model Evaluation offers all three as managed jobs.",
+        "Always test with prompts from your own use case."
+      ],
+      "altExplanation": "You want to hire a translator and have three candidates.\n\n**Benchmark:** all three do the same standard test, and you count mistakes. Fast and fair, but it says little about your own documents. **Judge model:** a senior translator reads hundreds of pages and gives points with a reason. This scales well, but that person has favourite styles. **Human evaluation:** your real customers read a few translations and say which one they trust. This takes time, but it is the opinion that counts.\n\nGood teams use all three, in this order.",
+      "check": [
+        {
+          "id": "C-3.4.1-01",
+          "objectiveIds": [
+            "3.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is a benchmark dataset used for in model evaluation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To test different models with the same prompts",
+              "explanation": "A fixed dataset gives every model the same task, so the scores can be compared."
+            },
+            {
+              "id": "b",
+              "text": "To store the conversations of current users",
+              "explanation": "This is logging. A benchmark is a prepared set for tests."
+            },
+            {
+              "id": "c",
+              "text": "To block harmful prompts before they arrive",
+              "explanation": "Blocking harmful input is the job of a guardrail."
+            },
+            {
+              "id": "d",
+              "text": "To give the model new facts at request time",
+              "explanation": "Adding facts at request time is RAG."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Benchmark\" means a common standard for comparison."
+        },
+        {
+          "id": "C-3.4.1-02",
+          "objectiveIds": [
+            "3.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/evaluations/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A luxury brand must choose between two models that write product texts. The most important point is whether the text sounds like the brand. Which evaluation approach fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Human evaluation by brand editors",
+              "explanation": "Brand voice is subjective, and the editors know it best. They can compare the texts of both models."
+            },
+            {
+              "id": "b",
+              "text": "A public question and answer benchmark",
+              "explanation": "This measures knowledge, not the voice of one brand."
+            },
+            {
+              "id": "c",
+              "text": "A latency test with many parallel requests",
+              "explanation": "This measures speed. The brand asks about style."
+            },
+            {
+              "id": "d",
+              "text": "A count of the tokens in each product text",
+              "explanation": "The number of tokens affects cost. It does not show if the style is right."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Sounds like the brand\" is a subjective quality."
+        },
+        {
+          "id": "C-3.4.1-03",
+          "objectiveIds": [
+            "3.4.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+            "https://aws.amazon.com/bedrock/evaluations/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which task belongs to Amazon Bedrock Model Evaluation and not to Amazon Bedrock Guardrails?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Comparing two models on the same set of prompts",
+              "explanation": "Model Evaluation runs jobs that score models, so you can compare them."
+            },
+            {
+              "id": "b",
+              "text": "Blocking a denied topic in a live chat",
+              "explanation": "Guardrails checks live input and output against your rules."
+            },
+            {
+              "id": "c",
+              "text": "Masking personal data in a model response",
+              "explanation": "Hiding sensitive information in responses is a Guardrails feature."
+            },
+            {
+              "id": "d",
+              "text": "Filtering insults in a user's message",
+              "explanation": "Content filters are part of Guardrails."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Measuring a model is different from controlling its traffic."
+        }
+      ]
+    },
+    {
+      "id": "L-3.4.2",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+        "https://aws.amazon.com/blogs/machine-learning/llm-as-a-judge-on-amazon-bedrock-model-evaluation/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Evaluation metrics",
+      "minutes": 15,
+      "oneSentence": "**ROUGE** and **BLEU** count shared words, **BERTScore** compares meaning, and an **LLM-as-a-judge** scores qualities such as helpfulness that no word count can show.",
+      "whyItMatters": "For a classifier you can count right and wrong answers. A summary or a translation can be good in many different wordings. You need metrics that can deal with free text.\n\nThe exam gives you a task, such as summarization or translation, and asks for the metric. It also asks why a good answer can get a low score.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Get a reference",
+            "text": "ROUGE, BLEU and BERTScore compare the output with a **reference text** that is known to be good."
+          },
+          {
+            "title": "ROUGE: how much of the reference was found?",
+            "text": "It counts shared words or word groups (**n-grams**) and focuses on **recall**. The typical use is **summarization**: did the summary include the important points?"
+          },
+          {
+            "title": "BLEU: how much of the output is right?",
+            "text": "It also counts shared n-grams, but it focuses on **precision**. Outputs that are too short get a penalty. The typical use is **translation**."
+          },
+          {
+            "title": "BERTScore: is the meaning similar?",
+            "text": "It turns the words into embeddings (number lists that hold meaning) and compares them. \"The car is quick\" and \"The automobile is fast\" get a high score, although they share few words."
+          },
+          {
+            "title": "LLM-as-a-judge: is it a good answer?",
+            "text": "A second LLM reads the output with a scoring guide. It can rate helpfulness, correctness or tone, also when there is no reference text."
+          },
+          {
+            "title": "Combine",
+            "text": "Use cheap metrics on every change, a judge for quality, and people for a sample."
+          }
+        ],
+        "diagram": {
+          "alt": "ROUGE and BLEU compare words. BERTScore compares meaning. LLM-as-a-judge scores quality with a second model.",
+          "lines": [
+            "QUESTION                 METRIC",
+            "same words?",
+            "  summary, recall    --> ROUGE",
+            "  translation,",
+            "  precision          --> BLEU",
+            "same meaning?        --> BERTScore",
+            "helpful, clear,",
+            "right tone?          --> LLM judge",
+            "- - -",
+            "ROUGE  = Recall   = summaRies",
+            "BLEU   = precision = translation"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "ROUGE",
+          "meaning": "Recall-Oriented Understudy for Gisting Evaluation. Word overlap with a reference, with a focus on recall. Mostly for summaries. Scores go from 0 to 1."
+        },
+        {
+          "term": "ROUGE-1, ROUGE-2, ROUGE-L",
+          "meaning": "ROUGE-1 counts single words, ROUGE-2 counts pairs of words, and ROUGE-L uses the longest common sequence of words."
+        },
+        {
+          "term": "BLEU",
+          "meaning": "Bilingual Evaluation Understudy. Word overlap with a focus on precision and a penalty for outputs that are too short. Mostly for translation."
+        },
+        {
+          "term": "BERTScore",
+          "meaning": "Compares the meaning of two texts with embeddings. It accepts different words with the same meaning."
+        },
+        {
+          "term": "LLM-as-a-judge",
+          "meaning": "A second LLM scores the output with criteria that you define, and can explain the score."
+        },
+        {
+          "term": "n-gram",
+          "meaning": "A group of n words in a row. \"Free delivery today\" has two 2-grams: \"free delivery\" and \"delivery today\"."
+        },
+        {
+          "term": "Reference text",
+          "meaning": "A good answer, often written by a person, that the output is compared with."
+        },
+        {
+          "term": "METEOR [BEYOND EXAM]",
+          "meaning": "Similar to ROUGE-1, but it also accepts word stems and synonyms."
+        },
+        {
+          "term": "Perplexity [BEYOND EXAM]",
+          "meaning": "How well a model predicts the next word. Lower is better. Used while training language models."
+        }
+      ],
+      "analogy": "Think of comparing two API responses. **ROUGE and BLEU** are like a text diff: fast, but a renamed field looks like an error. **BERTScore** is like a semantic comparison that knows both fields mean the same. **LLM-as-a-judge** is like asking a colleague for a review: \"Is this response useful for the client?\"",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Automatic jobs calculate metrics such as BERTScore for summaries. Judge-based jobs score qualities such as correctness, completeness, helpfulness and faithfulness.",
+          "chooseWhen": "You want these scores without writing evaluation code."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "You can calculate metrics such as ROUGE, METEOR and BERTScore in code with the open source fmeval library.",
+          "chooseWhen": "You need metrics in your own training or test pipeline."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "ROUGE and BLEU cost almost nothing. BERTScore needs a small model. A judge needs an LLM call for each answer."
+        },
+        {
+          "aspect": "speed",
+          "text": "Word overlap is the fastest. A judge is slower, but still much faster than people."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Word overlap punishes good answers that use other words. BERTScore can miss one wrong word that changes the meaning, such as \"not\"."
+        },
+        {
+          "aspect": "risk",
+          "text": "A judge can prefer the style of its own model family. Check it against human ratings."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"summary\", \"compare with a human-written summary\", \"recall\"",
+            "pointsTo": "ROUGE"
+          },
+          {
+            "clue": "\"translation\", \"precision\"",
+            "pointsTo": "BLEU"
+          },
+          {
+            "clue": "\"same meaning with different words\", \"semantic similarity\"",
+            "pointsTo": "BERTScore"
+          },
+          {
+            "clue": "\"helpfulness, coherence or tone at scale\", \"no reference answer\"",
+            "pointsTo": "LLM-as-a-judge"
+          },
+          {
+            "clue": "\"accuracy, precision, recall, F1\"",
+            "pointsTo": "Classification, not free text"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Reading a low ROUGE score as a bad summary.",
+            "truth": "The summary may use other words with the same meaning. Check with BERTScore, a judge or a person."
+          },
+          {
+            "trap": "Using accuracy or F1 on classes for a free-text summary.",
+            "truth": "They need clear right and wrong labels. Free text has many good versions."
+          },
+          {
+            "trap": "Thinking a high score proves that the facts are true.",
+            "truth": "These metrics compare with a reference. A text can be similar and still contain a false fact."
+          },
+          {
+            "trap": "Thinking LLM-as-a-judge is neutral.",
+            "truth": "The judge is also a model. It can be biased, so people should check a sample."
+          }
+        ]
+      },
+      "memoryHook": "**ROUGE** is red and ends up in summa**R**ies: **R**ecall. **BLEU** is French for blue: think of another language, so **translation**. **BERT** understands you. The **judge** gives a verdict.",
+      "rememberThis": [
+        "ROUGE: word overlap, recall, summarization.",
+        "BLEU: word overlap, precision, translation.",
+        "BERTScore: meaning, with embeddings.",
+        "LLM-as-a-judge: helpfulness, tone and other qualities at scale. Check it with people.",
+        "ROUGE, BLEU and BERTScore need a reference text."
+      ],
+      "altExplanation": "The reference says: \"The flight is delayed by two hours.\" The model says: \"Your plane will leave 120 minutes late.\"\n\n**ROUGE and BLEU** see almost no shared words, so the score is low. **BERTScore** sees that plane and flight, and late and delayed, are close in meaning, so the score is higher. **LLM-as-a-judge** can say: \"Correct and clear. It would help the traveller.\"\n\nNow the difference between ROUGE and BLEU. ROUGE asks: **\"How much of the reference is in the output?\"** This fits a summary, which must not miss key points. BLEU asks: **\"How much of the output is in the reference?\"** This fits a translation, which should not add wrong words.",
+      "check": [
+        {
+          "id": "C-3.4.2-01",
+          "objectiveIds": [
+            "3.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which metric measures word overlap with a focus on recall and is mostly used for summaries?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ROUGE",
+              "explanation": "ROUGE compares n-grams with a reference text and focuses on recall. Summarization is its typical use."
+            },
+            {
+              "id": "b",
+              "text": "BLEU",
+              "explanation": "BLEU focuses on precision, and its typical use is translation."
+            },
+            {
+              "id": "c",
+              "text": "BERTScore",
+              "explanation": "BERTScore compares meaning with embeddings. It does not count shared words."
+            },
+            {
+              "id": "d",
+              "text": "Perplexity",
+              "explanation": "Perplexity shows how well a model predicts the next word. It does not compare with a reference summary."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Overlap\", \"recall\" and \"summaries\" together."
+        },
+        {
+          "id": "C-3.4.2-02",
+          "objectiveIds": [
+            "3.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+            "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A model writes: \"The shop shuts at noon.\" The reference says: \"The store closes at 12.\" The team wants a metric that gives a high score, because the meaning is the same. Which one fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "BERTScore",
+              "explanation": "It compares embeddings, so \"shop\" and \"store\" count as similar."
+            },
+            {
+              "id": "b",
+              "text": "ROUGE-2",
+              "explanation": "It counts shared pairs of words. These sentences share almost none."
+            },
+            {
+              "id": "c",
+              "text": "BLEU",
+              "explanation": "It also counts shared words and word groups, so the score would be low."
+            },
+            {
+              "id": "d",
+              "text": "Exact match",
+              "explanation": "The sentences are not identical, so the score is zero."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The meaning is the same\", but the words are different."
+        },
+        {
+          "id": "C-3.4.2-03",
+          "objectiveIds": [
+            "3.4.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team wants to rate how polite and helpful open answers are. It has no reference answers. Why is LLM-as-a-judge a better fit than BLEU?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A judge can score such qualities without a reference text",
+              "explanation": "BLEU needs a reference and only counts words. A judge can follow a scoring guide for politeness and helpfulness."
+            },
+            {
+              "id": "b",
+              "text": "A judge is always free of bias, and BLEU is not",
+              "explanation": "A judge is a model and can be biased. It needs checks by people."
+            },
+            {
+              "id": "c",
+              "text": "BLEU works only for images, and a judge works for text",
+              "explanation": "BLEU works with text, mainly with translations."
+            },
+            {
+              "id": "d",
+              "text": "BLEU is more expensive, because it calls a large model",
+              "explanation": "BLEU only counts words, so it is very cheap. The judge is the one that calls a large model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"No reference answers\", and qualities that nobody can count."
+        }
+      ]
+    },
+    {
+      "id": "L-3.4.3",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html",
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Does the model meet business goals?",
+      "minutes": 12,
+      "oneSentence": "A foundation model is only a success when it moves a **business result**, such as productivity or user engagement, and not only when its technical scores are high.",
+      "whyItMatters": "A model can have an excellent BERTScore and still fail: nobody uses it, or staff spend more time correcting its text than writing it. AWS guidance calls this a common failure point: technical metrics with no link to business impact.\n\nThe exam gives you a business goal and asks what to measure, or why a \"good\" model is not a good investment.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Name the business goal",
+            "text": "Example: \"Agents spend 30% less time on each support case.\""
+          },
+          {
+            "title": "Measure today (the baseline)",
+            "text": "Without a number from before the launch, you cannot prove an improvement."
+          },
+          {
+            "title": "Define the task for the model",
+            "text": "Describe exactly what goes in, what must come out, and what counts as success. This is the idea behind **task engineering**."
+          },
+          {
+            "title": "Link technical and business metrics",
+            "text": "For example: better answer quality leads to fewer corrections, and this leads to less time for each case."
+          },
+          {
+            "title": "Run a pilot with real users",
+            "text": "Measure **productivity** (time saved, work finished) and **engagement** (who uses it, how often, and who returns)."
+          },
+          {
+            "title": "Compare with the baseline and the cost",
+            "text": "Is the gain larger than the cost? Then extend it. If not, change the task, the prompt or the model, or stop."
+          }
+        ],
+        "diagram": {
+          "alt": "A business goal needs a baseline. The task is defined, piloted with users, and measured. The result is compared with the baseline and leads to a decision.",
+          "lines": [
+            "business goal",
+            "   |",
+            "baseline (measure today)",
+            "   |",
+            "define the task <----------+",
+            "   |                       |",
+            "pilot with real users      |",
+            "   |                       |",
+            "productivity? engagement?  |",
+            "   |                       |",
+            "better than baseline,      |",
+            "and worth the cost?        |",
+            "   |            |          |",
+            "  yes          no ---------+",
+            "   |",
+            "extend"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Productivity",
+          "meaning": "More or better work in the same time. Example measures: minutes for each case, or documents finished each day."
+        },
+        {
+          "term": "User engagement",
+          "meaning": "How much people really use the application. Example measures: active users, repeat visits, features used."
+        },
+        {
+          "term": "Task engineering",
+          "meaning": "The exam guide lists this term but does not define it, and no AWS definition was found. A common reading: design the task for the model (inputs, steps, output, success rule), often by splitting a large job into smaller tasks."
+        },
+        {
+          "term": "Baseline",
+          "meaning": "The measured value before the change. You compare the new result with it."
+        },
+        {
+          "term": "KPI",
+          "meaning": "Key performance indicator: a number that shows if a business goal is reached."
+        },
+        {
+          "term": "A/B test [BEYOND EXAM]",
+          "meaning": "Two groups of users get two versions at the same time, and you compare the results."
+        }
+      ],
+      "analogy": "It is like a performance project for a backend service. A micro-benchmark that is 40% faster (**technical metric**) is worth nothing if the checkout page is not faster for users (**business metric**). You also need the numbers from before the change, or nobody will believe you.",
+      "onAws": [
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics and logs, such as the number of requests, latency and tokens used.",
+          "chooseWhen": "You need the usage numbers of your application."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Creates dashboards and answers questions about business data. AWS renamed it AWS Quick in November 2026.",
+          "chooseWhen": "Managers want technical and business numbers side by side."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Its evaluation jobs show if the quality of the model is good enough before a pilot.",
+          "chooseWhen": "You must compare models or prompts before you involve users."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A stronger model costs more for each request. It is only worth it if the business result improves too."
+        },
+        {
+          "aspect": "speed",
+          "text": "Technical tests give a result in hours. Business results such as adoption need weeks of real use."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The most accurate model is not always the best one. A cheaper model that is good enough can create more value."
+        },
+        {
+          "aspect": "risk",
+          "text": "High usage does not prove value. People may ask again and again because the first answer was poor."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"time saved\", \"cases per hour\", \"documents finished per day\"",
+            "pointsTo": "Productivity"
+          },
+          {
+            "clue": "\"active users\", \"return visits\", \"session length\"",
+            "pointsTo": "User engagement"
+          },
+          {
+            "clue": "\"high benchmark score, but no improvement for the company\"",
+            "pointsTo": "The technical metric is not linked to the business goal"
+          },
+          {
+            "clue": "\"prove the improvement\"",
+            "pointsTo": "A baseline from before the launch"
+          },
+          {
+            "clue": "\"the task is too broad\", \"split into smaller steps\"",
+            "pointsTo": "Task engineering"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Using ROUGE or BERTScore as proof of business value.",
+            "truth": "They measure text. Business value needs time, money, or the behaviour of users."
+          },
+          {
+            "trap": "Measuring only after the launch.",
+            "truth": "Without a baseline you cannot show what changed."
+          },
+          {
+            "trap": "Reading more messages per user as success every time.",
+            "truth": "It can also mean that users do not get an answer. Look at completed tasks too."
+          },
+          {
+            "trap": "Buying a larger model when the task is unclear.",
+            "truth": "First define the task well. A clear, small task often works with a cheaper model."
+          }
+        ]
+      },
+      "memoryHook": "**P-E-T**: **P**roductivity, **E**ngagement, **T**ask engineering. Your model is a pet: it must be useful, people must want to spend time with it, and it needs clear commands.",
+      "rememberThis": [
+        "Start with the business goal, not with the model.",
+        "Measure the baseline before the launch.",
+        "Productivity = more work in less time. Engagement = people use it and return.",
+        "Link every technical metric to a business result.",
+        "A good score with no business effect is not a success."
+      ],
+      "altExplanation": "A restaurant buys a new oven. The oven reaches 300 degrees in three minutes. That is a **technical metric**.\n\nThe owner cares about other things. Do the cooks make more meals per hour? That is **productivity**. Do guests come back more often? That is **engagement**. How many meals per hour did they make with the old oven? That is the **baseline**.\n\nAnd if the cooks only hear \"make food\", even the best oven does not help. They need a clear recipe with steps and a picture of the finished plate. That is close to what people mean by **task engineering**.",
+      "check": [
+        {
+          "id": "C-3.4.3-01",
+          "objectiveIds": [
+            "3.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which measure shows the productivity gain of an AI writing assistant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Time needed to finish a report",
+              "explanation": "Productivity is about work done in a given time. Less time for the same report is a gain."
+            },
+            {
+              "id": "b",
+              "text": "Number of parameters in the model",
+              "explanation": "This is the size of the model. It says nothing about the work of the staff."
+            },
+            {
+              "id": "c",
+              "text": "BERTScore of the generated text",
+              "explanation": "This compares the meaning of texts. It is a technical metric."
+            },
+            {
+              "id": "d",
+              "text": "Size of the training dataset",
+              "explanation": "This describes how the model was built, not what the staff gain."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Productivity\" means output compared with time."
+        },
+        {
+          "id": "C-3.4.3-02",
+          "objectiveIds": [
+            "3.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company launches an AI assistant for its engineers. After three months, managers ask how much time it saves. Nobody measured how long the tasks took before. What was missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A baseline from before the launch",
+              "explanation": "Without the old numbers, there is nothing to compare the new ones with."
+            },
+            {
+              "id": "b",
+              "text": "A model with more parameters",
+              "explanation": "The size of the model does not show how much time is saved."
+            },
+            {
+              "id": "c",
+              "text": "A public benchmark dataset",
+              "explanation": "A benchmark compares models. It does not know how long the engineers needed before."
+            },
+            {
+              "id": "d",
+              "text": "A higher number of users",
+              "explanation": "More users do not replace the missing numbers from the past."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Nobody measured\" how long it took \"before\"."
+        },
+        {
+          "id": "C-3.4.3-03",
+          "objectiveIds": [
+            "3.4.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which pair contains one technical metric and one business metric, in this order?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ROUGE score, then hours saved each week",
+              "explanation": "ROUGE measures the text. Hours saved measure the effect on the company."
+            },
+            {
+              "id": "b",
+              "text": "Hours saved each week, then ROUGE score",
+              "explanation": "The two types are correct, but the order is reversed."
+            },
+            {
+              "id": "c",
+              "text": "ROUGE score, then BERTScore",
+              "explanation": "Both are technical metrics that compare texts."
+            },
+            {
+              "id": "d",
+              "text": "Hours saved each week, then sales per customer",
+              "explanation": "Both are business metrics."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Read the order in the question: first technical, then business."
+        }
+      ]
+    },
+    {
+      "id": "L-3.4.4",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-reliability-of-retrieval-augmented-generation-applications-using-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/online-evaluations.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-demand-evaluations.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ground-truth-evaluations.html",
+        "https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "How to evaluate applications built on a model",
+      "minutes": 15,
+      "oneSentence": "Test an application in **parts and as a whole**: for RAG check retrieval and generation separately, for agents check the goal, the steps and the tools, and for workflows check every step and the final result.",
+      "whyItMatters": "Users do not meet a model. They meet an application with search, prompts, tools and several steps. A strong model gives a bad answer if the search returns the wrong document.\n\nIf you test only the final answer, you know **that** something is wrong, but not **where**. The exam describes a symptom and asks which part has failed.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "RAG, part 1: retrieval",
+            "text": "Did the search find the right text? **Context relevance**: do the retrieved passages fit the question? **Context coverage**: do they contain all the needed facts? (This needs a reference answer.)"
+          },
+          {
+            "title": "RAG, part 2: generation",
+            "text": "Did the model use the text well? **Faithfulness** (also called groundedness): is the answer supported by the retrieved text? **Correctness** and **completeness**: is it right, and is anything missing?"
+          },
+          {
+            "title": "Agents: the result",
+            "text": "Did the agent reach the goal of the user? AWS calls this **goal success rate**."
+          },
+          {
+            "title": "Agents: the path",
+            "text": "Did it choose the right tool, with the right parameters, in a sensible order? The path of steps is called the **trajectory**."
+          },
+          {
+            "title": "Workflows: each step, then end to end",
+            "text": "Test each step alone, then the full chain. One small error early can spoil everything after it."
+          },
+          {
+            "title": "Repeat the tests",
+            "text": "The same question can lead to a different path. Run each test several times."
+          },
+          {
+            "title": "Watch production",
+            "text": "Score a sample of real sessions, because real users ask what your test set did not contain."
+          }
+        ],
+        "diagram": {
+          "alt": "A bad RAG answer has two possible causes. If the retrieved text is wrong, fix retrieval. If the retrieved text is right but the answer is not supported by it, fix generation.",
+          "lines": [
+            "BAD ANSWER FROM A RAG APP",
+            "          |",
+            "was the right text found?",
+            "     |             |",
+            "     no           yes",
+            "     |             |",
+            "fix RETRIEVAL   is the answer",
+            "chunks, search, supported by it?",
+            "embeddings         |",
+            "                   no",
+            "                   |",
+            "             fix GENERATION",
+            "             prompt, model",
+            "- - -",
+            "AGENT: goal? tools? parameters? order?"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Context relevance",
+          "meaning": "How well the retrieved text fits the question. A retrieval metric."
+        },
+        {
+          "term": "Context coverage",
+          "meaning": "How much of the needed information is in the retrieved text. A retrieval metric that needs ground truth."
+        },
+        {
+          "term": "Faithfulness",
+          "meaning": "How well the answer keeps to the retrieved text without adding invented facts."
+        },
+        {
+          "term": "Citation precision and citation coverage",
+          "meaning": "Are the cited passages correct, and is the answer supported by enough citations?"
+        },
+        {
+          "term": "Goal success rate",
+          "meaning": "The share of sessions in which the agent reached the goal of the user."
+        },
+        {
+          "term": "Tool selection and tool parameter accuracy",
+          "meaning": "Did the agent choose the right tool, and did it send the right values to it?"
+        },
+        {
+          "term": "Trajectory",
+          "meaning": "The path of an agent: the steps and tool calls, in order."
+        },
+        {
+          "term": "End-to-end evaluation",
+          "meaning": "Testing the whole application from the request to the final result."
+        },
+        {
+          "term": "Online and on-demand evaluation",
+          "meaning": "Online: score a sample of live traffic all the time. On-demand: score chosen sessions or tests, for example before a release."
+        }
+      ],
+      "analogy": "You know this from microservices. **Unit tests** check one service: here the retriever, a tool call or one prompt. **End-to-end tests** check the full request. **Distributed tracing** shows which call failed: here the trajectory of an agent. One difference: the same input can take a different path each time, so one green test is not enough.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "RAG evaluation jobs: \"retrieve only\" tests the search, and \"retrieve and generate\" tests the full answer. A judge model gives the scores. You can bring results from a RAG system outside Bedrock.",
+          "chooseWhen": "You need scores for a knowledge base or another RAG system."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "AgentCore Evaluations scores agents at three levels: session, trace and tool call. It has built-in and custom evaluators, for live traffic or on demand.",
+          "chooseWhen": "You build agents and want to know if they reach the goal and use tools well."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects logs, metrics and traces from the application.",
+          "chooseWhen": "You must see latency, errors and the steps in production."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Every judged answer needs a model call. Test everything before a release, and only a sample in production."
+        },
+        {
+          "aspect": "speed",
+          "text": "Tests of single parts are quick and show the cause. End-to-end tests are slower, but closer to what users see."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Ground truth makes scores more reliable, but people must prepare it."
+        },
+        {
+          "aspect": "risk",
+          "text": "A correct final answer can hide a dangerous path, such as an agent that used a tool it did not need."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"the retrieved documents are not about the question\"",
+            "pointsTo": "Retrieval problem: context relevance"
+          },
+          {
+            "clue": "\"right documents, but the answer adds facts that are not in them\"",
+            "pointsTo": "Generation problem: faithfulness"
+          },
+          {
+            "clue": "\"the agent calls the wrong API\"",
+            "pointsTo": "Tool selection accuracy"
+          },
+          {
+            "clue": "\"the right tool with a wrong date or ID\"",
+            "pointsTo": "Tool parameter accuracy"
+          },
+          {
+            "clue": "\"did the user get the job done?\"",
+            "pointsTo": "Goal success rate"
+          },
+          {
+            "clue": "\"monitor quality on live traffic\"",
+            "pointsTo": "Online evaluation"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Changing the model when a RAG answer is wrong.",
+            "truth": "First check the retrieved text. If it is wrong, a better model does not help."
+          },
+          {
+            "trap": "Thinking faithful means correct.",
+            "truth": "An answer can keep to a document that is itself out of date. It is then faithful, but wrong."
+          },
+          {
+            "trap": "Checking only the final answer of an agent.",
+            "truth": "Check the path too: tools, parameters, order, cost."
+          },
+          {
+            "trap": "Running each agent test once.",
+            "truth": "Agents are nondeterministic: the same request can take another path. Repeat the tests."
+          }
+        ]
+      },
+      "memoryHook": "RAG: **\"Find it, then say it.\"** Did it **find** the right text (retrieval)? Did it **say** only what it found (faithfulness)? Agent: **\"Goal, Tool, Path.\"**",
+      "rememberThis": [
+        "RAG = two tests: retrieval (relevance, coverage) and generation (faithfulness, correctness).",
+        "Wrong text found: fix retrieval. Right text but invented facts: fix generation.",
+        "Agents: goal success, tool choice, tool parameters, path.",
+        "Workflows: test each step and the whole chain.",
+        "Repeat tests, and score a sample of live traffic."
+      ],
+      "altExplanation": "A student writes an essay with books from the library.\n\n**Retrieval** is the visit to the library. If the student brings home the wrong books, the essay is poor, even if the student is brilliant. Fix the search, not the student. **Generation** is the writing. If the right books are on the table and the essay contains invented facts, the writing is the problem. That is low **faithfulness**.\n\nAn **agent** is a student who must organize a trip. Do not only ask \"Did the trip happen?\" (**goal success**). Also ask: did they book with the right company (**tool selection**), for the right date (**tool parameters**), and in a sensible order (**trajectory**)?",
+      "check": [
+        {
+          "id": "C-3.4.4-01",
+          "objectiveIds": [
+            "3.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "In a RAG application, what does the metric \"context relevance\" measure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether the found text fits the question",
+              "explanation": "It checks the retrieval part: did the search bring back passages that belong to the question?"
+            },
+            {
+              "id": "b",
+              "text": "Whether the final answer is polite",
+              "explanation": "Tone belongs to the generated answer, not to the retrieved context."
+            },
+            {
+              "id": "c",
+              "text": "Whether the model answers quickly",
+              "explanation": "Speed is measured as latency."
+            },
+            {
+              "id": "d",
+              "text": "Whether the user returns the next day",
+              "explanation": "This is a measure of user engagement."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Context\" is the text that the search gives to the model."
+        },
+        {
+          "id": "C-3.4.4-02",
+          "objectiveIds": [
+            "3.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+            "https://aws.amazon.com/blogs/machine-learning/evaluate-the-reliability-of-retrieval-augmented-generation-applications-using-amazon-bedrock/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A RAG assistant for a warranty team finds the correct warranty document each time. But its answers contain extra conditions that the document does not mention. Which metric shows this problem MOST directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Faithfulness",
+              "explanation": "It measures if the answer is supported by the retrieved text. Invented conditions lower it."
+            },
+            {
+              "id": "b",
+              "text": "Context relevance",
+              "explanation": "The right document was found, so this metric would be good."
+            },
+            {
+              "id": "c",
+              "text": "Context coverage",
+              "explanation": "This checks if the retrieved text contains the needed facts. It does."
+            },
+            {
+              "id": "d",
+              "text": "Response latency",
+              "explanation": "The answers are wrong, not slow."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The retrieval is correct, and the answer adds something \"the document does not mention\"."
+        },
+        {
+          "id": "C-3.4.4-03",
+          "objectiveIds": [
+            "3.4.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+            "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "An agent uses the correct booking tool, but it sends the wrong travel date to it. Which metric is low?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tool parameter accuracy",
+              "explanation": "The tool was right, and the value sent to it was wrong."
+            },
+            {
+              "id": "b",
+              "text": "Tool selection accuracy",
+              "explanation": "The agent selected the correct tool."
+            },
+            {
+              "id": "c",
+              "text": "Context relevance",
+              "explanation": "This is a metric for the search part of RAG."
+            },
+            {
+              "id": "d",
+              "text": "BLEU score",
+              "explanation": "BLEU compares a translation with a reference."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Correct tool\", but \"wrong travel date\"."
+        }
+      ]
+    },
+    {
+      "id": "L-3.4.5",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-accelerate-software-dev-lifecycle-gen-ai/measuring-success.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+        "https://aws.amazon.com/blogs/contact-center/deflection-is-dead-resolution-is-king/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Metrics that align with business goals",
+      "minutes": 12,
+      "oneSentence": "Three numbers show if an AI application is worth it: **task completion rate** (does it work?), **user satisfaction** (do people like it?) and **cost per interaction** (can we afford it?).",
+      "whyItMatters": "An application needs all three. A cheap assistant that solves nothing is a waste. A perfect one that costs more than a human agent is a waste too.\n\nThe exam gives you a business goal, such as \"reduce the cost of each support chat\", and asks which metric matches it. It also shows two metrics that disagree and asks what this means.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Define \"completed\"",
+            "text": "Example: the customer has a new delivery date, and does not contact support again about it. Be strict: a closed chat is not always a solved problem."
+          },
+          {
+            "title": "Measure the task completion rate",
+            "text": "Completed tasks ÷ started tasks. 800 of 1,000 is 80%."
+          },
+          {
+            "title": "Measure user satisfaction",
+            "text": "Ask directly: thumbs up or down, a score from 1 to 5 (CSAT), or a survey. Also watch behaviour: repeated questions, or requests for a person."
+          },
+          {
+            "title": "Measure the cost per interaction",
+            "text": "Total cost ÷ number of interactions. Include tokens, compute, storage, search and tools, and not only the model."
+          },
+          {
+            "title": "Look at all three together",
+            "text": "If the cost falls and completion falls too, you may only have moved the work to people."
+          },
+          {
+            "title": "Set targets and review them",
+            "text": "Compare with the baseline, and check again after every change of model or prompt."
+          }
+        ],
+        "diagram": {
+          "alt": "An example with 1,000 chats that cost 50 dollars: cost per chat is 5 cents. 800 chats solve the problem, so completion is 80 percent and cost per solved chat is 6.25 cents.",
+          "lines": [
+            "EXAMPLE: 1,000 chats, cost $50",
+            "- - -",
+            "cost per interaction",
+            "  $50 / 1,000 chats  = $0.05",
+            "- - -",
+            "task completion rate",
+            "  800 / 1,000        = 80%",
+            "- - -",
+            "cost per COMPLETED task",
+            "  $50 / 800          = $0.0625",
+            "- - -",
+            "user satisfaction",
+            "  4.2 of 5"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Task completion rate",
+          "meaning": "The share of tasks that the application finishes successfully."
+        },
+        {
+          "term": "User satisfaction",
+          "meaning": "How happy users are with the result, from ratings, surveys or feedback buttons."
+        },
+        {
+          "term": "Cost per interaction",
+          "meaning": "The average total cost of one conversation or request."
+        },
+        {
+          "term": "CSAT",
+          "meaning": "Customer satisfaction score, often from a short question after the contact."
+        },
+        {
+          "term": "NPS [BEYOND EXAM]",
+          "meaning": "Net promoter score: how likely customers are to recommend you."
+        },
+        {
+          "term": "Cost per completed task [BEYOND EXAM]",
+          "meaning": "Total cost ÷ successful tasks. It shows the real price of a good result."
+        },
+        {
+          "term": "Containment (deflection) rate [BEYOND EXAM]",
+          "meaning": "The share of contacts that never reach a human agent. It does not prove that the problem was solved."
+        }
+      ],
+      "analogy": "It is like running an API. **Task completion rate** is your success rate, but measured by the user's goal and not by HTTP 200. **User satisfaction** is the feedback of the client teams. **Cost per interaction** is your cloud bill divided by the number of requests. A fast 200 response with a useless body still counts as a failure.",
+      "onAws": [
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Stores metrics, such as requests, tokens, latency and your own values, for example \"task completed\".",
+          "chooseWhen": "You need numbers over time, and alarms."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows and analyzes your AWS costs and usage over time.",
+          "chooseWhen": "You need the total cost for the cost per interaction."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "Its Evaluations feature scores if an agent reached the goal, and its cost view shows the cost of agent sessions.",
+          "chooseWhen": "The application is an agent and you want success and cost together."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Dashboards for business data. AWS renamed it AWS Quick in November 2026.",
+          "chooseWhen": "Managers want all three numbers on one page."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A smaller model or shorter prompts reduce the cost per interaction. Check that completion does not fall."
+        },
+        {
+          "aspect": "speed",
+          "text": "Faster answers can raise satisfaction, but only if they are right."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A stronger model may cost more per request, but less per completed task, because fewer tasks fail."
+        },
+        {
+          "aspect": "risk",
+          "text": "People change their behaviour to reach a target. If you reward only closed chats, chats are closed too early."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"how many users finish the booking\", \"resolved without help\"",
+            "pointsTo": "Task completion rate"
+          },
+          {
+            "clue": "\"ratings\", \"survey\", \"thumbs up\", \"happy customers\"",
+            "pointsTo": "User satisfaction"
+          },
+          {
+            "clue": "\"budget\", \"spend for each conversation\"",
+            "pointsTo": "Cost per interaction"
+          },
+          {
+            "clue": "\"cost went down, but more customers call again\"",
+            "pointsTo": "Look at completion together with cost"
+          },
+          {
+            "clue": "\"which metric aligns with the goal\"",
+            "pointsTo": "Read the goal first, then choose the metric"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing a text metric such as BLEU for a business goal.",
+            "truth": "Business goals need business metrics: completion, satisfaction, cost."
+          },
+          {
+            "trap": "Counting only the model tokens in the cost.",
+            "truth": "Search, storage, compute, tools and human help are also part of the cost."
+          },
+          {
+            "trap": "Treating \"no human was needed\" as \"solved\".",
+            "truth": "The customer may have given up. Measure solved problems."
+          },
+          {
+            "trap": "Looking at one metric alone.",
+            "truth": "One number can improve while another gets worse."
+          }
+        ]
+      },
+      "memoryHook": "**\"Done, Delighted, Dollars.\"** Task completion = **Done**. User satisfaction = **Delighted**. Cost per interaction = **Dollars**.",
+      "rememberThis": [
+        "Task completion rate = completed ÷ started. Does it work?",
+        "User satisfaction = ratings, surveys and behaviour. Do people like it?",
+        "Cost per interaction = total cost ÷ interactions. Can we afford it?",
+        "Match the metric to the goal in the question.",
+        "Read the three numbers together, never one alone."
+      ],
+      "altExplanation": "Think of a taxi company.\n\n**Task completion rate:** how many passengers arrive at the right address? A ride that ends in the wrong street is not completed, even if the driver marks it as finished. **User satisfaction:** how many stars do the passengers give? **Cost per interaction:** how much do fuel, driver and car cost for one ride?\n\nNow the company buys the cheapest cars. The cost per ride falls. But the cars break down, so fewer passengers arrive, and the stars go down. One number looks better, and the business gets worse. This is why you always look at all three.",
+      "check": [
+        {
+          "id": "C-3.4.5-01",
+          "objectiveIds": [
+            "3.4.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf01-bp01.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "An assistant started 500 booking tasks and finished 400 of them successfully. What is the task completion rate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "80%",
+              "explanation": "400 completed ÷ 500 started = 0.8, which is 80%."
+            },
+            {
+              "id": "b",
+              "text": "20%",
+              "explanation": "This is the share that failed: 100 of 500."
+            },
+            {
+              "id": "c",
+              "text": "125%",
+              "explanation": "This divides 500 by 400. The completed tasks belong on top."
+            },
+            {
+              "id": "d",
+              "text": "40%",
+              "explanation": "This is not 400 ÷ 500. The number 400 only looks similar to 40%."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Completed tasks divided by started tasks."
+        },
+        {
+          "id": "C-3.4.5-02",
+          "objectiveIds": [
+            "3.4.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "The finance team of a pharmacy chain wants to know if its chatbot stays affordable when it becomes popular. Which metric fits this goal BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cost per interaction",
+              "explanation": "It shows the average cost of one conversation, so the team can estimate the cost of more traffic."
+            },
+            {
+              "id": "b",
+              "text": "User satisfaction score",
+              "explanation": "It shows if customers like the chatbot, not what it costs."
+            },
+            {
+              "id": "c",
+              "text": "ROUGE score",
+              "explanation": "It measures word overlap with a reference text."
+            },
+            {
+              "id": "d",
+              "text": "Task completion rate",
+              "explanation": "It shows if tasks are finished. It does not show the cost."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Affordable\" and \"popular\": cost for each conversation."
+        },
+        {
+          "id": "C-3.4.5-03",
+          "objectiveIds": [
+            "3.4.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/contact-center/deflection-is-dead-resolution-is-king/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A chatbot closes 95% of chats without a human agent. But 40% of these customers phone the company the next day about the same problem. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The task completion rate is lower than it looks",
+              "explanation": "A closed chat is not a solved problem. The repeat calls show that many tasks were not completed."
+            },
+            {
+              "id": "b",
+              "text": "The user satisfaction must be very high",
+              "explanation": "Customers who must call again are probably not satisfied."
+            },
+            {
+              "id": "c",
+              "text": "The chatbot has solved nearly all of the problems",
+              "explanation": "40% of the customers call again about the same problem, so it was not solved."
+            },
+            {
+              "id": "d",
+              "text": "The cost for the company is certain to fall",
+              "explanation": "The phone calls add cost that the chatbot numbers do not show."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The same problem\" the next day means that the task was not done."
+        }
+      ]
+    }
+  ]
 }

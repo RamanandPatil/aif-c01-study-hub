@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "revisions",
+      "title": "Exam guide revisions",
+      "type": "revisions",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "minLength": 400,
+      "expect": [
+        "# Revisions",
+        "Publication date"
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "Exam guide main page",
+      "type": "guide",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "minLength": 3000,
+      "expect": [
+        "AI Practitioner",
+        "passing score",
+        "Content Domain 1"
+      ]
+    },
+    {
+      "id": "domain1",
+      "title": "Domain 1 objectives",
+      "type": "domain",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+      "minLength": 900,
+      "expect": [
+        "Content Domain 1",
+        "Task Statement 1.1",
+        "Objectives"
+      ]
+    },
+    {
+      "id": "domain2",
+      "title": "Domain 2 objectives",
+      "type": "domain",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+      "minLength": 900,
+      "expect": [
+        "Content Domain 2",
+        "Task Statement 2.1",
+        "Objectives"
+      ]
+    },
+    {
+      "id": "domain3",
+      "title": "Domain 3 objectives",
+      "type": "domain",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+      "minLength": 900,
+      "expect": [
+        "Content Domain 3",
+        "Task Statement 3.1",
+        "Objectives"
+      ]
+    },
+    {
+      "id": "domain4",
+      "title": "Domain 4 objectives",
+      "type": "domain",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+      "minLength": 900,
+      "expect": [
+        "Content Domain 4",
+        "Task Statement 4.1",
+        "Objectives"
+      ]
+    },
+    {
+      "id": "domain5",
+      "title": "Domain 5 objectives",
+      "type": "domain",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+      "minLength": 900,
+      "expect": [
+        "Content Domain 5",
+        "Task Statement 5.1",
+        "Objectives"
+      ]
+    },
+    {
+      "id": "in-scope",
+      "title": "In-scope services",
+      "type": "services",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html",
+      "minLength": 900,
+      "expect": [
+        "In-Scope AWS Services",
+        "Amazon Bedrock"
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "title": "Out-of-scope services",
+      "type": "services",
+      "main": true,
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-out-of-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-out-of-scope-services.html",
+      "minLength": 900,
+      "expect": [
+        "Out-of-Scope AWS Services"
+      ]
+    },
+    {
+      "id": "certification-page",
+      "title": "AI Practitioner certification page",
+      "type": "html",
+      "main": false,
+      "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "page": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "minLength": 5000,
+      "expect": [
+        "AWS Certified AI Practitioner",
+        "Exam"
+      ]
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon to AWS Certification",
+      "type": "html",
+      "main": false,
+      "url": "https://aws.amazon.com/certification/coming-soon/",
+      "page": "https://aws.amazon.com/certification/coming-soon/",
+      "minLength": 5000,
+      "expect": [
+        "Coming Soon",
+        "AWS Certification"
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "AWS Training and Certification blog",
+      "type": "feed",
+      "main": false,
+      "url": "https://aws.amazon.com/blogs/training-and-certification/feed/",
+      "page": "https://aws.amazon.com/blogs/training-and-certification/",
+      "minLength": 1000,
+      "expect": [
+        "<rss",
+        "<item>"
+      ]
+    }
+  ]
+}

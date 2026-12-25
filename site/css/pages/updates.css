@@ -1,1 +1,36 @@
 /* Styles for the updates page only. Start every selector with .page-updates */
+.page-updates section { margin-top: 2.5rem; }
+.page-updates ul { list-style: none; margin: 0; padding: 0; }
+
+.page-updates .facts { margin: 0; border-top: 2px solid var(--ink); }
+.page-updates .facts div { padding: .625rem 0; border-bottom: 1px solid var(--rule); }
+.page-updates dt { color: var(--pencil-soft); }
+.page-updates dd { margin: 0; font-weight: 700; }
+
+.page-updates .flags li, .page-updates .change { padding: .75rem 0 1rem; border-bottom: 1px solid var(--rule); }
+.page-updates .flags p, .page-updates .change p { margin: .25rem 0 0; }
+.page-updates .flags a { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: .5rem; }
+.page-updates .change h3 { margin: .5rem 0 0; }
+.page-updates .change-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.page-updates .change-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.page-updates .change-links a, .page-updates .chips a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.page-updates .level-high { background: var(--wrong-tint); color: var(--wrong); font-weight: 700; }
+.page-updates .level-medium { background: var(--warning-tint); color: var(--warning); font-weight: 700; }
+
+.page-updates .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.page-updates .chip {
+  justify-content: center; min-width: 3.5rem; padding: 0 .5rem;
+  border: 1px solid var(--control); border-radius: var(--radius); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+
+.page-updates summary { min-height: var(--tap); align-content: center; cursor: pointer; }
+.page-updates .sources li { display: flex; gap: .625rem; padding: .625rem 0; border-bottom: 1px solid var(--rule); }
+.page-updates .sources p { margin: 0; }
+.page-updates .sources a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.page-updates .sources .icon { margin-top: .6rem; }
+.page-updates .source-ok .icon { color: var(--correct); }
+.page-updates .source-failed .icon { color: var(--wrong); }
+
+@media (min-width: 40rem) {
+  .page-updates .facts div { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; }
+}

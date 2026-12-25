@@ -2,7 +2,116 @@
   "schemaVersion": 1,
   "guideVersion": "1.2",
   "guidePublished": "2026-10-29",
-  "lastRun": null,
-  "lastSuccess": null,
-  "sources": []
+  "lastRun": "2026-12-25T19:56:16.108Z",
+  "lastSuccess": "2026-12-25T19:56:16.108Z",
+  "sources": [
+    {
+      "id": "revisions",
+      "title": "Exam guide revisions",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "guide",
+      "title": "Exam guide main page",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain1",
+      "title": "Domain 1 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain2",
+      "title": "Domain 2 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain3",
+      "title": "Domain 3 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain4",
+      "title": "Domain 4 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "domain5",
+      "title": "Domain 5 objectives",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "in-scope",
+      "title": "In-scope services",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "out-of-scope",
+      "title": "Out-of-scope services",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-out-of-scope-services.md",
+      "page": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-out-of-scope-services.html",
+      "main": true,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "certification-page",
+      "title": "AI Practitioner certification page",
+      "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "page": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "main": false,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon to AWS Certification",
+      "url": "https://aws.amazon.com/certification/coming-soon/",
+      "page": "https://aws.amazon.com/certification/coming-soon/",
+      "main": false,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    },
+    {
+      "id": "blog",
+      "title": "AWS Training and Certification blog",
+      "url": "https://aws.amazon.com/blogs/training-and-certification/feed/",
+      "page": "https://aws.amazon.com/blogs/training-and-certification/",
+      "main": false,
+      "lastSuccess": "2026-12-25T19:56:16.108Z",
+      "failedRuns": 0
+    }
+  ]
 }

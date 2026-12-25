@@ -1,0 +1,82 @@
+# Checks the AWS exam pages on Monday, Wednesday and Friday at 09:13 India time
+# (GitHub uses UTC). Opens an issue when something changed, saves the result on the
+# default branch, and publishes the site again.
+name: Exam monitor
+
+on:
+  schedule:
+    - cron: '43 3 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show the results. Save nothing and open no issue
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # save snapshots and status
+  issues: write # tell the owner about a change
+  actions: write # start the Deploy workflow
+
+concurrency:
+  group: exam-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Always the newest default branch, also when a run waited in the queue.
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check the AWS pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npm run monitor -- --dry-run
+          else
+            npm run monitor
+          fi
+
+      # Runs also after a failed check step: that step still saved the time of the run.
+      - name: Save the result
+        id: save
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        run: |
+          git add monitor site/data/monitor-status.json site/data/changelog.json site/data/review-flags.json
+          if git diff --cached --quiet; then
+            echo "Nothing to save."
+            exit 0
+          fi
+          # A broken data file would stop every later deploy.
+          npm run validate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Exam monitor: save the check of $(date -u +%F)"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          echo "::error title=Result not saved::The commit to $BRANCH was refused. If the branch is protected, let GitHub Actions bypass the rule. See the README."
+          exit 1
+
+      # A commit made with the built-in token does not start other workflows.
+      - name: Publish the site
+        if: ${{ !cancelled() && steps.save.outputs.pushed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"

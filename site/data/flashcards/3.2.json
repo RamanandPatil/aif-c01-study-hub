@@ -1,6 +1,501 @@
 {
   "schemaVersion": 1,
   "taskId": "3.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.2.1-01",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a negative prompt?",
+      "back": "A description of what you do not want in the output, such as \"people\" or \"text\" for an image."
+    },
+    {
+      "id": "F-3.2.1-02",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between an instruction and context?",
+      "back": "The instruction is the task. Context is the background that helps the model do the task well."
+    },
+    {
+      "id": "F-3.2.1-03",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is an output indicator?",
+      "back": "The part of a prompt that describes the expected format, type or length of the answer."
+    },
+    {
+      "id": "F-3.2.1-04",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chatbot forgets what the user said one message ago. Why?",
+      "back": "Models do not recall earlier requests. The application must send the conversation again."
+    },
+    {
+      "id": "F-3.2.1-05",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a system prompt?",
+      "back": "Standing instructions from the developer, such as the role and rules. They apply to the whole conversation."
+    },
+    {
+      "id": "F-3.2.1-06",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model invents answers when the text has none. What do you add to the prompt?",
+      "back": "A default answer, such as: \"If the text does not say it, answer: I do not know.\""
+    },
+    {
+      "id": "F-3.2.2-01",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In prompt engineering, what is a \"shot\"?",
+      "back": "One example in the prompt: an input together with its correct output."
+    },
+    {
+      "id": "F-3.2.2-02",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is chain-of-thought prompting?",
+      "back": "Asking the model to reason in steps before it gives the answer. It helps with complex problems."
+    },
+    {
+      "id": "F-3.2.2-03",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-examples.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between few-shot prompting and fine-tuning?",
+      "back": "Few-shot puts examples in one prompt. Fine-tuning trains the model on many examples and changes it."
+    },
+    {
+      "id": "F-3.2.2-04",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a prompt template?",
+      "back": "A reusable prompt with variables that are filled in for each request."
+    },
+    {
+      "id": "F-3.2.2-05",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
+        "https://aws.amazon.com/blogs/machine-learning/implementing-advanced-prompt-engineering-with-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between chain-of-thought and prompt chaining?",
+      "back": "Chain-of-thought reasons inside one prompt. Prompt chaining splits the task into several prompts."
+    },
+    {
+      "id": "F-3.2.2-06",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-examples.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model uses the right idea but the wrong label names. Which technique helps first?",
+      "back": "Few-shot prompting. Examples show the exact labels you want."
+    },
+    {
+      "id": "F-3.2.2-07",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/implementing-advanced-prompt-engineering-with-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is self-consistency prompting?",
+      "back": "The model answers the same question several times, and the most common answer is used."
+    },
+    {
+      "id": "F-3.2.3-01",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Answers are too general. What is the first best practice to apply?",
+      "back": "Be specific: give the audience, the format, the length and the limits."
+    },
+    {
+      "id": "F-3.2.3-02",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does experimentation mean in prompt engineering?",
+      "back": "Testing prompt changes on the same cases, comparing the scores, and keeping what works better."
+    },
+    {
+      "id": "F-3.2.3-03",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "A rule in the prompt or Bedrock Guardrails: which one enforces a limit outside the model?",
+      "back": "Bedrock Guardrails. A rule in the prompt only guides the model."
+    },
+    {
+      "id": "F-3.2.3-04",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature filters harmful content in prompts and responses?",
+      "back": "Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "F-3.2.3-05",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "You switch to a new FM and keep your old prompt. What must you do?",
+      "back": "Test the prompt again on the same cases. A prompt tuned for one model may work worse on another."
+    },
+    {
+      "id": "F-3.2.3-06",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is the likely meaning of \"using multiple comments\" in the exam guide?",
+      "back": "Splitting guidance into several short, separate notes. AWS does not define the phrase."
+    },
+    {
+      "id": "F-3.2.4-01",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is jailbreaking?",
+      "back": "A prompt that tries to get around the model's built-in safety rules."
+    },
+    {
+      "id": "F-3.2.4-02",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-ai-agents.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is poisoning?",
+      "back": "Putting harmful or false data into the training data, or into the documents that RAG reads."
+    },
+    {
+      "id": "F-3.2.4-03",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"exposure\" mean as a prompting risk?",
+      "back": "The model reveals sensitive information, such as personal data or its system prompt."
+    },
+    {
+      "id": "F-3.2.4-04",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between hijacking and jailbreaking?",
+      "back": "Hijacking replaces the developer's task. Jailbreaking gets around the safety rules."
+    },
+    {
+      "id": "F-3.2.4-05",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between direct and indirect prompt injection?",
+      "back": "Direct: the attacker types it. Indirect: it is hidden in content the model reads, such as a web page."
+    },
+    {
+      "id": "F-3.2.4-06",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature can detect jailbreaks and prompt injection in user input?",
+      "back": "Amazon Bedrock Guardrails, with its prompt attack filter."
+    },
+    {
+      "id": "F-3.2.4-07",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A developer put a database password in the system prompt. Why is this a risk?",
+      "back": "An attacker may make the model reveal its prompt. Secrets belong in a secret store, not in prompts."
+    },
+    {
+      "id": "F-3.2.5-01",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Several teams must share, test and version prompts. Which AWS feature?",
+      "back": "Amazon Bedrock Prompt Management."
+    },
+    {
+      "id": "F-3.2.5-02",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "In Prompt Management, what is the difference between a variant and a version?",
+      "back": "A variant is an alternative you compare. A version is a saved snapshot you deploy."
+    },
+    {
+      "id": "F-3.2.5-03",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a variable in a prompt?",
+      "back": "A placeholder, such as `{{city}}`, that gets a value in each request."
+    },
+    {
+      "id": "F-3.2.5-04",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A new prompt makes answers worse. How does versioning help?",
+      "back": "The application can go back to the previous version at once."
+    },
+    {
+      "id": "F-3.2.5-05",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Which one blocks harmful content: Prompt Management or Guardrails?",
+      "back": "Guardrails. Prompt Management stores, tests and versions prompts."
+    },
+    {
+      "id": "F-3.2.5-06",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "What should you save with the prompt text, so you can repeat a result?",
+      "back": "The model and the inference parameters, such as temperature."
+    }
+  ]
 }

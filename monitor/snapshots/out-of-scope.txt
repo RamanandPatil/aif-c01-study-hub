@@ -1,0 +1,114 @@
+# Out-of-Scope AWS Services
+The following list contains AWS services and features that are out of scope for the exam. This list is non-exhaustive and is subject to change. AWS offerings that are entirely unrelated to the target job roles for the exam are excluded from this list:
+## Analytics
+- AWS Clean Rooms
+- Amazon CloudSearch
+- Amazon Managed Streaming for Apache Kafka (Amazon MSK)
+## Application Integration
+- Amazon AppFlow
+- Amazon MQ
+- Amazon Simple Workflow Service (Amazon SWF)
+## Business Applications
+- Amazon Simple Email Service (Amazon SES)
+- AWS Supply Chain
+- AWS Wickr
+## Cloud Financial Management
+- AWS Application Cost Profiler
+- AWS Billing Conductor
+## Compute
+- AWS Elastic Beanstalk
+- EC2 Image Builder
+- Amazon Lightsail
+## Containers
+- Red Hat OpenShift Service on AWS (ROSA)
+## Customer Enablement
+- AWS Managed Services (AMS)
+- AWS re:Post Private
+- AWS Support
+## Database
+- Amazon Keyspaces (for Apache Cassandra)
+- Amazon Timestream
+## Developer Tools
+- AWS AppConfig
+- AWS Application Composer
+- AWS CloudShell
+- AWS Fault Injection Service
+- AWS X-Ray
+## End User Computing
+- Amazon AppStream 2.0
+- Amazon WorkSpaces
+- Amazon WorkSpaces Thin Client
+- Amazon WorkSpaces Secure Browser
+## Frontend Web and Mobile
+- AWS Amplify
+- AWS Device Farm
+- Amazon Location Service
+## Internet of Things (IoT)
+- AWS IoT Core
+- AWS IoT Device Defender
+- AWS IoT Device Management
+- AWS IoT FleetWise
+- FreeRTOS
+- AWS IoT Greengrass
+- AWS IoT SiteWise
+- AWS IoT TwinMaker
+## Machine Learning
+- AWS HealthImaging
+- AWS HealthOmics
+## Management and Governance
+- AWS Control Tower
+- AWS Health Dashboard
+- AWS Launch Wizard
+- AWS License Manager
+- Amazon Managed Grafana
+- Amazon Managed Service for Prometheus
+- AWS Resilience Hub
+- AWS Resource Explorer
+- AWS Resource Groups
+- AWS Systems Manager Incident Manager
+- AWS Service Catalog
+- Service Quotas
+- AWS Telco Network Builder
+- AWS User Notifications
+## Media
+- AWS Elemental MediaConnect
+- AWS Elemental MediaConvert
+- AWS Elemental MediaLive
+- AWS Elemental MediaPackage
+- AWS Elemental MediaTailor
+- Amazon Interactive Video Service (Amazon IVS)
+## Migration and Transfer
+- AWS Application Discovery Service
+- AWS Application Migration Service
+- AWS Database Migration Service (AWS DMS)
+- AWS DataSync
+- AWS Mainframe Modernization
+- AWS Migration Hub
+- AWS Transfer Family
+## Networking and Content Delivery
+- AWS Cloud Map
+- AWS Direct Connect
+- AWS Global Accelerator
+- Amazon Route 53
+- Amazon Route 53 Application Recovery Controller
+- Amazon VPC IP Address Manager (IPAM)
+## Security, Identity, and Compliance
+- AWS Certificate Manager (ACM)
+- AWS CloudHSM
+- Amazon Cognito
+- Amazon Detective
+- AWS Directory Service
+- AWS Firewall Manager
+- Amazon GuardDuty
+- AWS Payment Cryptography
+- AWS Private Certificate Authority
+- AWS Resource Access Manager (AWS RAM)
+- AWS Security Hub
+- Amazon Security Lake
+- AWS Shield
+- AWS Signer
+- Amazon Verified Permissions
+- AWS WAF
+## Storage
+- AWS Backup
+- AWS Elastic Disaster Recovery
