@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "3.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "L-3.1.1",
@@ -18,7 +18,10 @@
         "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
         "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/",
         "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -110,6 +113,22 @@
         {
           "term": "Prompt caching",
           "meaning": "The service stores the unchanged start of a prompt, so repeated requests do not process it again. It lowers input cost and latency."
+        },
+        {
+          "term": "Batch inference",
+          "meaning": "Many prompts are processed as one job, with no one waiting. Selected models cost 50% less than on demand."
+        },
+        {
+          "term": "Service tiers",
+          "meaning": "On-demand options in Bedrock: **Priority** (fastest, higher price), **Standard** (default) and **Flex** (slower, cheaper). **Reserved** gives fixed capacity for a term."
+        },
+        {
+          "term": "Provisioned Throughput",
+          "meaning": "Capacity that you buy for a model at a fixed hourly price. It suits steady, high traffic."
+        },
+        {
+          "term": "Intelligent prompt routing",
+          "meaning": "Bedrock sends each request to one of two models in the same family, to balance quality and cost."
         }
       ],
       "analogy": "It is like choosing an EC2 instance. You do not start with the largest one. You find the smallest instance that meets your load test, and you check hard limits such as memory first. Prompt caching is like keeping a compiled query plan: the fixed part is prepared once, and only the changing part is new work. The analogy stops at quality: a small instance gives the same answer more slowly, but a small model can give a worse answer.",
@@ -330,6 +349,1630 @@
             "b"
           ],
           "clue": "The long text is the same and comes first in every request."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.2",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+        "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Inference parameters",
+      "minutes": 11,
+      "oneSentence": "Inference parameters are settings you send **with each request** to control how random and how long the answer is, without changing the model.",
+      "whyItMatters": "The same model must sometimes be strict, such as when it extracts an invoice number, and sometimes creative, such as when it writes ten slogans. You do not need two models for that. You change the parameters.\n\nThey also protect your budget and your users. A limit on output tokens stops a very long answer that costs money and makes people wait.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "The model scores the next token",
+            "text": "An FM writes one token at a time. For \"The bus was ...\", it may give: late 60%, full 30%, purple 10%."
+          },
+          {
+            "title": "Top-k cuts by count",
+            "text": "**Top-k = 2** keeps only the 2 most likely tokens: late and full."
+          },
+          {
+            "title": "Top-p cuts by total probability",
+            "text": "**Top-p = 0.9** keeps the most likely tokens until they add up to 90%: late and full. With top-p = 0.6, only \"late\" stays."
+          },
+          {
+            "title": "Temperature changes the shape",
+            "text": "A **low** temperature makes likely tokens even more likely. A **high** temperature makes the chances more equal, so \"purple\" appears more often."
+          },
+          {
+            "title": "The model picks one token",
+            "text": "It picks from what is left, adds the token to the text, and starts again."
+          },
+          {
+            "title": "The answer stops",
+            "text": "It stops when the model is finished, when it writes a **stop sequence** you chose, or when it reaches the **maximum output length**."
+          }
+        ],
+        "diagram": {
+          "alt": "For the next token, the choices late, full and purple have 60, 30 and 10 percent. Top-k of 2 or top-p of 0.9 removes purple.",
+          "lines": [
+            "\"The bus was ...\"",
+            "late    ############  60%",
+            "full    ######        30%",
+            "purple  ##            10%",
+            "----------------------------------",
+            "top-k = 2    late, full",
+            "top-p = 0.9  late, full",
+            "top-p = 0.6  late",
+            "high temperature: purple more often"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Temperature",
+          "meaning": "Controls randomness. Low gives focused, more repeatable answers. High gives more varied and surprising ones."
+        },
+        {
+          "term": "Top-p",
+          "meaning": "Keeps the most likely tokens whose chances add up to p. The number of tokens changes at each step."
+        },
+        {
+          "term": "Top-k",
+          "meaning": "Keeps the k most likely tokens. The number is fixed."
+        },
+        {
+          "term": "Input length",
+          "meaning": "The number of tokens you send. It must fit in the context window, and you pay for it."
+        },
+        {
+          "term": "Output length",
+          "meaning": "The number of tokens the model may return. You set the maximum. In the Bedrock Converse API it is called `maxTokens`."
+        },
+        {
+          "term": "Stop sequence",
+          "meaning": "A text that makes the model stop writing when it appears."
+        },
+        {
+          "term": "Penalty",
+          "meaning": "Some models let you make certain output less likely, for example repeated words or very long answers."
+        }
+      ],
+      "analogy": "Think of a load balancer that picks a server by weight. **Top-k** keeps only the k servers with the highest weights. **Top-p** keeps the heaviest servers until they cover p of the traffic. **Temperature** changes the weights: low sends almost everything to the top server, and high spreads it out. The maximum output length is a response size limit: it cuts the response, it does not make it shorter in a clever way.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "You send the parameters with each request. In the Converse API, temperature, top-p, maximum tokens and stop sequences have the same names for all models. Top-k is passed as an extra model field.",
+          "chooseWhen": "You want to control responses without training anything."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "accuracy",
+          "text": "Low temperature suits facts, extraction and classification. It makes answers more consistent, but it does not make a wrong model right."
+        },
+        {
+          "aspect": "cost",
+          "text": "More output tokens cost more. A maximum length limits the cost of each answer."
+        },
+        {
+          "aspect": "speed",
+          "text": "Longer answers take longer, because the model writes one token at a time."
+        },
+        {
+          "aspect": "risk",
+          "text": "If the maximum is too low, the answer is cut in the middle, and a JSON output can break. If it is very high, one bad prompt can cost a lot."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"consistent\", \"same format every time\", \"factual\"",
+            "pointsTo": "Lower temperature"
+          },
+          {
+            "clue": "\"more creative\", \"varied ideas\"",
+            "pointsTo": "Higher temperature"
+          },
+          {
+            "clue": "\"the answer stops in the middle of a sentence\"",
+            "pointsTo": "The maximum output length is too low"
+          },
+          {
+            "clue": "\"consider only the 10 most likely tokens\"",
+            "pointsTo": "Top-k"
+          },
+          {
+            "clue": "\"consider tokens up to a total probability of 90%\"",
+            "pointsTo": "Top-p"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Temperature 0 removes hallucinations.",
+            "truth": "It makes the output more repeatable. The model can still give the same wrong answer each time."
+          },
+          {
+            "trap": "Inference parameters change the model.",
+            "truth": "They affect one request only. Fine-tuning changes the model."
+          },
+          {
+            "trap": "Top-p and top-k are the same.",
+            "truth": "Top-k is a fixed **count**. Top-p is a total **probability**, so the count changes."
+          },
+          {
+            "trap": "The maximum output length makes the model write a complete short answer.",
+            "truth": "It only cuts. To get a short answer, also ask for one in the prompt."
+          }
+        ]
+      },
+      "memoryHook": "**K = Kount, P = Percent, Temperature = Temper.** A cool temper is calm and predictable. A hot temper says surprising things.",
+      "rememberThis": [
+        "Low temperature = focused and repeatable. High = varied and creative.",
+        "Top-k limits the **number** of candidate tokens. Top-p limits their **total probability**.",
+        "Maximum output length limits cost and time, but it cuts the text.",
+        "Parameters act on one request. They never change the model.",
+        "A low temperature does not stop hallucinations."
+      ],
+      "altExplanation": "You ask a friend to suggest a restaurant. With a **low temperature**, they name their usual place almost every time. With a **high temperature**, they may send you to a boat that serves soup.\n\nYou can also limit the list before they choose. \"Pick from your top 3\" is **top-k**. \"Pick from the places that cover 90% of your visits\" is **top-p**: for a person with one favourite, that is one place, and for a person who goes everywhere, it is twenty. \"Answer in 10 seconds, then I hang up\" is the **maximum output length**: if they talk too much, you miss the end of the sentence.",
+      "check": [
+        {
+          "id": "C-3.1.2-01",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which inference parameter controls how random the responses of a foundation model are?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Temperature",
+              "explanation": "A higher temperature gives less likely tokens a better chance, so the responses are more random."
+            },
+            {
+              "id": "b",
+              "text": "Context window",
+              "explanation": "This is a limit of the model, not a setting for randomness."
+            },
+            {
+              "id": "c",
+              "text": "Stop sequence",
+              "explanation": "This text tells the model where to stop. It does not affect the choice of words."
+            },
+            {
+              "id": "d",
+              "text": "Maximum output length",
+              "explanation": "This limits how many tokens are returned, not how random they are."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"How random\" is the job of one parameter."
+        },
+        {
+          "id": "C-3.1.2-02",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+            "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A help desk tool returns answers that end in the middle of a sentence. The prompt is clear and there are no errors. What is the MOST likely cause?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The temperature is too low",
+              "explanation": "A low temperature makes the answer more predictable. It does not cut it."
+            },
+            {
+              "id": "b",
+              "text": "The context window is too large",
+              "explanation": "A large context window lets more text in. It does not shorten the answer."
+            },
+            {
+              "id": "c",
+              "text": "The top-k value is too high",
+              "explanation": "A high top-k allows more varied words. The sentence would still be finished."
+            },
+            {
+              "id": "d",
+              "text": "The maximum output length is too low",
+              "explanation": "The model reached the token limit, so the answer was cut."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "The text is fine until it suddenly ends. That is a length problem."
+        },
+        {
+          "id": "C-3.1.2-03",
+          "objectiveIds": [
+            "3.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A developer wants the model to choose each token only from the 20 most likely candidates. Which setting does this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Top-k = 20",
+              "explanation": "Top-k sets the number of most likely tokens that the model considers."
+            },
+            {
+              "id": "b",
+              "text": "Temperature = 0.2",
+              "explanation": "Temperature changes how the chances are spread. It does not limit the list to a number."
+            },
+            {
+              "id": "c",
+              "text": "Maximum tokens = 20",
+              "explanation": "This stops the answer after 20 tokens. It does not affect how each token is chosen."
+            },
+            {
+              "id": "d",
+              "text": "Top-p = 0.2",
+              "explanation": "Top-p uses total probability. The number of tokens that add up to 20% can be 1 or many."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"The 20 most likely\" is a fixed number of tokens."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.3",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+        "https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-managed-knowledge-base-for-faster-more-accurate-enterprise-ai-applications/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-ai-agents.html",
+        "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Retrieval Augmented Generation (RAG)",
+      "minutes": 14,
+      "oneSentence": "RAG **finds relevant pieces of your own data and adds them to the prompt**, so the model answers from facts it was never trained on.",
+      "whyItMatters": "A foundation model knows only its training data. It does not know your refund policy, and it does not know what changed yesterday. If you ask anyway, it may invent an answer.\n\nRetraining for each change is slow and expensive. RAG leaves the model as it is and gives it the right page at the right moment, like an open-book exam. It can also show **citations**, so people can check the source.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Collect the sources",
+            "text": "Choose the documents, such as PDFs in Amazon S3, a SharePoint site or a wiki."
+          },
+          {
+            "title": "Split into chunks",
+            "text": "Cut the documents into smaller parts, so that you can find one paragraph and not a whole book."
+          },
+          {
+            "title": "Create embeddings",
+            "text": "An embedding model turns each chunk into a **vector**: a list of numbers that represents its meaning."
+          },
+          {
+            "title": "Store the vectors",
+            "text": "Save them in a vector store that can search by similarity. Steps 1 to 4 run ahead of time and again when the data changes."
+          },
+          {
+            "title": "Retrieve",
+            "text": "When a user asks a question, turn the question into a vector and find the chunks with the closest meaning."
+          },
+          {
+            "title": "Augment",
+            "text": "Add those chunks to the prompt, next to the question."
+          },
+          {
+            "title": "Generate",
+            "text": "The model writes the answer from the chunks, with citations if the application supports them."
+          }
+        ],
+        "diagram": {
+          "alt": "Ahead of time, documents become chunks, then embeddings, then entries in a vector store. For each question, the store returns matching chunks, which join the prompt for the model.",
+          "lines": [
+            "AHEAD OF TIME",
+            "docs -> chunks -> vectors -> store",
+            "----------------------------------",
+            "EACH QUESTION",
+            "question -> vector -> search store",
+            "                        |",
+            "                  best chunks",
+            "                        v",
+            "question + chunks --> FM --> answer",
+            "                          + sources"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "RAG",
+          "meaning": "Retrieve relevant data, augment the prompt with it, then generate the answer."
+        },
+        {
+          "term": "Chunk",
+          "meaning": "A small part of a document that is stored and found as one unit."
+        },
+        {
+          "term": "Embedding",
+          "meaning": "A list of numbers that represents the meaning of a text or image. Similar meanings give similar numbers."
+        },
+        {
+          "term": "Vector store",
+          "meaning": "A database that finds the vectors closest to a given vector."
+        },
+        {
+          "term": "Amazon Bedrock Knowledge Bases",
+          "meaning": "The managed RAG feature of Bedrock. It reads your sources, creates chunks and embeddings, retrieves, and can return answers with citations."
+        },
+        {
+          "term": "Sync",
+          "meaning": "The step that updates the knowledge base after documents are added, changed or deleted."
+        },
+        {
+          "term": "Chunking strategy",
+          "meaning": "How documents are split. Bedrock offers fixed-size, default (about 300 tokens), hierarchical, semantic, and no chunking."
+        },
+        {
+          "term": "Hybrid search",
+          "meaning": "Keyword search and vector search together. It helps with exact terms, such as product codes."
+        },
+        {
+          "term": "Metadata filter",
+          "meaning": "A condition, such as \"country = India\", that limits which chunks can be found."
+        },
+        {
+          "term": "Reranking",
+          "meaning": "A second model sorts the found chunks again, so the best ones come first."
+        }
+      ],
+      "analogy": "RAG is a read path with an index in front of the model. The documents are your source of truth, the vector store is a search index built from them, and the model is a stateless service that gets the needed records in each request. As with any index, it goes stale if you do not sync it. And if the search returns the wrong records, the service gives a wrong answer very politely.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Knowledge Bases",
+          "listStatus": "in-scope",
+          "what": "Managed RAG. With a **Managed Knowledge Base**, Bedrock also runs the vector store and picks default models. With a **customer-managed** one, you choose the vector store.",
+          "chooseWhen": "You want answers from company data without building the pipeline yourself."
+        },
+        {
+          "service": "Amazon OpenSearch Service",
+          "listStatus": "in-scope",
+          "what": "Search and vector database, often used as the vector store for RAG.",
+          "chooseWhen": "You want to choose the store yourself, or you need keyword and vector search together."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Holds the source documents. The S3 Vectors feature can also store the vectors at low cost.",
+          "chooseWhen": "You need a simple home for the documents."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Finds personal data in text, so you can remove it before indexing.",
+          "chooseWhen": "Your documents may contain personal data."
+        },
+        {
+          "service": "Amazon Kendra",
+          "listStatus": "legacy-or-unlisted",
+          "what": "An enterprise search service that older study material uses for RAG. It is closed to new customers since 30 July 2026.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "No training cost. But you pay for embeddings, the vector store, and extra input tokens in **every** request."
+        },
+        {
+          "aspect": "speed",
+          "text": "Retrieval adds a step before the model starts, so each answer takes a little longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Answers use current facts, and hallucinations go down. They do not go to zero, and bad retrieval gives bad answers."
+        },
+        {
+          "aspect": "risk",
+          "text": "A user may see text from a document they should not read. Filter by permission, and check documents before you index them."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"company documents\", \"internal policies\"",
+            "pointsTo": "RAG"
+          },
+          {
+            "clue": "\"changes every day\", \"up-to-date information\"",
+            "pointsTo": "RAG, not fine-tuning"
+          },
+          {
+            "clue": "\"without retraining the model\"",
+            "pointsTo": "RAG"
+          },
+          {
+            "clue": "\"cite the source\", \"show where the answer comes from\"",
+            "pointsTo": "RAG with Bedrock Knowledge Bases"
+          },
+          {
+            "clue": "\"managed\", \"LEAST operational overhead\" with RAG",
+            "pointsTo": "Amazon Bedrock Knowledge Bases"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "RAG trains the model on your documents.",
+            "truth": "The model does not change. It only reads the retrieved text in the prompt."
+          },
+          {
+            "trap": "RAG removes hallucinations.",
+            "truth": "It **reduces** them. The model can still misread the text, or the search can return the wrong text."
+          },
+          {
+            "trap": "Choose RAG to change the tone or the format of answers.",
+            "truth": "RAG adds **facts**. For style, use the prompt first, and then fine-tuning."
+          },
+          {
+            "trap": "After you upload a new file, answers change at once.",
+            "truth": "The knowledge base must first ingest the change, usually with a sync."
+          }
+        ]
+      },
+      "memoryHook": "RAG says what it does, in order: **R**etrieve the page, **A**dd it to the prompt, **G**enerate the answer. Think of an **open-book exam**.",
+      "rememberThis": [
+        "RAG adds facts at the time of the question. The model stays the same.",
+        "Data that changes often, or that needs citations, points to RAG.",
+        "Pipeline: chunk, embed, store, retrieve, augment, generate.",
+        "Amazon Bedrock Knowledge Bases is the managed way to do RAG.",
+        "RAG reduces hallucinations. It does not remove them."
+      ],
+      "altExplanation": "A new support agent joins your company. You have two ways to help them answer questions about 5,000 products. You can send them on a six-month course (**training**). Or you can give them a good search tool and say: \"Look it up, then answer, and tell the customer which page you used\" (**RAG**).\n\nWhen a price changes, the trained agent is wrong until the next course. The agent with the search tool is right as soon as the page is updated. But if the search tool shows the wrong page, this agent will read out the wrong page. That is why the quality of retrieval matters so much.",
+      "check": [
+        {
+          "id": "C-3.1.3-01",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does Retrieval Augmented Generation (RAG) add to a foundation model's prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A higher limit for the context window",
+              "explanation": "The context window is fixed by the model. RAG must fit its text inside it."
+            },
+            {
+              "id": "b",
+              "text": "Relevant text from an external data source",
+              "explanation": "RAG searches a data source and puts the best matches into the prompt."
+            },
+            {
+              "id": "c",
+              "text": "New parameters learned from company data",
+              "explanation": "RAG does not train the model, so its parameters stay the same."
+            },
+            {
+              "id": "d",
+              "text": "Random words that make answers more creative",
+              "explanation": "Randomness comes from temperature. RAG aims for more factual answers."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "The word \"retrieval\" says that something is fetched."
+        },
+        {
+          "id": "C-3.1.3-02",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A university wants a chatbot that answers from its course rules. The rules change every month, and each answer must show its source. Which approach fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A higher top-p value",
+              "explanation": "This makes the wording more varied. It adds no knowledge of the rules."
+            },
+            {
+              "id": "b",
+              "text": "RAG over the course rules",
+              "explanation": "It reads the current rules for each question, and it can cite the document it used."
+            },
+            {
+              "id": "c",
+              "text": "Fine-tuning on the course rules",
+              "explanation": "The model would need new training each month, and it could not point to a source document."
+            },
+            {
+              "id": "d",
+              "text": "Pre-training on the course rules",
+              "explanation": "This is far too expensive, and the model would be out of date after one month."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "Two clues: the data \"changes every month\", and each answer \"must show its source\"."
+        },
+        {
+          "id": "C-3.1.3-03",
+          "objectiveIds": [
+            "3.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company wants RAG on AWS with the LEAST operational overhead. Which option should it choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Custom RAG code on Amazon EC2",
+              "explanation": "This works, but the company must build and operate each step."
+            },
+            {
+              "id": "b",
+              "text": "A fine-tuned model on SageMaker AI",
+              "explanation": "This is not RAG. It changes the model and needs training work."
+            },
+            {
+              "id": "c",
+              "text": "An embedding model with AWS Lambda",
+              "explanation": "This covers one step only. Storage, chunking and retrieval still have to be built."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Bedrock Knowledge Bases",
+              "explanation": "It manages ingestion, chunking, embeddings and retrieval, so there is little to build or run."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "\"LEAST operational overhead\" points to the managed option."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.4",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-comparison.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html",
+        "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Where to store vectors on AWS",
+      "minutes": 12,
+      "oneSentence": "Several AWS databases can store embeddings, and the best choice is usually the one that **matches the data and the queries you already have**.",
+      "whyItMatters": "RAG, semantic search and recommendations all need a place that can answer: \"Which stored items are closest in **meaning** to this one?\" A normal index on exact values cannot do that.\n\nYou rarely need a new kind of database. AWS added vector search to databases that you may already run. The exam gives a clue about the current setup, such as \"already uses PostgreSQL\", and you match the service.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Create the embedding",
+            "text": "An embedding model turns a text or image into a vector, for example a list of 1,024 numbers."
+          },
+          {
+            "title": "Store it with its source",
+            "text": "Save the vector, the original text and some metadata, such as department or date."
+          },
+          {
+            "title": "Build a vector index",
+            "text": "The index helps to find near vectors fast, without comparing the question with every row."
+          },
+          {
+            "title": "Search by similarity",
+            "text": "The query is also a vector. The store returns the nearest ones."
+          },
+          {
+            "title": "Filter or combine",
+            "text": "Use metadata to limit the results. Some stores also mix keyword search with vector search. This is called **hybrid search**."
+          }
+        ],
+        "diagram": {
+          "alt": "A choice guide. Search and hybrid goes to OpenSearch Service. SQL data goes to Aurora or RDS for PostgreSQL. Relationships go to Neptune. Lowest storage cost goes to S3 Vectors.",
+          "lines": [
+            "What do you need most?",
+            "----------------------------------",
+            "keyword + vector -> OpenSearch",
+            "SQL + vector     -> Aurora or RDS",
+            "                    for PostgreSQL",
+            "relationships    -> Neptune",
+            "cheap, huge set  -> S3 Vectors",
+            "MongoDB style    -> DocumentDB"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Vector database",
+          "meaning": "A database that stores embeddings and finds the nearest ones."
+        },
+        {
+          "term": "Amazon OpenSearch Service",
+          "meaning": "A search engine with full-text, vector and hybrid search. It suits large scale and low latency."
+        },
+        {
+          "term": "Amazon Aurora",
+          "meaning": "A managed relational database. The PostgreSQL edition stores vectors with the **pgvector** extension."
+        },
+        {
+          "term": "Amazon RDS for PostgreSQL",
+          "meaning": "Managed PostgreSQL. It also supports **pgvector**."
+        },
+        {
+          "term": "Amazon Neptune",
+          "meaning": "A graph database for connected data. **Neptune Analytics** adds vector search, which allows GraphRAG."
+        },
+        {
+          "term": "pgvector",
+          "meaning": "A PostgreSQL extension that adds a vector type and similarity search."
+        },
+        {
+          "term": "GraphRAG",
+          "meaning": "RAG that also uses the relationships between things, not only similar text."
+        },
+        {
+          "term": "Similarity search",
+          "meaning": "Finding the vectors that are nearest to the vector of the question. It is also called nearest neighbour search."
+        }
+      ],
+      "analogy": "You already choose storage by access pattern: a relational database for joins, a search cluster for text, a graph for relationships. Vectors do not change that rule. A vector index is one more **index type**, next to a B-tree. If your data is in PostgreSQL, adding pgvector is like adding an index. It is not like moving to a new platform.",
+      "onAws": [
+        {
+          "service": "Amazon OpenSearch Service",
+          "listStatus": "in-scope",
+          "what": "Vector, keyword and hybrid search at scale. It has a serverless option.",
+          "chooseWhen": "Search is the main job, or you need keyword and vector search together."
+        },
+        {
+          "service": "Amazon Aurora",
+          "listStatus": "in-scope",
+          "what": "PostgreSQL edition with pgvector, so SQL and vector queries run in one database.",
+          "chooseWhen": "Your business data is relational and you need Aurora's scale."
+        },
+        {
+          "service": "Amazon RDS",
+          "listStatus": "in-scope",
+          "what": "RDS for PostgreSQL also supports pgvector.",
+          "chooseWhen": "You already run RDS for PostgreSQL and want to add vectors with little change."
+        },
+        {
+          "service": "Amazon Neptune",
+          "listStatus": "in-scope",
+          "what": "Neptune Analytics searches vectors and follows relationships in one graph.",
+          "chooseWhen": "Answers depend on how people, products or events are connected."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "S3 Vectors stores very large sets of embeddings at low cost, with slower queries than a search cluster.",
+          "chooseWhen": "The set is large, queries are not very frequent, and cost matters most."
+        },
+        {
+          "service": "Amazon DocumentDB",
+          "listStatus": "in-scope",
+          "what": "A document database compatible with MongoDB that also supports vector search.",
+          "chooseWhen": "Your application already uses MongoDB-style documents."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A cluster that always runs costs money even when nobody searches. S3 Vectors keeps storage cheap for large sets."
+        },
+        {
+          "aspect": "speed",
+          "text": "OpenSearch Service is built for fast, frequent queries. S3 Vectors accepts more delay for a lower price."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Hybrid search helps with exact terms, such as part numbers, which pure vector search can miss."
+        },
+        {
+          "aspect": "risk",
+          "text": "A separate vector store is a second copy of your data. It must stay in sync, and it needs the same access rules."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"already uses PostgreSQL\", \"SQL\"",
+            "pointsTo": "Aurora PostgreSQL or RDS for PostgreSQL, with pgvector"
+          },
+          {
+            "clue": "\"relationships\", \"connected\", \"graph\"",
+            "pointsTo": "Amazon Neptune"
+          },
+          {
+            "clue": "\"full-text and semantic search\", \"hybrid\"",
+            "pointsTo": "Amazon OpenSearch Service"
+          },
+          {
+            "clue": "\"millions of vectors, rarely queried, LOWEST cost\"",
+            "pointsTo": "Amazon S3 Vectors"
+          },
+          {
+            "clue": "\"store embeddings\"",
+            "pointsTo": "A database with vector search, not only a file bucket or a cache"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "You must move to a special vector database for RAG.",
+            "truth": "Databases you may already use, such as PostgreSQL, can store vectors."
+          },
+          {
+            "trap": "The vector store creates the embeddings.",
+            "truth": "Usually an **embedding model** creates them. The store keeps and searches them."
+          },
+          {
+            "trap": "Amazon Redshift or Amazon Athena is the first answer for storing embeddings.",
+            "truth": "They are for analytics. The exam guide names OpenSearch Service, Aurora, Neptune and RDS for PostgreSQL."
+          },
+          {
+            "trap": "Neptune is the default choice for each RAG project.",
+            "truth": "It is best when **relationships** matter. For plain documents, a search or relational option is simpler."
+          }
+        ]
+      },
+      "memoryHook": "**\"Our Awesome New Repository\"**: **O**penSearch, **A**urora, **N**eptune, **R**DS for PostgreSQL. Those are the four stores that the exam guide names.",
+      "rememberThis": [
+        "The exam guide names OpenSearch Service, Aurora, Neptune and RDS for PostgreSQL.",
+        "PostgreSQL + vectors = pgvector, on Aurora or RDS.",
+        "Relationships = Neptune. Keyword + vector = OpenSearch Service.",
+        "An embedding model creates the vectors. The database stores and searches them.",
+        "Choose the store that fits your current data before you add a new one."
+      ],
+      "altExplanation": "Think of a city that wants a \"find something similar\" desk. Where should the desk go?\n\nIf people already search a huge **library**, put it there: that is OpenSearch Service. If the facts are in the **company ledger** with rows and columns, add the desk to the ledger office: that is Aurora or RDS for PostgreSQL with pgvector. If the question is always \"who knows whom\", put it next to the **family tree**: that is Neptune. If you have a giant **warehouse** that people visit now and then, put a cheap desk there: that is S3 Vectors. The desk does the same job everywhere. The building decides.",
+      "check": [
+        {
+          "id": "C-3.1.4-01",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which PostgreSQL extension adds vector storage and similarity search on Amazon Aurora and Amazon RDS?",
+          "options": [
+            {
+              "id": "a",
+              "text": "PostGIS",
+              "explanation": "This extension is for maps and locations, not for embeddings."
+            },
+            {
+              "id": "b",
+              "text": "Babelfish",
+              "explanation": "This helps Aurora PostgreSQL to understand SQL Server applications."
+            },
+            {
+              "id": "c",
+              "text": "GraphRAG",
+              "explanation": "This is a way to do RAG with relationships. It is not a PostgreSQL extension."
+            },
+            {
+              "id": "d",
+              "text": "pgvector",
+              "explanation": "It adds a vector data type and similarity search to PostgreSQL."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "The name joins PostgreSQL and \"vector\"."
+        },
+        {
+          "id": "C-3.1.4-02",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A fraud team wants to search case notes by meaning and also follow links between people, accounts and devices. Which AWS service fits BEST for the embeddings?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Redshift",
+              "explanation": "It is a data warehouse for analytics, not a graph for connected data."
+            },
+            {
+              "id": "b",
+              "text": "Amazon ElastiCache",
+              "explanation": "It is an in-memory store for speed. It is not built to follow relationships."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Neptune",
+              "explanation": "It is a graph service, and Neptune Analytics can search vectors in the same graph."
+            },
+            {
+              "id": "d",
+              "text": "Amazon RDS for PostgreSQL",
+              "explanation": "It can store vectors, but following many links needs complex joins. A graph fits better."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "\"Follow links between people, accounts and devices\" describes a graph."
+        },
+        {
+          "id": "C-3.1.4-03",
+          "objectiveIds": [
+            "3.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A shop needs one search box that finds exact product codes and also items with a similar meaning. Which service is the MOST natural fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon OpenSearch Service",
+              "explanation": "It combines full-text and vector search, which is called hybrid search."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Data Exchange",
+              "explanation": "It is for finding and using data sets from other companies."
+            },
+            {
+              "id": "c",
+              "text": "Amazon S3 Glacier",
+              "explanation": "It is an archive for data that is rarely read. It does not serve a search box."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Neptune",
+              "explanation": "It is best for relationships between items, and the scenario mentions none."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Exact product codes\" is keyword search. \"Similar meaning\" is vector search. The shop needs both."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.5",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Cost tradeoffs of customization",
+      "minutes": 14,
+      "oneSentence": "You can adapt a foundation model in several ways, and the rule is to **start with the cheapest one and go further only when it fails**: prompt, RAG, then training.",
+      "whyItMatters": "\"The model does not know our business\" can be solved with ten minutes of prompt work or with a project that costs millions. Teams often choose too much too early.\n\nThe exam describes a problem and asks for the MOST cost-effective approach. First find out **what is missing**: instructions, facts, behaviour, or speed. Then choose the cheapest approach that adds it.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "In-context learning",
+            "text": "Put instructions and a few examples in the prompt. No training. You pay only for the extra input tokens."
+          },
+          {
+            "title": "RAG",
+            "text": "Retrieve current or private facts for each question. No training. You pay for a vector store, embeddings and a longer prompt."
+          },
+          {
+            "title": "Distillation",
+            "text": "A large **teacher** model produces answers, and a smaller **student** model learns from them. You pay for training once, then each request is cheaper and faster."
+          },
+          {
+            "title": "Fine-tuning",
+            "text": "Train an existing model further with labeled examples, to change its style, format or skill. You pay for data preparation, training, storage and hosting."
+          },
+          {
+            "title": "Continued pre-training",
+            "text": "Train an existing model with a very large amount of unlabeled domain text. It costs more than fine-tuning."
+          },
+          {
+            "title": "Pre-training from scratch",
+            "text": "Build a new FM. It needs enormous data, months of work and, according to AWS, millions of dollars."
+          }
+        ],
+        "diagram": {
+          "alt": "A ladder from low to high cost: in-context learning, RAG, distillation and fine-tuning, continued pre-training, and pre-training from scratch.",
+          "lines": [
+            "LOW COST AND EFFORT",
+            "  in-context learning (prompt)",
+            "  RAG",
+            "  distillation, fine-tuning",
+            "  continued pre-training",
+            "  pre-training from scratch",
+            "HIGH COST AND EFFORT"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Pre-training",
+          "meaning": "The first training of an FM on a massive data set. The most expensive option."
+        },
+        {
+          "term": "Fine-tuning",
+          "meaning": "More training of an existing model on a smaller, usually labeled, data set for a task or a style."
+        },
+        {
+          "term": "In-context learning",
+          "meaning": "The model follows examples in the prompt. Nothing is saved in the model."
+        },
+        {
+          "term": "RAG",
+          "meaning": "Relevant data is retrieved and added to the prompt for each request."
+        },
+        {
+          "term": "Model distillation",
+          "meaning": "A smaller student model is trained on the answers of a larger teacher model, to get similar quality on a task at lower cost."
+        },
+        {
+          "term": "Continued pre-training",
+          "meaning": "More pre-training of an existing model on unlabeled domain text. The exam guide calls it continuous pre-training."
+        },
+        {
+          "term": "Reinforcement fine-tuning",
+          "meaning": "You define a reward that scores the answers, and the model learns to get higher scores. It needs no fixed correct answer for each example."
+        },
+        {
+          "term": "Hosting a custom model",
+          "meaning": "In Bedrock, some custom models can run on demand. Others need Provisioned Throughput, which costs money for each hour, even without traffic."
+        }
+      ],
+      "analogy": "Think of changing a third-party service. **In-context learning** is passing better request parameters. **RAG** is giving it a data source to read. **Fine-tuning** is a fork that you must build, test and host. **Pre-training** is writing the whole product yourself. **Distillation** is different: it is like replacing a heavy service with a light one that gives nearly the same responses for your most common calls. You do not fork when a parameter solves the problem.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Supports prompts and Knowledge Bases for RAG. Its current customization methods are supervised fine-tuning, reinforcement fine-tuning and distillation.",
+          "chooseWhen": "You want to adapt supported models without managing training servers."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Full control to train, fine-tune and host models.",
+          "chooseWhen": "You need a model or a training method that Bedrock does not support, or you train at large scale."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Pre-trained models that you can fine-tune and deploy in SageMaker AI.",
+          "chooseWhen": "You want a starting model, but your own endpoints."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Prompting and RAG have almost no cost at the start, but they add tokens to **every** request. Training costs a lot first, and may then save on each request."
+        },
+        {
+          "aspect": "speed",
+          "text": "Prompts change in minutes, and RAG data in hours. Training takes much longer. Distillation gives a faster model at the end."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "RAG is best for facts that change. Fine-tuning is best for style, format and special tasks."
+        },
+        {
+          "aspect": "risk",
+          "text": "A trained model holds what it learned, including sensitive data and old facts. With RAG, you can delete or correct a document."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"MOST cost-effective\" and \"a few examples\"",
+            "pointsTo": "In-context learning (few-shot prompting)"
+          },
+          {
+            "clue": "\"private data that changes often\"",
+            "pointsTo": "RAG"
+          },
+          {
+            "clue": "\"specific tone or format\", \"thousands of labeled examples\"",
+            "pointsTo": "Fine-tuning"
+          },
+          {
+            "clue": "\"smaller, cheaper model that behaves like the large one\"",
+            "pointsTo": "Distillation"
+          },
+          {
+            "clue": "\"large amount of unlabeled domain text\"",
+            "pointsTo": "Continued pre-training"
+          },
+          {
+            "clue": "\"build a model from scratch\"",
+            "pointsTo": "Pre-training, and almost never the cost-effective answer"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Fine-tuning is the right way to add facts that change daily.",
+            "truth": "The facts would be old after the next change. Use RAG."
+          },
+          {
+            "trap": "In-context learning trains the model.",
+            "truth": "The examples work only inside that prompt. The next request starts from zero."
+          },
+          {
+            "trap": "Distillation makes a large model smaller by deleting parts of it.",
+            "truth": "A **separate** smaller model learns from the large model's answers."
+          },
+          {
+            "trap": "After fine-tuning, the only cost is training.",
+            "truth": "You also pay to store the custom model and to run it."
+          }
+        ]
+      },
+      "memoryHook": "Climb the ladder only when you must: **P**rompt, **R**AG, **T**une, **B**uild. \"**P**lease **R**ead **T**he **B**ill.\"",
+      "rememberThis": [
+        "Order by cost: prompt, RAG, fine-tuning, continued pre-training, pre-training from scratch.",
+        "Missing **facts**: RAG. Missing **behaviour or style**: fine-tuning.",
+        "Distillation: a small student learns from a large teacher, to cut cost and latency.",
+        "Prompting and RAG cost little at the start, but add tokens to each request.",
+        "Pre-training from scratch is the most expensive by far."
+      ],
+      "altExplanation": "You hired a good cook, and you want your grandmother's dishes on the menu. You can leave a **note with two examples** on the counter: free, and it works today. You can put the **family recipe book** in the kitchen, so the cook looks things up: this is RAG. You can send the cook on a **course** in your family's style: this is fine-tuning, and it costs time and money. Or you can **raise a new cook from birth**: this is pre-training.\n\nDistillation is another idea. Your famous chef is too expensive for lunch, so a junior cook watches the chef make the ten lunch dishes a thousand times. The junior is now fast and cheap, and almost as good, but only for those ten dishes.",
+      "check": [
+        {
+          "id": "C-3.1.5-01",
+          "objectiveIds": [
+            "3.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/foundation-models/",
+            "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which approach to getting a model for your business is usually the MOST expensive?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Using RAG with a knowledge base",
+              "explanation": "This adds storage and retrieval, but no model training."
+            },
+            {
+              "id": "b",
+              "text": "Pre-training a new foundation model",
+              "explanation": "It needs massive data and compute, often for months. AWS says that this costs millions of dollars."
+            },
+            {
+              "id": "c",
+              "text": "Adding examples to the prompt",
+              "explanation": "This needs no training. It only adds input tokens."
+            },
+            {
+              "id": "d",
+              "text": "Fine-tuning an existing model",
+              "explanation": "Training starts from an existing model with a much smaller data set, so it costs far less."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "Look for the approach that starts with no existing model."
+        },
+        {
+          "id": "C-3.1.5-02",
+          "objectiveIds": [
+            "3.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A game studio is happy with the quality of a large model, but it is too slow and too expensive for millions of short player chats. The studio wants a smaller model with similar quality for this task. Which method fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A higher temperature",
+              "explanation": "This changes randomness, not the size, the price or the speed of the model."
+            },
+            {
+              "id": "b",
+              "text": "RAG",
+              "explanation": "This adds facts to the prompt. The same large model would still answer, with even more tokens."
+            },
+            {
+              "id": "c",
+              "text": "Continued pre-training",
+              "explanation": "This adds domain knowledge from unlabeled text. It does not pass the skill of a large model to a small one."
+            },
+            {
+              "id": "d",
+              "text": "Model distillation",
+              "explanation": "A small student model learns from the answers of the large teacher model."
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "clue": "The quality of the large model is fine. The goal is a smaller model that behaves like it."
+        },
+        {
+          "id": "C-3.1.5-03",
+          "objectiveIds": [
+            "3.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+            "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company tries to fix two problems. Problem 1: the model does not know this week's stock levels. Problem 2: the model does not write in the company's fixed legal format, although prompts with examples were tried. Which pair of approaches fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pre-training for problem 1, RAG for problem 2",
+              "explanation": "Pre-training is far too expensive for weekly data, and RAG does not teach a format."
+            },
+            {
+              "id": "b",
+              "text": "Fine-tuning for problem 1, RAG for problem 2",
+              "explanation": "This is the wrong way round. A tuned model would have old stock levels, and RAG does not teach a format."
+            },
+            {
+              "id": "c",
+              "text": "RAG for problem 1, fine-tuning for problem 2",
+              "explanation": "RAG brings current facts. Fine-tuning teaches a stable format."
+            },
+            {
+              "id": "d",
+              "text": "Fine-tuning for problem 1, a new model for problem 2",
+              "explanation": "Weekly facts would be out of date after training, and nothing shows that a new model is needed."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "Problem 1 is about changing **facts**. Problem 2 is about **format**, after prompting failed."
+        }
+      ]
+    },
+    {
+      "id": "L-3.1.6",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/",
+        "https://aws.amazon.com/smart-business/resources-for-smb/agentic-ai-vs-generative-ai/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/introduction.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "What AI agents do for a business",
+      "minutes": 12,
+      "oneSentence": "An AI agent is software that gets a **goal**, decides the steps, and **uses tools** such as APIs to finish the task with little human help.",
+      "whyItMatters": "A chatbot can tell a customer how to return a product. An agent can check the order, create the return label and start the refund. The business value comes from finished **work**, not only from text.\n\nBut an agent acts on real systems. A wrong sentence is annoying. A wrong refund costs money. So you must also know when an agent is too much, and which controls it needs.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Receive a goal",
+            "text": "Example: \"Move my Friday booking to Monday.\""
+          },
+          {
+            "title": "Plan",
+            "text": "The FM breaks the goal into steps: find the booking, check Monday, compare the price, change it."
+          },
+          {
+            "title": "Use a tool",
+            "text": "The agent calls an API, a database or a search. Tools give it current data and the power to act."
+          },
+          {
+            "title": "Look at the result",
+            "text": "If Monday is full, it changes the plan, for example to offer Tuesday."
+          },
+          {
+            "title": "Remember",
+            "text": "Memory keeps the state of this task, and sometimes the user's preferences for later."
+          },
+          {
+            "title": "Finish or ask",
+            "text": "It completes the task, or it asks a person when the action is risky or unclear."
+          }
+        ],
+        "diagram": {
+          "alt": "A loop. The goal goes to a plan, then to a tool call, then to a check of the result. The loop repeats until the task is done or a human must decide.",
+          "lines": [
+            "goal",
+            "  |",
+            "  v",
+            "plan --> use tool --> check result",
+            "  ^                        |",
+            "  +------ not done --------+",
+            "                           |",
+            "              done, or ask a human"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AI agent",
+          "meaning": "Software that uses a model to plan and carries out tasks towards a goal, with some independence."
+        },
+        {
+          "term": "Tool",
+          "meaning": "Something the agent can call: an API, a function, a database, a browser."
+        },
+        {
+          "term": "Memory",
+          "meaning": "Information kept during a task (short-term) or between tasks (long-term)."
+        },
+        {
+          "term": "Business applications of agents",
+          "meaning": "Work with several steps across systems: customer service, IT tickets, bookings, orders, research, claims."
+        },
+        {
+          "term": "Human in the loop",
+          "meaning": "A person approves or corrects important steps."
+        },
+        {
+          "term": "Multi-agent system",
+          "meaning": "Several agents with different roles work together on one goal."
+        },
+        {
+          "term": "Model Context Protocol (MCP)",
+          "meaning": "An open protocol that gives agents a standard way to connect to tools and data."
+        },
+        {
+          "term": "Agent2Agent (A2A)",
+          "meaning": "An open protocol that lets agents talk to other agents."
+        },
+        {
+          "term": "Orchestration",
+          "meaning": "Deciding which step, tool or agent comes next."
+        }
+      ],
+      "analogy": "An agent is like a workflow engine in which the **next step is decided at run time**. With a fixed workflow, you draw every branch before you deploy. With an agent, you give it the goal and a list of allowed API calls, and the model picks the branch. This is flexible, but less predictable. So treat it like any service with write access: least privilege, limits, logs, and approval for dangerous calls. If you can draw the complete flow in advance, a normal workflow is cheaper and easier to test.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "A platform to run agents in production. It includes a runtime, memory, a gateway to tools, identity, policy and observability.",
+          "chooseWhen": "You need to run agents securely at scale, with any framework and any model."
+        },
+        {
+          "service": "Strands Agents",
+          "listStatus": "in-scope",
+          "what": "An open source SDK to write agents in code.",
+          "chooseWhen": "Developers want to build the agent logic themselves."
+        },
+        {
+          "service": "Amazon Bedrock Agents (Classic)",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The earlier managed way to build agents in Bedrock. It is in maintenance mode and closed to new customers since 30 July 2026. AWS points to AgentCore.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "One task can need many model calls, so an agent usually uses more tokens than one prompt."
+        },
+        {
+          "aspect": "speed",
+          "text": "It is slower than one answer, but it can be much faster than a person who works across five systems."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Errors can add up: a wrong first step leads to wrong later steps. Tools and checks reduce this."
+        },
+        {
+          "aspect": "risk",
+          "text": "It can take a wrong or unsafe action. Give it few permissions, set limits, and keep humans for important decisions."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"complete a multi-step task\", \"across several systems\"",
+            "pointsTo": "AI agent"
+          },
+          {
+            "clue": "\"calls APIs\", \"takes action\", \"books\", \"updates\"",
+            "pointsTo": "AI agent with tools"
+          },
+          {
+            "clue": "\"answers questions from documents\" only",
+            "pointsTo": "RAG, no agent needed"
+          },
+          {
+            "clue": "\"the same fixed steps every time\"",
+            "pointsTo": "A normal workflow or rules, not an agent"
+          },
+          {
+            "clue": "\"run agents in production, any framework\"",
+            "pointsTo": "Amazon Bedrock AgentCore"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Each chatbot is an agent.",
+            "truth": "If it only writes answers, it is not. An agent plans and acts."
+          },
+          {
+            "trap": "An agent is always the better solution.",
+            "truth": "For a single answer or a fixed process, a prompt, RAG or a workflow is cheaper and more predictable."
+          },
+          {
+            "trap": "Agents need no human control.",
+            "truth": "High-risk actions should need approval, and every action should be logged."
+          },
+          {
+            "trap": "Bedrock Agents is the default for a new project.",
+            "truth": "Bedrock Agents Classic is closed to new customers. AWS now recommends AgentCore."
+          }
+        ]
+      },
+      "memoryHook": "An agent has a **MAP-T**: **M**emory, **A**ctions, **P**lanning, **T**ools. A chatbot has only words.",
+      "rememberThis": [
+        "Agent = goal + plan + tools + action.",
+        "Business value: finished multi-step work, not only text.",
+        "Only need answers from documents? Use RAG. Fixed steps? Use a workflow.",
+        "Control agents with least privilege, limits, logs and human approval.",
+        "AgentCore runs agents on AWS. Bedrock Agents Classic is closed to new customers."
+      ],
+      "altExplanation": "Compare a **map** and a **taxi driver**. A map (like a chatbot) tells you the way. You still have to drive. The taxi driver (like an agent) hears \"airport by six\", plans a route, looks at the traffic, changes the route when a road is closed, and gets you there.\n\nYou trust the driver with your time and your money, so you want rules: a licence, a meter, and a call to you before a big detour. For a business, these are permissions, spending limits and human approval. And if you only want to know where the airport is, you do not need a taxi.",
+      "check": [
+        {
+          "id": "C-3.1.6-01",
+          "objectiveIds": [
+            "3.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/ai-agents/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What makes an AI agent different from a chatbot that only answers questions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It uses a language model to write its text",
+              "explanation": "Both can use a language model, so this does not separate them."
+            },
+            {
+              "id": "b",
+              "text": "It never needs approval from a person",
+              "explanation": "Many agents ask a person before important actions. Independence has limits."
+            },
+            {
+              "id": "c",
+              "text": "It plans steps and uses tools to reach a goal",
+              "explanation": "An agent decides what to do and acts through tools such as APIs."
+            },
+            {
+              "id": "d",
+              "text": "It gives the same answer to each question",
+              "explanation": "Agents use models whose output can vary. Fixed answers are not a feature of agents."
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "clue": "The difference is in what happens **after** the words."
+        },
+        {
+          "id": "C-3.1.6-02",
+          "objectiveIds": [
+            "3.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/ai-agents/",
+            "https://aws.amazon.com/smart-business/resources-for-smb/agentic-ai-vs-generative-ai/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "Which business need is the BEST fit for an AI agent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Handling a delayed flight: rebook, issue a voucher, inform the guest",
+              "explanation": "This has several steps in different systems, and the best path depends on each case."
+            },
+            {
+              "id": "b",
+              "text": "Showing the opening hours of each branch on a web page",
+              "explanation": "This is stored data. A normal web page shows it, with no AI."
+            },
+            {
+              "id": "c",
+              "text": "Converting all recorded meetings into written text each night",
+              "explanation": "This is one fixed task. A speech-to-text service does it with no planning."
+            },
+            {
+              "id": "d",
+              "text": "Adding 18% tax to the total of each customer invoice",
+              "explanation": "This is a fixed calculation. A simple rule is exact and cheaper."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for several steps, more than one system, and decisions on the way."
+        },
+        {
+          "id": "C-3.1.6-03",
+          "objectiveIds": [
+            "3.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/agentcore/faqs/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company that is new to AWS wants to run its own agents, written with an open source framework, securely in production. Which service should it use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Bedrock Knowledge Bases",
+              "explanation": "This retrieves data for RAG. It does not host agents."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Bedrock AgentCore",
+              "explanation": "It runs agents built with any framework, and it adds identity, memory and monitoring."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Bedrock Agents Classic",
+              "explanation": "It is closed to new customers since 30 July 2026, so a company that is new to AWS cannot start with it."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Lex",
+              "explanation": "This builds voice and text bots with defined conversations. It is not a runtime for agent frameworks."
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "clue": "\"New to AWS\", \"open source framework\" and \"in production\" are the deciding clues."
         }
       ]
     }

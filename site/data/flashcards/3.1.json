@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "3.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "F-3.1.1-01",
@@ -94,6 +94,571 @@
       "kind": "scenario",
       "front": "Nobody waits for the results, and thousands of prompts can run overnight. Which Bedrock option lowers the price?",
       "back": "Batch inference. Selected models cost 50% less than with on-demand inference."
+    },
+    {
+      "id": "F-3.1.1-07",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does intelligent prompt routing in Amazon Bedrock do?",
+      "back": "It sends each request to a suitable model within one model family, to balance quality and cost."
+    },
+    {
+      "id": "F-3.1.1-08",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "In Bedrock, what is the difference between the Priority and Flex tiers?",
+      "back": "Priority is faster at a higher price. Flex is cheaper for work that can wait longer."
+    },
+    {
+      "id": "F-3.1.2-01",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does a higher temperature do to a model's responses?",
+      "back": "It makes them more random and varied, because less likely tokens get a better chance."
+    },
+    {
+      "id": "F-3.1.2-02",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between top-k and top-p?",
+      "back": "Top-k keeps a fixed number of likely tokens. Top-p keeps likely tokens until their total probability reaches p."
+    },
+    {
+      "id": "F-3.1.2-03",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A tool must extract invoice numbers the same way every time. Low or high temperature?",
+      "back": "Low. It gives focused, more repeatable output."
+    },
+    {
+      "id": "F-3.1.2-04",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A response is cut in the middle of a sentence. Which setting do you check first?",
+      "back": "The maximum output length (`maxTokens` in the Bedrock Converse API)."
+    },
+    {
+      "id": "F-3.1.2-05",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a stop sequence?",
+      "back": "A text you choose. When the model writes it, the model stops generating."
+    },
+    {
+      "id": "F-3.1.2-06",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Do inference parameters change the model?",
+      "back": "No. They affect one request. Training, such as fine-tuning, changes the model."
+    },
+    {
+      "id": "F-3.1.3-01",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does RAG stand for, and what does it do?",
+      "back": "Retrieval Augmented Generation. It finds relevant data and adds it to the prompt before the model answers."
+    },
+    {
+      "id": "F-3.1.3-02",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS feature gives managed RAG with citations?",
+      "back": "Amazon Bedrock Knowledge Bases."
+    },
+    {
+      "id": "F-3.1.3-03",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "RAG or fine-tuning: which one changes the model?",
+      "back": "Fine-tuning. RAG only adds text to the prompt."
+    },
+    {
+      "id": "F-3.1.3-04",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "You replaced a PDF in the S3 bucket, but the knowledge base still gives the old answer. What is missing?",
+      "back": "A sync. The knowledge base must ingest the change first."
+    },
+    {
+      "id": "F-3.1.3-05",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Why does RAG turn text into embeddings?",
+      "back": "So it can search by meaning. Similar meanings have similar vectors, even when the words differ."
+    },
+    {
+      "id": "F-3.1.3-06",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Prices change daily, and a chatbot must quote them correctly. RAG or fine-tuning?",
+      "back": "RAG. It reads current data for each question, with no retraining."
+    },
+    {
+      "id": "F-3.1.3-07",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In RAG, what is chunking?",
+      "back": "Splitting documents into smaller parts, so the search can find the relevant part and not the whole document."
+    },
+    {
+      "id": "F-3.1.3-08",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In a RAG solution, what does a reranker model do?",
+      "back": "It sorts the retrieved chunks again by relevance, so the best ones reach the model."
+    },
+    {
+      "id": "F-3.1.3-09",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A RAG assistant must search only documents for one country. What do you use?",
+      "back": "A metadata filter on the country."
+    },
+    {
+      "id": "F-3.1.4-01",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team already uses RDS for PostgreSQL and wants to add embeddings. What should it use?",
+      "back": "The pgvector extension, in the same database."
+    },
+    {
+      "id": "F-3.1.4-02",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service suits keyword search and vector search together?",
+      "back": "Amazon OpenSearch Service. This is called hybrid search."
+    },
+    {
+      "id": "F-3.1.4-03",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "RAG must follow relationships between people and companies. Which vector option fits?",
+      "back": "Amazon Neptune Analytics. This pattern is called GraphRAG."
+    },
+    {
+      "id": "F-3.1.4-04",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between an embedding model and a vector store?",
+      "back": "The model creates the vectors. The store keeps them and finds the nearest ones."
+    },
+    {
+      "id": "F-3.1.4-05",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Which four vector stores does the AIF-C01 exam guide name?",
+      "back": "OpenSearch Service, Aurora, Neptune and RDS for PostgreSQL."
+    },
+    {
+      "id": "F-3.1.4-06",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A huge set of embeddings is queried only sometimes, and cost matters most. Which option?",
+      "back": "Amazon S3 Vectors."
+    },
+    {
+      "id": "F-3.1.5-01",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is model distillation?",
+      "back": "A smaller student model is trained on the answers of a larger teacher model, to lower cost and latency for a task."
+    },
+    {
+      "id": "F-3.1.5-02",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "In-context learning or fine-tuning: which one lasts after the request?",
+      "back": "Fine-tuning. In-context learning works only inside the current prompt."
+    },
+    {
+      "id": "F-3.1.5-03",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "The model lacks current company facts. What is the most cost-effective fix: RAG, fine-tuning or pre-training?",
+      "back": "RAG. It needs no training, and the facts stay current."
+    },
+    {
+      "id": "F-3.1.5-04",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Prompts and RAG do not give the required writing style. You have thousands of labeled examples. What is the next step?",
+      "back": "Fine-tuning."
+    },
+    {
+      "id": "F-3.1.5-05",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What data does fine-tuning use, and what data does continued pre-training use?",
+      "back": "Supervised fine-tuning uses labeled examples. Continued pre-training uses a very large amount of unlabeled domain text."
+    },
+    {
+      "id": "F-3.1.5-06",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "RAG needs no training. Which costs does it add?",
+      "back": "Embeddings, a vector store, and more input tokens in every request."
+    },
+    {
+      "id": "F-3.1.5-07",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A custom model runs on Provisioned Throughput, but nobody uses it at night. Do you still pay?",
+      "back": "Yes. Billing is hourly until you delete the Provisioned Throughput."
+    },
+    {
+      "id": "F-3.1.6-01",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is an AI agent?",
+      "back": "Software that receives a goal, plans steps and uses tools to complete the task with little human help."
+    },
+    {
+      "id": "F-3.1.6-02",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service runs agents in production with any framework and any model?",
+      "back": "Amazon Bedrock AgentCore."
+    },
+    {
+      "id": "F-3.1.6-03",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "RAG or an agent: which one can change data in other systems?",
+      "back": "An agent, through its tools. RAG only finds text and adds it to the prompt."
+    },
+    {
+      "id": "F-3.1.6-04",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A process has the same five fixed steps every time. Is an AI agent the best choice?",
+      "back": "Usually not. A normal workflow is cheaper, more predictable and easier to test."
+    },
+    {
+      "id": "F-3.1.6-05",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An agent can issue refunds. Name two controls that reduce the risk.",
+      "back": "Limited permissions, and human approval above a set amount. Logs of all actions also help."
+    },
+    {
+      "id": "F-3.1.6-06",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between MCP and A2A?",
+      "back": "MCP connects an agent to tools and data. A2A connects an agent to other agents."
+    },
+    {
+      "id": "F-3.1.6-07",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In a multi-agent system, how is the work divided?",
+      "back": "Several agents have different roles, and they work together on one goal."
     }
   ]
 }
