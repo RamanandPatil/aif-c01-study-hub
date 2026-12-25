@@ -1,6 +1,332 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-3.3.1-01",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is pre-training of a foundation model?",
+      "back": "The first, largest training step. The model learns general patterns from massive unlabeled data, using self-supervised learning."
+    },
+    {
+      "id": "F-3.3.1-02",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Continuous pre-training or fine-tuning: what is the difference in the data?",
+      "back": "Continuous pre-training uses large unlabeled text. Supervised fine-tuning uses a smaller set of labeled examples."
+    },
+    {
+      "id": "F-3.3.1-03",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In model distillation, what do the teacher and the student do?",
+      "back": "The large teacher model produces answers. The smaller student model learns from them, so it is faster and cheaper to run."
+    },
+    {
+      "id": "F-3.3.1-04",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model gives great answers but is too slow and costly at high volume. Which customization should you look at?",
+      "back": "Distillation. Train a smaller student model on the answers of the large model."
+    },
+    {
+      "id": "F-3.3.1-05",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service offers continued pre-training for Amazon Nova models?",
+      "back": "Amazon SageMaker AI. It trains Nova further on large amounts of your unlabeled data."
+    },
+    {
+      "id": "F-3.3.1-06",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/nova/forge/",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What is catastrophic forgetting?",
+      "back": "A model loses older general skills while it learns new data. Mixing general data with the new data reduces the risk."
+    },
+    {
+      "id": "F-3.3.1-07",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What is LoRA?",
+      "back": "A parameter-efficient fine-tuning method. It trains a small set of weights instead of the whole model, so it needs less compute."
+    },
+    {
+      "id": "F-3.3.2-01",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is instruction tuning?",
+      "back": "Fine-tuning with labeled examples written as an instruction and the ideal response, so the model follows instructions better."
+    },
+    {
+      "id": "F-3.3.2-02",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-domain-adaptation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does domain adaptation do to a foundation model?",
+      "back": "It trains the model on text from one field, so it understands the jargon and technical terms of that field."
+    },
+    {
+      "id": "F-3.3.2-03",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transfer-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is transfer learning?",
+      "back": "Using a model that was trained on one task as the starting point for a new, related task."
+    },
+    {
+      "id": "F-3.3.2-04",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-domain-adaptation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Instruction tuning or domain adaptation: which one needs labeled pairs?",
+      "back": "Instruction tuning. Domain adaptation can use plain text from the field, without labels."
+    },
+    {
+      "id": "F-3.3.2-05",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team has labeled prompt and response pairs and wants to fine-tune a model without managing servers. Which AWS service fits?",
+      "back": "Amazon Bedrock. It offers supervised fine-tuning as a managed job."
+    },
+    {
+      "id": "F-3.3.2-06",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] How does reinforcement fine-tuning differ from supervised fine-tuning?",
+      "back": "It uses reward scores for the model's answers instead of fixed correct answers. Amazon Bedrock supports it for some models."
+    },
+    {
+      "id": "F-3.3.2-07",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What data does direct preference optimization (DPO) use?",
+      "back": "A prompt with two answers: one that people preferred and one that they rejected."
+    },
+    {
+      "id": "F-3.3.3-01",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/",
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is data curation for fine-tuning?",
+      "back": "Selecting and cleaning examples: removing duplicates, errors, harmful content and records that do not fit the task."
+    },
+    {
+      "id": "F-3.3.3-02",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does data governance control in a fine-tuning project?",
+      "back": "Who owns the data, who may use it, where it came from, and how private data is protected."
+    },
+    {
+      "id": "F-3.3.3-03",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In RLHF, what does the reward model do?",
+      "back": "It learns from human rankings and predicts how high a person would score an answer. Its score guides the training."
+    },
+    {
+      "id": "F-3.3.3-04",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Labeled pairs or human rankings: which belongs to supervised fine-tuning, and which to RLHF?",
+      "back": "Supervised fine-tuning uses labeled pairs. RLHF uses human rankings of several answers."
+    },
+    {
+      "id": "F-3.3.3-05",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html",
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service finds and redacts personal data in training text?",
+      "back": "Amazon Comprehend. It detects personally identifiable information (PII) in text and can redact it."
+    },
+    {
+      "id": "F-3.3.3-06",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A fine-tuning set has 50,000 examples, but 80% are near-copies. What should the team do first?",
+      "back": "Remove the duplicates. Repeated examples make the model overfit on those patterns."
+    },
+    {
+      "id": "F-3.3.3-07",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Why must evaluation examples stay out of the training data?",
+      "back": "The model has seen them, so the score looks too good and does not predict results on new data."
+    }
+  ]
 }

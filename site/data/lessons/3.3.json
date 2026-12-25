@@ -1,6 +1,1032 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-3.3.1",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/nova/forge/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/",
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Key elements of training a foundation model",
+      "minutes": 14,
+      "oneSentence": "A foundation model is first **pre-trained** on huge unlabeled data, and later it can be **fine-tuned** with labeled examples, **continuously pre-trained** on new unlabeled data, or **distilled** into a smaller model.",
+      "whyItMatters": "Almost no company builds a foundation model (FM) from zero. AWS says that this costs millions of dollars. Most teams start from an existing model and change it only as much as they need.\n\nThe exam describes a team, its data and its problem, and asks which training step fits. The type of data usually decides: **labeled or unlabeled**, and **huge or small**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Pre-train",
+            "text": "The model reads a very large amount of **unlabeled** data. It learns by hiding parts of the data from itself and predicting them, for example the next word. This is **self-supervised learning**: the labels come from the data, not from people."
+          },
+          {
+            "title": "Get a base model",
+            "text": "The result knows language and general facts, but it is not good at following instructions yet."
+          },
+          {
+            "title": "Post-train",
+            "text": "The model provider teaches it to follow instructions and to be helpful and safe. Fine-tuning and human feedback (RLHF) happen here."
+          },
+          {
+            "title": "Continue pre-training, if needed",
+            "text": "You feed more **unlabeled** text, such as ten years of your engineering reports. The model learns new words and facts of your field."
+          },
+          {
+            "title": "Fine-tune, if needed",
+            "text": "You give **labeled** examples: an input and the answer you want. The model learns a task, a format or a style. Its weights (its learned numbers) change."
+          },
+          {
+            "title": "Distill, if needed",
+            "text": "A large **teacher** model writes answers. A small **student** model is trained on them. The student is cheaper and faster for that use case."
+          },
+          {
+            "title": "Evaluate, then deploy",
+            "text": "Compare the new model with the original on data it has not seen. If it is not better, do not deploy it."
+          }
+        ],
+        "diagram": {
+          "alt": "Pre-training on huge unlabeled data gives a base model. The base model can then get more unlabeled data, labeled examples, or act as a teacher for a small student model.",
+          "lines": [
+            "huge unlabeled data",
+            "      |  PRE-TRAINING",
+            "      v",
+            "  base model",
+            "      |",
+            "      +- more unlabeled data",
+            "      |    = CONTINUOUS PRE-TRAINING",
+            "      |",
+            "      +- labeled examples",
+            "      |    = FINE-TUNING",
+            "      |",
+            "      +- teacher answers, small model",
+            "           = DISTILLATION"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Pre-training",
+          "meaning": "The first and largest training step. The model learns general patterns from massive unlabeled data."
+        },
+        {
+          "term": "Self-supervised learning",
+          "meaning": "The model creates its own labels from the data, for example by predicting the next word."
+        },
+        {
+          "term": "Fine-tuning",
+          "meaning": "More training of an existing model, with a much smaller set of examples, for a specific task or style."
+        },
+        {
+          "term": "Continuous pre-training",
+          "meaning": "Also called continued pre-training (CPT). More training of an existing model on new unlabeled text, to widen its knowledge."
+        },
+        {
+          "term": "Distillation",
+          "meaning": "Moving knowledge from a large teacher model to a smaller, faster and cheaper student model."
+        },
+        {
+          "term": "Weights (parameters)",
+          "meaning": "The numbers inside a model that training changes. Prompting and RAG do not change them."
+        },
+        {
+          "term": "Checkpoint",
+          "meaning": "A saved state of the model during training. You can continue training from it."
+        },
+        {
+          "term": "Catastrophic forgetting [BEYOND EXAM]",
+          "meaning": "The model learns the new data but loses older general skills. Mixing old and new data reduces the risk."
+        },
+        {
+          "term": "LoRA / PEFT [BEYOND EXAM]",
+          "meaning": "Parameter-efficient fine-tuning: train a small set of added or selected weights, not all of them. It needs less data and compute."
+        }
+      ],
+      "analogy": "Think of a base container image. **Pre-training** builds the operating system image: slow, expensive, and done by a few vendors. **Continuous pre-training** adds a large library layer for your field. **Fine-tuning** adds a thin layer with your application behaviour. **Distillation** builds a slim image that does only what your service needs. The analogy stops here: image layers do not disturb each other, but new training can damage old skills.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Customizes supported models with supervised fine-tuning, reinforcement fine-tuning and distillation. AWS manages the infrastructure.",
+          "chooseWhen": "You want to customize a model with little operational work."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Managed infrastructure for training, with more control. Its Amazon Nova customization includes continued pre-training.",
+          "chooseWhen": "You need continued pre-training, or control of the training method."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub of ready models that you can deploy, and in many cases fine-tune.",
+          "chooseWhen": "You want to start from an open model in your own account."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "Amazon's own family of foundation models. Several can be customized.",
+          "chooseWhen": "You want an Amazon model as the base."
+        },
+        {
+          "service": "Amazon Nova Forge",
+          "listStatus": "legacy-or-unlisted",
+          "what": "A service to build your own version of Nova from early checkpoints, mixing your data with Amazon-curated data.",
+          "chooseWhen": "You have very large domain data and fine-tuning is not enough. [BEYOND EXAM]"
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "From high to low: pre-training, continuous pre-training, fine-tuning. Distillation costs money once, then makes each request cheaper."
+        },
+        {
+          "aspect": "speed",
+          "text": "A distilled model answers faster than its teacher. Pre-training from zero takes the longest to deliver."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Fine-tuning improves one task. It does not make the model better at everything, and it does not keep facts up to date."
+        },
+        {
+          "aspect": "risk",
+          "text": "More training can reduce general skills. A student model can also copy the mistakes of its teacher."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"massive\", \"unlabeled\", \"from scratch\"",
+            "pointsTo": "Pre-training"
+          },
+          {
+            "clue": "\"labeled examples\", \"prompt and response pairs\"",
+            "pointsTo": "Fine-tuning"
+          },
+          {
+            "clue": "\"new unlabeled domain documents\", \"extend the knowledge of an existing model\"",
+            "pointsTo": "Continuous pre-training"
+          },
+          {
+            "clue": "\"teacher and student\", \"smaller, faster and cheaper with similar quality\"",
+            "pointsTo": "Distillation"
+          },
+          {
+            "clue": "\"facts change every day\", \"must cite the source\"",
+            "pointsTo": "RAG, not training"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing fine-tuning because the company has a lot of documents.",
+            "truth": "Raw documents have no labels. Look at continuous pre-training, or RAG if the model only has to look things up."
+          },
+          {
+            "trap": "Mixing up pre-training and continuous pre-training.",
+            "truth": "Both use unlabeled data. Pre-training starts from nothing. Continuous pre-training starts from an existing model."
+          },
+          {
+            "trap": "Thinking that distillation makes the large model smaller.",
+            "truth": "The teacher does not change. A second, smaller model learns from it."
+          },
+          {
+            "trap": "Using training to fix a problem that a better prompt can solve.",
+            "truth": "Start with prompting, then RAG. Train only when these are not enough."
+          }
+        ]
+      },
+      "memoryHook": "School story: **pre-training** is general school, with all subjects. **Continuous pre-training** is reading the whole library of one field. **Fine-tuning** is job training with solved examples. **Distillation** is a senior expert teaching a junior who costs less.",
+      "rememberThis": [
+        "Pre-training: huge, unlabeled, from scratch, most expensive.",
+        "Fine-tuning: small, labeled, for a task or style. Weights change.",
+        "Continuous pre-training: more unlabeled data on an existing model, for domain knowledge.",
+        "Distillation: a large teacher trains a small student. Cheaper and faster to run.",
+        "Try prompting and RAG before any training."
+      ],
+      "altExplanation": "Ask two questions about the scenario.\n\n**1. Does a model exist already?** If not, you are pre-training. That is rare, slow and very expensive.\n\n**2. What do you give it?** Plain text without answers means continuous pre-training. Pairs of input and correct answer mean fine-tuning. Answers written by a bigger model, given to a smaller model, mean distillation.\n\nExample: a hospital has a good model. Two million plain medical reports: continuous pre-training. 2,000 reports, each with a perfect summary: fine-tuning. Good summaries from a big model, but it is too expensive for 100,000 calls a day: distillation.",
+      "check": [
+        {
+          "id": "C-3.3.1-01",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/foundation-models/",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What kind of data is mainly used to pre-train a foundation model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Large amounts of unlabeled data",
+              "explanation": "Pre-training uses massive unlabeled data. The model makes its own labels from it, which is self-supervised learning."
+            },
+            {
+              "id": "b",
+              "text": "Small sets of labeled examples",
+              "explanation": "This describes fine-tuning, which happens after pre-training."
+            },
+            {
+              "id": "c",
+              "text": "Ranked answers from human reviewers",
+              "explanation": "Rankings are used for human feedback (RLHF), after the model has been pre-trained."
+            },
+            {
+              "id": "d",
+              "text": "Answers from a larger teacher model",
+              "explanation": "Teacher answers are used in distillation, to train a smaller model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Pre-train\" is the first step, when nobody has labeled the data."
+        },
+        {
+          "id": "C-3.3.1-02",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+            "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+            "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A mining company has an existing language model. It also has 40 million pages of plain geology reports without labels. It wants the model to learn the language of geology in depth. Which approach fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Continuous pre-training",
+              "explanation": "It trains an existing model further on large amounts of new unlabeled text. That matches the data and the goal."
+            },
+            {
+              "id": "b",
+              "text": "Instruction-based fine-tuning",
+              "explanation": "This needs labeled pairs of prompt and response. The reports have no labels."
+            },
+            {
+              "id": "c",
+              "text": "Pre-training from scratch",
+              "explanation": "The company has a model already. Starting again would cost far more and lose its general knowledge."
+            },
+            {
+              "id": "d",
+              "text": "Model distillation",
+              "explanation": "Distillation makes a smaller and cheaper model. The company wants deeper knowledge, not a smaller model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "An \"existing\" model, plus a very large amount of text \"without labels\"."
+        },
+        {
+          "id": "C-3.3.1-03",
+          "objectiveIds": [
+            "3.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the main difference between fine-tuning and distillation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fine-tuning adapts a model with examples; distillation trains a smaller model from a larger one",
+              "explanation": "Fine-tuning changes a model for a task. Distillation passes knowledge from a teacher to a student that is cheaper to run."
+            },
+            {
+              "id": "b",
+              "text": "Fine-tuning changes only the prompt; distillation changes the weights of the large model",
+              "explanation": "Fine-tuning does change weights. In distillation, the large teacher model stays as it is."
+            },
+            {
+              "id": "c",
+              "text": "Fine-tuning needs no examples at all; distillation needs answers that people write by hand",
+              "explanation": "Supervised fine-tuning needs labeled examples. In distillation, the teacher model can write the answers."
+            },
+            {
+              "id": "d",
+              "text": "Fine-tuning builds a model from scratch; distillation adds new documents at the time of a request",
+              "explanation": "Building from scratch is pre-training. Adding documents at request time is RAG."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for what is unique to distillation: two models, one large and one small."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.2",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://aws.amazon.com/what-is/transfer-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-domain-adaptation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://aws.amazon.com/blogs/aws/announcing-amazon-nova-customization-in-amazon-sagemaker-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Fine-tuning methods",
+      "minutes": 14,
+      "oneSentence": "The method depends on your data and your goal: **instruction tuning** teaches a model to follow instructions from labeled pairs, **domain adaptation** teaches it a field, and both are forms of **transfer learning**.",
+      "whyItMatters": "\"Fine-tune the model\" is not a complete plan. Teaching a model to answer in a fixed form needs different data from teaching it medical language. The wrong method wastes money and gives no visible gain.\n\nThe exam gives you the data (\"prompt and response pairs\" or \"unlabeled industry documents\") and expects the name of the method.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start with the gap",
+            "text": "Does the model not follow instructions or format? Or does it not understand the words of your field?"
+          },
+          {
+            "title": "Behaviour gap: instruction tuning",
+            "text": "Prepare labeled examples as pairs: an instruction (prompt) and the ideal response. The model learns **how to answer**."
+          },
+          {
+            "title": "Knowledge gap: domain adaptation",
+            "text": "Use text from your field, such as contracts or clinical notes. The model learns **the language of the domain**: jargon, abbreviations and style."
+          },
+          {
+            "title": "Very large unlabeled data: continuous pre-training",
+            "text": "It uses the same idea as pre-training, but on an existing model. It is often used to adapt a model to a domain."
+          },
+          {
+            "title": "Combine if needed",
+            "text": "A common order is domain text first, then instruction tuning, so the model knows the field **and** follows instructions."
+          },
+          {
+            "title": "Compare with the original model",
+            "text": "Test both models on examples that were not used in training."
+          }
+        ],
+        "diagram": {
+          "alt": "Transfer learning is the wide idea. Instruction tuning uses labeled pairs and changes behaviour. Domain adaptation uses text of a field and changes domain knowledge.",
+          "lines": [
+            "TRANSFER LEARNING (the wide idea:",
+            "reuse what a model already learned)",
+            "   |",
+            "   +-- INSTRUCTION TUNING",
+            "   |     data: prompt + response",
+            "   |     gain: follows instructions",
+            "   |",
+            "   +-- DOMAIN ADAPTATION",
+            "         data: text of one field",
+            "         gain: knows the jargon",
+            "         big + unlabeled? then it is",
+            "         CONTINUOUS PRE-TRAINING"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Instruction tuning",
+          "meaning": "Fine-tuning with labeled examples in the form of an instruction and the ideal response."
+        },
+        {
+          "term": "Domain adaptation",
+          "meaning": "Adapting a model to a field, such as law or medicine, with text from that field. \"Adapting models for specific domains\" in the exam guide."
+        },
+        {
+          "term": "Transfer learning",
+          "meaning": "Using a model trained for one task as the starting point for a new, related task. Fine-tuning is one way to do it."
+        },
+        {
+          "term": "Continuous pre-training",
+          "meaning": "More training of an existing model on large amounts of unlabeled text."
+        },
+        {
+          "term": "Supervised fine-tuning (SFT)",
+          "meaning": "Fine-tuning with labeled input and output pairs. Instruction tuning is a common form of it."
+        },
+        {
+          "term": "Reinforcement fine-tuning (RFT) [BEYOND EXAM]",
+          "meaning": "The model gets a reward score for its answers instead of a fixed correct answer. Amazon Bedrock supports it for some models."
+        },
+        {
+          "term": "Direct preference optimization (DPO) [BEYOND EXAM]",
+          "meaning": "Training on pairs of a preferred and a rejected answer, to match what people like."
+        },
+        {
+          "term": "Epoch [BEYOND EXAM]",
+          "meaning": "One full pass of the training data through the model."
+        }
+      ],
+      "analogy": "You hire an experienced developer. That is **transfer learning**: you do not teach programming again. If the person must learn banking words and rules, you give them banking documents to read: **domain adaptation**. If the person must learn how your team writes tickets, you show them many pairs of request and ideal ticket: **instruction tuning**.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Supervised fine-tuning with labeled data in JSON Lines files in Amazon S3, and reinforcement fine-tuning, without managing servers.",
+          "chooseWhen": "You have labeled pairs and want the least operational work."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Offers instruction-based fine-tuning and domain adaptation for a set of supported open models.",
+          "chooseWhen": "You want domain adaptation or instruction tuning of an open model."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Training with full control of code, method and hardware, and continued pre-training for Amazon Nova.",
+          "chooseWhen": "You need a method that Bedrock does not offer for your model."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Instruction tuning needs people to write or check good pairs. Domain text is easier to collect, but training on very large text costs more compute."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Domain adaptation alone does not teach the model to follow instructions. Instruction tuning alone adds little domain knowledge."
+        },
+        {
+          "aspect": "speed",
+          "text": "Transfer learning is much faster than training from zero, because the model already knows the basics."
+        },
+        {
+          "aspect": "risk",
+          "text": "A model trained on one narrow set can overfit: it repeats the examples and fails on new requests."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"prompt-response pairs\", \"follow instructions\", \"answer in a specific format\"",
+            "pointsTo": "Instruction tuning"
+          },
+          {
+            "clue": "\"industry jargon\", \"technical terms\", \"specific field\"",
+            "pointsTo": "Domain adaptation"
+          },
+          {
+            "clue": "\"reuse knowledge from one task for a related task\"",
+            "pointsTo": "Transfer learning"
+          },
+          {
+            "clue": "\"large volume of unlabeled documents\" and \"existing model\"",
+            "pointsTo": "Continuous pre-training"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking transfer learning is a rival of fine-tuning.",
+            "truth": "Transfer learning is the wide idea. Fine-tuning is a way to do it."
+          },
+          {
+            "trap": "Choosing instruction tuning when the data has no responses.",
+            "truth": "Instruction tuning needs labeled pairs. Unlabeled text points to domain adaptation or continuous pre-training."
+          },
+          {
+            "trap": "Believing that instruction tuning means writing a better prompt.",
+            "truth": "A better prompt does not change the model. Instruction tuning trains it."
+          },
+          {
+            "trap": "Assuming domain adaptation keeps facts current.",
+            "truth": "The knowledge stops at the training date. For changing facts, use RAG."
+          }
+        ]
+      },
+      "memoryHook": "**I-P, D-T**: **I**nstruction tuning needs **P**airs. **D**omain adaptation needs **T**ext. Transfer learning is the umbrella over both.",
+      "rememberThis": [
+        "Instruction tuning = labeled prompt and response pairs = better behaviour.",
+        "Domain adaptation = text of a field = better domain language.",
+        "Transfer learning = reuse a trained model for a related task.",
+        "Continuous pre-training = large unlabeled text on an existing model.",
+        "All of them change the weights. Prompting and RAG do not."
+      ],
+      "altExplanation": "Look at one line of the training file.\n\nIf it is **\"Instruction: summarize this claim. Response: The driver...\"**, the model sees a task and its perfect answer. It learns to do the task. This is instruction tuning.\n\nIf it is **\"The indemnity clause survives termination of...\"**, the model only sees language of a field. It learns the words and how they are used. This is domain adaptation. If there are huge amounts of such lines, call it continuous pre-training.\n\nIn both cases you did not start from zero. You moved existing knowledge to a new job, and that is what **transfer learning** means.",
+      "check": [
+        {
+          "id": "C-3.3.2-01",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does the training data for instruction tuning look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pairs of an instruction and the ideal response",
+              "explanation": "Instruction tuning uses labeled examples: a prompt written as an instruction, and the response that the model should give."
+            },
+            {
+              "id": "b",
+              "text": "Long documents with no labels or questions",
+              "explanation": "This is typical for continuous pre-training or domain adaptation."
+            },
+            {
+              "id": "c",
+              "text": "A table of model settings and their scores",
+              "explanation": "That describes a hyperparameter search. It is not data for training a language model."
+            },
+            {
+              "id": "d",
+              "text": "Vectors stored in a search index",
+              "explanation": "Vectors in an index are used for retrieval in RAG, not for instruction tuning."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Instruction\" is one half of the example. The other half is the response."
+        },
+        {
+          "id": "C-3.3.2-02",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-domain-adaptation.html",
+            "https://aws.amazon.com/what-is/transfer-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A law firm's model misreads special legal terms and abbreviations. The firm has thousands of legal texts, but no question and answer pairs. Which method fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Domain adaptation",
+              "explanation": "It adapts a model to a field with text from that field, so the model learns its terms. No question and answer pairs are needed."
+            },
+            {
+              "id": "b",
+              "text": "Instruction tuning",
+              "explanation": "This needs labeled pairs, and the firm has none."
+            },
+            {
+              "id": "c",
+              "text": "Few-shot prompting",
+              "explanation": "A few examples in a prompt cannot teach a whole field of terms, and the model does not learn from them."
+            },
+            {
+              "id": "d",
+              "text": "Model distillation",
+              "explanation": "Distillation makes a smaller model from a larger one. The size of the model is not the problem."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The gap is the language of a field, and the data has no pairs."
+        },
+        {
+          "id": "C-3.3.2-03",
+          "objectiveIds": [
+            "3.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/transfer-learning/",
+            "https://aws.amazon.com/what-is/foundation-models/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "How are transfer learning and fine-tuning related?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fine-tuning is one way to do transfer learning",
+              "explanation": "Transfer learning reuses a trained model for a related task. Fine-tuning does this by training the model a little more."
+            },
+            {
+              "id": "b",
+              "text": "Transfer learning is a later step that follows fine-tuning",
+              "explanation": "Transfer learning is the general idea, not a step that comes after fine-tuning."
+            },
+            {
+              "id": "c",
+              "text": "They are opposites, because only one of them reuses a model",
+              "explanation": "Both start from a model that is already trained."
+            },
+            {
+              "id": "d",
+              "text": "Transfer learning needs no training data, but fine-tuning does",
+              "explanation": "The usual form of transfer learning also trains on data for the new task, often a small amount."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "One term is a wide idea, and the other is a method inside it."
+        }
+      ]
+    },
+    {
+      "id": "L-3.3.3",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-2-advanced-data-strategies/",
+        "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+        "https://aws.amazon.com/sagemaker/ai/features/",
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "How to prepare fine-tuning data",
+      "minutes": 15,
+      "oneSentence": "Good fine-tuning data is **curated, governed, large enough, labeled correctly and representative** of real use, and human rankings (**RLHF**) can then align the model with what people prefer.",
+      "whyItMatters": "A model copies its examples. If the examples contain mistakes, private data or only one type of customer, the model learns that too. AWS guidance is clear: quality matters more than quantity.\n\nThe exam asks what a team should fix **before** it trains, and what RLHF adds.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Collect with permission (governance)",
+            "text": "Use only data that you are allowed to use. Record where it came from, who owns it and who can access it. Protect or remove personal data."
+          },
+          {
+            "title": "Clean and select (curation)",
+            "text": "Remove duplicates, errors, harmful content and text that does not fit the task."
+          },
+          {
+            "title": "Label",
+            "text": "Write or check the ideal response for each input. Give labelers clear rules, so that two people label the same case in the same way."
+          },
+          {
+            "title": "Check representativeness",
+            "text": "Compare the data with real use: languages, regions, customer groups, easy and rare cases. Fill the gaps."
+          },
+          {
+            "title": "Choose the size",
+            "text": "Start small and good. An AWS guide suggests about 2,000 good samples for a typical task, about 500 for a simple style change, and 10,000 or more for complex reasoning. These are starting points, not limits."
+          },
+          {
+            "title": "Split",
+            "text": "Keep 10 to 20% of the data for evaluation. The model must never train on it."
+          },
+          {
+            "title": "Train, then add human feedback if needed (RLHF)",
+            "text": "People rank several answers to the same prompt. A **reward model** learns their preferences. The language model is then trained to get high rewards."
+          }
+        ],
+        "diagram": {
+          "alt": "RLHF: the model writes several answers, people rank them, a reward model learns the ranking, and the reward model then guides more training of the language model.",
+          "lines": [
+            "RLHF",
+            "prompt -> model -> answers 1, 2, 3",
+            "                      |",
+            "              people rank them",
+            "                      |",
+            "                      v",
+            "                REWARD MODEL",
+            "                      |",
+            "          scores new answers and",
+            "          guides more training",
+            "                      |",
+            "                      v",
+            "           model people prefer"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Data curation",
+          "meaning": "Selecting, cleaning and organizing data so that it fits the task: no duplicates, errors or harmful content."
+        },
+        {
+          "term": "Data governance",
+          "meaning": "Rules and controls for data: who owns it, who may use it, where it came from, and how privacy is protected."
+        },
+        {
+          "term": "Size",
+          "meaning": "How many examples you need. It depends on the task. More data does not help if it is poor or repeated."
+        },
+        {
+          "term": "Labeling",
+          "meaning": "Adding the correct or ideal output to each input."
+        },
+        {
+          "term": "Representativeness",
+          "meaning": "The data reflects the real users and cases that the model will meet."
+        },
+        {
+          "term": "Reinforcement learning from human feedback (RLHF)",
+          "meaning": "Training that uses human preferences as a reward, so the model gives answers that people find helpful and safe."
+        },
+        {
+          "term": "Reward model",
+          "meaning": "A separate model that predicts how high a person would score an answer."
+        },
+        {
+          "term": "Held-out evaluation set",
+          "meaning": "Data kept away from training and used only to test the result."
+        },
+        {
+          "term": "Synthetic data [BEYOND EXAM]",
+          "meaning": "Examples made by a model or a program. Useful to fill gaps, but they must be checked, because they can copy errors."
+        }
+      ],
+      "analogy": "It is like building a regression test suite. 200 tests that cover the real use cases are worth more than 5,000 copies of the same happy path. Wrong expected values (**bad labels**) teach the wrong behaviour. And you never copy the test answers into the code (**keep evaluation data out of training**).",
+      "onAws": [
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores the training, validation and output files.",
+          "chooseWhen": "Always, as the place where Amazon Bedrock and SageMaker AI read data."
+        },
+        {
+          "service": "AWS Glue DataBrew",
+          "listStatus": "in-scope",
+          "what": "Cleans and prepares tabular data in a visual tool, without code.",
+          "chooseWhen": "An analyst must clean tables before labeling."
+        },
+        {
+          "service": "AWS Lake Formation",
+          "listStatus": "in-scope",
+          "what": "Controls access to data in a data lake, down to rows and columns.",
+          "chooseWhen": "You need governance: who may read which training data."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Finds personal data (PII) in text and can redact it.",
+          "chooseWhen": "You must find or remove personal data before training."
+        },
+        {
+          "service": "Amazon Macie",
+          "listStatus": "in-scope",
+          "what": "Finds sensitive data in S3 buckets.",
+          "chooseWhen": "You want to check buckets before they are used for training."
+        },
+        {
+          "service": "Amazon SageMaker Ground Truth",
+          "listStatus": "legacy-or-unlisted",
+          "what": "A data labeling service with human workers. Closed to new customers since 30 July 2026, but older study material still uses it.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Expert labels are expensive. A smaller set of excellent examples is often the better buy."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Wrong or inconsistent labels teach wrong behaviour. Duplicates make the model overfit on repeated patterns."
+        },
+        {
+          "aspect": "speed",
+          "text": "Automatic filters are fast, but people must check difficult and sensitive cases."
+        },
+        {
+          "aspect": "risk",
+          "text": "Private data in training can appear in answers later. Data from one group gives poor results for others."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"duplicates\", \"noise\", \"irrelevant or toxic records\"",
+            "pointsTo": "Data curation"
+          },
+          {
+            "clue": "\"who can use the data\", \"origin\", \"privacy rules\"",
+            "pointsTo": "Data governance"
+          },
+          {
+            "clue": "\"works well for one region and badly for another\"",
+            "pointsTo": "Representativeness"
+          },
+          {
+            "clue": "\"people rank answers\", \"align with human preferences\", \"reward model\"",
+            "pointsTo": "RLHF"
+          },
+          {
+            "clue": "\"two reviewers give different answers for the same case\"",
+            "pointsTo": "Labeling quality: clearer rules and more than one reviewer"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "\"More data is always better.\"",
+            "truth": "AWS guidance says quality beats quantity. Repeated or wrong examples can make the model worse."
+          },
+          {
+            "trap": "Treating RLHF as ordinary labeling.",
+            "truth": "Labels give one correct output. In RLHF, people compare answers, and the comparison becomes a reward."
+          },
+          {
+            "trap": "Using the evaluation data in training to \"get more data\".",
+            "truth": "The test score then looks high, but it no longer predicts results in production."
+          },
+          {
+            "trap": "Thinking a large dataset is automatically representative.",
+            "truth": "One million records from one country do not represent customers in another."
+          }
+        ]
+      },
+      "memoryHook": "**\"Curators Govern Small Labs, Rarely Relaxed\"**: **C**uration, **G**overnance, **S**ize, **L**abeling, **R**epresentativeness, **R**LHF.",
+      "rememberThis": [
+        "Quality beats quantity. Remove duplicates, errors and private data first.",
+        "Governance = allowed, traced, protected.",
+        "Representative = looks like real use, including rare cases.",
+        "RLHF: people rank answers, a reward model learns, the model improves.",
+        "Keep evaluation data out of training."
+      ],
+      "altExplanation": "You train new call centre staff from a folder of old calls.\n\n**Curation:** you throw away broken recordings and copies. **Governance:** you check that you may use the calls, and you remove card numbers. **Labeling:** an expert writes the ideal reply for each call. **Representativeness:** you include calls from all regions and also the rare, difficult ones. **Size:** 500 excellent calls teach more than 20,000 poor ones.\n\n**RLHF** comes after this. The new person gives three possible replies, and a coach says which one is best and which is worst. After many rounds, they know what the coach prefers, even for calls they have never heard.",
+      "check": [
+        {
+          "id": "C-3.3.3-01",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/",
+            "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which activity is part of data curation before fine-tuning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Removing duplicate and low-quality examples",
+              "explanation": "Curation means selecting and cleaning data, so that only useful examples are left."
+            },
+            {
+              "id": "b",
+              "text": "Raising the maximum output length of the model",
+              "explanation": "This is an inference setting. It does not change the training data."
+            },
+            {
+              "id": "c",
+              "text": "Choosing the endpoint type for the model",
+              "explanation": "This is a deployment decision, made after training."
+            },
+            {
+              "id": "d",
+              "text": "Setting an alarm for slow responses",
+              "explanation": "This is monitoring in production, not data preparation."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Curation\" is work on the data itself."
+        },
+        {
+          "id": "C-3.3.3-02",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+            "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A model was fine-tuned on support chats from city branches only. It now gives poor answers to customers in rural areas, who ask about different products. What was the MAIN problem with the data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was not representative",
+              "explanation": "The data did not include an important group of real users and their questions."
+            },
+            {
+              "id": "b",
+              "text": "It was not encrypted",
+              "explanation": "Encryption protects data. It has no effect on the quality of answers for one group."
+            },
+            {
+              "id": "c",
+              "text": "It had too many labels",
+              "explanation": "Nothing in the scenario says that labels were a problem. A group of customers was missing."
+            },
+            {
+              "id": "d",
+              "text": "It was stored in one Region",
+              "explanation": "The location of storage does not decide what the model learns."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The data came \"from city branches only\", but real users are also elsewhere."
+        },
+        {
+          "id": "C-3.3.3-03",
+          "objectiveIds": [
+            "3.3.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What does RLHF use that ordinary supervised fine-tuning does not?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A reward model built from human preferences",
+              "explanation": "People compare or rank answers. A reward model learns this and guides the training."
+            },
+            {
+              "id": "b",
+              "text": "A dataset that contains prompts and responses",
+              "explanation": "Supervised fine-tuning also uses prompts and responses."
+            },
+            {
+              "id": "c",
+              "text": "A model that has already been pre-trained",
+              "explanation": "Both methods start from a pre-trained model."
+            },
+            {
+              "id": "d",
+              "text": "A set of examples that is kept for evaluation",
+              "explanation": "Both methods should be tested on examples that were kept separate."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Human feedback\" becomes a \"reward\"."
+        }
+      ]
+    }
+  ]
 }

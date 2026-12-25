@@ -1,6 +1,933 @@
 {
   "schemaVersion": 1,
   "taskId": "3.3",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-3.3.1-01",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does \"self-supervised learning\" mean when a foundation model is pre-trained?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model creates its own labels from the input data",
+          "explanation": "For example, the next word in a sentence is the label for the words before it. No person has to label the data."
+        },
+        {
+          "id": "b",
+          "text": "People check every answer while the model is training",
+          "explanation": "Human feedback comes later, for example in RLHF. Pre-training data is far too large for people to check."
+        },
+        {
+          "id": "c",
+          "text": "The model is trained by a second, much larger model",
+          "explanation": "This describes distillation, where a teacher model helps a smaller student."
+        },
+        {
+          "id": "d",
+          "text": "The model changes itself while it answers user requests",
+          "explanation": "During inference the weights do not change. Learning happens in a separate training step."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Self-supervised\": the supervision comes from the data itself."
+    },
+    {
+      "id": "Q-3.3.1-02",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An energy company wants its model to write outage notices in a fixed structure and tone. It has 2,500 past notices, each paired with the facts it was written from. Long prompts with examples gave uneven results. Which approach should it try NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine-tuning an existing model",
+          "explanation": "The company has labeled pairs of input and ideal output, and it wants a consistent format and tone. That is what fine-tuning is for."
+        },
+        {
+          "id": "b",
+          "text": "Pre-training a new model",
+          "explanation": "2,500 notices are far too few to build a model from zero, and the cost would be very high."
+        },
+        {
+          "id": "c",
+          "text": "Continuous pre-training",
+          "explanation": "This uses large amounts of unlabeled text to add knowledge. Here the data is small, and it has labels."
+        },
+        {
+          "id": "d",
+          "text": "Raising the temperature",
+          "explanation": "A higher temperature makes output more varied. The company wants less variation."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Pairs of facts and notices are labeled data, and the need is a \"fixed structure and tone\"."
+    },
+    {
+      "id": "Q-3.3.1-03",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ticketing company uses a large model to sort 3 million short messages a day. The quality is excellent, but the cost per request is too high. The company has stored the prompts and the answers of the large model. Which option is MOST cost-effective in the long term, without losing much quality?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distill it into a smaller model",
+          "explanation": "The stored answers of the large model can teach a smaller student. Each request then costs less, with similar quality for this task."
+        },
+        {
+          "id": "b",
+          "text": "Continue pre-training the large model",
+          "explanation": "This adds knowledge to the large model. It stays large, so each request stays expensive."
+        },
+        {
+          "id": "c",
+          "text": "Pre-train a small model on public web data",
+          "explanation": "This is slow and expensive, and it does not use the good answers that the company has."
+        },
+        {
+          "id": "d",
+          "text": "Add more examples to each prompt",
+          "explanation": "Longer prompts use more input tokens, so the cost per request goes up."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Quality is fine, cost per request is not, and answers from a large model are available."
+    },
+    {
+      "id": "Q-3.3.1-04",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two teams train models with unlabeled text. Team 1 starts with random weights. Team 2 starts with a published base model and adds text from its own industry. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team 1 is pre-training, and Team 2 is doing continuous pre-training",
+          "explanation": "Both use unlabeled text. The starting point is the difference: nothing for Team 1, an existing model for Team 2."
+        },
+        {
+          "id": "b",
+          "text": "Team 1 is doing continuous pre-training, and Team 2 is fine-tuning with labels",
+          "explanation": "Team 1 has no earlier model to continue. Team 2 has no labels in its data."
+        },
+        {
+          "id": "c",
+          "text": "Both teams are pre-training, because neither team uses labels",
+          "explanation": "The missing labels are only half of the answer. Team 2 continues from a model that is already pre-trained."
+        },
+        {
+          "id": "d",
+          "text": "Both teams are distilling, because each produces a new model",
+          "explanation": "Distillation needs a teacher model whose answers train a student. No team uses one."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the starting points: \"random weights\" and \"a published base model\"."
+    },
+    {
+      "id": "Q-3.3.1-05",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum wants its assistant to answer questions about exhibitions that change every week. A manager suggests fine-tuning the model each week. Which advice is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use RAG, so the model reads current data at request time",
+          "explanation": "The problem is changing facts. RAG gets them when the user asks, and no training is needed after each change."
+        },
+        {
+          "id": "b",
+          "text": "Fine-tune weekly, because training is the only way to add facts",
+          "explanation": "Training is not the only way. Weekly jobs are costly, and the model can still mix up old and new facts."
+        },
+        {
+          "id": "c",
+          "text": "Pre-train a small model each week on the new exhibition texts",
+          "explanation": "Pre-training needs massive data and cost. One week of texts is far too little."
+        },
+        {
+          "id": "d",
+          "text": "Distill the model, so that it always knows the newest exhibitions",
+          "explanation": "Distillation makes a model smaller and cheaper. It does not add new facts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Facts that \"change every week\" point to retrieval, not to training."
+    },
+    {
+      "id": "Q-3.3.1-06",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which of these change the weights of a model or create a model with new weights? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine-tuning with labeled examples",
+          "explanation": "Fine-tuning is further training, so it changes the weights."
+        },
+        {
+          "id": "b",
+          "text": "Distillation into a student model",
+          "explanation": "The student is trained on the answers of the teacher, so it gets new weights."
+        },
+        {
+          "id": "c",
+          "text": "Few-shot prompting",
+          "explanation": "The examples are only part of the prompt. The model itself stays the same."
+        },
+        {
+          "id": "d",
+          "text": "Retrieval Augmented Generation (RAG)",
+          "explanation": "RAG adds retrieved text to the prompt. It does not train the model."
+        },
+        {
+          "id": "e",
+          "text": "Prompt caching",
+          "explanation": "Caching reuses work on repeated prompt text to save time and cost. The model does not change."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Ask for each option: is there a training step?"
+    },
+    {
+      "id": "Q-3.3.1-07",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/nova/forge/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "[BEYOND EXAM] After heavy continuous pre-training on legal texts, a model knows legal terms very well, but it became worse at basic arithmetic and everyday questions. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Catastrophic forgetting",
+          "explanation": "New training replaced some older skills. Mixing general data with the legal data reduces this risk."
+        },
+        {
+          "id": "b",
+          "text": "Hallucination",
+          "explanation": "Hallucination is a false answer stated as fact. Here, skills that existed before the training were lost."
+        },
+        {
+          "id": "c",
+          "text": "Data leakage",
+          "explanation": "Leakage is when test data gets into training, or private data gets out. Neither happened here."
+        },
+        {
+          "id": "d",
+          "text": "Prompt injection",
+          "explanation": "This is an attack through the input text. The change here came from training."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The model was good at general tasks before, and \"became worse\" after training on one field."
+    },
+    {
+      "id": "Q-3.3.2-01",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transfer-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which statement describes transfer learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A model trained on one task is the starting point for a related task",
+          "explanation": "The model keeps what it learned and adapts to the new task with less data and time."
+        },
+        {
+          "id": "b",
+          "text": "A model is moved from one AWS Region to another to reduce latency",
+          "explanation": "Copying a model between Regions is a deployment task. The model learns nothing new."
+        },
+        {
+          "id": "c",
+          "text": "A model sends its training data to a second model for safe storage",
+          "explanation": "Moving data is not learning. Transfer learning moves knowledge in the form of trained weights."
+        },
+        {
+          "id": "d",
+          "text": "A model is trained from random weights on a much larger dataset",
+          "explanation": "This is training from scratch, the opposite of reusing a trained model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Transfer\": knowledge moves from one task to another."
+    },
+    {
+      "id": "Q-3.3.2-02",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A base model continues a user's sentence instead of doing what the user asks. The team wants it to respond to requests such as \"Summarize this text in two lines\". Which method solves this problem MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instruction tuning",
+          "explanation": "Examples of instructions with ideal responses teach the model to carry out a request instead of continuing the text."
+        },
+        {
+          "id": "b",
+          "text": "Domain adaptation",
+          "explanation": "This teaches the language of a field. The problem is behaviour, not missing terms."
+        },
+        {
+          "id": "c",
+          "text": "Continuous pre-training",
+          "explanation": "More unlabeled text makes the model better at continuing text, which is what it already does."
+        },
+        {
+          "id": "d",
+          "text": "Creating embeddings",
+          "explanation": "Embeddings turn text into vectors for search. They do not teach a model to follow requests."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The model does not \"do what the user asks\": it does not follow instructions."
+    },
+    {
+      "id": "Q-3.3.2-03",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A shipping insurer has 8 TB of unlabeled marine reports and 3,000 pairs of a report and an ideal risk summary. Its model does not understand marine terms, and its summaries have the wrong structure. Which plan fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continuous pre-training on the reports, then tuning on the pairs",
+          "explanation": "The unlabeled reports add domain knowledge. The labeled pairs then teach the task and the structure."
+        },
+        {
+          "id": "b",
+          "text": "Instruction tuning on the reports, then continuous pre-training on the pairs",
+          "explanation": "The data types are swapped. The reports have no responses, and the pairs are labeled data for a task."
+        },
+        {
+          "id": "c",
+          "text": "Instruction tuning on the pairs only, because unlabeled text cannot train a model",
+          "explanation": "Unlabeled text can train a model. That is how pre-training works, and the missing marine terms need it."
+        },
+        {
+          "id": "d",
+          "text": "RAG on the pairs only, because the model must not be changed at all",
+          "explanation": "No requirement forbids training. Retrieving old summaries does not teach the marine terms."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There are two gaps and two types of data. Match each type to one gap."
+    },
+    {
+      "id": "Q-3.3.2-04",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transfer-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A start-up has 900 labeled X-ray images. It compares training a vision model from zero with adapting a model that was trained on millions of general images. Why is the second option usually better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model knows general visual patterns, so it needs less data",
+          "explanation": "Edges, shapes and textures were learned before. The 900 images only have to teach the new task."
+        },
+        {
+          "id": "b",
+          "text": "A model that is pre-trained on general images never overfits on new data",
+          "explanation": "Overfitting can still happen, above all with a small dataset. It must be tested."
+        },
+        {
+          "id": "c",
+          "text": "The pre-trained model works on X-rays without any further steps",
+          "explanation": "General images are not X-rays. The model still has to be adapted and tested."
+        },
+        {
+          "id": "d",
+          "text": "Training from zero is not possible with labeled medical images",
+          "explanation": "It is possible, but 900 images are usually too few for good results."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Only \"900 labeled\" images, and a model that has seen \"millions\"."
+    },
+    {
+      "id": "Q-3.3.2-05",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hotel group wants supervised fine-tuning of a text model in Amazon Bedrock. In which form should it prepare the examples?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A JSON Lines file with prompt and completion records",
+          "explanation": "Bedrock reads training data as JSON Lines: one JSON object per line, for example with a prompt and a completion."
+        },
+        {
+          "id": "b",
+          "text": "A folder of PDF brochures without any questions or answers",
+          "explanation": "Supervised fine-tuning needs labeled pairs. Brochures could serve as a source for RAG."
+        },
+        {
+          "id": "c",
+          "text": "A database of vectors created from the hotel descriptions",
+          "explanation": "Vectors support semantic search. They are not training examples for fine-tuning."
+        },
+        {
+          "id": "d",
+          "text": "One long prompt that contains all of the examples",
+          "explanation": "This is prompting. A fine-tuning job reads its examples from files."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Supervised\" means that each example has an input and the right output."
+    },
+    {
+      "id": "Q-3.3.2-06",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-domain-adaptation.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which pairs of method and training data are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instruction tuning: prompts with ideal responses",
+          "explanation": "Instruction tuning learns from labeled pairs of instruction and response."
+        },
+        {
+          "id": "b",
+          "text": "Continuous pre-training: large unlabeled text",
+          "explanation": "It continues the pre-training of an existing model with new unlabeled text."
+        },
+        {
+          "id": "c",
+          "text": "Domain adaptation: only random text from the web",
+          "explanation": "Domain adaptation needs text from the target field. Random web text does not teach the field."
+        },
+        {
+          "id": "d",
+          "text": "Instruction tuning: raw documents without responses",
+          "explanation": "Without a response, the model cannot see how it should answer."
+        },
+        {
+          "id": "e",
+          "text": "Continuous pre-training: a few labeled examples in a prompt",
+          "explanation": "Examples in a prompt are few-shot prompting, which does not train the model."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check two things for each pair: labeled or unlabeled, and training or prompting."
+    },
+    {
+      "id": "Q-3.3.2-07",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "[BEYOND EXAM] A team wants a model that writes better database queries. It has many questions but no correct queries. It can run each generated query and score the result automatically. Which method fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinforcement fine-tuning",
+          "explanation": "The team can score each output with a reward function, so it does not need labeled correct answers."
+        },
+        {
+          "id": "b",
+          "text": "Supervised fine-tuning",
+          "explanation": "This needs the correct query for each question, and the team does not have them."
+        },
+        {
+          "id": "c",
+          "text": "Continuous pre-training",
+          "explanation": "This adds knowledge from large unlabeled text. It does not use the score of an output."
+        },
+        {
+          "id": "d",
+          "text": "Zero-shot prompting",
+          "explanation": "Prompting does not train the model, so the scores would not improve it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There are no correct answers, but each output can be scored."
+    },
+    {
+      "id": "Q-3.3.3-01",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "In which order do the main steps of RLHF happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Supervised fine-tuning, human ranking, reward model, optimization",
+          "explanation": "The model first learns from human examples. People then rank its answers, a reward model learns from this, and it guides the last training."
+        },
+        {
+          "id": "b",
+          "text": "Reward model, human ranking, optimization, supervised fine-tuning",
+          "explanation": "The reward model is built from human rankings, so it cannot come before them."
+        },
+        {
+          "id": "c",
+          "text": "Human ranking, optimization, supervised fine-tuning, reward model",
+          "explanation": "The optimization needs the reward model, so the reward model cannot come last."
+        },
+        {
+          "id": "d",
+          "text": "Optimization, supervised fine-tuning, reward model, human ranking",
+          "explanation": "Optimization uses the reward model. Nothing can be optimized before that model exists."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Each step needs the result of the one before: rankings, then a reward model, then optimization."
+    },
+    {
+      "id": "Q-3.3.3-02",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-2-advanced-data-strategies/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team has 60,000 fine-tuning examples. A sample shows many copies and about 15% wrong answers. The deadline is close. What is the BEST next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove copies and wrong answers, then train on the clean set",
+          "explanation": "The model imitates its examples. A smaller clean set usually gives better results than a large set with errors."
+        },
+        {
+          "id": "b",
+          "text": "Train on all examples, because a larger dataset hides the errors",
+          "explanation": "Wrong answers are not hidden. The model learns from them."
+        },
+        {
+          "id": "c",
+          "text": "Copy the correct examples several times to outweigh the wrong ones",
+          "explanation": "This adds even more duplicates, and the wrong answers are still there."
+        },
+        {
+          "id": "d",
+          "text": "Raise the temperature after training to correct the wrong answers",
+          "explanation": "Temperature changes how varied the output is. It cannot correct what the model learned."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Many copies\" and \"wrong answers\" are quality problems. Quantity is not the problem."
+    },
+    {
+      "id": "Q-3.3.3-03",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A clinic plans to fine-tune a model on patient letters. The legal team asks who approved this use, where each file came from, and who can read the files. Which part of data preparation do these questions concern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data governance",
+          "explanation": "Approval, origin and access are governance topics: they control how data may be used."
+        },
+        {
+          "id": "b",
+          "text": "Data labeling",
+          "explanation": "Labeling adds the ideal output to each input. The questions are not about outputs."
+        },
+        {
+          "id": "c",
+          "text": "Dataset size",
+          "explanation": "Nobody asks how many letters there are."
+        },
+        {
+          "id": "d",
+          "text": "Representativeness",
+          "explanation": "This is about whether the data reflects real cases, not about permission or access."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Who approved\", \"where from\" and \"who can read\" are questions about control."
+    },
+    {
+      "id": "Q-3.3.3-04",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Three experts write ideal answers for a fine-tuning dataset. For the same type of question, one writes long answers, one writes short ones, and one refuses to answer. The tuned model behaves unpredictably. What should the team do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write clear labeling rules and review the examples against them",
+          "explanation": "The examples send mixed signals. Shared rules and a review make the labels consistent."
+        },
+        {
+          "id": "b",
+          "text": "Add a fourth expert, so that there are more styles to learn from",
+          "explanation": "A fourth style would add even more contradiction."
+        },
+        {
+          "id": "c",
+          "text": "Use a larger model that can learn from all three styles at once",
+          "explanation": "A larger model would still see conflicting examples for the same type of question."
+        },
+        {
+          "id": "d",
+          "text": "Delete the evaluation set and use it as extra training data",
+          "explanation": "This hides the problem, because the team can no longer measure the result."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The same type of question has three different \"ideal\" answers."
+    },
+    {
+      "id": "Q-3.3.3-05",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A chatbot follows instructions and its facts are right, but users find it cold and unhelpful. Nobody can write one perfect answer, but people easily agree on which of two answers is better. Which approach fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinforcement learning from human feedback",
+          "explanation": "RLHF learns from comparisons. It suits qualities such as tone and helpfulness, which are easy to judge but hard to write down."
+        },
+        {
+          "id": "b",
+          "text": "Continuous pre-training on more documents",
+          "explanation": "This adds knowledge. The facts are already right."
+        },
+        {
+          "id": "c",
+          "text": "Supervised tuning with one correct label",
+          "explanation": "The scenario says that nobody can write one perfect answer, so good labels are hard to get."
+        },
+        {
+          "id": "d",
+          "text": "Retrieval Augmented Generation",
+          "explanation": "RAG gives the model facts from documents. The facts are not the problem."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "People can say which answer \"is better\", but cannot write the perfect one."
+    },
+    {
+      "id": "Q-3.3.3-06",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://aws.amazon.com/blogs/machine-learning/an-introduction-to-preparing-your-own-dataset-for-llm-training/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank prepares data to fine-tune a complaint assistant. Which actions improve the quality of the dataset? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add difficult and rare complaints that occur in real use",
+          "explanation": "The model must learn the cases that it will meet, including edge cases."
+        },
+        {
+          "id": "b",
+          "text": "Remove personal data and harmful text from the examples",
+          "explanation": "This is a normal part of curation. It protects customers and keeps bad content out of the model."
+        },
+        {
+          "id": "c",
+          "text": "Keep only the complaints that were easiest to solve",
+          "explanation": "The model would then fail on the difficult cases, which matter most."
+        },
+        {
+          "id": "d",
+          "text": "Repeat the best 100 examples until there are 10,000",
+          "explanation": "Copies add no information, and they make the model overfit."
+        },
+        {
+          "id": "e",
+          "text": "Move the evaluation examples into the training set",
+          "explanation": "The bank would lose its honest test of the model."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Ask for each action: does the data become cleaner or closer to real use?"
+    },
+    {
+      "id": "Q-3.3.3-07",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/lifecycle.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "[BEYOND EXAM] A tuned model scores 97% on the team's test set, but users report many wrong answers. The team finds that most test questions were also in the training file. What is this problem called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data leakage",
+          "explanation": "Test examples got into the training data, so the score measures memory and not real ability."
+        },
+        {
+          "id": "b",
+          "text": "Data drift",
+          "explanation": "Drift means that real data changes over time. Here the test was wrong from the start."
+        },
+        {
+          "id": "c",
+          "text": "Underfitting",
+          "explanation": "An underfit model is weak on training data too. This one scores 97% on examples it has seen."
+        },
+        {
+          "id": "d",
+          "text": "Prompt injection",
+          "explanation": "This is an attack through input text. Nobody attacked the model here."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The test questions \"were also in the training file\"."
+    }
+  ]
 }
