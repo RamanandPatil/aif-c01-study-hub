@@ -2,5 +2,694 @@
   "schemaVersion": 1,
   "taskId": "2.3",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "L-2.3.1",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/how-quicksuite-works.html",
+        "https://kiro.dev/",
+        "https://kiro.dev/about/",
+        "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "AWS services for GenAI applications",
+      "minutes": 16,
+      "oneSentence": "AWS offers GenAI at three levels: **ready-made tools** (Quick, Kiro), **services to build apps and agents** (Bedrock, AgentCore, Strands Agents) and **full control of models** (SageMaker AI, JumpStart).",
+      "whyItMatters": "Many wrong answers in the exam are real AWS services at the wrong level. A business user does not need SageMaker AI to ask questions about a report. A team that must train its own model cannot do it with a ready-made assistant.\n\nIf you first ask **who is the user and how much control do they need**, one service usually remains.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask who will use it",
+            "text": "Business users: **Amazon Quick**. Developers who write software: **Kiro**. Developers who build GenAI features: go on."
+          },
+          {
+            "title": "Need a model through an API?",
+            "text": "**Amazon Bedrock**. You choose a foundation model and pay for what you use. No servers."
+          },
+          {
+            "title": "Need an agent?",
+            "text": "Write the agent with a framework such as **Strands Agents**. Deploy and run it safely with **Amazon Bedrock AgentCore**."
+          },
+          {
+            "title": "Need to train, tune deeply or host yourself?",
+            "text": "**Amazon SageMaker AI**. You get control over data, training, instances and endpoints."
+          },
+          {
+            "title": "Want a ready model inside SageMaker AI?",
+            "text": "**SageMaker JumpStart**. It is a hub of models that you deploy to an endpoint in a few steps."
+          },
+          {
+            "title": "Combine them",
+            "text": "Bedrock and SageMaker AI can be used together. An agent on AgentCore can call a model in Bedrock."
+          }
+        ],
+        "diagram": {
+          "alt": "Three layers. Ready to use: Amazon Quick for business users and Kiro for developers. Build: Bedrock for models, Strands Agents to write agents, AgentCore to run them. Control: SageMaker AI and its model hub JumpStart. Control and effort grow from top to bottom.",
+          "lines": [
+            "READY TO USE",
+            "  Quick ....... business users",
+            "  Kiro ........ software developers",
+            "BUILD APPS AND AGENTS",
+            "  Bedrock ..... models by API",
+            "  Strands ..... write the agent",
+            "  AgentCore ... run the agent",
+            "FULL CONTROL",
+            "  SageMaker AI  train, tune, host",
+            "  JumpStart ... its model hub",
+            "   |",
+            "   v  more control, more effort"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon Bedrock",
+          "meaning": "A fully managed, serverless service to build GenAI applications with foundation models from several providers."
+        },
+        {
+          "term": "Amazon SageMaker AI",
+          "meaning": "A service to build, train, customize and deploy ML models, with full control."
+        },
+        {
+          "term": "SageMaker JumpStart",
+          "meaning": "A model hub in SageMaker AI with open and proprietary models that you can deploy and customize."
+        },
+        {
+          "term": "Amazon Quick",
+          "meaning": "An AI workspace for business users: chat with data, dashboards, research and automation. It grew out of Amazon QuickSight. AWS documentation now also uses the name AWS Quick."
+        },
+        {
+          "term": "Kiro",
+          "meaning": "An agentic development environment from AWS. It is known for **specs**: it turns an idea into requirements, a design and tasks before it writes code."
+        },
+        {
+          "term": "Strands Agents",
+          "meaning": "An open source SDK from AWS for writing AI agents in code."
+        },
+        {
+          "term": "Amazon Bedrock AgentCore",
+          "meaning": "A platform to deploy, run, secure and monitor agents that were built with any framework and any model."
+        }
+      ],
+      "analogy": "Compare it with running containers. **Quick and Kiro** are finished SaaS products. **Bedrock** is like AWS Lambda or a managed API: you call it and never see a server. **SageMaker AI** is like managing your own workloads on EC2: more settings, more work, more freedom. **JumpStart** is like a public image registry with a deploy button. **Strands Agents** is the framework in your code, as Spring Boot is for a web service, and **AgentCore** is the platform that runs it, with identity, memory and monitoring.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Foundation models through an API, plus Knowledge Bases, Guardrails and Evaluations.",
+          "chooseWhen": "You build a GenAI application and do not want to manage servers."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Training, tuning and hosting with full control.",
+          "chooseWhen": "You train your own model or need control over instances and containers."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Hundreds of ready models. SageMaker AI hosts the chosen model on an endpoint.",
+          "chooseWhen": "You want an open model on infrastructure that you choose."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Chat, business intelligence, research and automation for employees.",
+          "chooseWhen": "Business users need answers from company data without coding."
+        },
+        {
+          "service": "Kiro",
+          "listStatus": "in-scope",
+          "what": "Specs, agent hooks and steering files in an IDE, a command line tool and on the web.",
+          "chooseWhen": "Developers want AI help from the idea to tested code."
+        },
+        {
+          "service": "Strands Agents",
+          "listStatus": "in-scope",
+          "what": "Open source agent SDK with support for MCP, A2A and multi-agent patterns.",
+          "chooseWhen": "Your team writes its own agent logic."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "Runtime, Memory, Gateway, Identity, Policy, Observability and more.",
+          "chooseWhen": "Agents must run in production, securely and at scale."
+        },
+        {
+          "service": "Amazon Q Business",
+          "listStatus": "legacy-or-unlisted",
+          "what": "An older assistant for employees. It has been closed to new customers since 31 July 2026. AWS names Amazon Quick as the next step.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon Q Developer",
+          "listStatus": "legacy-or-unlisted",
+          "what": "An older coding assistant. New sign-ups for its IDE plugins and subscriptions ended on 15 May 2026. AWS names Kiro as the replacement.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon Bedrock Agents Classic",
+          "listStatus": "legacy-or-unlisted",
+          "what": "The older managed agent feature, closed to new customers since 30 July 2026.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Bedrock on-demand costs nothing when idle. A SageMaker AI real-time endpoint costs money for every hour it runs."
+        },
+        {
+          "aspect": "speed",
+          "text": "Ready-made tools start in hours. Your own training project can take months."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "More control allows deeper tuning, but only if you have the data and the skills."
+        },
+        {
+          "aspect": "risk",
+          "text": "More control means more responsibility for patches, access and monitoring."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"foundation models from several providers through an API, no infrastructure\"",
+            "pointsTo": "Amazon Bedrock"
+          },
+          {
+            "clue": "\"full control of training and hosting\"",
+            "pointsTo": "Amazon SageMaker AI"
+          },
+          {
+            "clue": "\"deploy a pre-trained open model in a few steps\" inside SageMaker",
+            "pointsTo": "SageMaker JumpStart"
+          },
+          {
+            "clue": "\"business users\", \"dashboards\" and \"ask questions about company data\"",
+            "pointsTo": "Amazon Quick"
+          },
+          {
+            "clue": "\"developers\", \"specs\" or \"IDE\"",
+            "pointsTo": "Kiro"
+          },
+          {
+            "clue": "\"open source SDK to build agents\"",
+            "pointsTo": "Strands Agents"
+          },
+          {
+            "clue": "\"run agents built with any framework, with identity and memory\"",
+            "pointsTo": "Amazon Bedrock AgentCore"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing SageMaker AI when a story says \"no ML experience\" and \"least effort\".",
+            "truth": "Bedrock or a ready-made tool fits better."
+          },
+          {
+            "trap": "Mixing up Strands Agents and AgentCore.",
+            "truth": "Strands is a framework to write an agent. AgentCore is a platform to run it. You can use them together."
+          },
+          {
+            "trap": "Thinking AgentCore works only with models in Bedrock.",
+            "truth": "It works with any framework and with models inside or outside Bedrock."
+          },
+          {
+            "trap": "Learning Amazon Q as the current answer.",
+            "truth": "Q Business and the Q Developer IDE plugins are closed to new customers. The current exam list has Quick and Kiro."
+          },
+          {
+            "trap": "Thinking JumpStart is a separate platform.",
+            "truth": "It is a part of SageMaker AI, and its models run on SageMaker AI endpoints."
+          }
+        ]
+      },
+      "memoryHook": "Think of food. **Quick and Kiro** are the restaurant: sit down and eat. **Bedrock** is a meal kit: the hard parts are done, you finish the dish. **SageMaker AI** is your own kitchen, and **JumpStart** is the shelf with ready sauces in it. **Strands** is the recipe for your cook (the agent), and **AgentCore** is the kitchen team that keeps the cook safe, supplied and watched.",
+      "rememberThis": [
+        "Business users: Quick. Developers: Kiro.",
+        "Models by API without servers: Bedrock.",
+        "Train, tune and host with full control: SageMaker AI. Its model hub: JumpStart.",
+        "Strands Agents writes the agent. AgentCore runs it.",
+        "Q Business, Q Developer plugins and Bedrock Agents Classic are closed to new customers."
+      ],
+      "altExplanation": "A city needs a new bus service. If citizens only want to ride, you give them a bus: that is **Quick** for office staff, or **Kiro** for programmers. If a travel company wants to build its own tours but not its own engines, it rents buses with a driver: **Bedrock**. If a company wants to design engines, it needs a workshop: **SageMaker AI**. In the workshop there is a storage room with ready engines that you can mount and change: **JumpStart**.\n\nNow the company wants a self-driving bus. The driving software is written with **Strands Agents**. The control centre that gives the bus its key, remembers the routes, watches it on a screen and stops it in danger is **AgentCore**.",
+      "check": [
+        {
+          "id": "C-2.3.1-01",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which AWS service gives access to foundation models from several providers through an API, without servers to manage?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Bedrock",
+              "explanation": "It is fully managed and serverless, and it offers models from several providers."
+            },
+            {
+              "id": "b",
+              "text": "Amazon SageMaker AI",
+              "explanation": "It gives control over training and hosting. You choose and manage more of the infrastructure."
+            },
+            {
+              "id": "c",
+              "text": "Kiro",
+              "explanation": "It is a development environment for software developers. It is not a service that offers model APIs for your app."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Quick",
+              "explanation": "It is a ready-made workspace for business users."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Several providers\", \"API\" and \"without servers\" describe one service."
+        },
+        {
+          "id": "C-2.3.1-02",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/bedrock/agentcore/faqs/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A logistics company wrote an agent with an open source framework. It now needs a secure place to run it, with session memory, access control for tools and monitoring. The team does not want to build these parts. Which service fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amazon Bedrock AgentCore",
+              "explanation": "It runs agents from any framework and offers memory, identity, a gateway for tools and observability."
+            },
+            {
+              "id": "b",
+              "text": "Strands Agents",
+              "explanation": "This is an SDK to write agents. The company already has a framework and needs a platform to run the agent."
+            },
+            {
+              "id": "c",
+              "text": "Amazon SageMaker JumpStart",
+              "explanation": "This is a hub of models. It does not run agents with identity and memory."
+            },
+            {
+              "id": "d",
+              "text": "Amazon Quick",
+              "explanation": "This is a ready tool for business users, not a hosting platform for the company's own agent."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The agent exists already. The need is to run it with memory, access control and monitoring."
+        },
+        {
+          "id": "C-2.3.1-03",
+          "objectiveIds": [
+            "2.3.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team wants to deploy a well-known open model inside SageMaker AI, choose the instance type and start with a few clicks. Which option fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SageMaker JumpStart",
+              "explanation": "It is the model hub of SageMaker AI. You select a model, choose an instance and deploy an endpoint."
+            },
+            {
+              "id": "b",
+              "text": "Amazon Bedrock on-demand",
+              "explanation": "It hides the infrastructure, so you do not choose an instance type."
+            },
+            {
+              "id": "c",
+              "text": "Amazon Quick",
+              "explanation": "It is for business users and does not deploy open models to instances."
+            },
+            {
+              "id": "d",
+              "text": "Strands Agents",
+              "explanation": "It is a framework for agent code. It does not host models."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Inside SageMaker AI\", \"choose the instance type\" and \"a few clicks\" belong together."
+        }
+      ]
+    },
+    {
+      "id": "L-2.3.2",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/bedrock/model-choice/",
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Why use AWS GenAI services",
+      "minutes": 10,
+      "oneSentence": "Managed GenAI services let a company **start quickly without ML experts or servers**, pay only for what it uses, and spend its time on the business problem.",
+      "whyItMatters": "Running a large model yourself means GPUs, scaling, patches and a specialist team, before the first user sees anything. A managed service removes most of this work. The first test can be ready in days.\n\nThe exam guide lists six advantages. The words overlap, so the exam checks if you can connect a sentence in a story with the right one.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Accessibility",
+            "text": "Many models are available through APIs and ready-made tools, so more people can use GenAI."
+          },
+          {
+            "title": "Lower barrier to entry",
+            "text": "You do not need ML experts, your own GPUs or a big first investment."
+          },
+          {
+            "title": "Efficiency",
+            "text": "AWS runs the infrastructure. Your team works on the product."
+          },
+          {
+            "title": "Cost-effectiveness",
+            "text": "You pay for use. When nobody uses the feature, on-demand models cost nothing."
+          },
+          {
+            "title": "Speed to market",
+            "text": "You go from idea to release faster, because the difficult parts already exist."
+          },
+          {
+            "title": "Meeting business objectives",
+            "text": "You choose the model and tool that fit the goal, test them, and change them when the goal changes."
+          }
+        ],
+        "diagram": {
+          "alt": "Compared side by side: building it yourself needs GPUs, a specialist team and months. A managed service needs an API call, web developers and days or weeks.",
+          "lines": [
+            "DO IT YOURSELF     MANAGED SERVICE",
+            "buy or rent GPUs   call an API",
+            "hire ML experts    use web developers",
+            "patch and scale    AWS does it",
+            "pay when idle      pay per use",
+            "months             days or weeks"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Accessibility",
+          "meaning": "How easily people and applications can reach and use the technology."
+        },
+        {
+          "term": "Lower barrier to entry",
+          "meaning": "Less money, skill and time are needed to begin."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "More result for the same work, because routine tasks are taken away."
+        },
+        {
+          "term": "Cost-effectiveness",
+          "meaning": "Good value for the money, for example because you pay only for use."
+        },
+        {
+          "term": "Speed to market",
+          "meaning": "The time from an idea to a product that customers can use."
+        },
+        {
+          "term": "Meeting business objectives",
+          "meaning": "Choosing and changing the solution to fit a business goal."
+        },
+        {
+          "term": "Undifferentiated heavy lifting",
+          "meaning": "Work that every company must do but that gives no advantage, such as patching servers."
+        }
+      ],
+      "analogy": "It is the same reason why you use **Amazon RDS instead of your own database server**. You could install, patch, back up and scale it yourself, but your customers would not notice. With Bedrock, the model is behind an API like any other managed dependency, and your sprint goes into features.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Managed access to many models, pay per use, no servers.",
+          "chooseWhen": "You want to start fast and stay flexible with models."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "A ready workspace for employees.",
+          "chooseWhen": "You want results without a development project."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Ready models that you can deploy and adapt.",
+          "chooseWhen": "You need more control, but do not want to start from zero."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Pay per use is ideal for small or changing traffic. With very high and steady traffic, fixed capacity can be cheaper."
+        },
+        {
+          "aspect": "speed",
+          "text": "You start faster, but you depend on the features and Regions that the service offers."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Easy access to many models makes it simple to test and choose a better one."
+        },
+        {
+          "aspect": "risk",
+          "text": "Easy to start can also mean easy to start without rules. Set access rights and budgets early."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"no ML expertise\" or \"small team\"",
+            "pointsTo": "Lower barrier to entry"
+          },
+          {
+            "clue": "\"launch within weeks\"",
+            "pointsTo": "Speed to market"
+          },
+          {
+            "clue": "\"pay only for what is used\" or \"no idle cost\"",
+            "pointsTo": "Cost-effectiveness"
+          },
+          {
+            "clue": "\"the team can focus on the product, not on servers\"",
+            "pointsTo": "Efficiency"
+          },
+          {
+            "clue": "\"available to many teams through an API or an app\"",
+            "pointsTo": "Accessibility"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking a managed service is always the cheapest.",
+            "truth": "For high and steady load, reserved or self-hosted capacity can cost less."
+          },
+          {
+            "trap": "Thinking managed means that AWS is responsible for everything.",
+            "truth": "You still control your data, access and use of the output. See 2.3.3."
+          },
+          {
+            "trap": "Thinking low entry barrier means no testing.",
+            "truth": "You still need evaluation and safety checks before launch."
+          }
+        ]
+      },
+      "memoryHook": "Remember **A LESS**: **A**ccessibility, **L**ow barrier, **E**fficiency, **S**avings (cost), **S**peed to market. Less work for the same goal.",
+      "rememberThis": [
+        "No ML team and no GPUs needed: lower barrier to entry.",
+        "Pay per use: cost-effective for changing traffic.",
+        "Ready models and APIs: faster to market.",
+        "AWS runs the infrastructure: your team is more efficient.",
+        "You are still responsible for testing, data and access."
+      ],
+      "altExplanation": "You want to sell cake at a market next Saturday. You could build an oven, learn to bake and rent a kitchen. Or you use a shared professional kitchen: the oven is hot, someone else cleans it, and you pay by the hour. You need no training as an oven builder: **lower barrier to entry**. Anyone can book the kitchen: **accessibility**. You are at the market this Saturday and not next year: **speed to market**. You pay nothing when you do not bake: **cost-effectiveness**. Your time goes into the recipe: **efficiency**.\n\nIf you later sell 5,000 cakes every day, your own kitchen may be cheaper. And even in the shared kitchen, the taste is your job.",
+      "check": [
+        {
+          "id": "C-2.3.2-01",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "A company without data scientists can add GenAI to its app by calling an API. Which advantage of managed AWS services does this show MOST directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lower barrier to entry",
+              "explanation": "Special skills and hardware are not needed to begin."
+            },
+            {
+              "id": "b",
+              "text": "Higher interpretability",
+              "explanation": "A managed API does not make a model easier to explain."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed accuracy",
+              "explanation": "No service can guarantee that a model is always right."
+            },
+            {
+              "id": "d",
+              "text": "Longer training time",
+              "explanation": "No training is needed, and a longer time would not be an advantage."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Without data scientists\" shows that a typical obstacle is gone."
+        },
+        {
+          "id": "C-2.3.2-02",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+            "https://aws.amazon.com/bedrock/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A charity runs a donation campaign for only three weeks per year. Its GenAI helper is not used in the other months. Which advantage of on-demand Amazon Bedrock matters MOST here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It costs nothing while no requests are sent",
+              "explanation": "On-demand use is charged per request size. There is no server that costs money when idle."
+            },
+            {
+              "id": "b",
+              "text": "It gives the charity its own private GPU servers",
+              "explanation": "On-demand is serverless. The charity gets no servers of its own."
+            },
+            {
+              "id": "c",
+              "text": "It trains a new model for each yearly campaign",
+              "explanation": "On-demand inference does not train models."
+            },
+            {
+              "id": "d",
+              "text": "It makes sure that every visitor will donate",
+              "explanation": "No technology can guarantee this."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Not used in the other months\" makes idle cost the main question."
+        },
+        {
+          "id": "C-2.3.2-03",
+          "objectiveIds": [
+            "2.3.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which sentence describes speed to market and NOT response time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The feature reached customers four weeks after the idea",
+              "explanation": "It measures the time from idea to product."
+            },
+            {
+              "id": "b",
+              "text": "The first word of the answer appears after half a second",
+              "explanation": "This is latency, which is a measure of response time."
+            },
+            {
+              "id": "c",
+              "text": "The model writes 80 tokens per second during an answer",
+              "explanation": "This is the output speed of the model."
+            },
+            {
+              "id": "d",
+              "text": "The search returns the best passages in 100 milliseconds",
+              "explanation": "This is the response time of the search."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Speed to market is counted in weeks or months of project time."
+        }
+      ]
+    }
+  ]
 }

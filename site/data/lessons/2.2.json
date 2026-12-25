@@ -1,6 +1,1260 @@
 {
   "schemaVersion": 1,
   "taskId": "2.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-2.2.1",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/blogs/apn/delivering-business-value-through-generative-ai-use-cases-and-insights-for-cxos/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Advantages of GenAI",
+      "minutes": 10,
+      "oneSentence": "GenAI is valuable because one model can **adapt to many tasks**, **respond quickly**, **hold a conversation** and **create new content**.",
+      "whyItMatters": "Before foundation models, each language task needed its own model, its own labeled data and its own project. Now one model can classify, summarize, translate and draft after you change the instruction. This shortens the time from idea to a working test.\n\nThe exam gives you a business story and asks which **advantage** it shows. The four words in the guide are close to each other, so learn what makes each one different.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Adaptability",
+            "text": "One model does many tasks. You change the prompt, not the model. It can also take on a new subject with a few examples."
+          },
+          {
+            "title": "Responsiveness",
+            "text": "It answers in moments, at any hour, and can serve many users at once."
+          },
+          {
+            "title": "Conversation",
+            "text": "People use everyday language, ask follow-up questions and correct themselves. No menu or query language is needed."
+          },
+          {
+            "title": "Content generation",
+            "text": "It creates text, images, audio, video and code, in many versions."
+          },
+          {
+            "title": "Match the advantage to the need",
+            "text": "Ask what the business gains: **more tasks** from one model, **faster** answers, **easier** use, or **more content**."
+          }
+        ],
+        "diagram": {
+          "alt": "Four advantages and the question each one answers: adaptability, many tasks from one model; responsiveness, quick answers at any hour; conversation, everyday language; content generation, new drafts and media.",
+          "lines": [
+            "ADAPTABLE     one model, many tasks",
+            "RESPONSIVE    quick answer, any hour",
+            "CONVERSATION  plain words, follow-ups",
+            "CONTENT       new text, image, code"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Adaptability",
+          "meaning": "The ability to handle many tasks and subjects without building a new model for each one."
+        },
+        {
+          "term": "Responsiveness",
+          "meaning": "The ability to give a useful answer quickly, whenever the user asks."
+        },
+        {
+          "term": "Conversational capabilities",
+          "meaning": "The ability to understand everyday language and keep the thread over several turns."
+        },
+        {
+          "term": "Content generation",
+          "meaning": "The ability to create new material instead of only labeling or finding existing material."
+        }
+      ],
+      "analogy": "A classic ML model is like a **single-purpose microservice** with one fixed endpoint. A foundation model is like a **general runtime**: you send a new \"program\" as a prompt, and it does a new job without a new deployment. The price is the same as with every general tool: for one narrow job, the specialist may be cheaper and more exact.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Many foundation models through a managed API, so one application can use one model for several tasks.",
+          "chooseWhen": "You want to use these advantages in your own application."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "A ready assistant that lets employees ask questions about company data in everyday language.",
+          "chooseWhen": "You want conversation and quick answers for staff, with little setup."
+        },
+        {
+          "service": "Amazon Nova 2 Sonic",
+          "listStatus": "in-scope",
+          "what": "A speech model: speech goes in, speech comes out.",
+          "chooseWhen": "The conversation should be spoken."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "One model for many tasks saves projects, but a large general model can cost more per request than a small special one."
+        },
+        {
+          "aspect": "speed",
+          "text": "It is quick compared with a person. Compared with a rule or a small classic model, it can be slow."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Broad skills do not mean expert skills. Test it on your own subject."
+        },
+        {
+          "aspect": "risk",
+          "text": "Fluent answers create trust, even when they are wrong. See the next objective, 2.2.2."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"the same model summarizes, translates and classifies\"",
+            "pointsTo": "Adaptability"
+          },
+          {
+            "clue": "\"24 hours a day\" or \"answers in seconds\"",
+            "pointsTo": "Responsiveness"
+          },
+          {
+            "clue": "\"asks follow-up questions in everyday language\"",
+            "pointsTo": "Conversational capabilities"
+          },
+          {
+            "clue": "\"drafts\", \"designs\" or \"many variations\"",
+            "pointsTo": "Content generation"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Listing \"always correct\" as an advantage.",
+            "truth": "GenAI can be wrong. Accuracy is not guaranteed."
+          },
+          {
+            "trap": "Listing \"same answer every time\" as an advantage.",
+            "truth": "Output can vary. Fixed rules in code are the repeatable option."
+          },
+          {
+            "trap": "Listing \"easy to explain\" as an advantage.",
+            "truth": "Large models are hard to interpret."
+          },
+          {
+            "trap": "Mixing up adaptability and scalability.",
+            "truth": "Adaptability is about many kinds of tasks. Scale is about many requests."
+          }
+        ]
+      },
+      "memoryHook": "**ARCC**: **A**daptable, **R**esponsive, **C**onversational, **C**reative. Picture an arc that connects one model to many tasks.",
+      "rememberThis": [
+        "Adaptable: one model, many tasks, by changing the prompt.",
+        "Responsive: useful answers quickly and at any hour.",
+        "Conversational: everyday language and follow-up questions.",
+        "Creative: new text, images, audio, video and code.",
+        "Correct, repeatable and explainable are NOT guaranteed."
+      ],
+      "altExplanation": "Compare two workers. The first is a ticket machine: it does one job, always the same way. The second is a new colleague who can write a letter in the morning, translate at noon and explain a report in the evening. That is **adaptability**. The colleague answers at once, also at 3 a.m.: **responsiveness**. You can say \"no, I meant the other invoice\" and they understand: **conversation**. They hand you five designs for a poster: **content generation**.\n\nThe ticket machine still wins at one thing. It never makes up a ticket.",
+      "check": [
+        {
+          "id": "C-2.2.1-01",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/foundation-models/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which advantage of GenAI describes one model that can handle many different tasks when the prompt changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Adaptability",
+              "explanation": "The model is not built for one job. A new instruction gives it a new task."
+            },
+            {
+              "id": "b",
+              "text": "Interpretability",
+              "explanation": "This means that people can understand how a model reached its answer. It is a weak point of large models."
+            },
+            {
+              "id": "c",
+              "text": "Nondeterminism",
+              "explanation": "This means that the same input can give different answers. It is usually listed as a disadvantage."
+            },
+            {
+              "id": "d",
+              "text": "Durability",
+              "explanation": "This describes how safely data is stored. It is not an advantage of GenAI."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"One model\" and \"many different tasks\" are the definition of being adaptable."
+        },
+        {
+          "id": "C-2.2.1-02",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+            "https://aws.amazon.com/what-is/generative-ai/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An energy company replaces a phone menu with an assistant. Customers now say what they need in their own words, and correct themselves in the middle of a sentence. Which GenAI advantage does this show BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Conversational capabilities",
+              "explanation": "The system understands everyday language and follows changes during the talk."
+            },
+            {
+              "id": "b",
+              "text": "Content generation",
+              "explanation": "The value here is understanding and dialogue. No new material, such as an image or an article, is the goal."
+            },
+            {
+              "id": "c",
+              "text": "Lower training cost",
+              "explanation": "The story says nothing about training a model."
+            },
+            {
+              "id": "d",
+              "text": "Guaranteed accuracy",
+              "explanation": "GenAI cannot guarantee this, and the story does not mention it."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"In their own words\" and \"correct themselves\" describe a natural dialogue."
+        },
+        {
+          "id": "C-2.2.1-03",
+          "objectiveIds": [
+            "2.2.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/generative-ai/",
+            "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which statement is a real advantage of GenAI and NOT a wrong belief about it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It can create many versions of a text in a short time",
+              "explanation": "Creating new content quickly is one of its main strengths."
+            },
+            {
+              "id": "b",
+              "text": "It gives the same answer each time for the same question",
+              "explanation": "Output can vary, because the model chooses between likely next tokens."
+            },
+            {
+              "id": "c",
+              "text": "It explains exactly which data led to each answer",
+              "explanation": "Large models are hard to interpret and do not show this by default."
+            },
+            {
+              "id": "d",
+              "text": "It removes the need to check facts before publishing",
+              "explanation": "It can state false things with confidence, so checks are still needed."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Three options promise certainty. Only one describes creating content."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.2",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/observability-and-monitoring.html",
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Disadvantages of GenAI",
+      "minutes": 13,
+      "oneSentence": "GenAI can **make things up**, is **hard to explain**, can be **inaccurate**, and can give **different answers to the same question**.",
+      "whyItMatters": "A normal program fails loudly: you see an error. A language model can fail quietly, with a fluent and friendly sentence that is wrong. If nobody checks, the mistake reaches the customer.\n\nThe exam tests if you can **name** the problem in a story and choose the **right fix**. The fixes are different, so mixing up the names costs marks.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Hallucination",
+            "text": "The model states something false or invented as if it were a fact, such as a court case that does not exist."
+          },
+          {
+            "title": "Inaccuracy",
+            "text": "The answer is wrong or out of date for any reason: old training data, a misread question or a weak model."
+          },
+          {
+            "title": "Low interpretability",
+            "text": "You cannot easily see **why** the model gave this answer. It has a very large number of parameters."
+          },
+          {
+            "title": "Nondeterminism",
+            "text": "The same prompt can give different answers, because the model picks from likely next tokens."
+          },
+          {
+            "title": "Choose the fix",
+            "text": "Hallucination: add trusted sources and check the answer against them. Nondeterminism: lower the temperature. Low interpretability: use a simpler model when rules demand reasons."
+          },
+          {
+            "title": "Decide if GenAI fits at all",
+            "text": "If the result must be exact, repeatable or fully explained, use code or a classic model for that step."
+          }
+        ],
+        "diagram": {
+          "alt": "Four problems and their usual fix. Hallucination: ground the answer in sources. Inaccuracy: evaluate and add current data. Interpretability: use a simpler model. Nondeterminism: lower temperature, or use code.",
+          "lines": [
+            "PROBLEM            USUAL FIX",
+            "hallucination  --> add sources (RAG),",
+            "                   grounding check",
+            "inaccuracy     --> evaluate, add",
+            "                   current data",
+            "hard to explain -> simpler model",
+            "varying answers -> low temperature,",
+            "                   or plain code"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Hallucination",
+          "meaning": "False or invented content that the model presents as fact."
+        },
+        {
+          "term": "Interpretability",
+          "meaning": "How well a person can understand the way a model reached its output. For large models it is low."
+        },
+        {
+          "term": "Inaccuracy",
+          "meaning": "Output that is wrong, incomplete or out of date."
+        },
+        {
+          "term": "Nondeterminism",
+          "meaning": "The same input can lead to different outputs."
+        },
+        {
+          "term": "Grounding",
+          "meaning": "Tying an answer to trusted source text, so that it can be checked."
+        },
+        {
+          "term": "Knowledge cutoff",
+          "meaning": "The date after which the model saw no training data. It does not know later events by itself."
+        }
+      ],
+      "analogy": "A database query is deterministic: same query, same data, same result. An LLM is like a **service that may answer from a stale cache and never returns an error code**. You would not trust such a service without checks, so you add validation, logging and a source of truth. For LLMs these are grounding, output checks and human review. Setting temperature to 0 is like fixing a random seed that does not cover every source of randomness: answers vary less, but identical output is not guaranteed.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Checks prompts and answers. Contextual grounding checks can find answers that the source text does not support.",
+          "chooseWhen": "You must catch hallucinations or unsafe content."
+        },
+        {
+          "service": "Amazon Bedrock Knowledge Bases",
+          "listStatus": "in-scope",
+          "what": "Retrieves passages from your documents, so that answers rest on real sources.",
+          "chooseWhen": "The model must answer from company facts."
+        },
+        {
+          "service": "Amazon Bedrock Evaluations",
+          "listStatus": "in-scope",
+          "what": "Measures the quality of answers with metrics, people or a judging model.",
+          "chooseWhen": "You compare models or test before release."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Checks, sources and human review add cost. An error that reaches customers can cost more."
+        },
+        {
+          "aspect": "speed",
+          "text": "Each extra check adds a little waiting time."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Grounding lowers the number of hallucinations, but it does not bring them to zero."
+        },
+        {
+          "aspect": "risk",
+          "text": "The risk is highest in health, law and finance. Keep a person in the decision there."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"cites a source that does not exist\"",
+            "pointsTo": "Hallucination"
+          },
+          {
+            "clue": "\"the regulator asks why the request was refused\"",
+            "pointsTo": "Interpretability problem"
+          },
+          {
+            "clue": "\"different answers to the same question\"",
+            "pointsTo": "Nondeterminism"
+          },
+          {
+            "clue": "\"does not know about last week's change\"",
+            "pointsTo": "Knowledge cutoff, so add current data"
+          },
+          {
+            "clue": "\"make answers more consistent\"",
+            "pointsTo": "Lower the temperature"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking low temperature stops hallucinations.",
+            "truth": "It makes answers less random. A wrong answer can then be wrong in the same way every time."
+          },
+          {
+            "trap": "Thinking RAG removes all hallucinations.",
+            "truth": "It reduces them. You still need checks."
+          },
+          {
+            "trap": "Mixing up nondeterminism and inaccuracy.",
+            "truth": "Two different answers can both be right. One stable answer can be wrong."
+          },
+          {
+            "trap": "Thinking a fluent answer is a correct answer.",
+            "truth": "The model is trained to write likely text. Style is not proof."
+          }
+        ]
+      },
+      "memoryHook": "**HIIN**, say \"hiding\": **H**allucination, **I**nterpretability, **I**naccuracy, **N**ondeterminism. GenAI problems are often hiding behind good grammar.",
+      "rememberThis": [
+        "Hallucination = invented, but said with confidence.",
+        "Interpretability is low: you cannot easily see why.",
+        "Nondeterminism = same input, different output.",
+        "Sources and grounding checks fight hallucination. Low temperature fights variation.",
+        "Exact, repeatable or fully explained? Use code or a simpler model."
+      ],
+      "altExplanation": "Imagine a very confident tour guide. When this guide does not know when a tower was built, they say \"1523\" without a pause: **hallucination**. Sometimes the guide uses an old map and sends you to a closed street: **inaccuracy**. Ask the same question twice, and you hear two different stories: **nondeterminism**. Ask \"how do you know?\", and there is no clear reason: low **interpretability**.\n\nYou can help the guide. Hand over a good guidebook and say \"only answer from this book\": that is grounding. Compare the answer with the page: that is a grounding check. For the train times, do not ask the guide at all. Read the timetable: that is plain code.",
+      "check": [
+        {
+          "id": "C-2.2.2-01",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/generative-ai/",
+            "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "A model invents a study that does not exist and presents it as fact. What is this called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hallucination",
+              "explanation": "The model produced false content and stated it with confidence."
+            },
+            {
+              "id": "b",
+              "text": "Overfitting",
+              "explanation": "Overfitting is when a model learns its training data too closely and fails on new data."
+            },
+            {
+              "id": "c",
+              "text": "Nondeterminism",
+              "explanation": "This means that the same input can give different outputs. An invented fact is another problem."
+            },
+            {
+              "id": "d",
+              "text": "Tokenization",
+              "explanation": "This is the normal step of splitting text into units for the model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Invents\" and \"presents it as fact\" together define the term."
+        },
+        {
+          "id": "C-2.2.2-02",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/generative-ai/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A lender must explain to each applicant exactly why a loan was refused. The team plans to let a large language model make the decision. Which disadvantage of GenAI is the main concern?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Low interpretability",
+              "explanation": "It is hard to show how a large model reached its decision, but the lender has to give exact reasons."
+            },
+            {
+              "id": "b",
+              "text": "High responsiveness",
+              "explanation": "Quick answers are an advantage. They do not stop the lender from explaining a decision."
+            },
+            {
+              "id": "c",
+              "text": "Limited languages",
+              "explanation": "The story does not mention any language problem."
+            },
+            {
+              "id": "d",
+              "text": "Small context window",
+              "explanation": "The length of the input is not the issue. The missing reasons are."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Must explain exactly why\" asks for a decision that people can follow."
+        },
+        {
+          "id": "C-2.2.2-03",
+          "objectiveIds": [
+            "2.2.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A support tool gives a slightly different answer each time an employee asks the same question. All answers are correct. Which term BEST describes this behaviour?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nondeterminism",
+              "explanation": "The same input leads to different outputs. This is normal for generative models."
+            },
+            {
+              "id": "b",
+              "text": "Hallucination",
+              "explanation": "A hallucination is false or invented. Here all answers are correct."
+            },
+            {
+              "id": "c",
+              "text": "Inaccuracy",
+              "explanation": "Inaccurate answers are wrong. These answers only differ in form."
+            },
+            {
+              "id": "d",
+              "text": "Bias",
+              "explanation": "Bias is unfair treatment or a systematic error. The story does not show one."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The answers are \"different\" but \"correct\", so the problem is variation and not truth."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.3",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/bedrock/model-choice/",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "How to select a GenAI model",
+      "minutes": 14,
+      "oneSentence": "Choose the **smallest and simplest model that meets your needs** for data type, quality, speed, rules and cost, and prove it with a test on your own examples.",
+      "whyItMatters": "The largest model is rarely the best choice. It can cost many times more and answer more slowly, while a smaller one does the job just as well. The wrong choice can also break a rule, for example when data must stay in one part of the world.\n\nIn the exam, a story contains one or two hard requirements. Find them first. They remove most of the options.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Write down the hard limits",
+            "text": "Data type, languages, allowed Regions, licence and legal rules. A model that fails one of them is out."
+          },
+          {
+            "title": "Check the type and capabilities",
+            "text": "Text, image, speech, embeddings or multi-modal? Does it support tool use, reasoning or customization?"
+          },
+          {
+            "title": "Set the performance target",
+            "text": "Decide what is good enough: for example, 95% correct answers and the first word within one second."
+          },
+          {
+            "title": "Compare cost and latency",
+            "text": "Look at the price per token, the speed and the expected number of requests."
+          },
+          {
+            "title": "Test a short list",
+            "text": "Run your own examples with known good answers on several models. Public benchmarks are only a first hint."
+          },
+          {
+            "title": "Choose, write down why, and check again",
+            "text": "New models appear often, and old ones are retired. Keep the test set, so that you can repeat the comparison."
+          }
+        ],
+        "diagram": {
+          "alt": "A funnel: all models are filtered by hard limits, then by capability, then by quality, latency and cost, then by a test on your own data, until one model is left.",
+          "lines": [
+            "      all available models",
+            " \\                              /",
+            "  \\  hard limits: data type,   /",
+            "   \\ Region, rules, licence   /",
+            "    \\ capability: tools,     /",
+            "     \\ languages, context   /",
+            "      \\ quality, latency,  /",
+            "       \\ and cost         /",
+            "        \\ own test set   /",
+            "         \\              /",
+            "           ONE MODEL"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Model types",
+          "meaning": "What goes in and what comes out: text, image, video, speech, embeddings or several of them."
+        },
+        {
+          "term": "Performance requirements",
+          "meaning": "The quality and speed that the business needs, written as numbers."
+        },
+        {
+          "term": "Capabilities",
+          "meaning": "What the model can do, such as tool use, reasoning, many languages or long input."
+        },
+        {
+          "term": "Constraints",
+          "meaning": "Limits you cannot change, such as budget, team skills, hardware or available Regions."
+        },
+        {
+          "term": "Compliance",
+          "meaning": "Laws and rules, such as where data may be processed and which licence terms apply."
+        },
+        {
+          "term": "Cost",
+          "meaning": "Price per token or per hour, plus the work to run and maintain the solution."
+        },
+        {
+          "term": "Latency",
+          "meaning": "The time until the answer arrives. It includes the wait for the first token."
+        },
+        {
+          "term": "Model complexity",
+          "meaning": "The size of the model. More parameters can give better answers on hard tasks, but usually cost more and run slower."
+        },
+        {
+          "term": "Benchmark",
+          "meaning": "A public test with fixed tasks, used to compare models in a general way."
+        }
+      ],
+      "analogy": "It is like choosing a **database engine or an instance type**. You do not start with the biggest one. You start with the access pattern and the limits: consistency, latency, Region, budget. Then you run a load test with your own queries, because public benchmark numbers rarely match your workload. The same discipline works for models.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Many models from several providers behind managed APIs, so you can compare and change them with little code work.",
+          "chooseWhen": "You want to try several models and stay flexible."
+        },
+        {
+          "service": "Amazon Bedrock Evaluations",
+          "listStatus": "in-scope",
+          "what": "Compares models on your own prompts, with automatic metrics, people or a judging model.",
+          "chooseWhen": "You need proof before you decide."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub with open and proprietary models that you host through SageMaker AI.",
+          "chooseWhen": "You need a specific open model or control over hosting."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Build, tune and host your own model.",
+          "chooseWhen": "No ready model meets the need."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "A small model costs less per token. Include retries and human corrections in the comparison."
+        },
+        {
+          "aspect": "speed",
+          "text": "Smaller models usually answer faster. For a live chat this can matter more than a slightly better text."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Larger models often do better on hard reasoning. On simple tasks the difference can be small."
+        },
+        {
+          "aspect": "risk",
+          "text": "A model can be retired, or be missing in your Region. Keep the application ready for a change."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"must respond in under one second\"",
+            "pointsTo": "Latency: choose a smaller, faster model"
+          },
+          {
+            "clue": "\"data must not leave the EU\"",
+            "pointsTo": "Compliance: check Regions and the inference profile"
+          },
+          {
+            "clue": "\"analyzes photos and text\"",
+            "pointsTo": "Model type: multi-modal"
+          },
+          {
+            "clue": "\"simple task, millions of requests, lowest cost\"",
+            "pointsTo": "A small model"
+          },
+          {
+            "clue": "\"which model is best for our own documents?\"",
+            "pointsTo": "Evaluate with your own test data"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing the largest model to be safe.",
+            "truth": "Choose the smallest one that passes your test."
+          },
+          {
+            "trap": "Trusting a public benchmark alone.",
+            "truth": "It shows general skill. Your own data can give a different winner."
+          },
+          {
+            "trap": "Looking at the price per token only.",
+            "truth": "A cheap model that fails often can cost more for each finished task."
+          },
+          {
+            "trap": "Forgetting compliance until the end.",
+            "truth": "It is a hard limit. Check it first."
+          }
+        ]
+      },
+      "memoryHook": "Buy a model as you buy a car. **\"Type, Task, Time, Tax, Total\"**: which **type** (modality), which **task** (capability), how much **time** (latency), which **tax** and rules (compliance), and the **total** price (cost). Then take a test drive.",
+      "rememberThis": [
+        "Hard limits first: data type, Region, rules.",
+        "Then quality, latency and cost.",
+        "The smallest model that passes the test wins.",
+        "Benchmarks help to make a short list. Your own test decides.",
+        "Bigger model: often better on hard tasks, usually slower and more expensive."
+      ],
+      "altExplanation": "Imagine you hire a driver for a delivery service. Some conditions are absolute: the person needs a licence for this vehicle and must be allowed to work in this country. These are **constraints** and **compliance**. Next you ask what the person can do: drive a van, ride a bike, speak with customers. These are **type** and **capabilities**.\n\nNow you have four people left. A racing driver is impressive but expensive, and the city has a speed limit. You do not need that. You give each of them the same ten real deliveries and compare time, mistakes and cost. That is **evaluation with your own data**. The certificate on the wall, the public **benchmark**, only helped you to decide whom to invite.",
+      "check": [
+        {
+          "id": "C-2.2.3-01",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does latency mean when you compare GenAI models?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The time a user waits for the model's answer",
+              "explanation": "Latency is about delay. For chat, the time to the first token is important."
+            },
+            {
+              "id": "b",
+              "text": "The number of languages that the model understands",
+              "explanation": "This is a capability of the model."
+            },
+            {
+              "id": "c",
+              "text": "The amount of data that was used to train the model",
+              "explanation": "This belongs to training. It does not measure waiting time."
+            },
+            {
+              "id": "d",
+              "text": "The number of tokens that fit into one request",
+              "explanation": "This is the context window."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Latency\" is a measure of time."
+        },
+        {
+          "id": "C-2.2.3-02",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
+            "https://aws.amazon.com/bedrock/pricing/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A game studio needs very short hints for players. The task is simple, players expect an answer at once, and there are 20 million requests per month. Which model is the BEST choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A small text model that passes the studio's own quality test",
+              "explanation": "It is fast and cheap per request, and the test shows that the quality is good enough."
+            },
+            {
+              "id": "b",
+              "text": "The largest text model, because it leads the public benchmarks",
+              "explanation": "It would usually be slower and much more expensive, with little gain for a simple task."
+            },
+            {
+              "id": "c",
+              "text": "A diffusion model, because the hints appear inside a game",
+              "explanation": "A diffusion model creates images. The hints are text."
+            },
+            {
+              "id": "d",
+              "text": "A multi-modal video model, because games contain graphics",
+              "explanation": "The input and the output are text. Video skills would be paid for but not used."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Simple\", \"at once\" and \"20 million requests\" point to low latency and low cost."
+        },
+        {
+          "id": "C-2.2.3-03",
+          "objectiveIds": [
+            "2.2.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Two models score 86 and 88 on a public benchmark. A company wants to know which one is better at answering questions about its own machine manuals. What should it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Test both models on real questions from its own manuals",
+              "explanation": "The result shows the quality for this exact task. A public score cannot do that."
+            },
+            {
+              "id": "b",
+              "text": "Choose the model with 88, because the higher score decides",
+              "explanation": "A difference of two points on general tasks may not hold for machine manuals."
+            },
+            {
+              "id": "c",
+              "text": "Choose the model with more parameters, whatever the scores",
+              "explanation": "Size alone does not prove quality for this task, and it can raise cost."
+            },
+            {
+              "id": "d",
+              "text": "Combine the scores and choose the one that is newer",
+              "explanation": "The average of two public scores says nothing about the manuals."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Its own machine manuals\" asks for a test with its own data."
+        }
+      ]
+    },
+    {
+      "id": "L-2.2.4",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/",
+        "https://aws.amazon.com/blogs/apn/delivering-business-value-through-generative-ai-use-cases-and-insights-for-cxos/",
+        "https://advertising.amazon.com/blog/marketing-metrics",
+        "https://www.appsflyer.com/glossary/arpu/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Business value and metrics for GenAI",
+      "minutes": 13,
+      "oneSentence": "GenAI has value only when a **business number improves**, so choose the metric first: money earned, money saved, time saved or quality.",
+      "whyItMatters": "A model with a great technical score can still be a business failure. If nobody uses the assistant, or if each answer costs more than the employee it helps, the project loses money.\n\nThe exam gives you a goal, such as \"more visitors should buy\", and asks for the metric that shows it. Learn what each metric measures and which one fits which goal.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Name the business goal",
+            "text": "Example: \"More visitors should finish their order.\""
+          },
+          {
+            "title": "Pick the metric that shows it",
+            "text": "Here it is the **conversion rate**. One main metric is better than ten."
+          },
+          {
+            "title": "Measure the starting point",
+            "text": "Record the value before the launch. Without this baseline you cannot prove a change."
+          },
+          {
+            "title": "Launch to a part of the users",
+            "text": "Compare a group with the GenAI feature and a group without it. This is an A/B test."
+          },
+          {
+            "title": "Count the full cost",
+            "text": "Include tokens, hosting, development, human review and support."
+          },
+          {
+            "title": "Calculate the return",
+            "text": "**ROI = (benefit - cost) / cost.** Then decide to grow, fix or stop."
+          }
+        ],
+        "diagram": {
+          "alt": "Goal, metric, baseline, test, cost and ROI in order, with an example: a benefit of 150,000 and a cost of 100,000 give an ROI of 50 percent.",
+          "lines": [
+            "goal -> metric -> baseline",
+            "                     |",
+            "                     v",
+            " decide <- ROI <- A/B test + cost",
+            "EXAMPLE",
+            "benefit $150,000   cost $100,000",
+            "ROI = (150,000 - 100,000) / 100,000",
+            "    = 0.5 = 50%"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Return on investment (ROI)",
+          "meaning": "The gain compared with the cost: (benefit - cost) / cost."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "More output for the same time or money, such as minutes saved per support case."
+        },
+        {
+          "term": "Conversion rate",
+          "meaning": "The share of people who do the wanted action, such as buying. 30 buyers out of 1,000 visitors is 3%."
+        },
+        {
+          "term": "Average revenue per user (ARPU)",
+          "meaning": "Total revenue in a period divided by the number of users in that period."
+        },
+        {
+          "term": "Customer lifetime value (CLV)",
+          "meaning": "The revenue or profit that a customer brings over the whole relationship."
+        },
+        {
+          "term": "Accuracy",
+          "meaning": "The share of outputs that are correct. It supports business value but does not prove it."
+        },
+        {
+          "term": "Cross-domain performance",
+          "meaning": "How well one solution works in several areas, such as sales, HR and support."
+        },
+        {
+          "term": "Baseline",
+          "meaning": "The value of a metric before the change."
+        }
+      ],
+      "analogy": "Technical metrics are like **CPU load and p99 latency**: you need them to run the service. Business metrics are like **orders per minute**: they tell you if the service is worth running. A release can improve p99 and still sell less. So put both on the dashboard, and let the business metric decide.",
+      "onAws": [
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects technical metrics such as requests, errors and tokens.",
+          "chooseWhen": "You need the usage side of the calculation."
+        },
+        {
+          "service": "AWS Cost Explorer",
+          "listStatus": "in-scope",
+          "what": "Shows AWS spending over time and by service.",
+          "chooseWhen": "You need the cost side of the ROI."
+        },
+        {
+          "service": "Amazon Quick",
+          "listStatus": "in-scope",
+          "what": "Dashboards and data questions for business users.",
+          "chooseWhen": "You want to show business and cost numbers together."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Measure the cost for each finished task, not only for each request. Retries and human corrections count too."
+        },
+        {
+          "aspect": "speed",
+          "text": "Time saved has value only if people use the time for other work."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Higher accuracy is worth paying for until the business number stops improving."
+        },
+        {
+          "aspect": "risk",
+          "text": "A single metric can mislead. Shorter calls look good, but not if customers have to call again."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"more visitors complete a purchase\"",
+            "pointsTo": "Conversion rate"
+          },
+          {
+            "clue": "\"each user spends more per month\"",
+            "pointsTo": "Average revenue per user (ARPU)"
+          },
+          {
+            "clue": "\"customers stay for more years\"",
+            "pointsTo": "Customer lifetime value (CLV)"
+          },
+          {
+            "clue": "\"employees handle more cases per hour\"",
+            "pointsTo": "Efficiency"
+          },
+          {
+            "clue": "\"is the investment worth the money?\"",
+            "pointsTo": "ROI"
+          },
+          {
+            "clue": "\"works for legal, HR and finance teams\"",
+            "pointsTo": "Cross-domain performance"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing a model metric for a business question.",
+            "truth": "F1 or BLEU show model quality. They do not show revenue."
+          },
+          {
+            "trap": "Mixing up ARPU and CLV.",
+            "truth": "ARPU is an average for one period. CLV covers the whole relationship."
+          },
+          {
+            "trap": "Mixing up conversion rate and number of visitors.",
+            "truth": "The rate is a share. More visitors with the same number of buyers means a lower rate."
+          },
+          {
+            "trap": "Forgetting the baseline.",
+            "truth": "Without the value from before, an improvement cannot be shown."
+          }
+        ]
+      },
+      "memoryHook": "Follow one customer: **C**onversion (they buy), **A**RPU (what they pay in a period), **L**ifetime value (what they bring over the years). C-A-L: **CAL**culate the value. ROI then asks if it was worth it.",
+      "rememberThis": [
+        "Goal first, then one main metric, then a baseline.",
+        "Conversion rate = buyers / visitors.",
+        "ARPU = revenue / users in a period. CLV = value over the whole relationship.",
+        "ROI = (benefit - cost) / cost.",
+        "Good model accuracy does not prove business value."
+      ],
+      "altExplanation": "Think of a small coffee shop that starts to use an AI menu on a tablet. 100 people walk in and 40 buy. Later 50 of 100 buy: the **conversion rate** went from 40% to 50%. The total of the day divided by all guests goes up as well: that is like **ARPU**. Guests who used to come for one year now come for three: **customer lifetime value**.\n\nThe staff serves the same number of guests in less time: **efficiency**. The tablet also works for lunch and for cake orders: **cross-domain performance**. At the end of the year you add up what the tablet earned and saved, and compare it with its cost: **ROI**. Nobody in the shop asks for the F1 score of the menu.",
+      "check": [
+        {
+          "id": "C-2.2.4-01",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://advertising.amazon.com/blog/marketing-metrics"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "A website had 2,000 visitors, and 80 of them bought something. What is the conversion rate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4%",
+              "explanation": "80 divided by 2,000 is 0.04, which is 4%."
+            },
+            {
+              "id": "b",
+              "text": "25%",
+              "explanation": "This comes from dividing 2,000 by 80, which gives 25. The rate is the other way round."
+            },
+            {
+              "id": "c",
+              "text": "8%",
+              "explanation": "This would need 160 buyers out of 2,000 visitors."
+            },
+            {
+              "id": "d",
+              "text": "0.4%",
+              "explanation": "This would be 8 buyers out of 2,000 visitors."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The conversion rate is a share: people who did the action, divided by all people."
+        },
+        {
+          "id": "C-2.2.4-02",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://www.appsflyer.com/glossary/arpu/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A video service adds GenAI suggestions. Management wants to know if each subscriber now brings in more money per month. Which metric answers this question MOST directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Average revenue per user",
+              "explanation": "It divides the revenue of a period by the number of users in that period."
+            },
+            {
+              "id": "b",
+              "text": "Conversion rate",
+              "explanation": "It shows how many people do an action, such as subscribing. It does not show money per subscriber."
+            },
+            {
+              "id": "c",
+              "text": "Model accuracy",
+              "explanation": "It shows how often the suggestions are right. It does not show revenue."
+            },
+            {
+              "id": "d",
+              "text": "Time to first token",
+              "explanation": "This is a technical measure of speed."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Each subscriber\" and \"more money per month\" name an average amount for a period."
+        },
+        {
+          "id": "C-2.2.4-03",
+          "objectiveIds": [
+            "2.2.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost06-bp02.html",
+            "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A support assistant answers 97% of test questions correctly, but only 3% of employees use it, and support costs have not changed. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Good model quality does not prove business value",
+              "explanation": "The model works, but without use there are no savings. Business metrics must be checked as well."
+            },
+            {
+              "id": "b",
+              "text": "The accuracy must be raised to 100% before it is useful",
+              "explanation": "The problem is that people do not use it. Higher accuracy would not fix that by itself."
+            },
+            {
+              "id": "c",
+              "text": "The assistant has a high return on its investment",
+              "explanation": "Costs have not fallen and use is very low, so there is no sign of a return."
+            },
+            {
+              "id": "d",
+              "text": "The accuracy test must have used the wrong formula",
+              "explanation": "Nothing suggests that. High accuracy and low use can exist together."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare the technical number, 97%, with the business result: \"support costs have not changed\"."
+        }
+      ]
+    }
+  ]
 }

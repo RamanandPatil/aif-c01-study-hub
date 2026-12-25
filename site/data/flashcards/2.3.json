@@ -2,5 +2,163 @@
   "schemaVersion": 1,
   "taskId": "2.3",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "F-2.3.1-01",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service offers foundation models from several providers through a serverless API?",
+      "back": "Amazon Bedrock."
+    },
+    {
+      "id": "F-2.3.1-02",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between Strands Agents and Amazon Bedrock AgentCore?",
+      "back": "Strands Agents is an open source SDK to write agents. AgentCore is a platform to deploy, secure and monitor them."
+    },
+    {
+      "id": "F-2.3.1-03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://kiro.dev/about/",
+        "https://kiro.dev/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A developer wants an AI tool that turns an idea into requirements, a design, tasks and code. Which one fits?",
+      "back": "Kiro. It is known for spec-driven development."
+    },
+    {
+      "id": "F-2.3.1-04",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does SageMaker JumpStart relate to SageMaker AI?",
+      "back": "JumpStart is its model hub. The models you choose there are deployed on SageMaker AI endpoints."
+    },
+    {
+      "id": "F-2.3.1-05",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team must train its own model and control the instances and containers. Which AWS service fits?",
+      "back": "Amazon SageMaker AI. It gives control over training, tuning and hosting."
+    },
+    {
+      "id": "F-2.3.1-06",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An old study guide recommends Amazon Q Business for employees. What is the current AWS direction?",
+      "back": "Amazon Quick. Q Business has been closed to new customers since 31 July 2026."
+    },
+    {
+      "id": "F-2.3.2-01",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does \"lower barrier to entry\" mean for AWS GenAI services?",
+      "back": "A company can start without ML experts, its own GPUs or a large first investment."
+    },
+    {
+      "id": "F-2.3.2-02",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between speed to market and latency?",
+      "back": "Speed to market is the time from idea to product. Latency is the time a user waits for an answer."
+    },
+    {
+      "id": "F-2.3.2-03",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A GenAI feature is used only on some days. Why is on-demand Amazon Bedrock cost-effective?",
+      "back": "You pay for tokens when you use it. There is no idle server to pay for."
+    },
+    {
+      "id": "F-2.3.2-04",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "With a managed GenAI service, is testing the output still your job?",
+      "back": "Yes. AWS runs the infrastructure, but you check quality, data and access."
+    }
+  ]
 }
