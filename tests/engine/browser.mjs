@@ -109,15 +109,34 @@ await step('the diagnostic survives a refresh, warns about blanks, and gives a s
 
 await step('the plan rebuilds when the date or the hours change, and warns', async () => {
   await link(page, 'See my study plan').click();
-  await page.getByLabel('Exam date').fill('2027-01-03');
+  const target = page.getByLabel('Target exam date');
+  const start = page.getByLabel('Start date');
+  assert.equal(await start.inputValue(), '2027-01-01');
+  assert.equal(await page.getByLabel('Study hours per week').inputValue(), '3');
+  await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
+  await look(page, 'plan-default');
+  const before = await target.inputValue();
+  await start.fill('2027-02-01');
+  const moved = await target.inputValue();
+  assert.ok(moved > before, 'the target moves with the start date before saving');
+  await button(page, 'Save').click();
+  await page.locator('.weeks h2', { hasText: 'Week 1' }).first().waitFor();
+  assert.match(await page.locator('.weeks h2').first().innerText(), /Feb/);
+  assert.equal((await saved(page)).settings.examDate, moved);
+  await page.reload();
+  await page.locator('.weeks').waitFor();
+  assert.deepEqual([await start.inputValue(), await target.inputValue()], ['2027-02-01', moved]);
+  await start.fill('2027-01-04');
+  await page.getByText('Calculate the target date for me').click();
+  await target.fill('2027-01-03');
   await page.getByLabel('Study hours per week').fill('5');
   await button(page, 'Save').click();
   await page.locator('.form-problem', { hasText: 'after today' }).waitFor();
-  await page.getByLabel('Exam date').fill('2027-02-01');
+  await target.fill('2027-02-01');
   await button(page, 'Save').click();
   await page.locator('.notice-warning', { hasText: 'not realistic' }).waitFor();
   await look(page, 'plan-warning');
-  await page.getByLabel('Exam date').fill('2027-05-01');
+  await target.fill('2027-05-01');
   await page.getByLabel('Study hours per week').fill('8');
   await button(page, 'Save').click();
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
@@ -239,7 +258,8 @@ await step('the next day: recall first, then due cards', async () => {
   await practice(page, [{}, {}, {}, {}, {}]);
   await link(page, 'Continue today\'s session').click();
   await page.locator('.is-done', { hasText: 'Recall older topics' }).waitFor();
-  await link(page, 'Continue: Review flashcards').waitFor();
+  // Due questions that the recall did not take come before the cards.
+  await link(page, /Continue: Review (due questions|flashcards)/).waitFor();
 });
 
 await step('Anki export downloads a CSV', async () => {

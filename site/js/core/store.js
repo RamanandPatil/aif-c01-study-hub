@@ -7,7 +7,7 @@ import { isDay } from './dates.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
-export const VERSION = 2;
+export const VERSION = 3;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -16,6 +16,7 @@ export function emptyProgress() {
     updatedAt: null,
     lastExportAt: null,
     settings: { examDate: null, weeklyHours: null, theme: 'system' },
+    plan: null,         // { startDate, autoTarget }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
                         //   source: check | practice | diagnostic | mock | compare | beyond
@@ -43,6 +44,8 @@ const MIGRATIONS = {
       ? Object.fromEntries(Object.entries(old.reviews).map(([id, record]) => [id, isObject(record) ? { lapses: 0, ...record } : record]))
       : old.reviews,
   }),
+  // 3 adds `plan`, which starts with its default.
+  2: (old) => old,
 };
 
 export class ProgressError extends Error {}
@@ -95,6 +98,7 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
     || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !isObject(current.diagnostic?.byDomain))
+    || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean'))
     || (current.daily !== null && !Array.isArray(current.daily?.done))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }

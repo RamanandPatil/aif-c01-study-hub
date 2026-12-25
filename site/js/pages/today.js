@@ -2,7 +2,7 @@
 import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, loadMonitorStatus, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
-import { backupDue, mastery, weakObjectives } from '../core/review.js';
+import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
 import { percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
@@ -56,7 +56,7 @@ export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, 
 /** A short text block for Claude, for the `coach` command. */
 export function progressText({ progress, syllabus, today = dayString(), reviewsDue = null }) {
   const { objectives } = indexSyllabus(syllabus);
-  const { examDate, weeklyHours } = progress.settings;
+  const { startDate, examDate, weeklyHours, autoTarget } = goalOf(progress);
   const objective = new Map(objectives.map((entry) => [entry.id, entry]));
   const openIds = Object.entries(progress.mistakes).filter(([, mistake]) => !mistake.resolvedAt);
   const states = objectives.map(({ id }) => mastery(progress, id));
@@ -80,7 +80,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My AIF-C01 progress on ${today}`,
-    `Exam: ${examDate ? `${examDate} (${daysBetween(today, examDate)} days)` : 'no date set'}. Study time: ${weeklyHours ? `${weeklyHours} hours a week` : 'not set'}. Days studied: ${progress.studyDays.length}.`,
+    `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
     '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
     '', 'Find the patterns and give me the next 3 actions.',
@@ -110,7 +110,7 @@ export async function render(root, { page }) {
   const { tasks, objectives } = indexSyllabus(syllabus);
   const progress = store.get();
   const today = dayString();
-  const { examDate } = progress.settings;
+  const { startDate, examDate } = goalOf(progress);
 
   // One broken file must not hide the rest of the page, but it must be visible.
   const problems = [];
@@ -134,15 +134,16 @@ export async function render(root, { page }) {
   const started = progress.daily?.day === today || progress.studyDays.includes(today);
   const reviews = questions.length + cards.due.length;
   const weak = weakObjectives(progress, objectives.map((objective) => objective.id)).slice(0, 3);
-  const days = examDate ? daysBetween(today, examDate) : null;
+  const days = daysBetween(today, examDate);
 
   root.append(
     pageHeader(page.title),
     ...[...new Set(problems)].map((text) => notice('warning', text)),
     h('dl', { class: 'facts' },
-      h('div', {}, h('dt', {}, 'Days to the exam'), h('dd', {}, days === null || days < 0 ? h('a', { href: '#/settings' }, days === null ? 'Set a date' : 'Set a new date') : days === 0 ? 'Today' : String(days))),
+      h('div', {}, h('dt', {}, 'Days to the exam'), h('dd', {}, days < 0 ? h('a', { href: '#/plan' }, 'Set a new date') : days === 0 ? 'Today' : String(days))),
       h('div', {}, h('dt', {}, 'Reviews due now'), h('dd', {}, String(reviews))),
       h('div', {}, h('dt', {}, 'Mastered'), h('dd', {}, String(objectives.filter(({ id }) => mastery(progress, id).state === 'full').length), h('small', {}, ` of ${objectives.length}`)))),
+    ...(startDate > today ? [notice('info', h('span', {}, `Your plan starts on ${longDay(startDate)}. You can study earlier, or `, h('a', { href: '#/plan' }, 'change the date'), '.'))] : []),
     h('section', { class: 'session' }, h('h2', {}, 'Today\'s session'),
       steps.length ? h('ol', {}, steps.map((step) => h('li', { class: step.done ? 'is-done' : '' }, h('a', { href: step.href },
         step.done ? icon('check') : h('span', { class: 'dot', 'aria-hidden': 'true' }),

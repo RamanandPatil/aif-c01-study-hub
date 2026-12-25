@@ -144,7 +144,7 @@ test('questions are picked in the order due, new, seen longest ago', () => {
   answer(progress, pool[0], '2026-12-01'); // due on the 2nd
   answer(progress, pool[1], '2026-12-05');
   answer(progress, pool[2], '2026-12-04');
-  progress.reviews['Q-1.1.1-03'].due = '2027-01-01';
+  Object.assign(progress.reviews['Q-1.1.1-03'], { step: 4, due: '2027-01-03' });
   const ids = (count) => pickQuestions(pool, count, { progress, today: '2026-12-05' }).map((item) => item.id).sort();
   assert.deepEqual(ids(1), ['Q-1.1.1-01']);
   assert.deepEqual(ids(2), ['Q-1.1.1-01', 'Q-1.1.1-04']);
