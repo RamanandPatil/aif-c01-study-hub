@@ -1081,24 +1081,24 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html",
         "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/sus_sus_region_a2.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
       "difficulty": "easy",
-      "stem": "A travel company wants to lower the environmental impact of its GenAI assistant. Which actions help? (Choose TWO.)",
+      "stem": "An airline group will build a model for baggage volumes on AWS. It publishes its emissions each year and wants this project to add as little as possible. Which decisions help? (Choose TWO.)",
       "options": [
         {
           "id": "a",
-          "text": "Keep all endpoints running at full size during the night",
+          "text": "Keep the test servers running between the experiments",
           "explanation": "Idle servers use energy without any benefit."
         },
         {
           "id": "b",
-          "text": "Use the smallest model that reaches the quality target",
-          "explanation": "A smaller model usually needs less compute and energy for each answer."
+          "text": "Adapt an existing model instead of training from zero",
+          "explanation": "Reuse avoids the large amount of compute and energy that full training needs."
         },
         {
           "id": "c",
@@ -1107,13 +1107,13 @@
         },
         {
           "id": "d",
-          "text": "Ask the model for long answers and shorten them later",
-          "explanation": "Each extra token needs compute, and most of the text is thrown away."
+          "text": "Choose the largest model, so that it lasts for longer",
+          "explanation": "A larger model needs more energy for each prediction. The need of the task should decide the size."
         },
         {
           "id": "e",
-          "text": "Train a new model from the start for each department",
-          "explanation": "Training a large model needs a lot of energy. Reuse of an existing model avoids it."
+          "text": "Repeat the training each night, even without new data",
+          "explanation": "Training without new data uses energy and does not improve the model."
         }
       ],
       "correct": [
