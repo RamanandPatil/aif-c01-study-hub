@@ -456,12 +456,12 @@
         "diagram": {
           "alt": "Compared side by side: building it yourself needs GPUs, a specialist team and months. A managed service needs an API call, web developers and days or weeks.",
           "lines": [
-            "DO IT YOURSELF     MANAGED SERVICE",
-            "buy or rent GPUs   call an API",
-            "hire ML experts    use web developers",
-            "patch and scale    AWS does it",
-            "pay when idle      pay per use",
-            "months             days or weeks"
+            "DO IT YOURSELF    MANAGED SERVICE",
+            "buy or rent GPUs  call an API",
+            "hire ML experts   use web devs",
+            "patch and scale   AWS does it",
+            "pay when idle     pay per use",
+            "months            days or weeks"
           ]
         }
       },
@@ -1115,15 +1115,15 @@
             " |",
             " +- no ---> BATCH (-50%, later)",
             " |",
-            " +- yes --> Is the load high, steady?",
+            " +- yes --> Is load high, steady?",
             "     |",
-            "     +- yes -> RESERVED tier or",
-            "     |         PROVISIONED THROUGHPUT",
+            "     +- yes RESERVED tier or",
+            "     |      PROVISIONED THROUGHPUT",
             "     |",
-            "     +- no --> ON-DEMAND, pay by token",
-            "          Priority: faster, more $",
-            "          Standard: normal",
-            "          Flex:     slower, less $"
+            "     +- no  ON-DEMAND, pay by token",
+            "         Priority: faster, more $",
+            "         Standard: normal",
+            "         Flex:     slower, less $"
           ]
         }
       },

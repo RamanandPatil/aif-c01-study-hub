@@ -51,8 +51,8 @@
           "alt": "Four advantages and the question each one answers: adaptability, many tasks from one model; responsiveness, quick answers at any hour; conversation, everyday language; content generation, new drafts and media.",
           "lines": [
             "ADAPTABLE     one model, many tasks",
-            "RESPONSIVE    quick answer, any hour",
-            "CONVERSATION  plain words, follow-ups",
+            "RESPONSIVE    fast answer, any hour",
+            "CONVERSATION  plain words, history",
             "CONTENT       new text, image, code"
           ]
         }
@@ -345,14 +345,14 @@
         "diagram": {
           "alt": "Four problems and their usual fix. Hallucination: ground the answer in sources. Inaccuracy: evaluate and add current data. Interpretability: use a simpler model. Nondeterminism: lower temperature, or use code.",
           "lines": [
-            "PROBLEM            USUAL FIX",
-            "hallucination  --> add sources (RAG),",
-            "                   grounding check",
-            "inaccuracy     --> evaluate, add",
-            "                   current data",
-            "hard to explain -> simpler model",
-            "varying answers -> low temperature,",
-            "                   or plain code"
+            "PROBLEM          USUAL FIX",
+            "hallucination -> add sources (RAG),",
+            "                 grounding check",
+            "inaccuracy ----> evaluate, add",
+            "                 current data",
+            "unexplained ---> simpler model",
+            "answers vary --> low temperature,",
+            "                 or plain code"
           ]
         }
       },

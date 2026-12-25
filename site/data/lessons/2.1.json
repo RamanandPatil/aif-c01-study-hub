@@ -422,15 +422,15 @@
           "lines": [
             "What must come out?",
             " |",
-            " +- number or label --> classic ML",
+            " +- number or label -> classic ML",
             " |",
-            " +- new content ------> GenAI",
-            " |                        |",
+            " +- new content -----> GenAI",
+            " |                       |",
             " |        must it also act?",
             " |           no  --> assistant",
             " |           yes --> agent + tools",
             " |",
-            " +- exact, fixed rule --> plain code"
+            " +- exact, fixed rule -> plain code"
           ]
         }
       },
@@ -1416,9 +1416,9 @@
             "memory --------+-> select, shorten",
             "documents -----+          |",
             "tools ---------+          v",
-            "                  +----------------+",
-            "question -------> | context window |",
-            "                  +----------------+",
+            "                 +----------------+",
+            "question ------> | context window |",
+            "                 +----------------+",
             "                          |",
             "                          v",
             "                   model --> answer"

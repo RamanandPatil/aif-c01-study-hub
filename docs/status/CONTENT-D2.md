@@ -43,6 +43,7 @@ Checked on 2026-12-25 and 2026-12-26.
 ## Requests
 
 - Owner of `syllabus.json`: none now. If the exam guide changes to "AWS Quick", the name must change everywhere.
+- ENGINE (lesson page) and FOUNDATION (validator): on a 380 px phone only 35 characters of a diagram line fit, but the validator allows 38. Lines of 36 to 38 scroll sideways inside the box. Domain 2 now stays at 35. These lessons are still wider: L-1.1.2, L-1.1.3, L-1.1.4, L-1.1.5, L-1.2.3, L-1.2.5, L-1.2.6, L-1.3.1, L-1.3.2, L-3.2.1, L-3.3.1, L-3.3.2, L-3.4.4. A slightly smaller diagram font on phones would fix all of them at once.
 
 ## Facts not verified
 
