@@ -2,5 +2,226 @@
   "schemaVersion": 1,
   "taskId": "2.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "Q-2.1.1-01",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which statement describes a foundation model (FM)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A large model trained on broad data that can be adapted to many tasks",
+          "explanation": "One FM can summarize, answer, translate and more. You can use it as it is or adapt it."
+        },
+        {
+          "id": "b",
+          "text": "A small model trained on labeled data for one narrow prediction task",
+          "explanation": "That describes a traditional, single-purpose ML model. An FM is large and general."
+        },
+        {
+          "id": "c",
+          "text": "A set of hand-written rules that decides which model gets a request",
+          "explanation": "Rules that send requests to models are routing logic. An FM is itself a trained model."
+        },
+        {
+          "id": "d",
+          "text": "A database that stores vectors and finds the ones that are most similar",
+          "explanation": "That describes a vector store. It holds the output of an embedding model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Foundation\" suggests a base for many uses: broad training, many tasks."
+    },
+    {
+      "id": "Q-2.1.1-02",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which feature of the transformer design lets a model weigh how strongly each word in a sentence relates to the others?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Self-attention",
+          "explanation": "Self-attention compares the parts of a sequence with each other and gives more weight to the ones that matter."
+        },
+        {
+          "id": "b",
+          "text": "Chunking",
+          "explanation": "Chunking happens outside the model, when documents are split into passages for search."
+        },
+        {
+          "id": "c",
+          "text": "Denoising",
+          "explanation": "Denoising is how a diffusion model turns noise into an image."
+        },
+        {
+          "id": "d",
+          "text": "Batch inference",
+          "explanation": "Batch inference is a way to run many requests together. It says nothing about how words relate."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The question is about words and how they \"relate to the others\" inside the model."
+    },
+    {
+      "id": "Q-2.1.1-03",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A recipe website wants a search box that finds \"quick dinner without meat\" even when a recipe only says \"15-minute vegetarian meal\". Which technique BEST meets this need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare embeddings of the query and the recipes",
+          "explanation": "Both texts have a similar meaning, so their vectors are close together, although they share no words."
+        },
+        {
+          "id": "b",
+          "text": "Match the exact keywords in the query and the recipes",
+          "explanation": "The two texts have almost no words in common, so an exact match would miss the recipe."
+        },
+        {
+          "id": "c",
+          "text": "Count the tokens in the query and in each recipe",
+          "explanation": "A token count shows the length of a text. It says nothing about what the text means."
+        },
+        {
+          "id": "d",
+          "text": "Generate a new picture for the query and each recipe",
+          "explanation": "New pictures do not help to match a written query with a written recipe."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The words are different but the meaning is the same, so the search must compare meaning."
+    },
+    {
+      "id": "Q-2.1.1-04",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture shop wants to type \"a green sofa in a sunny room\" and receive a new, realistic picture. Which type of model is designed for this task?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Diffusion model",
+          "explanation": "It learned to remove noise step by step, and it can be guided by text. This is a common way to generate images."
+        },
+        {
+          "id": "b",
+          "text": "Embedding model",
+          "explanation": "It would turn the sentence into a vector. The shop would get numbers and no picture."
+        },
+        {
+          "id": "c",
+          "text": "Text-only language model",
+          "explanation": "It could write a description of the sofa, but it cannot return a picture."
+        },
+        {
+          "id": "d",
+          "text": "Image classification model",
+          "explanation": "It puts a label on a picture that already exists. Here the picture must be created."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The output is a \"new, realistic picture\", so the model must generate images."
+    },
+    {
+      "id": "Q-2.1.1-05",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kb-chunking-parsing.html",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A team builds a question-answering tool over 5,000 contracts. Which statements about its parts are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chunking decides how much text one search result contains",
+          "explanation": "The search returns chunks, so the chunk size sets how much text comes back for each result."
+        },
+        {
+          "id": "b",
+          "text": "Embeddings let the tool compare a question with each chunk",
+          "explanation": "The question and the chunks become vectors, and the closest vectors are the best matches."
+        },
+        {
+          "id": "c",
+          "text": "Prompt engineering changes the parameters of the model",
+          "explanation": "Prompt engineering changes only the input. Parameters change in training or fine-tuning."
+        },
+        {
+          "id": "d",
+          "text": "Tokens are the passages that are stored in the vector index",
+          "explanation": "The index stores vectors for chunks. A token is a much smaller unit, such as part of a word."
+        },
+        {
+          "id": "e",
+          "text": "A diffusion model must read the contracts before the search",
+          "explanation": "Diffusion models are used to generate media such as images. Text search does not need one."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check what each part takes in and gives out: chunk = passage, embedding = vector, prompt = input."
+    }
+  ]
 }

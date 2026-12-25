@@ -2,5 +2,354 @@
   "schemaVersion": 1,
   "taskId": "2.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "L-2.1.1",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kb-chunking-parsing.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "title": "Core GenAI terms",
+      "minutes": 15,
+      "oneSentence": "A GenAI model breaks your input into **tokens**, turns them into **vectors** that carry meaning, and predicts new content one step at a time.",
+      "whyItMatters": "These words are the vocabulary of every GenAI design meeting, bill and error message. You pay per **token**. You search with **embeddings**. You prepare documents by **chunking**. You steer the model with a **prompt**.\n\nThe exam likes to put four of these words side by side as options. If you know what goes in and what comes out of each one, you can answer in seconds.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Write a prompt",
+            "text": "The prompt is the input: instructions, context, examples and the question. **Prompt engineering** is improving that input until the output is good."
+          },
+          {
+            "title": "Split it into tokens",
+            "text": "The model does not read words. It reads **tokens**: a word, a part of a word such as \"-ed\", or a punctuation mark."
+          },
+          {
+            "title": "Turn tokens into vectors",
+            "text": "Each token becomes a list of numbers, called a **vector**. A vector that carries meaning is an **embedding**. Similar meanings get vectors that are close together."
+          },
+          {
+            "title": "Let the transformer weigh the context",
+            "text": "A **transformer** uses **self-attention**: it looks at all the tokens together and decides which ones matter for each other. In \"the server dropped the plates\", the word \"plates\" shows that this server is a waiter."
+          },
+          {
+            "title": "Predict the next token",
+            "text": "The model picks a likely next token, adds it to the text and repeats. This is why long answers take longer."
+          },
+          {
+            "title": "For your own documents: chunk, embed, store",
+            "text": "A long manual is split into smaller pieces (**chunking**). Each chunk gets an embedding, which is stored in a vector index. A question is embedded too, and the closest chunks are found."
+          }
+        ],
+        "diagram": {
+          "alt": "Text is split into tokens, tokens become vectors, a transformer reads them and predicts the next token, which is added to the text again. Separately, documents are chunked, embedded and stored in a vector index.",
+          "lines": [
+            "ANSWERING",
+            "prompt -> tokens -> vectors",
+            "                      |",
+            "                      v",
+            "   +----------> transformer",
+            "   |                  |",
+            "   +-- next token <---+",
+            "PREPARING DOCUMENTS",
+            "manual -> chunks -> embeddings",
+            "                      |",
+            "                      v",
+            "                 vector index"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Token",
+          "meaning": "The unit of text a model reads and writes: a word, part of a word or punctuation."
+        },
+        {
+          "term": "Chunking",
+          "meaning": "Splitting long documents into smaller pieces, so that the right piece can be found and sent to the model."
+        },
+        {
+          "term": "Vector",
+          "meaning": "A list of numbers. It gives an item a position in a space with many dimensions."
+        },
+        {
+          "term": "Embedding",
+          "meaning": "A vector that captures meaning. Items with similar meaning have embeddings that are close together."
+        },
+        {
+          "term": "Prompt engineering",
+          "meaning": "Guiding a model to better output by improving the input. The model itself does not change."
+        },
+        {
+          "term": "Transformer",
+          "meaning": "The neural network design behind most LLMs. It processes a whole sequence in parallel and uses self-attention."
+        },
+        {
+          "term": "Transformer-based LLM",
+          "meaning": "A very large language model built on the transformer design and trained to predict the next token."
+        },
+        {
+          "term": "Foundation model (FM)",
+          "meaning": "A very large model trained on broad, mostly unlabeled data. One model can do many tasks, and you can adapt it."
+        },
+        {
+          "term": "Multi-modal model",
+          "meaning": "A model that works with more than one type of data, such as text and images."
+        },
+        {
+          "term": "Diffusion model",
+          "meaning": "A model trained by adding noise to data and learning to remove it. It creates images by starting from noise and cleaning it step by step."
+        }
+      ],
+      "analogy": "Embeddings are like a **hash with one big difference**. A normal hash sends two similar inputs to very different places. An embedding sends similar inputs to **nearby** places. So a hash index answers \"is this the same key?\", while a vector index answers \"which items mean almost the same?\" Chunking is like choosing a page size: too large and you read data you do not need, too small and one answer is split over many pages.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Gives you foundation models from several providers, including text, image and embedding models, through an API.",
+          "chooseWhen": "You want to use FMs without managing servers."
+        },
+        {
+          "service": "Amazon Nova",
+          "listStatus": "in-scope",
+          "what": "Amazon's own family of foundation models. Nova 2 Lite reads text, images, video and documents, and writes text. Nova Multimodal Embeddings turns several data types into vectors.",
+          "chooseWhen": "You want an Amazon model, or one model that accepts several data types."
+        },
+        {
+          "service": "Amazon OpenSearch Service",
+          "listStatus": "in-scope",
+          "what": "A search service that can also store and search vectors.",
+          "chooseWhen": "You need a store for embeddings, with vector search and keyword search together."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "A hub of open and proprietary models that you deploy through SageMaker AI.",
+          "chooseWhen": "You want a specific open model and control over how it is hosted."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "More tokens cost more. Long prompts and long answers both add to the bill."
+        },
+        {
+          "aspect": "speed",
+          "text": "The model writes one token at a time, so a long answer takes longer than a short one."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Large chunks keep more context but add noise. Small chunks are precise but can lose the surrounding meaning."
+        },
+        {
+          "aspect": "risk",
+          "text": "A foundation model learned from broad data, so it can repeat bias and state false things with confidence."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"numerical representation\", \"similar meaning\" or \"semantic search\"",
+            "pointsTo": "Embeddings"
+          },
+          {
+            "clue": "\"split large documents before indexing\"",
+            "pointsTo": "Chunking"
+          },
+          {
+            "clue": "\"starts from random noise\"",
+            "pointsTo": "Diffusion model"
+          },
+          {
+            "clue": "\"accepts an image and a text question\"",
+            "pointsTo": "Multi-modal model"
+          },
+          {
+            "clue": "\"self-attention\" or \"processes the whole sequence in parallel\"",
+            "pointsTo": "Transformer"
+          },
+          {
+            "clue": "\"improve the output without changing the model\"",
+            "pointsTo": "Prompt engineering"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking one token is always one word.",
+            "truth": "A token can be a word, part of a word or punctuation. A text often has more tokens than words."
+          },
+          {
+            "trap": "Mixing up tokenizing and chunking.",
+            "truth": "Tokenizing splits text into tiny units for the model. Chunking splits documents into passages for search."
+          },
+          {
+            "trap": "Treating FM and LLM as equal.",
+            "truth": "An LLM is a foundation model for language. An image model can also be an FM."
+          },
+          {
+            "trap": "Calling every image model a transformer LLM.",
+            "truth": "Image generation is the classic use of diffusion models."
+          },
+          {
+            "trap": "Learning Nova Canvas and Nova Reel as current choices.",
+            "truth": "Both reached end of life on 30 September 2026. Older study material still lists them."
+          }
+        ]
+      },
+      "memoryHook": "Think of a library. **Chunking** cuts a book into index cards. **Embedding** writes a map position on each card. **Vector search** walks to the spot on the map and picks the nearest cards. **Tokens** are the letter tiles used to write the answer.",
+      "rememberThis": [
+        "Token = the unit you read, write and pay for.",
+        "Embedding = a vector that carries meaning. Close vectors mean similar items.",
+        "Chunking comes before embedding, and embedding comes before search.",
+        "Transformers use self-attention. Diffusion models remove noise.",
+        "FM = one broad model for many tasks. LLM = an FM for language."
+      ],
+      "altExplanation": "Follow one question through a hotel's support tool. The hotel's 200-page handbook was cut into short passages: **chunks**. Each passage got a list of numbers that says what it is about: an **embedding**. A guest asks, \"Can I bring my dog?\" The question gets numbers too. The nearest passage talks about \"pets\", although the word \"dog\" is not in it.\n\nThe passage and the question go to an **LLM** as one **prompt**. The model reads it as **tokens**, and its **transformer** connects \"dog\" with \"pets\". It then writes the answer token by token. If the guest sends a photo of the dog, you need a **multi-modal** model. If the hotel wants a new picture of a dog in the lobby, a **diffusion** model can create it.",
+      "check": [
+        {
+          "id": "C-2.1.1-01",
+          "objectiveIds": [
+            "2.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is an embedding in generative AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A list of numbers that captures the meaning of an item",
+              "explanation": "An embedding is a vector. Items with similar meaning get vectors that are close together, so software can compare them."
+            },
+            {
+              "id": "b",
+              "text": "A short instruction that tells the model how to answer",
+              "explanation": "That is part of a prompt. An embedding is numerical and is not written as an instruction."
+            },
+            {
+              "id": "c",
+              "text": "A piece of a long document that is prepared for search",
+              "explanation": "That is a chunk. A chunk is still text. The embedding is made from the chunk."
+            },
+            {
+              "id": "d",
+              "text": "A rule that blocks harmful content in a model's answer",
+              "explanation": "That describes a safety filter. Embeddings represent meaning and do not block anything."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"What is\" asks for the form of the thing. An embedding is always numerical."
+        },
+        {
+          "id": "C-2.1.1-02",
+          "objectiveIds": [
+            "2.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kb-chunking-parsing.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An insurance company has policy documents of up to 300 pages. It wants a search tool to return only the passage that answers a question. What should the company do to the documents before it creates embeddings?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Split them into smaller chunks",
+              "explanation": "Each chunk gets its own embedding, so the search can return one passage instead of a whole document."
+            },
+            {
+              "id": "b",
+              "text": "Translate them into tokens by hand",
+              "explanation": "The model does tokenizing by itself. It also gives units that are far too small to answer a question."
+            },
+            {
+              "id": "c",
+              "text": "Add random noise to each page",
+              "explanation": "Adding noise is part of training a diffusion model. It would damage the documents."
+            },
+            {
+              "id": "d",
+              "text": "Train a new model on each document",
+              "explanation": "Training is costly and is not needed for search. The task is to prepare documents."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The tool must return \"only the passage\", so the unit of search has to be smaller than a document."
+        },
+        {
+          "id": "C-2.1.1-03",
+          "objectiveIds": [
+            "2.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
+            "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+          ],
+          "lastVerified": "2026-12-26",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A model receives a photo of a broken tap together with the typed question \"Which part do I need?\" and answers in text. Which term BEST describes this model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Multi-modal model",
+              "explanation": "It takes two types of input, an image and text. Working with more than one data type is what multi-modal means."
+            },
+            {
+              "id": "b",
+              "text": "Diffusion model",
+              "explanation": "A diffusion model is known for creating images from noise. This model reads an image and writes text."
+            },
+            {
+              "id": "c",
+              "text": "Embedding model",
+              "explanation": "An embedding model returns vectors. This one returns an answer that a person can read."
+            },
+            {
+              "id": "d",
+              "text": "Text-only LLM",
+              "explanation": "A text-only model could read the question, but it could not use the photo."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Two kinds of input arrive together: \"a photo\" and a \"typed question\"."
+        }
+      ]
+    }
+  ]
 }

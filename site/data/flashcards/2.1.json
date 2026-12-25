@@ -2,5 +2,83 @@
   "schemaVersion": 1,
   "taskId": "2.1",
   "complete": false,
-  "items": []
+  "items": [
+    {
+      "id": "F-2.1.1-01",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a token for a language model?",
+      "back": "The unit it reads and writes: a word, part of a word or punctuation. Billing for text is usually based on tokens."
+    },
+    {
+      "id": "F-2.1.1-02",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kb-chunking-parsing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between chunking and tokenizing?",
+      "back": "Chunking splits documents into passages for search. Tokenizing splits text into tiny units that the model processes."
+    },
+    {
+      "id": "F-2.1.1-03",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does self-attention do in a transformer?",
+      "back": "It looks at all parts of a sequence together and weighs which parts matter most for each other."
+    },
+    {
+      "id": "F-2.1.1-04",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A search for \"cheap flights\" also finds a page titled \"low-cost air travel\". What makes this possible?",
+      "back": "Embeddings. Texts with similar meaning have vectors that are close together, even with different words."
+    },
+    {
+      "id": "F-2.1.1-05",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "How does a diffusion model create an image?",
+      "back": "It starts from noise and removes the noise step by step, because it learned to reverse the noising process."
+    }
+  ]
 }
