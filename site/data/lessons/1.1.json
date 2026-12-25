@@ -379,6 +379,323 @@
           "clue": "The large gap between training results and results on new records is the sign."
         }
       ]
+    },
+    {
+      "id": "L-1.1.2",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/neural-network/",
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "How AI, ML, deep learning, GenAI and agentic AI compare",
+      "minutes": 12,
+      "oneSentence": "AI is the whole field, ML is AI that learns from data, deep learning is ML with many-layered neural networks, GenAI uses deep learning to **create**, and agentic AI uses models to **act**.",
+      "whyItMatters": "These words are often used as if they were equal. They are not, and the difference decides cost and design. A company that asks for \"AI\" may need a simple rule, a small ML model, or an agent with access to its systems.\n\nThe exam gives you a short story and asks which term fits **best**. More than one term is often true, so you must pick the most exact one.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Start with AI",
+            "text": "Any system that does tasks we link with human thinking. A chess program built only from hand-written rules counts, even though it learns nothing."
+          },
+          {
+            "title": "Narrow to ML",
+            "text": "The rules are no longer written by hand. The system learns them from data, such as past loan records. It often works well on tables of numbers."
+          },
+          {
+            "title": "Narrow to deep learning",
+            "text": "The model is a neural network with many layers. It can find useful features in raw images, sound and text by itself, but it needs more data and compute."
+          },
+          {
+            "title": "Look at the output for GenAI",
+            "text": "Many ML models return a label, a number or a group. A GenAI model returns new content: a paragraph, a picture, a piece of code. Today it is built on deep learning."
+          },
+          {
+            "title": "Look at the behaviour for agentic AI",
+            "text": "The system gets a goal, plans steps, calls tools, checks results and continues. It usually has a GenAI model inside, which does the reasoning."
+          },
+          {
+            "title": "Ask two questions",
+            "text": "\"What comes out?\" separates prediction from generation. \"Who takes the next step?\" separates GenAI from agentic AI."
+          }
+        ],
+        "diagram": {
+          "alt": "Nested boxes: AI contains ML, ML contains deep learning, and GenAI is built on deep learning. Agentic AI combines a model with planning and tools.",
+          "lines": [
+            "+-- AI ----------------------------+",
+            "| hand-written rules               |",
+            "| +-- ML ------------------------+ |",
+            "| | learns from data             | |",
+            "| | +-- Deep learning ---------+ | |",
+            "| | | many-layer networks      | | |",
+            "| | | GenAI: creates content   | | |",
+            "| | +--------------------------+ | |",
+            "| +------------------------------+ |",
+            "+----------------------------------+",
+            "Agentic AI = model + plan + tools"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "AI",
+          "meaning": "The widest term. It includes rule-based systems and everything below."
+        },
+        {
+          "term": "ML",
+          "meaning": "AI that learns patterns from data."
+        },
+        {
+          "term": "Deep learning",
+          "meaning": "ML that uses neural networks with many layers."
+        },
+        {
+          "term": "GenAI",
+          "meaning": "AI that creates new content. Modern GenAI is built on deep learning."
+        },
+        {
+          "term": "Agentic AI",
+          "meaning": "AI that pursues a goal by planning and using tools, with little supervision."
+        }
+      ],
+      "analogy": "Think of types in code. **AI** is the base type, **ML** extends it, and **deep learning** extends ML. **GenAI** is a deep learning class whose method returns new content. **Agentic AI** is different: it is less a subclass and more an orchestrator service. It holds a reference to a model, calls other APIs, keeps state, and loops until the job is done.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "A platform to build, train and deploy ML models, including deep learning models.",
+          "chooseWhen": "You need a prediction from your own data, or full control of the model."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Foundation models through a managed API.",
+          "chooseWhen": "You need generated content and do not want to host a model."
+        },
+        {
+          "service": "Amazon Bedrock AgentCore",
+          "listStatus": "in-scope",
+          "what": "Services to build, deploy and run agents with any framework or model.",
+          "chooseWhen": "The system must act on a goal, in production."
+        },
+        {
+          "service": "Strands Agents",
+          "listStatus": "in-scope",
+          "what": "An open source framework from AWS for writing agent logic.",
+          "chooseWhen": "Your developers want to define an agent in code."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Simple ML on a table is usually the cheapest to run. Deep learning needs more compute. An agent may call a model many times for one task."
+        },
+        {
+          "aspect": "speed",
+          "text": "One prediction or one generated reply is a single call. An agent takes several steps, so the user waits longer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Deep learning is strong on images, sound and text. On a small table, simpler ML can be just as good and easier to explain."
+        },
+        {
+          "aspect": "risk",
+          "text": "A wrong prediction or a wrong text can be checked before use. An agent can act on its mistake, so limit its permissions and ask for approval on important steps."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"follows rules written by experts, does not learn\"",
+            "pointsTo": "AI, but not ML"
+          },
+          {
+            "clue": "\"learns from past records to predict a value\"",
+            "pointsTo": "ML"
+          },
+          {
+            "clue": "\"neural network with many layers\"",
+            "pointsTo": "Deep learning"
+          },
+          {
+            "clue": "\"writes, draws, summarizes\"",
+            "pointsTo": "GenAI"
+          },
+          {
+            "clue": "\"plans, uses tools, completes a task\"",
+            "pointsTo": "Agentic AI"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing \"AI\" because it is always true.",
+            "truth": "The question asks for the best term. Pick the most exact one that fits the story."
+          },
+          {
+            "trap": "Thinking that all deep learning is generative.",
+            "truth": "A deep network that labels X-ray images predicts a class. It creates nothing."
+          },
+          {
+            "trap": "Thinking that agentic AI is just a bigger model.",
+            "truth": "The difference is behaviour: planning, tools and actions. The model inside can be the same."
+          },
+          {
+            "trap": "Thinking that newer is better.",
+            "truth": "A rule or a small ML model is often cheaper, faster and easier to explain."
+          }
+        ]
+      },
+      "memoryHook": "Five verbs, from wide to active: AI **imitates**, ML **learns**, deep learning **layers**, GenAI **creates**, agentic AI **acts**.",
+      "rememberThis": [
+        "AI > ML > deep learning: each one sits inside the one before.",
+        "Rule-based systems can be AI, but they are not ML.",
+        "GenAI is about the output: new content.",
+        "Agentic AI is about the behaviour: it plans, uses tools and acts.",
+        "An agent usually has a GenAI model inside. A GenAI app is not always an agent."
+      ],
+      "altExplanation": "Picture a hotel. A door that opens when someone stands in front of it follows a fixed rule: at most simple **AI**. A system that learned from five years of bookings to predict next week's guests is **ML**. If it reads faces in camera images with a many-layered network, it is **deep learning**.\n\nA tool that writes the welcome letter is **GenAI**. A digital concierge that hears \"plan my Saturday\", checks the weather, books a table and orders the taxi is **agentic AI**. The concierge may use the letter-writing model, but its job is to get things done.",
+      "check": [
+        {
+          "id": "C-1.1.2-01",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/neural-network/",
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which type of AI is defined by its use of neural networks with many layers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deep learning",
+              "explanation": "Deep learning is ML that passes data through many layers of a neural network."
+            },
+            {
+              "id": "b",
+              "text": "Generative AI",
+              "explanation": "This is defined by its output, which is new content. It uses deep learning, but the layers are not what defines it."
+            },
+            {
+              "id": "c",
+              "text": "Agentic AI",
+              "explanation": "This is defined by behaviour: planning, using tools and acting towards a goal."
+            },
+            {
+              "id": "d",
+              "text": "Rule-based AI",
+              "explanation": "Experts write the rules by hand. No network is involved, and nothing is learned."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Neural networks with many layers\" is the definition of one term."
+        },
+        {
+          "id": "C-1.1.2-02",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/artificial-intelligence/",
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A tax office uses a program with 400 rules written by its experts. The program flags unusual returns, and its behaviour changes only when an expert edits a rule. How is this program BEST described?",
+          "options": [
+            {
+              "id": "a",
+              "text": "AI that is not ML",
+              "explanation": "It does work that normally needs an expert, but it learns nothing from data. Rule-based systems can be AI without being ML."
+            },
+            {
+              "id": "b",
+              "text": "Supervised ML",
+              "explanation": "Supervised ML learns from labeled examples. Here people write every rule by hand."
+            },
+            {
+              "id": "c",
+              "text": "Deep learning",
+              "explanation": "Deep learning needs a neural network that learns from data. This program has only rules."
+            },
+            {
+              "id": "d",
+              "text": "Generative AI",
+              "explanation": "The program flags returns. It does not create new content."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Its behaviour \"changes only when an expert edits a rule\", so it does not learn."
+        },
+        {
+          "id": "C-1.1.2-03",
+          "objectiveIds": [
+            "1.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/agentic-ai/",
+            "https://aws.amazon.com/what-is/generative-ai/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Two systems use the same large language model. The first drafts an email when asked. The second is told \"get this invoice paid\", then finds the invoice, contacts the customer and updates the ledger. What makes the second system different?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is agentic, because it plans and takes actions to reach a goal",
+              "explanation": "The model is the same, but the second system decides steps and uses other systems. That behaviour makes it agentic."
+            },
+            {
+              "id": "b",
+              "text": "It is generative, because it uses a large language model",
+              "explanation": "Both systems use the model to generate text, so this does not separate them."
+            },
+            {
+              "id": "c",
+              "text": "It is supervised, because it was given a goal",
+              "explanation": "Supervised learning means training on labeled data. A goal given at run time is not a label."
+            },
+            {
+              "id": "d",
+              "text": "It is deep learning, because its task is more complex",
+              "explanation": "Both use a deep learning model. The complexity of the task does not change the type of model."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Both use \"the same large language model\", so the difference must be in the behaviour."
+        }
+      ]
     }
   ]
 }

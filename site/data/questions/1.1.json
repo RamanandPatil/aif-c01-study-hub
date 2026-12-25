@@ -225,6 +225,228 @@
         "b"
       ],
       "clue": "Training builds or changes the model. Inferencing only uses it."
+    },
+    {
+      "id": "Q-1.1.2-01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What do machine learning and deep learning have in common?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both learn patterns from data",
+          "explanation": "Deep learning is a type of ML, so both learn from data instead of following hand-written rules."
+        },
+        {
+          "id": "b",
+          "text": "Both need many-layered networks",
+          "explanation": "Only deep learning needs them. ML also includes methods such as decision trees."
+        },
+        {
+          "id": "c",
+          "text": "Both always create new content",
+          "explanation": "Creating content is the mark of generative AI. Many ML and deep learning models only predict."
+        },
+        {
+          "id": "d",
+          "text": "Both work without any training",
+          "explanation": "A model of either kind must be trained before it can be used."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The question asks for something true of both, so remove what is true only of deep learning."
+    },
+    {
+      "id": "Q-1.1.2-02",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank wants to predict the chance that a customer will repay a loan. It has a table of 80,000 past loans with 15 columns. Auditors want to see which columns drive each result. Which approach is the BEST first choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A simple ML model, such as a decision tree",
+          "explanation": "The data is a table and the result must be explained. Simple ML handles this well, at low cost."
+        },
+        {
+          "id": "b",
+          "text": "A deep neural network with many layers",
+          "explanation": "It may work, but it is harder to explain and needs more compute. The auditors' need makes it a poor first choice."
+        },
+        {
+          "id": "c",
+          "text": "A generative AI model that writes loan reports",
+          "explanation": "The bank needs a probability, not new text."
+        },
+        {
+          "id": "d",
+          "text": "An AI agent that contacts customers about loans",
+          "explanation": "The bank asked for a prediction. Nothing in the need calls for planning or actions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A table\" and \"which columns drive each result\" point to a simple model that is easy to explain."
+    },
+    {
+      "id": "Q-1.1.2-03",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum wants software that produces a new audio script for each exhibit, in the style of its existing guides. Which type of AI fits this need BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Generative AI",
+          "explanation": "The software must create new text in a given style, which is what generative AI does."
+        },
+        {
+          "id": "b",
+          "text": "Rule-based AI",
+          "explanation": "Fixed rules can fill in templates, but they cannot write a new script in a learned style."
+        },
+        {
+          "id": "c",
+          "text": "Clustering",
+          "explanation": "Clustering puts similar items into groups. It does not write anything."
+        },
+        {
+          "id": "d",
+          "text": "Agentic AI",
+          "explanation": "An agent plans and uses tools to reach a goal. Here one kind of content is produced on request, with no actions to take."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Produces a new audio script\" asks for new content, not for a prediction or an action."
+    },
+    {
+      "id": "Q-1.1.2-04",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A parcel company compares two designs. Design 1 predicts which parcels will be late. Design 2 finds parcels that will be late, picks a new route, books it with a carrier and tells the customer. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Design 1 is predictive ML, and design 2 is agentic AI",
+          "explanation": "Design 1 returns a prediction. Design 2 decides and carries out several steps with other systems."
+        },
+        {
+          "id": "b",
+          "text": "Design 1 is generative AI, and design 2 is predictive ML",
+          "explanation": "Design 1 creates no content, and design 2 does far more than predict."
+        },
+        {
+          "id": "c",
+          "text": "Both are generative AI, because both use a model",
+          "explanation": "Using a model does not make a system generative. Design 1 only predicts."
+        },
+        {
+          "id": "d",
+          "text": "Both are agentic AI, because both deal with late parcels",
+          "explanation": "The business topic does not decide the type. Design 1 takes no action at all."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare the verbs: \"predicts\" against \"picks\", \"books\" and \"tells\"."
+    },
+    {
+      "id": "Q-1.1.2-05",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/",
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which statements about deep learning are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a type of machine learning",
+          "explanation": "Deep learning is the part of ML that uses many-layered neural networks."
+        },
+        {
+          "id": "b",
+          "text": "It is the basis of large language models",
+          "explanation": "Large language models are very large deep learning models trained on text."
+        },
+        {
+          "id": "c",
+          "text": "It works only with labeled data",
+          "explanation": "Deep learning can use labeled or unlabeled data. LLMs, for example, learn from huge amounts of raw text."
+        },
+        {
+          "id": "d",
+          "text": "It is another name for all AI",
+          "explanation": "AI is much wider. It also includes simple ML and rule-based systems."
+        },
+        {
+          "id": "e",
+          "text": "It needs experts to write each rule",
+          "explanation": "The network learns from data. Hand-written rules belong to rule-based systems."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Check each statement against the order AI > ML > deep learning."
     }
   ]
 }

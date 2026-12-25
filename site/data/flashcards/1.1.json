@@ -63,6 +63,85 @@
       "kind": "scenario",
       "front": "A model does poorly on its training data and on new data. What is the problem?",
       "back": "Underfitting. The model did not learn the pattern between input and output."
+    },
+    {
+      "id": "F-1.1.2-01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between AI and ML?",
+      "back": "AI is the whole field, including hand-written rules. ML is the part of AI that learns from data."
+    },
+    {
+      "id": "F-1.1.2-02",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between GenAI and agentic AI?",
+      "back": "GenAI creates content when asked. Agentic AI plans steps, uses tools and acts to reach a goal."
+    },
+    {
+      "id": "F-1.1.2-03",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A deep neural network sorts photos into \"cracked\" and \"not cracked\". Is it generative AI?",
+      "back": "No. It predicts a class. Generative AI creates new content."
+    },
+    {
+      "id": "F-1.1.2-04",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A system uses only rules written by experts and never learns. Is it AI, ML or both?",
+      "back": "It can be called AI, but it is not ML, because it learns nothing from data."
+    },
+    {
+      "id": "F-1.1.2-05",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team wants to run AI agents in production with any framework or model. Which AWS service fits?",
+      "back": "Amazon Bedrock AgentCore. It gives services to build, deploy and operate agents."
     }
   ]
 }
