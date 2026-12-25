@@ -1,6 +1,465 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "F-1.2.1-01",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Name the three ways in which AI adds business value, as listed in the exam guide.",
+      "back": "Supporting human decisions, scaling a solution, and automation."
+    },
+    {
+      "id": "F-1.2.1-02",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between decision support and automation?",
+      "back": "In decision support, a person decides with the model's help. In automation, the system completes the task."
+    },
+    {
+      "id": "F-1.2.1-03",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Spam filtering depends on many overlapping signals, and the rules change all the time. Why is ML a good fit?",
+      "back": "You cannot write and maintain all the rules by hand, so the model learns them from examples."
+    },
+    {
+      "id": "F-1.2.1-04",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model suggests which loan requests to check first, and staff approve each loan. Which value does it add?",
+      "back": "Decision support. The model ranks the work, and people keep the decision."
+    },
+    {
+      "id": "F-1.2.1-05",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A company wants to automate data entry from scanned forms. Which AWS service fits best?",
+      "back": "Amazon Textract. It extracts text, form fields and tables from documents."
+    },
+    {
+      "id": "F-1.2.2-01",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does a cost-benefit analysis for an ML project compare?",
+      "back": "The full cost (data, training, hosting, monitoring, retraining) with the value that the solution brings."
+    },
+    {
+      "id": "F-1.2.2-02",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between a deterministic and a probabilistic result?",
+      "back": "Deterministic: the same input always gives the same result. Probabilistic: a likely answer that can be wrong."
+    },
+    {
+      "id": "F-1.2.2-03",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "An online shop gives free delivery for orders above 50 euros. Should it use ML to decide this?",
+      "back": "No. One fixed rule gives the exact answer each time."
+    },
+    {
+      "id": "F-1.2.2-04",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "Why should you build a rule-based baseline before an ML model?",
+      "back": "It may be good enough. If not, it gives you a number that ML must beat."
+    },
+    {
+      "id": "F-1.2.2-05",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model would save 2,000 euros a year and cost 30,000 euros a year to run. What should the company do?",
+      "back": "Do not build it. The cost is higher than the benefit."
+    },
+    {
+      "id": "F-1.2.3-01",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is regression in ML?",
+      "back": "Supervised learning that predicts a number, such as a price or a temperature."
+    },
+    {
+      "id": "F-1.2.3-02",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between binary and multiclass classification?",
+      "back": "Binary has two possible answers. Multiclass has three or more."
+    },
+    {
+      "id": "F-1.2.3-03",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A supermarket wants to find types of shoppers, but has no list of types. Which technique fits?",
+      "back": "Clustering. The groups are unknown, so there are no labels."
+    },
+    {
+      "id": "F-1.2.3-04",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model reads 60 numeric sensor values and answers \"healthy\" or \"faulty\". Which technique is this?",
+      "back": "Classification. The output is a category, even though the input is numeric."
+    },
+    {
+      "id": "F-1.2.3-05",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A port wants to predict how many minutes late each ship will arrive. Which technique fits?",
+      "back": "Regression. The output is a number on a scale."
+    },
+    {
+      "id": "F-1.2.4-01",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a recommendation system?",
+      "back": "A system that suggests items to a user, based on what that user and others viewed, bought or liked."
+    },
+    {
+      "id": "F-1.2.4-02",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service creates product recommendations from user behaviour?",
+      "back": "Amazon Personalize."
+    },
+    {
+      "id": "F-1.2.4-03",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/nlp/",
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between speech recognition and NLP?",
+      "back": "Speech recognition turns audio into text. NLP finds the meaning of text."
+    },
+    {
+      "id": "F-1.2.4-04",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A new customer wants a fraud model on AWS. Why is Amazon Fraud Detector not an option, and what can be used?",
+      "back": "It is closed to new customers since November 2025. A model on Amazon SageMaker AI can be used."
+    },
+    {
+      "id": "F-1.2.4-05",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does a knowledge base add to a foundation model?",
+      "back": "Facts from your documents. Matching text is found and added to the prompt. The model itself does not change."
+    },
+    {
+      "id": "F-1.2.5-01",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service turns recorded calls into text?",
+      "back": "Amazon Transcribe."
+    },
+    {
+      "id": "F-1.2.5-02",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Which AWS service finds sentiment, names and key phrases in text?",
+      "back": "Amazon Comprehend."
+    },
+    {
+      "id": "F-1.2.5-03",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/polly/",
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between Amazon Polly and Amazon Transcribe?",
+      "back": "Polly turns text into speech. Transcribe turns speech into text."
+    },
+    {
+      "id": "F-1.2.5-04",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In Amazon Lex, what are an intent and a slot?",
+      "back": "An intent is what the user wants. A slot is a detail that the bot needs, such as a date."
+    },
+    {
+      "id": "F-1.2.5-05",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "No ready-made AI service can detect a rare fault in your own machine data. Which AWS service should you use?",
+      "back": "Amazon SageMaker AI. You can build, train and host your own model there."
+    },
+    {
+      "id": "F-1.2.6-01",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "When does traditional ML fit better than a foundation model? Name three signs.",
+      "back": "A narrow prediction on a table, a strict need to explain, and tight limits on cost or answer time."
+    },
+    {
+      "id": "F-1.2.6-02",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Why can a foundation model start without your own training data?",
+      "back": "It is already trained on broad data, so a prompt can be enough for many tasks."
+    },
+    {
+      "id": "F-1.2.6-03",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A sensor with no internet connection must detect a fault within milliseconds. Traditional ML or a foundation model?",
+      "back": "A small traditional model. It is fast and can run on limited hardware."
+    },
+    {
+      "id": "F-1.2.6-04",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A foundation model writes a reason for its own decision. Is this a reliable explanation for a regulator?",
+      "back": "No. It is believable text, not proof of how the model reached the decision."
+    },
+    {
+      "id": "F-1.2.6-05",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A bank needs an explainable risk score and a friendly letter for each customer. Which design fits?",
+      "back": "Combine them: a traditional model for the score, and a foundation model for the letter."
+    }
+  ]
 }

@@ -1,6 +1,1325 @@
 {
   "schemaVersion": 1,
   "taskId": "1.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-1.2.1-01",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "According to AWS guidance, which situation is a good reason to use machine learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rules are too many and too complex to write by hand",
+          "explanation": "When many factors overlap, people cannot code the rules well. A model can learn them from data."
+        },
+        {
+          "id": "b",
+          "text": "The result can be calculated with one fixed formula",
+          "explanation": "A formula is exact and cheap. ML adds cost and uncertainty."
+        },
+        {
+          "id": "c",
+          "text": "The team wants to use a modern technology",
+          "explanation": "A wish for new technology is not a business reason."
+        },
+        {
+          "id": "d",
+          "text": "The company has no data about the problem",
+          "explanation": "A model needs data to learn from. Without data, it cannot be trained."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Think about what a model does better than hand-written code."
+    },
+    {
+      "id": "Q-1.2.1-02",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An energy company wants to help its engineers choose which of 6,000 transformers to inspect first. The engineers know the sites and must stay responsible for the choice. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A model that ranks transformers by failure risk for the engineers",
+          "explanation": "The model gives useful information, and the engineers keep the responsibility. This is decision support."
+        },
+        {
+          "id": "b",
+          "text": "A model that sends repair crews without telling the engineers",
+          "explanation": "This removes the engineers from a choice that they must stay responsible for."
+        },
+        {
+          "id": "c",
+          "text": "A fixed rule that inspects the transformers in alphabetical order",
+          "explanation": "This is simple, but it does not help to find the most urgent ones."
+        },
+        {
+          "id": "d",
+          "text": "A chatbot that answers customer questions about power cuts",
+          "explanation": "This may be useful, but it does not help to choose inspections."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Help its engineers choose\" and \"must stay responsible\" describe support for a human decision."
+    },
+    {
+      "id": "Q-1.2.1-03",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A publisher gets 12,000 reader letters each week in many styles. Two editors read them and sort them by subject. The editors now read only a tenth of the letters. A wrong subject is easy to correct later. What is the BEST use of AI?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sort the letters automatically, and send the unclear ones to the editors",
+          "explanation": "The volume is too high for two people, and mistakes are cheap. The editors handle only the difficult letters."
+        },
+        {
+          "id": "b",
+          "text": "Let the model suggest a subject, and have the editors approve each letter",
+          "explanation": "The editors would still have to handle all 12,000 letters, so the problem stays."
+        },
+        {
+          "id": "c",
+          "text": "Reject letters that are not written in a fixed format",
+          "explanation": "This removes the problem by losing readers. It does not sort the letters."
+        },
+        {
+          "id": "d",
+          "text": "Write one rule for each possible sentence in a letter",
+          "explanation": "People write in too many different ways. Nobody can list all the sentences."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Read only a tenth\" shows the volume problem, and \"easy to correct later\" shows that automation is safe."
+    },
+    {
+      "id": "Q-1.2.1-04",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A lender and a music app both use models. The lender's model affects who gets a mortgage. The app's model picks the next song. Which design is the BEST match for the two risks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Human review for the mortgage model, and full automation for the song model",
+          "explanation": "A wrong mortgage decision can harm a person. A wrong song costs a few seconds."
+        },
+        {
+          "id": "b",
+          "text": "Full automation for both models, because both must be fast",
+          "explanation": "Speed is not the only need. A wrong mortgage decision has serious effects."
+        },
+        {
+          "id": "c",
+          "text": "Human review for both models, because no model is perfect",
+          "explanation": "Reviewing each song would cost a lot and bring almost no benefit."
+        },
+        {
+          "id": "d",
+          "text": "Full automation for the mortgage model, and human review for the song model",
+          "explanation": "This puts the human effort where a mistake matters least."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Compare what happens when each model is wrong."
+    },
+    {
+      "id": "Q-1.2.1-05",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which are business benefits that AI can bring? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Processing far more items than staff could handle",
+          "explanation": "This is scale, one of the main reasons to use ML."
+        },
+        {
+          "id": "b",
+          "text": "Helping staff to make better informed decisions",
+          "explanation": "This is decision support. The model informs, and people decide."
+        },
+        {
+          "id": "c",
+          "text": "A guarantee that each result is correct",
+          "explanation": "Models give likely answers. They always make some mistakes."
+        },
+        {
+          "id": "d",
+          "text": "No further need to collect or check data",
+          "explanation": "Models depend on good data, during training and after it."
+        },
+        {
+          "id": "e",
+          "text": "No cost after the first version is released",
+          "explanation": "Hosting, monitoring and retraining continue to cost money."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Be careful with words such as \"guarantee\" and \"no further need\"."
+    },
+    {
+      "id": "Q-1.2.2-01",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does it mean that the output of an ML model is probabilistic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a likely answer that can be wrong",
+          "explanation": "A model predicts from patterns. It does not prove that the answer is correct."
+        },
+        {
+          "id": "b",
+          "text": "It is an exact answer that never changes",
+          "explanation": "This describes a deterministic calculation, such as a tax formula."
+        },
+        {
+          "id": "c",
+          "text": "It is a random answer without any pattern",
+          "explanation": "A trained model uses patterns from data. Its answers are not random guesses."
+        },
+        {
+          "id": "d",
+          "text": "It is an answer that people must type in",
+          "explanation": "People may check the output, but the model produces it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The word comes from \"probability\"."
+    },
+    {
+      "id": "Q-1.2.2-02",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A parking company wants to decide automatically if a car may enter. The rule is simple: the number plate must be in the list of paid customers. A camera already delivers the plate as text. What is the BEST way to make the decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look up the plate in the customer database",
+          "explanation": "The answer is an exact yes or no. A simple lookup gives it, at almost no cost."
+        },
+        {
+          "id": "b",
+          "text": "Train a classifier on past entries",
+          "explanation": "It would only guess who may enter, although the exact answer is in the database."
+        },
+        {
+          "id": "c",
+          "text": "Ask a large language model about each plate",
+          "explanation": "This adds cost and delay, and the model could still be wrong."
+        },
+        {
+          "id": "d",
+          "text": "Group the plates with a clustering algorithm",
+          "explanation": "Similar plates have nothing to do with who has paid."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"The rule is simple\" and \"already delivers the plate as text\" show that no prediction is needed."
+    },
+    {
+      "id": "Q-1.2.2-03",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A start-up wants to predict failures of a machine that it began to sell last month. Only four machines are in use, and none has failed so far. What is the MAIN reason not to train a model now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is not enough data about failures",
+          "explanation": "A supervised model needs examples of failures. The start-up has none."
+        },
+        {
+          "id": "b",
+          "text": "Failures are impossible to predict with ML",
+          "explanation": "Predictive maintenance is a common ML use case. The missing data is the problem."
+        },
+        {
+          "id": "c",
+          "text": "Machine data cannot be used for training",
+          "explanation": "Sensor data and records from machines are often used for ML."
+        },
+        {
+          "id": "d",
+          "text": "ML models can work only with text and images",
+          "explanation": "ML works with tables and time series too."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Only four machines\" and \"none has failed\" describe the data problem."
+    },
+    {
+      "id": "Q-1.2.2-04",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank checks transfers in two steps. Step 1 blocks transfers above a legal limit. Step 2 looks for unusual behaviour that nobody can describe exactly. Which design is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed rule for step 1, and an ML model for step 2",
+          "explanation": "The limit is exact, so a rule is right. Unusual behaviour has no clear rule, so a model helps."
+        },
+        {
+          "id": "b",
+          "text": "An ML model for step 1, and a fixed rule for step 2",
+          "explanation": "This is reversed. A model could miss the legal limit, and no rule describes unusual behaviour."
+        },
+        {
+          "id": "c",
+          "text": "An ML model for both steps, to keep the design simple",
+          "explanation": "A legal limit must always be applied. A model cannot guarantee that."
+        },
+        {
+          "id": "d",
+          "text": "Fixed rules for both steps, to keep the cost low",
+          "explanation": "The scenario says that nobody can describe the unusual behaviour exactly."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One step has an exact limit. The other has behaviour \"that nobody can describe exactly\"."
+    },
+    {
+      "id": "Q-1.2.2-05",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which situations are reasons to avoid an AI solution? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The law requires one exact result that a formula can give",
+          "explanation": "An exact, calculated result does not need a prediction."
+        },
+        {
+          "id": "b",
+          "text": "The expected savings are lower than the running costs",
+          "explanation": "The cost-benefit analysis is negative, so the project loses money."
+        },
+        {
+          "id": "c",
+          "text": "The task includes millions of images each week",
+          "explanation": "High volume is a reason to use AI, not to avoid it."
+        },
+        {
+          "id": "d",
+          "text": "The input is free text in many different styles",
+          "explanation": "Varied text is hard for fixed rules and is a common use of NLP."
+        },
+        {
+          "id": "e",
+          "text": "The results will support experts in their decisions",
+          "explanation": "Decision support is one of the main ways in which AI adds value."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for an exact answer and for a negative business case."
+    },
+    {
+      "id": "Q-1.2.3-01",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What is the output of a classification model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One category from a known list",
+          "explanation": "The categories are defined before training, and the model picks one for each item."
+        },
+        {
+          "id": "b",
+          "text": "A value on a continuous scale",
+          "explanation": "This is the output of regression."
+        },
+        {
+          "id": "c",
+          "text": "Groups that the model discovers",
+          "explanation": "This is the output of clustering."
+        },
+        {
+          "id": "d",
+          "text": "A reward for each action taken",
+          "explanation": "Rewards belong to reinforcement learning, and they are a training signal."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The categories exist before the training starts."
+    },
+    {
+      "id": "Q-1.2.3-02",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A used-car website wants to suggest a selling price for each car. It has 300,000 past sales with mileage, age, brand and final price. Which technique fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Regression",
+          "explanation": "The final price is a number, and the past sales contain the known answers."
+        },
+        {
+          "id": "b",
+          "text": "Classification",
+          "explanation": "This would fit if the output were a category, such as \"sells\" or \"does not sell\"."
+        },
+        {
+          "id": "c",
+          "text": "Clustering",
+          "explanation": "Groups of similar cars do not directly give a price for one car."
+        },
+        {
+          "id": "d",
+          "text": "Reinforcement learning",
+          "explanation": "No agent takes actions and receives rewards here."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A selling price\" is a number."
+    },
+    {
+      "id": "Q-1.2.3-03",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/unsupervised-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A charity has a list of 90,000 donors with age, region and giving history. It wants to discover groups of similar donors, so that it can write a different letter for each group. No groups exist today. Which technique fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clustering",
+          "explanation": "The charity wants to discover groups, and no labels exist."
+        },
+        {
+          "id": "b",
+          "text": "Multiclass classification",
+          "explanation": "This needs groups that are already defined, with labeled examples."
+        },
+        {
+          "id": "c",
+          "text": "Regression",
+          "explanation": "The charity asks for groups, not for a number."
+        },
+        {
+          "id": "d",
+          "text": "Binary classification",
+          "explanation": "This needs two known categories and labels for each donor."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Discover groups\" and \"no groups exist today\"."
+    },
+    {
+      "id": "Q-1.2.3-04",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A bank's model receives income, age and debt as numbers. It returns a probability of 0.83 that a customer will miss a payment, and the bank uses this to mark the customer as \"high risk\" or \"low risk\". Which technique is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Binary classification",
+          "explanation": "The purpose is to choose one of two known categories. The probability is a step towards that choice."
+        },
+        {
+          "id": "b",
+          "text": "Regression",
+          "explanation": "The probability is a number, but it is the chance of a category. The bank does not predict an amount."
+        },
+        {
+          "id": "c",
+          "text": "Clustering",
+          "explanation": "The two categories are known in advance. The model does not discover them."
+        },
+        {
+          "id": "d",
+          "text": "Multiclass classification",
+          "explanation": "There are only two possible categories, not three or more."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Do not be misled by the numbers. The result is one of two known categories."
+    },
+    {
+      "id": "Q-1.2.3-05",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A logistics company lists its ML ideas. Which of them are regression problems? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Predicting the fuel used on a route in liters",
+          "explanation": "The answer is a value on a scale, so this is regression."
+        },
+        {
+          "id": "b",
+          "text": "Predicting the delivery time of a parcel in hours",
+          "explanation": "The answer is a number, so this is regression."
+        },
+        {
+          "id": "c",
+          "text": "Deciding if a parcel is damaged or not",
+          "explanation": "There are two known categories, so this is binary classification."
+        },
+        {
+          "id": "d",
+          "text": "Finding natural groups among its delivery areas",
+          "explanation": "The groups are not known, so this is clustering."
+        },
+        {
+          "id": "e",
+          "text": "Choosing one of six vehicle types for a load",
+          "explanation": "There is a known list of categories, so this is multiclass classification."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for answers with a unit, such as liters or hours."
+    },
+    {
+      "id": "Q-1.2.4-01",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/forecast/latest/dg/doc-history.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "A system predicts next month's demand for each product from three years of daily sales. What is this type of application called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forecasting",
+          "explanation": "It predicts future values from past values in time order."
+        },
+        {
+          "id": "b",
+          "text": "Fraud detection",
+          "explanation": "Fraud detection looks for dishonest or unusual behaviour."
+        },
+        {
+          "id": "c",
+          "text": "Computer vision",
+          "explanation": "Computer vision works with images and video."
+        },
+        {
+          "id": "d",
+          "text": "Speech recognition",
+          "explanation": "Speech recognition turns audio into text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Next month's demand\" from \"three years of daily sales\" is a prediction over time."
+    },
+    {
+      "id": "Q-1.2.4-02",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A video platform wants to show each viewer films that they will probably enjoy. It has data on what each viewer watched and liked, but no ML experts. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Personalize",
+          "explanation": "It creates recommendations from data about user behaviour, and the team does not need ML experts."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "explanation": "It finds insights in text. It does not learn what viewers like."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "explanation": "It can describe what is in a film, but not who will enjoy it."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Transcribe",
+          "explanation": "It turns the spoken words of a film into text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Films that they will probably enjoy\" based on past behaviour is a recommendation."
+    },
+    {
+      "id": "Q-1.2.4-03",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/",
+        "https://aws.amazon.com/what-is/nlp/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A phone company records customer calls. It wants to know which calls had angry customers and what they were angry about. Which combination of AI applications does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speech recognition first, and then NLP",
+          "explanation": "The audio must become text. After that, NLP can find the mood and the subject."
+        },
+        {
+          "id": "b",
+          "text": "NLP first, and then speech recognition",
+          "explanation": "NLP needs text, and the recordings are audio. The order is wrong."
+        },
+        {
+          "id": "c",
+          "text": "Computer vision first, and then forecasting",
+          "explanation": "There are no images, and nothing is predicted over time."
+        },
+        {
+          "id": "d",
+          "text": "Fraud detection first, and then clustering",
+          "explanation": "An angry customer is not a dishonest one, and the recordings still have to become text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The input is audio, and the goal is the meaning of the words."
+    },
+    {
+      "id": "Q-1.2.4-04",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An airline has a tool that answers questions such as \"how many bags may I take?\" from its rule book. It now wants a tool that also finds a new flight after a cancellation, books it and sends the ticket. Which change does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add an agent that can plan the steps and call the booking system",
+          "explanation": "The new need is a task with several actions in other systems. That is agentic AI."
+        },
+        {
+          "id": "b",
+          "text": "Add more documents to the knowledge base behind the tool",
+          "explanation": "More documents improve the answers. They do not let the tool book a flight."
+        },
+        {
+          "id": "c",
+          "text": "Add a forecasting model that predicts future cancellations",
+          "explanation": "A prediction may help planning, but it does not rebook a passenger."
+        },
+        {
+          "id": "d",
+          "text": "Add speech recognition so that passengers can talk to the tool",
+          "explanation": "This changes how people ask. The tool would still only answer questions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Finds\", \"books\" and \"sends\" are actions, not answers."
+    },
+    {
+      "id": "Q-1.2.4-05",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/computer-vision/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A supermarket chain lists five projects. Which of them are computer vision applications? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counting free parking spaces from camera images",
+          "explanation": "The input is images, and the system must see the cars."
+        },
+        {
+          "id": "b",
+          "text": "Finding empty shelves in photos of the shop",
+          "explanation": "The input is photos, and the system must see what is missing."
+        },
+        {
+          "id": "c",
+          "text": "Predicting next week's milk sales for each shop",
+          "explanation": "This is forecasting, based on past sales."
+        },
+        {
+          "id": "d",
+          "text": "Suggesting recipes that match past purchases",
+          "explanation": "This is a recommendation system."
+        },
+        {
+          "id": "e",
+          "text": "Sorting customer emails by subject",
+          "explanation": "This is NLP, because the input is written text."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for projects where the input is a picture."
+    },
+    {
+      "id": "Q-1.2.5-01",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does Amazon Comprehend do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It finds insights such as sentiment and names in text",
+          "explanation": "Comprehend is an NLP service. Its input is text, and its output is facts about the text."
+        },
+        {
+          "id": "b",
+          "text": "It turns recorded speech into written text",
+          "explanation": "This is Amazon Transcribe."
+        },
+        {
+          "id": "c",
+          "text": "It builds chatbots that collect details from a user",
+          "explanation": "This is Amazon Lex."
+        },
+        {
+          "id": "d",
+          "text": "It reads forms and tables from scanned pages",
+          "explanation": "This is Amazon Textract."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Comprehend\" means \"understand\". Ask what is being understood."
+    },
+    {
+      "id": "Q-1.2.5-02",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A news website wants to publish each English article in Hindi, Marathi and Tamil within minutes. It has two developers and no ML team. Which solution has the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call Amazon Translate for each new article",
+          "explanation": "Translate is a managed service. The developers only send the text and store the result."
+        },
+        {
+          "id": "b",
+          "text": "Train a translation model in Amazon SageMaker AI",
+          "explanation": "This gives control, but it needs data, experts and hosting. The site has none of these."
+        },
+        {
+          "id": "c",
+          "text": "Build a bot in Amazon Lex for each language",
+          "explanation": "Lex manages conversations. It is not made for translating articles."
+        },
+        {
+          "id": "d",
+          "text": "Host an open source translation model on Amazon EC2",
+          "explanation": "It could work, but the two developers would have to run and update the servers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"No ML team\" and \"LEAST operational overhead\" point to a managed service that does exactly this job."
+    },
+    {
+      "id": "Q-1.2.5-03",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/polly/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online course provider wants to help students with weak eyesight by offering an audio version of each written lesson. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Polly",
+          "explanation": "The input is written text, and the output should be speech."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "explanation": "It would create text from audio. The provider has text already."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "explanation": "It builds conversations. A lesson that is read aloud is not a conversation."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Textract",
+          "explanation": "It extracts text from scans. The lessons are already digital text."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"An audio version of each written lesson\" gives you the direction."
+    },
+    {
+      "id": "Q-1.2.5-04",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "An insurer receives scanned claim forms with typed fields. It wants to get the text of each field, and then find out if the customer's comment is negative. Which pair of services fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract for the forms, and Amazon Comprehend for the comments",
+          "explanation": "Textract gets text and fields from the scan. Comprehend finds the sentiment of the comment."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend for the forms, and Amazon Textract for the comments",
+          "explanation": "This is reversed. Comprehend cannot read a scan, and Textract does not judge the mood."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe for the forms, and Amazon Comprehend for the comments",
+          "explanation": "The second part is right, but Transcribe works with audio and not with scans."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Textract for the forms, and Amazon Polly for the comments",
+          "explanation": "The first part is right, but Polly would only read the comment aloud."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "There are two steps: get text from a scan, and then judge the mood of that text."
+    },
+    {
+      "id": "Q-1.2.5-05",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank wants a voice bot for its phone line. The bot must hold the conversation, and the bank also wants written transcripts of calls with human staff. Which services does it need? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex",
+          "explanation": "Lex builds the voice bot and manages the conversation."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "explanation": "Transcribe turns the calls with staff into written text."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Translate",
+          "explanation": "Nobody asked for a second language."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Personalize",
+          "explanation": "Personalize gives recommendations. The bank did not ask for any."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Textract",
+          "explanation": "Textract reads scanned documents. The calls are audio."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Match one service to \"hold the conversation\" and one to \"written transcripts\"."
+    },
+    {
+      "id": "Q-1.2.6-01",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which statement about foundation models is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They can be used for many tasks without training from zero",
+          "explanation": "They are trained on broad data, and a prompt is often enough to start."
+        },
+        {
+          "id": "b",
+          "text": "They are always cheaper per request than small models",
+          "explanation": "They are much larger, so a request usually costs more."
+        },
+        {
+          "id": "c",
+          "text": "They always give the same answer to the same question",
+          "explanation": "Their output can change from one request to the next."
+        },
+        {
+          "id": "d",
+          "text": "They are easier to explain than decision trees",
+          "explanation": "A decision tree shows its steps. A foundation model has far too many parameters for that."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Be careful with \"always\". Look for the main strength of a general model."
+    },
+    {
+      "id": "Q-1.2.6-02",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A health insurer predicts which claims need a manual check. The regulator requires the insurer to show how each input influenced the result. The data is a table with 25 columns and known outcomes. Which choice is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An interpretable model, such as logistic regression",
+          "explanation": "It works well on a table, and the weight of each input can be shown."
+        },
+        {
+          "id": "b",
+          "text": "A large language model with a detailed prompt",
+          "explanation": "It is hard to show how each input influenced its result."
+        },
+        {
+          "id": "c",
+          "text": "A deep neural network with hundreds of layers",
+          "explanation": "It may be accurate, but it is hard to explain. A table with 25 columns rarely needs it."
+        },
+        {
+          "id": "d",
+          "text": "An image model trained on scanned claims",
+          "explanation": "The data is a table with known outcomes, not a set of images."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Show how each input influenced the result\" is a need for explainability."
+    },
+    {
+      "id": "Q-1.2.6-03",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel agency wants one assistant that answers questions, summarizes hotel reviews and translates offers. It has no ML team and wants to start this month. Which choice is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A foundation model in Amazon Bedrock",
+          "explanation": "One model can do all these language tasks through an API, with no training and no servers."
+        },
+        {
+          "id": "b",
+          "text": "Three custom models in Amazon SageMaker AI",
+          "explanation": "This would need data, experts and time for each task."
+        },
+        {
+          "id": "c",
+          "text": "A regression model that is trained on bookings",
+          "explanation": "Regression predicts numbers. It cannot answer, summarize or translate."
+        },
+        {
+          "id": "d",
+          "text": "A set of fixed rules for each question",
+          "explanation": "Questions and reviews vary too much for fixed rules."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Several language tasks, \"no ML team\" and \"start this month\"."
+    },
+    {
+      "id": "Q-1.2.6-04",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A card company must score 5,000 payments per second, each in less than 20 milliseconds and at a very low cost. The input is a row of 40 numbers. A manager prefers a foundation model, because it is \"the most advanced option\". What is the BEST advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a small ML model trained on past payments",
+          "explanation": "The input is a table row, and the limits on time and cost are strict. A small model fits both."
+        },
+        {
+          "id": "b",
+          "text": "Use a foundation model with a shorter prompt",
+          "explanation": "A shorter prompt helps a little, but a large model still has trouble with these limits."
+        },
+        {
+          "id": "c",
+          "text": "Use a foundation model with batch inference",
+          "explanation": "Batch can be cheaper, but the scores would arrive much too late."
+        },
+        {
+          "id": "d",
+          "text": "Use a larger foundation model with more parameters",
+          "explanation": "A larger model is usually slower and more expensive."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Less than 20 milliseconds\", \"very low cost\" and \"a row of 40 numbers\" are operational limits."
+    },
+    {
+      "id": "Q-1.2.6-05",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Which business needs point to a foundation model instead of a traditional ML model? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drafting product texts in several tones",
+          "explanation": "Creating new text in different styles is a strength of foundation models."
+        },
+        {
+          "id": "b",
+          "text": "Answering open questions about long documents",
+          "explanation": "This is a varied language task, and a foundation model handles it well."
+        },
+        {
+          "id": "c",
+          "text": "Predicting a price from ten numeric columns",
+          "explanation": "This is a narrow regression task on a table. Traditional ML fits."
+        },
+        {
+          "id": "d",
+          "text": "Showing an auditor the exact weight of each input",
+          "explanation": "This needs an interpretable model."
+        },
+        {
+          "id": "e",
+          "text": "Running on a small sensor with very little memory",
+          "explanation": "A foundation model is far too large. A small model fits."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for open tasks with language."
+    }
+  ]
 }
