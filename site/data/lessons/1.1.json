@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "L-1.1.1",
@@ -694,6 +694,942 @@
             "a"
           ],
           "clue": "Both use \"the same large language model\", so the difference must be in the behaviour."
+        }
+      ]
+    },
+    {
+      "id": "L-1.1.3",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
+        "https://aws.amazon.com/sagemaker/ai/pricing/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Types of inference",
+      "minutes": 14,
+      "oneSentence": "Inference can run in four ways, and you choose by asking: is someone waiting, how big is the input, and how steady is the traffic?",
+      "whyItMatters": "A trained model is useful only when it can answer. How you serve it decides the waiting time and a large part of the monthly bill. A server that runs all day for ten requests wastes money. A nightly job is useless to a customer who is waiting at the checkout.\n\nThe exam often describes a workload in two sentences and asks for the best inference type. The clue is nearly always in the **timing**, the **input size** or the **traffic pattern**.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask if anybody is waiting",
+            "text": "If the full dataset is ready and nobody waits for single answers, choose **batch**. SageMaker AI calls it batch transform. It starts compute, processes the data, saves the results and stops."
+          },
+          {
+            "title": "Check the size and the processing time",
+            "text": "If one request is very large or slow, choose **asynchronous**. The input goes to Amazon S3, the request waits in a queue, and the result is written to S3. Amazon SNS can send a message when it is ready."
+          },
+          {
+            "title": "Check the traffic",
+            "text": "If users wait and traffic is steady, choose **real-time**. An endpoint is always running, so answers are fast."
+          },
+          {
+            "title": "Look for idle periods",
+            "text": "If users wait but traffic comes in bursts with long quiet times, choose **serverless**. AWS starts compute when a request arrives and scales down to zero after it."
+          },
+          {
+            "title": "Accept the side effect",
+            "text": "After a quiet period, the first serverless request can be slower, because compute must start. This is called a **cold start**. Provisioned Concurrency keeps some capacity warm, for an extra charge."
+          },
+          {
+            "title": "Check the limits",
+            "text": "In SageMaker AI, serverless takes up to 4 MB and 60 seconds per request, and has no GPU. Asynchronous takes up to 1 GB and one hour. Learn the order of size, not every number."
+          }
+        ],
+        "diagram": {
+          "alt": "A decision tree. If all the data is ready and nobody waits, use batch. If the requester can wait and the input is large or slow, use asynchronous. If the answer is needed now, use real-time for steady traffic and serverless for traffic with idle periods.",
+          "lines": [
+            "Is someone waiting for the answer?",
+            " |",
+            " +-- no, all data is ready --> BATCH",
+            " |",
+            " +-- can wait, input is",
+            " |   large or slow ----> ASYNCHRONOUS",
+            " |",
+            " +-- yes, right now",
+            "      |",
+            "      +-- steady traffic -> REAL-TIME",
+            "      +-- idle periods --> SERVERLESS"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Batch inference",
+          "meaning": "Many inputs processed together as a job. No endpoint stays running."
+        },
+        {
+          "term": "Real-time inference",
+          "meaning": "An always-on endpoint that answers each request at once."
+        },
+        {
+          "term": "Asynchronous inference",
+          "meaning": "Requests wait in a queue and the results arrive later. Made for large inputs and long processing."
+        },
+        {
+          "term": "Serverless inference",
+          "meaning": "An endpoint with no servers to choose or manage. It scales to zero when it is idle."
+        },
+        {
+          "term": "Endpoint",
+          "meaning": "The address where an application sends requests to a model."
+        },
+        {
+          "term": "Cold start",
+          "meaning": "Extra waiting time while compute starts after a quiet period."
+        }
+      ],
+      "analogy": "You know these patterns already. **Real-time** is a service that is always up behind a load balancer. **Serverless** is AWS Lambda: no idle cost, but cold starts. **Asynchronous** is a queue with a worker: you get an ID now and the result later. **Batch** is the nightly job that reads a bucket, writes a bucket and shuts down.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Offers all four types for your own models: real-time, serverless, asynchronous and batch transform.",
+          "chooseWhen": "You host a model that you trained or chose, and you want to control how it is served."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Serves foundation models on demand through an API, and also offers batch inference.",
+          "chooseWhen": "You use a foundation model and do not want to run an endpoint."
+        },
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Holds the input and output files of asynchronous and batch inference.",
+          "chooseWhen": "The data is too large to send inside a normal request."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Real-time instances are billed while the endpoint runs, even with no requests. Serverless bills for the compute that requests use. Batch bills for the time of the job."
+        },
+        {
+          "aspect": "speed",
+          "text": "Real-time is the most predictable for a waiting user. Serverless can have cold starts. Asynchronous and batch are not for instant answers."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "The type of inference does not change the quality of the model. The same model gives the same quality in all four."
+        },
+        {
+          "aspect": "risk",
+          "text": "A wrong choice fails in production: a large file breaks a serverless limit, and an endpoint that is too small slows down at peak time."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"immediately\", \"low latency\", steady traffic",
+            "pointsTo": "Real-time"
+          },
+          {
+            "clue": "\"unpredictable traffic\", \"idle periods\", \"no servers to manage\"",
+            "pointsTo": "Serverless"
+          },
+          {
+            "clue": "\"large files\", \"takes several minutes per request\", \"queue\"",
+            "pointsTo": "Asynchronous"
+          },
+          {
+            "clue": "\"overnight\", \"the full dataset\", \"no one is waiting\"",
+            "pointsTo": "Batch"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up asynchronous and batch.",
+            "truth": "Asynchronous handles single requests as they arrive, through an endpoint. Batch handles a full dataset as one job, with no endpoint."
+          },
+          {
+            "trap": "Choosing serverless for every low-cost question.",
+            "truth": "With steady, heavy traffic, an always-on endpoint can cost less. Serverless saves money when there are idle periods."
+          },
+          {
+            "trap": "Choosing serverless for a large model that needs a GPU.",
+            "truth": "SageMaker Serverless Inference does not support GPUs."
+          },
+          {
+            "trap": "Thinking that real-time inference means real-time training.",
+            "truth": "The model does not learn while it answers. Inference only uses it."
+          }
+        ]
+      },
+      "memoryHook": "Think of food. **Real-time** is a waiter standing at your table. **Serverless** is a food truck that opens when somebody comes. **Asynchronous** is a big cake order: you get a ticket and a call when it is ready. **Batch** is cooking all the school lunches overnight.",
+      "rememberThis": [
+        "Real-time: always on, fast, best for steady traffic.",
+        "Serverless: scales to zero, best for uneven traffic, can have cold starts.",
+        "Asynchronous: large input or long processing, with a queue.",
+        "Batch: a full dataset, a job, no endpoint.",
+        "The deciding questions are: who waits, how big, how steady?"
+      ],
+      "altExplanation": "Imagine a translator who works for you. If they sit beside you all day and answer at once, that is **real-time**: fast, and you pay for the quiet hours too. If you call them only when you need them and pay per call, that is **serverless**: the first call may take a moment.\n\nIf you send a 600-page book and they phone you when it is finished, that is **asynchronous**. If you leave a box with all of this month's letters on Friday and collect everything on Monday, that is **batch**.",
+      "check": [
+        {
+          "id": "C-1.1.3-01",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which type of inference processes a complete dataset as one job, without a running endpoint?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Batch",
+              "explanation": "Batch starts compute, works through the dataset, saves the results and stops. No endpoint is needed."
+            },
+            {
+              "id": "b",
+              "text": "Real-time",
+              "explanation": "Real-time inference needs an endpoint that is always running."
+            },
+            {
+              "id": "c",
+              "text": "Serverless",
+              "explanation": "Serverless still uses an endpoint that receives single requests, even though compute scales to zero."
+            },
+            {
+              "id": "d",
+              "text": "Asynchronous",
+              "explanation": "Asynchronous inference uses an endpoint with a queue, and handles requests one by one."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"A complete dataset as one job\" and \"without a running endpoint\" describe one type only."
+        },
+        {
+          "id": "C-1.1.3-02",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "An architecture firm sends 3D scans of about 700 MB to a model as they are finished. Each scan takes 20 minutes to process, and staff are happy to get a message when the result is ready. Which inference type fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Asynchronous",
+              "explanation": "It accepts large inputs through Amazon S3, queues them, allows long processing and can send a notification."
+            },
+            {
+              "id": "b",
+              "text": "Serverless",
+              "explanation": "A serverless request in SageMaker AI is limited to a few megabytes and 60 seconds."
+            },
+            {
+              "id": "c",
+              "text": "Real-time",
+              "explanation": "It is made for small, fast requests. A request of 700 MB that takes 20 minutes is far over its limits."
+            },
+            {
+              "id": "d",
+              "text": "Batch",
+              "explanation": "Batch suits a dataset that is ready in advance. Here, single scans arrive at different times."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"About 700 MB\", \"20 minutes\" and \"a message when the result is ready\" describe a queue."
+        },
+        {
+          "id": "C-1.1.3-03",
+          "objectiveIds": [
+            "1.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the main difference between serverless and real-time inference in Amazon SageMaker AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Serverless scales to zero when idle, while real-time keeps instances running",
+              "explanation": "This explains both the lower idle cost of serverless and its possible cold starts."
+            },
+            {
+              "id": "b",
+              "text": "Serverless gives lower quality answers, while real-time gives higher quality ones",
+              "explanation": "The same model gives the same quality. Only the way of serving it changes."
+            },
+            {
+              "id": "c",
+              "text": "Serverless works on complete datasets, while real-time works on single requests",
+              "explanation": "Both answer single requests. Batch is the type for complete datasets."
+            },
+            {
+              "id": "d",
+              "text": "Serverless needs you to choose servers, while real-time chooses them for you",
+              "explanation": "It is the other way round. With real-time you choose the instance type."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think about what happens when no requests arrive."
+        }
+      ]
+    },
+    {
+      "id": "L-1.1.4",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/structured-data/",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Types of data in AI models",
+      "minutes": 12,
+      "oneSentence": "Data is described in two separate ways: does it have the **answer** attached (labeled or unlabeled), and what **shape** does it have (table, time series, image or text)?",
+      "whyItMatters": "The data you have decides which models you can use. Without labels, you cannot start with normal supervised learning. With photos, a model made for tables will not help much.\n\nLabels also cost money, because people often have to add them by hand. On the exam, the type of data in the story is usually the clue to the right learning type or the right AWS service.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Look for the answer",
+            "text": "**Labeled** data has the correct answer next to each example, such as a photo with the tag \"rust\". **Unlabeled** data has only the example."
+          },
+          {
+            "title": "Look for a schema",
+            "text": "**Structured** data follows a fixed format, such as a table with defined columns. **Unstructured** data has no fixed format, such as photos, audio and emails."
+          },
+          {
+            "title": "Name the middle case",
+            "text": "JSON and XML files are often called semi-structured. They have tags or keys, but no strict table."
+          },
+          {
+            "title": "Name the shape",
+            "text": "**Tabular** data has rows and columns. **Time-series** data has values recorded in time order. **Image** data is made of pixels. **Text** data is human language."
+          },
+          {
+            "title": "Match the shape to the model",
+            "text": "Tables suit many simple ML models. Images need computer vision. Text needs NLP. Time series suit forecasting."
+          },
+          {
+            "title": "Combine the two questions",
+            "text": "The two descriptions are independent. A table can be unlabeled, and a photo can be labeled."
+          }
+        ],
+        "diagram": {
+          "alt": "A grid of two questions. Structured and labeled: loans with a repaid column. Structured and unlabeled: shop visits per client. Unstructured and labeled: photos with a tag. Unstructured and unlabeled: raw call recordings.",
+          "lines": [
+            "            labeled      unlabeled",
+            "          +------------+------------+",
+            "structured| loans with | shop visits|",
+            "          | \"repaid?\"  | per client |",
+            "          +------------+------------+",
+            "unstruct- | photos with| raw call   |",
+            "ured      | a tag      | recordings |",
+            "          +------------+------------+"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Labeled data",
+          "meaning": "Each example comes with the correct answer, called the label or target."
+        },
+        {
+          "term": "Unlabeled data",
+          "meaning": "Examples without the correct answer."
+        },
+        {
+          "term": "Structured data",
+          "meaning": "Data with a fixed format or schema, such as a database table."
+        },
+        {
+          "term": "Unstructured data",
+          "meaning": "Data without a fixed format, such as images, audio, video and free text."
+        },
+        {
+          "term": "Tabular data",
+          "meaning": "Data in rows and columns. Each row is one record."
+        },
+        {
+          "term": "Time-series data",
+          "meaning": "Values recorded over time, where the order matters."
+        },
+        {
+          "term": "Image data",
+          "meaning": "Pictures, stored as pixels."
+        },
+        {
+          "term": "Text data",
+          "meaning": "Human language, such as reviews, contracts and chats."
+        }
+      ],
+      "analogy": "Structured data is a relational table with a schema. Semi-structured data is a JSON document. Unstructured data is a file in an S3 bucket: you can store it easily, but you cannot run a normal query on its meaning. A **label** is like the expected value in a unit test: without it, you can run the code, but you cannot say if the result is right.",
+      "onAws": [
+        {
+          "service": "Amazon S3",
+          "listStatus": "in-scope",
+          "what": "Stores any type of data, including images, audio and text.",
+          "chooseWhen": "You need one place for raw training data."
+        },
+        {
+          "service": "Amazon Redshift",
+          "listStatus": "in-scope",
+          "what": "A data warehouse for structured data.",
+          "chooseWhen": "You analyze large tables with SQL."
+        },
+        {
+          "service": "Amazon Textract",
+          "listStatus": "in-scope",
+          "what": "Reads text, forms and tables from scanned documents.",
+          "chooseWhen": "You must turn documents into data that a program can use."
+        },
+        {
+          "service": "Amazon Comprehend",
+          "listStatus": "in-scope",
+          "what": "Finds sentiment, names and other facts in text.",
+          "chooseWhen": "Your data is free text and you need structured facts from it."
+        },
+        {
+          "service": "Amazon SageMaker Ground Truth",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Helps people label data. It has been closed to new customers since 30 July 2026, but older study material mentions it.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Labels are expensive when experts must add them. Unlabeled data is cheap to collect, but it answers different questions."
+        },
+        {
+          "aspect": "speed",
+          "text": "A clean table can be used quickly. Unstructured data usually needs more preparation."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Wrong labels teach the model wrong answers. A smaller set with good labels can beat a larger set with bad ones."
+        },
+        {
+          "aspect": "risk",
+          "text": "Free text, photos and audio can contain personal data that nobody noticed. Check before you use them."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"historical records with the known outcome\"",
+            "pointsTo": "Labeled data, so supervised learning"
+          },
+          {
+            "clue": "\"no tags\", \"find groups\"",
+            "pointsTo": "Unlabeled data, so unsupervised learning"
+          },
+          {
+            "clue": "\"hourly readings\", \"monthly sales\"",
+            "pointsTo": "Time-series data"
+          },
+          {
+            "clue": "\"rows and columns\", \"relational database\"",
+            "pointsTo": "Structured, tabular data"
+          },
+          {
+            "clue": "\"emails, photos, call recordings\"",
+            "pointsTo": "Unstructured data"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Treating structured and labeled as the same.",
+            "truth": "Structured is about format. Labeled is about having the answer. A clean table with no outcome column is structured and unlabeled."
+          },
+          {
+            "trap": "Saying that a photo with a tag is structured.",
+            "truth": "The photo is still unstructured. The tag makes it labeled."
+          },
+          {
+            "trap": "Shuffling time-series data like any other table.",
+            "truth": "The order carries information. Test on later dates than the ones used for training."
+          },
+          {
+            "trap": "Thinking that unlabeled data is useless.",
+            "truth": "It is used for clustering, for finding anomalies, and for the first training of large language models."
+          }
+        ]
+      },
+      "memoryHook": "Two questions, two words: **\"Answer?\"** gives labeled or unlabeled. **\"Table?\"** gives structured or unstructured. Never mix the two questions.",
+      "rememberThis": [
+        "Labeled = the correct answer is attached. Unlabeled = it is not.",
+        "Structured = fixed format. Unstructured = no fixed format.",
+        "Time series = values in time order, used for forecasting.",
+        "Images, audio, video and free text are unstructured.",
+        "Label and structure are independent of each other."
+      ],
+      "altExplanation": "Think of a box of old holiday photos. The photos are **unstructured**: there are no columns to sort by. If your aunt wrote the name of the city on the back of each one, they are **labeled**. If the backs are empty, they are **unlabeled**.\n\nNext to the box is a notebook with a table: date, city, money spent. That is **structured** and **tabular**. If you read the \"money spent\" column day by day to guess tomorrow's spending, you use it as a **time series**.",
+      "check": [
+        {
+          "id": "C-1.1.4-01",
+          "objectiveIds": [
+            "1.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What makes a dataset labeled?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each example includes the correct answer",
+              "explanation": "The label is the known answer, such as \"spam\" for an email. Supervised learning needs it."
+            },
+            {
+              "id": "b",
+              "text": "Each example is stored in rows and columns",
+              "explanation": "This describes tabular data. A table can still have no labels."
+            },
+            {
+              "id": "c",
+              "text": "Each example has a file name and a date",
+              "explanation": "This is metadata. It is not the answer that the model must learn."
+            },
+            {
+              "id": "d",
+              "text": "Each example was checked for personal data",
+              "explanation": "This is good practice, but it adds no answers to the data."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Labeled is about the answer, not about the format."
+        },
+        {
+          "id": "C-1.1.4-02",
+          "objectiveIds": [
+            "1.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/structured-data/",
+            "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A hospital stores patient temperature, measured every 10 minutes, and wants to predict the next hour. What type of data is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Time-series data",
+              "explanation": "The values are recorded in time order, and the order matters for the prediction."
+            },
+            {
+              "id": "b",
+              "text": "Image data",
+              "explanation": "There are no pictures here, only numbers."
+            },
+            {
+              "id": "c",
+              "text": "Text data",
+              "explanation": "The records are measurements, not human language."
+            },
+            {
+              "id": "d",
+              "text": "Audio data",
+              "explanation": "Nothing is recorded as sound here."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Measured every 10 minutes\" and \"predict the next hour\" both depend on time."
+        },
+        {
+          "id": "C-1.1.4-03",
+          "objectiveIds": [
+            "1.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+            "https://aws.amazon.com/what-is/machine-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A folder has 5,000 photos of leaves. For each photo, a botanist recorded the name of the disease. Which description is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unstructured and labeled",
+              "explanation": "Photos have no fixed schema, so they are unstructured. The disease name is the correct answer, so they are labeled."
+            },
+            {
+              "id": "b",
+              "text": "Structured and labeled",
+              "explanation": "The labels are there, but a photo does not become structured because it has a tag."
+            },
+            {
+              "id": "c",
+              "text": "Unstructured and unlabeled",
+              "explanation": "The photos are unstructured, but the botanist added the answer to each one."
+            },
+            {
+              "id": "d",
+              "text": "Structured and unlabeled",
+              "explanation": "Both parts are wrong: photos have no fixed schema, and the disease names are labels."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask the two questions separately: is there a fixed format, and is there an answer?"
+        }
+      ]
+    },
+    {
+      "id": "L-1.1.5",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/",
+        "https://aws.amazon.com/what-is/reinforcement-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Types of learning",
+      "minutes": 13,
+      "oneSentence": "Supervised learning learns from **examples with answers**, unsupervised learning finds **patterns without answers**, and reinforcement learning learns by **trial, error and reward**.",
+      "whyItMatters": "Before you choose an algorithm, you choose how the model will learn. That depends on what you have: known answers, only raw data, or a place where the system can try things and get a score.\n\nThis is a sure topic in Domain 1. The question rarely says \"supervised\". It describes the data and the goal, and you name the learning type.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Check for known answers",
+            "text": "If each past example has the correct answer, use **supervised learning**. The model compares its guess with the answer and corrects itself."
+          },
+          {
+            "title": "Name the supervised task",
+            "text": "If the answer is a category, the task is **classification**. If it is a number, the task is **regression**."
+          },
+          {
+            "title": "No answers? Look for patterns",
+            "text": "With **unsupervised learning**, the model looks for structure by itself. It can group similar items (clustering), find items that go together (association), find unusual items (anomaly detection) or reduce the number of columns (dimensionality reduction)."
+          },
+          {
+            "title": "Few answers? Mix both",
+            "text": "**Semi-supervised learning** uses a small labeled set and a large unlabeled set. It helps when labels are expensive."
+          },
+          {
+            "title": "A sequence of decisions? Use rewards",
+            "text": "In **reinforcement learning**, an **agent** takes an action in an **environment** and receives a **reward** or a penalty. Over many tries, it learns which actions give the highest total reward."
+          },
+          {
+            "title": "Check how you will measure success",
+            "text": "With labels, you compare with the known answers. Without labels, people must judge if the groups are useful. With rewards, you look at the total reward."
+          }
+        ],
+        "diagram": {
+          "alt": "Data with answers leads to supervised learning: classification for a category, regression for a number. Data without answers leads to unsupervised learning, such as clustering. Actions with rewards lead to reinforcement learning.",
+          "lines": [
+            "data with answers ----> SUPERVISED",
+            "   category --> classification",
+            "   number ----> regression",
+            "data, no answers -----> UNSUPERVISED",
+            "   groups ----> clustering",
+            "actions + rewards ----> REINFORCEMENT",
+            "   agent <----> environment"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Supervised learning",
+          "meaning": "Learning from labeled examples, to predict the label of new ones."
+        },
+        {
+          "term": "Unsupervised learning",
+          "meaning": "Finding structure in unlabeled data."
+        },
+        {
+          "term": "Reinforcement learning",
+          "meaning": "Learning by trial and error, with rewards and penalties."
+        },
+        {
+          "term": "Semi-supervised learning",
+          "meaning": "Using a small labeled set together with a large unlabeled set."
+        },
+        {
+          "term": "Agent",
+          "meaning": "In reinforcement learning, the part that takes the actions."
+        },
+        {
+          "term": "Reward",
+          "meaning": "The score that tells the agent how good an action was."
+        }
+      ],
+      "analogy": "Supervised learning is like tests with expected values: each run shows how wrong you are. Unsupervised learning is like grouping a million log lines by similarity, with nobody telling you the categories. Reinforcement learning is like an autoscaler that tries settings, sees cost and latency as its score, and slowly finds a good policy.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Has built-in algorithms and tools for all three types of learning.",
+          "chooseWhen": "You train your own model on your own data."
+        },
+        {
+          "service": "Amazon SageMaker JumpStart",
+          "listStatus": "in-scope",
+          "what": "Gives you pre-trained models that you can deploy or tune.",
+          "chooseWhen": "You want to start from a trained model instead of from zero."
+        },
+        {
+          "service": "Amazon Personalize",
+          "listStatus": "in-scope",
+          "what": "Trains recommendation models from your data about users and items.",
+          "chooseWhen": "You need recommendations and do not want to choose algorithms."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Supervised learning pays for labels. Reinforcement learning pays for many tries, often in a simulator."
+        },
+        {
+          "aspect": "speed",
+          "text": "Clustering can start as soon as you have data. Supervised learning waits for labels."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Supervised results are easy to check, because the answers are known. Clusters need a human to decide if they make sense."
+        },
+        {
+          "aspect": "risk",
+          "text": "A badly designed reward teaches the wrong behaviour. A delivery robot that is rewarded only for speed may take unsafe routes."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"labeled\", \"known outcome\", \"historical results\"",
+            "pointsTo": "Supervised learning"
+          },
+          {
+            "clue": "\"no labels\", \"discover groups\", \"segments\"",
+            "pointsTo": "Unsupervised learning"
+          },
+          {
+            "clue": "\"reward\", \"penalty\", \"trial and error\", \"agent\"",
+            "pointsTo": "Reinforcement learning"
+          },
+          {
+            "clue": "\"a few labeled and many unlabeled examples\"",
+            "pointsTo": "Semi-supervised learning"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing classification to create customer segments.",
+            "truth": "If the groups are not known in advance, this is clustering, which is unsupervised."
+          },
+          {
+            "trap": "Thinking that unsupervised learning has no human work.",
+            "truth": "People still choose the data and must decide what each group means."
+          },
+          {
+            "trap": "Linking every \"agent\" to agentic AI.",
+            "truth": "In reinforcement learning, the agent is the learner that takes actions and gets rewards. Agentic AI is an application that uses a model and tools."
+          },
+          {
+            "trap": "Thinking that anomaly detection is always unsupervised.",
+            "truth": "With labeled examples of fraud, it can be supervised classification. Look for the labels in the story."
+          }
+        ]
+      },
+      "memoryHook": "Three ways to learn to cook. **Supervised**: a teacher tells you the right answer each time. **Unsupervised**: you sort the spices alone, by smell. **Reinforcement**: you cook, guests smile or frown, and you try again.",
+      "rememberThis": [
+        "Supervised = labeled data. The tasks are classification and regression.",
+        "Unsupervised = unlabeled data. The main task is clustering.",
+        "Reinforcement = an agent, an environment, actions and rewards.",
+        "Known groups = classification. Unknown groups = clustering.",
+        "The data in the story tells you the learning type."
+      ],
+      "altExplanation": "Think of three children with a box of toy animals. The first one gets a card with the right name for each animal and learns to name new ones: **supervised**. The second one gets no names and makes piles of animals that look alike: **unsupervised**. The piles make sense, but the child cannot say what they are called.\n\nThe third child plays a game: move the animal through a maze and get a sweet at the exit. Nobody explains the way. After many tries, the child knows the best path: **reinforcement**.",
+      "check": [
+        {
+          "id": "C-1.1.5-01",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/reinforcement-learning/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which type of learning uses rewards and penalties to teach an agent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reinforcement learning",
+              "explanation": "The agent tries actions in an environment and learns which ones bring the highest total reward."
+            },
+            {
+              "id": "b",
+              "text": "Supervised learning",
+              "explanation": "This learns from labeled examples, not from rewards."
+            },
+            {
+              "id": "c",
+              "text": "Unsupervised learning",
+              "explanation": "This finds patterns in unlabeled data. There is no reward signal."
+            },
+            {
+              "id": "d",
+              "text": "Semi-supervised learning",
+              "explanation": "This mixes a small labeled set with a large unlabeled set."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Rewards and penalties\" belongs to one learning type."
+        },
+        {
+          "id": "C-1.1.5-02",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/machine-learning/",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A music school has 3,000 recordings, each one marked with the grade that a teacher gave. It wants software that predicts the grade of a new recording. Which type of learning fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Supervised learning",
+              "explanation": "Each recording has a known answer, the grade, and the goal is to predict that answer for new recordings."
+            },
+            {
+              "id": "b",
+              "text": "Unsupervised learning",
+              "explanation": "This is for data without answers. Here the grades are the answers."
+            },
+            {
+              "id": "c",
+              "text": "Reinforcement learning",
+              "explanation": "No agent takes actions here, and there is no reward signal."
+            },
+            {
+              "id": "d",
+              "text": "Dimensionality reduction",
+              "explanation": "This reduces the number of variables in the data. It does not predict a grade."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Marked with the grade that a teacher gave\" means the data is labeled."
+        },
+        {
+          "id": "C-1.1.5-03",
+          "objectiveIds": [
+            "1.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/unsupervised-learning/",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A retailer wants to split its customers into groups. It does not know in advance how many groups exist or what they mean. Why is this unsupervised learning, and not supervised learning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The groups are not known before training",
+              "explanation": "There are no labels to learn from, so the model must find the structure by itself."
+            },
+            {
+              "id": "b",
+              "text": "The customers did not agree to join a group",
+              "explanation": "Consent is an important privacy topic, but it does not define the type of learning."
+            },
+            {
+              "id": "c",
+              "text": "The data is stored in a table with many columns",
+              "explanation": "Tables are used in both types of learning, so the format decides nothing."
+            },
+            {
+              "id": "d",
+              "text": "The result will be used by a marketing team",
+              "explanation": "The person who uses the result does not change how the model learns."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Does not know in advance\" means that there are no labels."
         }
       ]
     }

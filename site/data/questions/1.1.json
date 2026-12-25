@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "1.1",
-  "complete": false,
+  "complete": true,
   "items": [
     {
       "id": "Q-1.1.1-01",
@@ -447,6 +447,667 @@
         "b"
       ],
       "clue": "Check each statement against the order AI > ML > deep learning."
+    },
+    {
+      "id": "Q-1.1.3-01",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Where does Amazon SageMaker AI asynchronous inference keep the request data and the result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In Amazon S3",
+          "explanation": "The application puts the input in S3 and sends a pointer to it. The result is written to S3 as well."
+        },
+        {
+          "id": "b",
+          "text": "In Amazon SNS",
+          "explanation": "SNS can send the success or error message. It does not hold the data."
+        },
+        {
+          "id": "c",
+          "text": "In Amazon DynamoDB",
+          "explanation": "DynamoDB is a database for key-value and document data. This feature does not use it for its files."
+        },
+        {
+          "id": "d",
+          "text": "In AWS CloudTrail",
+          "explanation": "CloudTrail records API activity in an account. It does not store model input."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Asynchronous inference is made for large inputs, so think of storage for large files."
+    },
+    {
+      "id": "Q-1.1.3-02",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A ski resort has a model that answers questions about slope conditions. It is very busy for a few hours on some winter days and almost unused for the rest of the year. Requests are small, and a short extra delay is acceptable. Which option is the MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Serverless inference",
+          "explanation": "It scales to zero in the quiet months and grows on busy days. The resort accepts the delay of a cold start."
+        },
+        {
+          "id": "b",
+          "text": "Real-time inference with several fixed instances",
+          "explanation": "The instances would be billed during months with almost no requests."
+        },
+        {
+          "id": "c",
+          "text": "Batch inference that runs once a day",
+          "explanation": "Visitors ask questions and wait for answers. A daily job cannot reply to them."
+        },
+        {
+          "id": "d",
+          "text": "Asynchronous inference for all questions",
+          "explanation": "This is made for large inputs and long processing. The requests here are small, and people wait for the reply."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Almost unused for the rest of the year\" and \"a short extra delay is acceptable\" point to scaling to zero."
+    },
+    {
+      "id": "Q-1.1.3-03",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A payment company must approve or reject each card payment while the customer waits. Traffic is high and steady, day and night. Which inference type BEST meets the requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Real-time",
+          "explanation": "The endpoint is always on and answers at once. Steady traffic means that it is rarely idle."
+        },
+        {
+          "id": "b",
+          "text": "Serverless",
+          "explanation": "Cold starts could delay a payment, and there are no idle periods that would save money."
+        },
+        {
+          "id": "c",
+          "text": "Asynchronous",
+          "explanation": "Requests wait in a queue. That does not suit a customer at the checkout."
+        },
+        {
+          "id": "d",
+          "text": "Batch",
+          "explanation": "A batch job would give the answers long after the customer has left."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"While the customer waits\" and \"high and steady\" both point to an endpoint that is always on."
+    },
+    {
+      "id": "Q-1.1.3-04",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A media archive has 90,000 recorded interviews in Amazon S3 and wants to classify all of them once. No new recordings will arrive, and the results are needed within a week. Which inference type is the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch",
+          "explanation": "All the data is ready, the work is done once, and nobody waits for a single result. The compute stops when the job ends."
+        },
+        {
+          "id": "b",
+          "text": "Asynchronous",
+          "explanation": "It can handle large files, but it is made for requests that keep arriving. Here a one-time job is simpler, with no endpoint to manage."
+        },
+        {
+          "id": "c",
+          "text": "Real-time",
+          "explanation": "An endpoint built for instant answers would be paid for, although nobody needs an instant answer."
+        },
+        {
+          "id": "d",
+          "text": "Serverless",
+          "explanation": "It suits small requests with uneven traffic. Long recordings can go over its limits for size and time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"All of them once\" and \"no new recordings will arrive\" separate this from work that arrives over time."
+    },
+    {
+      "id": "Q-1.1.3-05",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Which workloads are a good fit for asynchronous inference? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Requests with an input of several hundred megabytes",
+          "explanation": "Asynchronous inference accepts inputs up to 1 GB, through Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "Requests that need many minutes of processing each",
+          "explanation": "It allows up to one hour for a request, and the caller does not have to keep waiting."
+        },
+        {
+          "id": "c",
+          "text": "Requests that need an answer in under a second",
+          "explanation": "The requests wait in a queue, so there is no promise of an instant answer. Real-time fits better."
+        },
+        {
+          "id": "d",
+          "text": "A monthly job over one complete dataset",
+          "explanation": "Batch does this without any endpoint."
+        },
+        {
+          "id": "e",
+          "text": "Training a model on new labeled data",
+          "explanation": "Training is not inference. It builds the model instead of using it."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for large input and long processing, with requests that arrive one at a time."
+    },
+    {
+      "id": "Q-1.1.4-01",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/structured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which of these is an example of structured data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A database table of orders with fixed columns",
+          "explanation": "The columns are a fixed schema, and each row follows it. That is structured data."
+        },
+        {
+          "id": "b",
+          "text": "A set of recorded customer calls",
+          "explanation": "Audio has no fixed schema, so it is unstructured."
+        },
+        {
+          "id": "c",
+          "text": "A folder of scanned letters",
+          "explanation": "Scans are images. They stay unstructured until the text is extracted."
+        },
+        {
+          "id": "d",
+          "text": "A collection of product photos",
+          "explanation": "Photos have no fixed schema, so they are unstructured."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look for a fixed schema."
+    },
+    {
+      "id": "Q-1.1.4-02",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An insurance company wants to train a model that recognizes fraudulent claims. It has 200,000 past claims, but nobody recorded which ones were fraud. What does the company need before it can use supervised learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Labels that show which past claims were fraud",
+          "explanation": "Supervised learning needs the correct answer for each training example. This is what is missing."
+        },
+        {
+          "id": "b",
+          "text": "A larger number of past claims without outcomes",
+          "explanation": "More examples without answers do not solve the problem."
+        },
+        {
+          "id": "c",
+          "text": "A copy of the claims in an unstructured format",
+          "explanation": "Changing the format adds no answers, and it makes the data harder to use."
+        },
+        {
+          "id": "d",
+          "text": "A faster endpoint for real-time predictions",
+          "explanation": "An endpoint serves a trained model. There is no model yet."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Nobody recorded which ones were fraud\" means that the labels are missing."
+    },
+    {
+      "id": "Q-1.1.4-03",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://aws.amazon.com/what-is/structured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A wind farm records power output every minute. The team wants to train a model to forecast the output, and then test it fairly. Which way of splitting the data is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train on earlier dates and test on later dates",
+          "explanation": "This copies real use, where the model knows only the past. In time-series data, the order matters."
+        },
+        {
+          "id": "b",
+          "text": "Mix all minutes and pick a random test set",
+          "explanation": "The model could train on 10:01 and 10:03 and be tested on 10:02. The result would look better than it is."
+        },
+        {
+          "id": "c",
+          "text": "Train and test on the same full period",
+          "explanation": "The model would be tested on data it has seen, so the test would hide overfitting."
+        },
+        {
+          "id": "d",
+          "text": "Train on later dates and test on earlier dates",
+          "explanation": "The model would learn from the future and be tested on the past. Real use is the opposite."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Forecast\" means predicting later values from earlier ones, and the test should do the same."
+    },
+    {
+      "id": "Q-1.1.4-04",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A gym has a table with one row per member: age, visits per week and favourite class. It has no column that says who cancelled. Which description of this data is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Structured and unlabeled",
+          "explanation": "The fixed columns make it structured. The outcome of interest, cancellation, is missing."
+        },
+        {
+          "id": "b",
+          "text": "Unstructured and unlabeled",
+          "explanation": "The outcome is missing, but a table with fixed columns is structured."
+        },
+        {
+          "id": "c",
+          "text": "Structured and labeled",
+          "explanation": "It is structured, but no column gives the answer to learn."
+        },
+        {
+          "id": "d",
+          "text": "Unstructured and labeled",
+          "explanation": "Both parts are wrong. The table has a schema, and the outcome is not recorded."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A table\" answers the first question. \"No column that says who cancelled\" answers the second."
+    },
+    {
+      "id": "Q-1.1.4-05",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city wants to use its data for ML. Which sources are unstructured data? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Video from traffic cameras",
+          "explanation": "Video has no fixed schema, so it is unstructured."
+        },
+        {
+          "id": "b",
+          "text": "Free-text complaints from residents",
+          "explanation": "Free text has no fixed format. NLP is needed to get facts from it."
+        },
+        {
+          "id": "c",
+          "text": "A table of parking fines with date and amount",
+          "explanation": "The columns are fixed, so this is structured data."
+        },
+        {
+          "id": "d",
+          "text": "A list of bus stops with latitude and longitude",
+          "explanation": "Each record has the same fields, so this is structured data."
+        },
+        {
+          "id": "e",
+          "text": "A spreadsheet of hourly air quality values",
+          "explanation": "A spreadsheet has fixed rows and columns, so this is structured. It is also a time series."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Remove every source that has fixed fields."
+    },
+    {
+      "id": "Q-1.1.5-01",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/unsupervised-learning/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which task is an example of unsupervised learning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grouping news articles by similarity, with no topics given",
+          "explanation": "No answers are given. The model finds the groups itself, which is clustering."
+        },
+        {
+          "id": "b",
+          "text": "Predicting house prices from past sales with known prices",
+          "explanation": "The known prices are labels, so this is supervised regression."
+        },
+        {
+          "id": "c",
+          "text": "Marking emails as spam after training on marked emails",
+          "explanation": "The marked emails are labeled examples, so this is supervised classification."
+        },
+        {
+          "id": "d",
+          "text": "Teaching a game player by giving points for good moves",
+          "explanation": "Points for actions are rewards, so this is reinforcement learning."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Find the task in which no answer and no reward is given."
+    },
+    {
+      "id": "Q-1.1.5-02",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A greenhouse wants software that controls heating and water. It can try settings in a simulator, and it gets a score based on plant growth and energy use. Which type of learning fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinforcement learning",
+          "explanation": "The software takes actions, sees the effect in an environment and learns from a score."
+        },
+        {
+          "id": "b",
+          "text": "Supervised learning",
+          "explanation": "There is no set of examples with the correct setting for each moment."
+        },
+        {
+          "id": "c",
+          "text": "Unsupervised learning",
+          "explanation": "The goal is to choose actions, not to find groups in data."
+        },
+        {
+          "id": "d",
+          "text": "Semi-supervised learning",
+          "explanation": "This still needs some labeled examples, and the scenario has none."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Try settings in a simulator\" and \"gets a score\" describe actions and rewards."
+    },
+    {
+      "id": "Q-1.1.5-03",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank has three years of transactions. Its investigators marked each one as \"fraud\" or \"normal\". The bank wants to check new transactions. Which approach fits this data BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Supervised classification",
+          "explanation": "The marks are labels, and the answer is one of two categories."
+        },
+        {
+          "id": "b",
+          "text": "Supervised regression",
+          "explanation": "The data is labeled, but the answer is a category and not a number such as an amount."
+        },
+        {
+          "id": "c",
+          "text": "Unsupervised clustering",
+          "explanation": "This would ignore the valuable labels that the investigators added."
+        },
+        {
+          "id": "d",
+          "text": "Reinforcement learning",
+          "explanation": "Nothing here describes an agent that acts and receives rewards."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Each transaction is \"marked\", and there are two possible answers."
+    },
+    {
+      "id": "Q-1.1.5-04",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Two teams analyze the same customer table. Team 1 predicts which customers will leave, using a column that shows who left last year. Team 2 looks for natural customer groups and ignores that column. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Team 1 uses supervised learning, and team 2 uses unsupervised learning",
+          "explanation": "Team 1 learns from a known outcome. Team 2 searches for structure without any outcome."
+        },
+        {
+          "id": "b",
+          "text": "Both teams use supervised learning, because the table has a label column",
+          "explanation": "A label column matters only if the model learns from it. Team 2 ignores it."
+        },
+        {
+          "id": "c",
+          "text": "Both teams use unsupervised learning, because customers did not label the data",
+          "explanation": "It does not matter who made the label. Team 1 learns from a known outcome."
+        },
+        {
+          "id": "d",
+          "text": "Team 1 uses reinforcement learning, because losing a customer is a penalty",
+          "explanation": "A bad business result is not a reward signal for an agent that takes actions."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Ask what each team's model learns from, not what the table contains."
+    },
+    {
+      "id": "Q-1.1.5-05",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Which business problems can be solved with supervised learning, if past examples with known results exist? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Predicting next month's energy use of a building in kWh",
+          "explanation": "The known past values are the labels, and the answer is a number. This is regression."
+        },
+        {
+          "id": "b",
+          "text": "Deciding if a photo shows a ripe or an unripe tomato",
+          "explanation": "Photos with a known answer are labels, and the answer is a category. This is classification."
+        },
+        {
+          "id": "c",
+          "text": "Finding unknown groups of visitors on a website",
+          "explanation": "The groups are not known, so there are no labels. This is clustering."
+        },
+        {
+          "id": "d",
+          "text": "Learning a game strategy only from points won or lost",
+          "explanation": "The points are rewards for actions. This is reinforcement learning."
+        },
+        {
+          "id": "e",
+          "text": "Reducing 300 columns to 20 before any training",
+          "explanation": "This is dimensionality reduction, which is usually unsupervised."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Look for problems where a known result can be attached to each past example."
     }
   ]
 }
