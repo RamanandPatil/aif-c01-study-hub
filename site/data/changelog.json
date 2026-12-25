@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "CHG-2026-12-25-01",
+      "date": "2026-12-25",
+      "kind": "content",
+      "level": "low",
+      "title": "Site started on exam guide version 1.2",
+      "summary": "The syllabus has 69 objectives, checked against the AWS guide pages on this date.",
+      "objectiveIds": [],
+      "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html",
+      "issueUrl": null,
+      "effectiveDate": null
+    }
+  ]
+}

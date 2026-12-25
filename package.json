@@ -1,0 +1,17 @@
+{
+  "name": "aif-c01-study-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent study website for the AWS Certified AI Practitioner (AIF-C01) exam",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node scripts/validate-content.mjs",
+    "status": "node scripts/status.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "monitor": "node scripts/check-exam-updates.mjs"
+  }
+}

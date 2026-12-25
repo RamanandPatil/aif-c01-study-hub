@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "taskId": "1.1",
+  "complete": false,
+  "items": [
+    {
+      "id": "F-1.1.1-01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In machine learning, what is inferencing?",
+      "back": "Using a trained model on new input to get an output, such as a prediction."
+    },
+    {
+      "id": "F-1.1.1-02",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "What is the difference between an algorithm and a model?",
+      "back": "The algorithm is the learning method. The model is what you have after the algorithm has learned from data."
+    },
+    {
+      "id": "F-1.1.1-03",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team with no ML experience must detect objects in photos. Which AWS service fits best?",
+      "back": "Amazon Rekognition. It gives ready-made image and video analysis through an API."
+    },
+    {
+      "id": "F-1.1.1-04",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model does poorly on its training data and on new data. What is the problem?",
+      "back": "Underfitting. The model did not learn the pattern between input and output."
+    }
+  ]
+}

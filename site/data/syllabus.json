@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "examCode": "AIF-C01",
+  "guideVersion": "1.2",
+  "guidePublished": "2026-10-29",
+  "lastVerified": "2026-12-25",
+  "sourceUrls": [
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+  ],
+  "exam": {
+    "questions": 65,
+    "scoredQuestions": 50,
+    "minutes": 90,
+    "scaledPassMark": 700,
+    "scaledMin": 100,
+    "scaledMax": 1000
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "title": "Fundamentals of AI and ML",
+      "weight": 20,
+      "mockQuestions": 13,
+      "diagnosticQuestions": 4,
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": "Explain basic AI concepts and terms",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.1.1",
+              "title": "Core AI terms",
+              "terms": [
+                "AI",
+                "ML",
+                "deep learning",
+                "neural network",
+                "computer vision",
+                "natural language processing (NLP)",
+                "model",
+                "algorithm",
+                "training",
+                "inferencing",
+                "bias",
+                "fairness",
+                "fit",
+                "large language model (LLM)",
+                "generative AI (GenAI)",
+                "agentic AI"
+              ]
+            },
+            {
+              "id": "1.1.2",
+              "title": "How AI, ML, deep learning, GenAI and agentic AI compare",
+              "terms": [
+                "AI",
+                "ML",
+                "deep learning",
+                "GenAI",
+                "agentic AI"
+              ]
+            },
+            {
+              "id": "1.1.3",
+              "title": "Types of inference",
+              "terms": [
+                "batch",
+                "real-time",
+                "asynchronous",
+                "serverless"
+              ]
+            },
+            {
+              "id": "1.1.4",
+              "title": "Types of data in AI models",
+              "terms": [
+                "labeled",
+                "unlabeled",
+                "tabular",
+                "time-series",
+                "image",
+                "text",
+                "structured",
+                "unstructured"
+              ]
+            },
+            {
+              "id": "1.1.5",
+              "title": "Types of learning",
+              "terms": [
+                "supervised learning",
+                "unsupervised learning",
+                "reinforcement learning"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Identify practical use cases for AI",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.2.1",
+              "title": "Where AI adds value",
+              "terms": [
+                "decision support",
+                "scale",
+                "automation"
+              ]
+            },
+            {
+              "id": "1.2.2",
+              "title": "When not to use AI",
+              "terms": [
+                "cost-benefit analysis",
+                "specific outcome instead of a prediction"
+              ]
+            },
+            {
+              "id": "1.2.3",
+              "title": "Match the technique to the problem",
+              "terms": [
+                "regression",
+                "classification",
+                "clustering"
+              ]
+            },
+            {
+              "id": "1.2.4",
+              "title": "Real-world AI applications",
+              "terms": [
+                "computer vision",
+                "NLP",
+                "speech recognition",
+                "recommendation systems",
+                "fraud detection",
+                "forecasting",
+                "knowledge bases",
+                "agentic AI"
+              ]
+            },
+            {
+              "id": "1.2.5",
+              "title": "AWS managed AI and ML services",
+              "terms": [
+                "Amazon SageMaker AI",
+                "Amazon Transcribe",
+                "Amazon Translate",
+                "Amazon Comprehend",
+                "Amazon Lex",
+                "Amazon Polly"
+              ]
+            },
+            {
+              "id": "1.2.6",
+              "title": "Traditional ML or a foundation model",
+              "terms": [
+                "regulation",
+                "explainability",
+                "operational limits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Describe the AI and ML development lifecycle",
+          "package": "CONTENT-D1",
+          "objectives": [
+            {
+              "id": "1.3.1",
+              "title": "Parts of an ML pipeline",
+              "terms": [
+                "pipeline components"
+              ]
+            },
+            {
+              "id": "1.3.2",
+              "title": "Where models come from",
+              "terms": [
+                "open source pre-trained models",
+                "custom trained models"
+              ]
+            },
+            {
+              "id": "1.3.3",
+              "title": "Ways to use a model in production",
+              "terms": [
+                "managed API service",
+                "self-hosted API"
+              ]
+            },
+            {
+              "id": "1.3.4",
+              "title": "AWS services for each pipeline stage",
+              "terms": [
+                "Amazon Bedrock",
+                "Amazon Quick",
+                "Kiro",
+                "Amazon SageMaker AI"
+              ]
+            },
+            {
+              "id": "1.3.5",
+              "title": "MLOps basics",
+              "terms": [
+                "experimentation",
+                "repeatable processes",
+                "scalable systems",
+                "technical debt",
+                "production readiness",
+                "model monitoring",
+                "model re-training"
+              ]
+            },
+            {
+              "id": "1.3.6",
+              "title": "Model metrics and business metrics",
+              "terms": [
+                "accuracy",
+                "precision",
+                "recall",
+                "F1 score",
+                "cost per user",
+                "development costs",
+                "customer feedback",
+                "return on investment (ROI)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Fundamentals of GenAI",
+      "weight": 24,
+      "mockQuestions": 16,
+      "diagnosticQuestions": 5,
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": "Explain the basic concepts of GenAI",
+          "package": "CONTENT-D2",
+          "objectives": [
+            {
+              "id": "2.1.1",
+              "title": "Foundational GenAI terms",
+              "terms": [
+                "tokens",
+                "chunking",
+                "embeddings",
+                "vectors",
+                "prompt engineering",
+                "transformer-based LLMs",
+                "foundation models (FMs)",
+                "multi-modal models",
+                "diffusion models"
+              ]
+            },
+            {
+              "id": "2.1.2",
+              "title": "Use cases for GenAI models",
+              "terms": [
+                "image, video and audio generation",
+                "summarization",
+                "AI assistants",
+                "translation",
+                "code generation",
+                "customer service agents",
+                "search",
+                "recommendation engines"
+              ]
+            },
+            {
+              "id": "2.1.3",
+              "title": "The foundation model lifecycle",
+              "terms": [
+                "data selection",
+                "model selection",
+                "pre-training",
+                "fine-tuning",
+                "evaluation",
+                "deployment",
+                "feedback"
+              ]
+            },
+            {
+              "id": "2.1.4",
+              "title": "Token-based pricing",
+              "terms": [
+                "token-based pricing",
+                "effect on cost",
+                "effect on performance"
+              ]
+            },
+            {
+              "id": "2.1.5",
+              "title": "Context engineering",
+              "terms": [
+                "context engineering"
+              ]
+            },
+            {
+              "id": "2.1.6",
+              "title": "Agentic AI basics",
+              "terms": [
+                "multi-agent patterns",
+                "Model Context Protocol (MCP)",
+                "agent communication",
+                "memory management",
+                "tool usage",
+                "workflow orchestration"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Understand what GenAI can and cannot do for a business",
+          "package": "CONTENT-D2",
+          "objectives": [
+            {
+              "id": "2.2.1",
+              "title": "Advantages of GenAI",
+              "terms": [
+                "adaptability",
+                "responsiveness",
+                "conversational capabilities",
+                "content generation"
+              ]
+            },
+            {
+              "id": "2.2.2",
+              "title": "Disadvantages of GenAI",
+              "terms": [
+                "hallucinations",
+                "interpretability",
+                "inaccuracy",
+                "nondeterminism"
+              ]
+            },
+            {
+              "id": "2.2.3",
+              "title": "How to select a GenAI model",
+              "terms": [
+                "model types",
+                "performance requirements",
+                "capabilities",
+                "constraints",
+                "compliance",
+                "cost",
+                "latency",
+                "model complexity"
+              ]
+            },
+            {
+              "id": "2.2.4",
+              "title": "Business value and metrics for GenAI",
+              "terms": [
+                "cross-domain performance",
+                "ROI",
+                "efficiency",
+                "conversion rate",
+                "average revenue per user",
+                "accuracy",
+                "customer lifetime value"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Describe AWS technology for building GenAI applications",
+          "package": "CONTENT-D2",
+          "objectives": [
+            {
+              "id": "2.3.1",
+              "title": "AWS services for GenAI applications",
+              "terms": [
+                "Amazon Bedrock",
+                "Amazon SageMaker AI",
+                "SageMaker JumpStart",
+                "Amazon Quick",
+                "Kiro",
+                "Strands Agents",
+                "Amazon Bedrock AgentCore"
+              ]
+            },
+            {
+              "id": "2.3.2",
+              "title": "Why use AWS GenAI services",
+              "terms": [
+                "accessibility",
+                "lower barrier to entry",
+                "efficiency",
+                "cost-effectiveness",
+                "speed to market",
+                "meeting business objectives"
+              ]
+            },
+            {
+              "id": "2.3.3",
+              "title": "Benefits of AWS infrastructure for GenAI",
+              "terms": [
+                "security",
+                "compliance",
+                "responsibility",
+                "safety"
+              ]
+            },
+            {
+              "id": "2.3.4",
+              "title": "Cost tradeoffs of AWS GenAI services",
+              "terms": [
+                "responsiveness",
+                "availability",
+                "redundancy",
+                "performance",
+                "regional coverage",
+                "token-based pricing",
+                "provisioned throughput",
+                "custom models"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Applications of Foundation Models",
+      "weight": 28,
+      "mockQuestions": 18,
+      "diagnosticQuestions": 5,
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": "Design applications that use foundation models",
+          "package": "CONTENT-D3A",
+          "objectives": [
+            {
+              "id": "3.1.1",
+              "title": "How to choose a foundation model",
+              "terms": [
+                "cost",
+                "modality",
+                "latency",
+                "multi-lingual",
+                "model size",
+                "model complexity",
+                "customization",
+                "input/output length",
+                "prompt caching"
+              ]
+            },
+            {
+              "id": "3.1.2",
+              "title": "Inference parameters",
+              "terms": [
+                "temperature",
+                "input/output length",
+                "top-p",
+                "top-k"
+              ]
+            },
+            {
+              "id": "3.1.3",
+              "title": "Retrieval Augmented Generation (RAG)",
+              "terms": [
+                "RAG",
+                "Amazon Bedrock Knowledge Bases"
+              ]
+            },
+            {
+              "id": "3.1.4",
+              "title": "Where to store vectors on AWS",
+              "terms": [
+                "Amazon OpenSearch Service",
+                "Amazon Aurora",
+                "Amazon Neptune",
+                "Amazon RDS for PostgreSQL"
+              ]
+            },
+            {
+              "id": "3.1.5",
+              "title": "Cost tradeoffs of customization",
+              "terms": [
+                "pre-training",
+                "fine-tuning",
+                "in-context learning",
+                "RAG",
+                "model distillation"
+              ]
+            },
+            {
+              "id": "3.1.6",
+              "title": "What AI agents do for a business",
+              "terms": [
+                "AI agents",
+                "business applications of agents"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Choose effective prompt engineering techniques",
+          "package": "CONTENT-D3A",
+          "objectives": [
+            {
+              "id": "3.2.1",
+              "title": "Parts of a prompt",
+              "terms": [
+                "context",
+                "instruction",
+                "negative prompts"
+              ]
+            },
+            {
+              "id": "3.2.2",
+              "title": "Prompt engineering techniques",
+              "terms": [
+                "chain-of-thought",
+                "zero-shot",
+                "single-shot",
+                "few-shot",
+                "prompt templates"
+              ]
+            },
+            {
+              "id": "3.2.3",
+              "title": "Benefits and best practices of prompting",
+              "terms": [
+                "response quality improvement",
+                "experimentation",
+                "guardrails",
+                "discovery",
+                "specificity and concision",
+                "using multiple comments"
+              ]
+            },
+            {
+              "id": "3.2.4",
+              "title": "Risks and limits of prompting",
+              "terms": [
+                "exposure",
+                "poisoning",
+                "hijacking",
+                "jailbreaking"
+              ]
+            },
+            {
+              "id": "3.2.5",
+              "title": "Prompt versions and management",
+              "terms": [
+                "Amazon Bedrock Prompt Management",
+                "prompt versioning"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Describe how foundation models are trained and fine-tuned",
+          "package": "CONTENT-D3B",
+          "objectives": [
+            {
+              "id": "3.3.1",
+              "title": "Key elements of training a foundation model",
+              "terms": [
+                "pre-training",
+                "fine-tuning",
+                "continuous pre-training",
+                "distillation"
+              ]
+            },
+            {
+              "id": "3.3.2",
+              "title": "Fine-tuning methods",
+              "terms": [
+                "instruction tuning",
+                "domain adaptation",
+                "transfer learning",
+                "continuous pre-training"
+              ]
+            },
+            {
+              "id": "3.3.3",
+              "title": "How to prepare fine-tuning data",
+              "terms": [
+                "data curation",
+                "governance",
+                "size",
+                "labeling",
+                "representativeness",
+                "reinforcement learning from human feedback (RLHF)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Describe how to evaluate foundation models",
+          "package": "CONTENT-D3B",
+          "objectives": [
+            {
+              "id": "3.4.1",
+              "title": "Ways to evaluate a foundation model",
+              "terms": [
+                "human-in-the-loop evaluation",
+                "benchmark datasets",
+                "Amazon Bedrock Model Evaluation"
+              ]
+            },
+            {
+              "id": "3.4.2",
+              "title": "Evaluation metrics",
+              "terms": [
+                "ROUGE",
+                "BLEU",
+                "BERTScore",
+                "LLM-as-a-judge"
+              ]
+            },
+            {
+              "id": "3.4.3",
+              "title": "Does the model meet business goals?",
+              "terms": [
+                "productivity",
+                "user engagement",
+                "task engineering"
+              ]
+            },
+            {
+              "id": "3.4.4",
+              "title": "How to evaluate applications built on a model",
+              "terms": [
+                "RAG",
+                "agents",
+                "workflows"
+              ]
+            },
+            {
+              "id": "3.4.5",
+              "title": "Metrics that align with business goals",
+              "terms": [
+                "task completion rate",
+                "user satisfaction",
+                "cost per interaction"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Guidelines for Responsible AI",
+      "weight": 14,
+      "mockQuestions": 9,
+      "diagnosticQuestions": 3,
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": "Explain how to develop responsible AI systems",
+          "package": "CONTENT-D45",
+          "objectives": [
+            {
+              "id": "4.1.1",
+              "title": "Features of responsible AI",
+              "terms": [
+                "bias",
+                "fairness",
+                "inclusivity",
+                "robustness",
+                "safety",
+                "veracity"
+              ]
+            },
+            {
+              "id": "4.1.2",
+              "title": "Tools for responsible AI",
+              "terms": [
+                "Amazon Bedrock Guardrails"
+              ]
+            },
+            {
+              "id": "4.1.3",
+              "title": "Responsible model choice",
+              "terms": [
+                "environmental considerations",
+                "sustainability"
+              ]
+            },
+            {
+              "id": "4.1.4",
+              "title": "Legal risks of GenAI",
+              "terms": [
+                "intellectual property infringement claims",
+                "biased model outputs",
+                "loss of customer trust",
+                "end user risk",
+                "hallucinations"
+              ]
+            },
+            {
+              "id": "4.1.5",
+              "title": "Qualities of a good dataset",
+              "terms": [
+                "inclusivity",
+                "diversity",
+                "curated data sources",
+                "balanced datasets"
+              ]
+            },
+            {
+              "id": "4.1.6",
+              "title": "Effects of bias and variance",
+              "terms": [
+                "effects on demographic groups",
+                "inaccuracy",
+                "overfitting",
+                "underfitting"
+              ]
+            },
+            {
+              "id": "4.1.7",
+              "title": "How to detect bias and check trustworthiness",
+              "terms": [
+                "label quality analysis",
+                "human audits",
+                "subgroup analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Recognize why transparent and explainable models matter",
+          "package": "CONTENT-D45",
+          "objectives": [
+            {
+              "id": "4.2.1",
+              "title": "Transparent and opaque models",
+              "terms": [
+                "transparent models",
+                "explainable models",
+                "opaque models"
+              ]
+            },
+            {
+              "id": "4.2.2",
+              "title": "Tools for transparency",
+              "terms": [
+                "Amazon SageMaker Model Cards",
+                "Amazon Bedrock Model Evaluations",
+                "open source models",
+                "data",
+                "licensing"
+              ]
+            },
+            {
+              "id": "4.2.3",
+              "title": "Tradeoffs between safety and transparency",
+              "terms": [
+                "model safety",
+                "transparency",
+                "interpretability",
+                "performance"
+              ]
+            },
+            {
+              "id": "4.2.4",
+              "title": "Human-centered design for explainable AI",
+              "terms": [
+                "user feedback mechanisms",
+                "AI decision transparency"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Security, Compliance, and Governance for AI Solutions",
+      "weight": 14,
+      "mockQuestions": 9,
+      "diagnosticQuestions": 3,
+      "tasks": [
+        {
+          "id": "5.1",
+          "title": "Explain how to secure AI systems",
+          "package": "CONTENT-D45",
+          "objectives": [
+            {
+              "id": "5.1.1",
+              "title": "AWS services that secure AI systems",
+              "terms": [
+                "IAM roles, policies and permissions",
+                "encryption",
+                "Amazon Macie",
+                "AWS PrivateLink",
+                "AWS shared responsibility model",
+                "Amazon Bedrock AgentCore Identity",
+                "Policy in AgentCore",
+                "Amazon Bedrock Guardrails"
+              ]
+            },
+            {
+              "id": "5.1.2",
+              "title": "Source citation and data origins",
+              "terms": [
+                "data lineage",
+                "data cataloging",
+                "Amazon SageMaker Model Cards"
+              ]
+            },
+            {
+              "id": "5.1.3",
+              "title": "Secure data engineering",
+              "terms": [
+                "data quality",
+                "privacy-enhancing technologies",
+                "data access control",
+                "data integrity"
+              ]
+            },
+            {
+              "id": "5.1.4",
+              "title": "Security and privacy risks",
+              "terms": [
+                "application security",
+                "threat detection",
+                "vulnerability management",
+                "infrastructure protection",
+                "prompt injection",
+                "encryption at rest and in transit",
+                "data leakage prevention",
+                "output filtering and validation",
+                "audit trails and logging",
+                "toxicity"
+              ]
+            },
+            {
+              "id": "5.1.5",
+              "title": "Hallucination detection and grounding",
+              "terms": [
+                "RAG grounding",
+                "output validation",
+                "confidence scoring"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Recognize governance and compliance needs",
+          "package": "CONTENT-D45",
+          "objectives": [
+            {
+              "id": "5.2.1",
+              "title": "AWS services for governance and compliance",
+              "terms": [
+                "AWS Config",
+                "Amazon Inspector",
+                "AWS Artifact",
+                "AWS CloudTrail",
+                "AWS Trusted Advisor"
+              ]
+            },
+            {
+              "id": "5.2.2",
+              "title": "Data governance strategies",
+              "terms": [
+                "data lifecycles",
+                "logging",
+                "residency",
+                "monitoring",
+                "observation",
+                "retention"
+              ]
+            },
+            {
+              "id": "5.2.3",
+              "title": "Governance processes",
+              "terms": [
+                "policies",
+                "review cadence",
+                "review strategies",
+                "Generative AI Security Scoping Matrix",
+                "transparency standards",
+                "team training"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inScopeServices": [
+    {
+      "id": "S-bedrock",
+      "name": "Amazon Bedrock",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-bedrock-agentcore",
+      "name": "Amazon Bedrock AgentCore",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-comprehend",
+      "name": "Amazon Comprehend",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-lex",
+      "name": "Amazon Lex",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-nova",
+      "name": "Amazon Nova",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-personalize",
+      "name": "Amazon Personalize",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-polly",
+      "name": "Amazon Polly",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-rekognition",
+      "name": "Amazon Rekognition",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-sagemaker-ai",
+      "name": "Amazon SageMaker AI",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-sagemaker-jumpstart",
+      "name": "Amazon SageMaker JumpStart",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-textract",
+      "name": "Amazon Textract",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-transcribe",
+      "name": "Amazon Transcribe",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-translate",
+      "name": "Amazon Translate",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-transform",
+      "name": "AWS Transform",
+      "category": "AI and ML"
+    },
+    {
+      "id": "S-kiro",
+      "name": "Kiro",
+      "category": "Developer tools"
+    },
+    {
+      "id": "S-strands-agents",
+      "name": "Strands Agents",
+      "category": "Developer tools"
+    },
+    {
+      "id": "S-data-exchange",
+      "name": "AWS Data Exchange",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-emr",
+      "name": "Amazon EMR",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-glue",
+      "name": "AWS Glue",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-glue-databrew",
+      "name": "AWS Glue DataBrew",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-lake-formation",
+      "name": "AWS Lake Formation",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-opensearch-service",
+      "name": "Amazon OpenSearch Service",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-quick",
+      "name": "Amazon Quick",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-redshift",
+      "name": "Amazon Redshift",
+      "category": "Analytics"
+    },
+    {
+      "id": "S-aurora",
+      "name": "Amazon Aurora",
+      "category": "Database"
+    },
+    {
+      "id": "S-documentdb",
+      "name": "Amazon DocumentDB (with MongoDB compatibility)",
+      "category": "Database"
+    },
+    {
+      "id": "S-dynamodb",
+      "name": "Amazon DynamoDB",
+      "category": "Database"
+    },
+    {
+      "id": "S-elasticache",
+      "name": "Amazon ElastiCache",
+      "category": "Database"
+    },
+    {
+      "id": "S-neptune",
+      "name": "Amazon Neptune",
+      "category": "Database"
+    },
+    {
+      "id": "S-rds",
+      "name": "Amazon RDS",
+      "category": "Database"
+    },
+    {
+      "id": "S-ec2",
+      "name": "Amazon EC2",
+      "category": "Compute and containers"
+    },
+    {
+      "id": "S-lambda",
+      "name": "AWS Lambda",
+      "category": "Compute and containers"
+    },
+    {
+      "id": "S-ecs",
+      "name": "Amazon ECS",
+      "category": "Compute and containers"
+    },
+    {
+      "id": "S-eks",
+      "name": "Amazon EKS",
+      "category": "Compute and containers"
+    },
+    {
+      "id": "S-artifact",
+      "name": "AWS Artifact",
+      "category": "Security"
+    },
+    {
+      "id": "S-iam",
+      "name": "AWS Identity and Access Management (IAM)",
+      "category": "Security"
+    },
+    {
+      "id": "S-inspector",
+      "name": "Amazon Inspector",
+      "category": "Security"
+    },
+    {
+      "id": "S-kms",
+      "name": "AWS Key Management Service (AWS KMS)",
+      "category": "Security"
+    },
+    {
+      "id": "S-macie",
+      "name": "Amazon Macie",
+      "category": "Security"
+    },
+    {
+      "id": "S-secrets-manager",
+      "name": "AWS Secrets Manager",
+      "category": "Security"
+    },
+    {
+      "id": "S-cloudtrail",
+      "name": "AWS CloudTrail",
+      "category": "Management"
+    },
+    {
+      "id": "S-cloudwatch",
+      "name": "Amazon CloudWatch",
+      "category": "Management"
+    },
+    {
+      "id": "S-config",
+      "name": "AWS Config",
+      "category": "Management"
+    },
+    {
+      "id": "S-trusted-advisor",
+      "name": "AWS Trusted Advisor",
+      "category": "Management"
+    },
+    {
+      "id": "S-well-architected-tool",
+      "name": "AWS Well-Architected Tool",
+      "category": "Management"
+    },
+    {
+      "id": "S-budgets",
+      "name": "AWS Budgets",
+      "category": "Cost"
+    },
+    {
+      "id": "S-cost-explorer",
+      "name": "AWS Cost Explorer",
+      "category": "Cost"
+    },
+    {
+      "id": "S-cloudfront",
+      "name": "Amazon CloudFront",
+      "category": "Network and storage"
+    },
+    {
+      "id": "S-vpc",
+      "name": "Amazon VPC",
+      "category": "Network and storage"
+    },
+    {
+      "id": "S-s3",
+      "name": "Amazon S3",
+      "category": "Network and storage"
+    },
+    {
+      "id": "S-s3-glacier",
+      "name": "Amazon S3 Glacier",
+      "category": "Network and storage"
+    }
+  ],
+  "confusedSets": [
+    {
+      "id": "CMP-ai-ml-dl-genai-agentic",
+      "title": "AI, ML, deep learning, GenAI, agentic AI"
+    },
+    {
+      "id": "CMP-precision-recall-accuracy-f1",
+      "title": "Precision, recall, accuracy, F1"
+    },
+    {
+      "id": "CMP-overfitting-underfitting",
+      "title": "Overfitting and underfitting, bias and variance"
+    },
+    {
+      "id": "CMP-statistical-societal-bias",
+      "title": "Statistical bias and societal bias"
+    },
+    {
+      "id": "CMP-inference-types",
+      "title": "Batch, real-time, asynchronous, serverless inference"
+    },
+    {
+      "id": "CMP-customization-methods",
+      "title": "Prompt engineering, RAG, fine-tuning, continuous pre-training, distillation"
+    },
+    {
+      "id": "CMP-temperature-top-p-top-k",
+      "title": "Temperature, top-p, top-k"
+    },
+    {
+      "id": "CMP-rouge-bleu-bertscore-judge",
+      "title": "ROUGE, BLEU, BERTScore, LLM-as-a-judge"
+    },
+    {
+      "id": "CMP-prompt-attacks",
+      "title": "Prompt injection, hijacking, jailbreaking, poisoning, exposure"
+    },
+    {
+      "id": "CMP-transparency-explainability-interpretability",
+      "title": "Transparency, explainability, interpretability"
+    },
+    {
+      "id": "CMP-bedrock-sagemaker-jumpstart",
+      "title": "Bedrock, SageMaker AI, SageMaker JumpStart"
+    },
+    {
+      "id": "CMP-agents-agentcore-strands-mcp",
+      "title": "Bedrock Agents, AgentCore, Strands Agents, MCP"
+    },
+    {
+      "id": "CMP-bedrock-features",
+      "title": "Knowledge Bases, Guardrails, Prompt Management, Model Evaluation"
+    },
+    {
+      "id": "CMP-cloudtrail-cloudwatch-config",
+      "title": "CloudTrail, CloudWatch, Config"
+    },
+    {
+      "id": "CMP-artifact-inspector-macie-advisor",
+      "title": "Artifact, Inspector, Macie, Trusted Advisor"
+    },
+    {
+      "id": "CMP-ai-services",
+      "title": "Comprehend, Textract, Transcribe, Translate, Lex, Polly, Rekognition"
+    },
+    {
+      "id": "CMP-pricing-modes",
+      "title": "On-demand, batch, provisioned throughput pricing"
+    }
+  ]
+}
