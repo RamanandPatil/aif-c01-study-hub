@@ -186,8 +186,8 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
-      "front": "What is pre-training of a foundation model?",
-      "back": "The first, large training on broad, mostly unlabeled data. It gives the model general knowledge."
+      "front": "Which training stage gives a foundation model its broad, general knowledge?",
+      "back": "Pre-training: the first, large training on broad, mostly unlabeled data."
     },
     {
       "id": "F-2.1.3-02",
@@ -402,8 +402,8 @@
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
-      "front": "What is the difference between MCP and A2A?",
-      "back": "MCP connects an agent to tools and data. A2A connects an agent to other agents."
+      "front": "An agent must reach a database, and also another agent. Which open standard fits each need?",
+      "back": "MCP for the database, because it connects agents to tools and data. A2A for the other agent."
     },
     {
       "id": "F-2.1.6-03",
