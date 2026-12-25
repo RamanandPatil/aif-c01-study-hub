@@ -623,6 +623,55 @@
       "clue": "There are no correct answers, but each output can be scored."
     },
     {
+      "id": "Q-3.3.2-08",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "[BEYOND EXAM] A team fine-tunes a model for 10 epochs. After epoch 3, the results on the training data still improve, but the results on the validation data get worse. Which TWO actions can reduce this problem? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train for 20 epochs, so that the model sees more data",
+          "explanation": "More passes over the same data make the overfitting stronger."
+        },
+        {
+          "id": "b",
+          "text": "Stop the training when the validation results get worse",
+          "explanation": "This is early stopping. It keeps the model from learning the training data by heart."
+        },
+        {
+          "id": "c",
+          "text": "Move the validation data into the training data",
+          "explanation": "The team could no longer see the problem, because no separate data would be left."
+        },
+        {
+          "id": "d",
+          "text": "Add more varied examples of good quality to the training",
+          "explanation": "A wider set of examples helps the model learn the general pattern."
+        },
+        {
+          "id": "e",
+          "text": "Copy the training examples to make the dataset larger",
+          "explanation": "Copies add no new information, so the model repeats them even more closely."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Training results improve while validation results fall: this is overfitting."
+    },
+    {
       "id": "Q-3.3.3-01",
       "objectiveIds": [
         "3.3.3"

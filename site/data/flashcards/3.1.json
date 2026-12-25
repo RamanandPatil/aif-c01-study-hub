@@ -126,6 +126,36 @@
       "back": "Priority is faster at a higher price. Flex is cheaper for work that can wait longer."
     },
     {
+      "id": "F-3.1.1-09",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/custom-model-import/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What does Amazon Bedrock Custom Model Import do?",
+      "back": "It brings supported models that were customized outside Bedrock into Bedrock, and runs them without servers."
+    },
+    {
+      "id": "F-3.1.1-10",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] A model can think longer before it answers. What do you gain, and what do you pay?",
+      "back": "It can solve harder problems better. You pay for the thinking tokens as output, and you wait longer."
+    },
+    {
       "id": "F-3.1.2-01",
       "objectiveIds": [
         "3.1.2"
@@ -331,10 +361,10 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
-      "front": "In a RAG solution, what does a reranker model do?",
+      "front": "[BEYOND EXAM] In a RAG solution, what does a reranker model do?",
       "back": "It sorts the retrieved chunks again by relevance, so the best ones reach the model."
     },
     {
@@ -351,6 +381,51 @@
       "kind": "scenario",
       "front": "A RAG assistant must search only documents for one country. What do you use?",
       "back": "A metadata filter on the country."
+    },
+    {
+      "id": "F-3.1.3-10",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A RAG answer contains claims that are not in the source. Which managed check can block it at run time?",
+      "back": "The contextual grounding check in Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "F-3.1.3-11",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "Managers ask questions about sales tables in Amazon Redshift. How can a Bedrock knowledge base answer them?",
+      "back": "With structured data retrieval. It turns the question into an SQL query and reads the result from the store."
+    },
+    {
+      "id": "F-3.1.3-12",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What is agentic retrieval?",
+      "back": "The system splits a complex question into smaller ones, searches step by step, and checks if it has enough information."
     },
     {
       "id": "F-3.1.4-01",
@@ -443,6 +518,22 @@
       "kind": "scenario",
       "front": "A huge set of embeddings is queried only sometimes, and cost matters most. Which option?",
       "back": "Amazon S3 Vectors."
+    },
+    {
+      "id": "F-3.1.4-07",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-overview.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] What is the difference between a semantic cache and prompt caching?",
+      "back": "A semantic cache returns a stored answer without a model call. Prompt caching reuses the processed start of a prompt, and the model still answers."
     },
     {
       "id": "F-3.1.5-01",
@@ -637,12 +728,12 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops04-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
-      "front": "What is the difference between MCP and A2A?",
+      "front": "[BEYOND EXAM] What is the difference between MCP and A2A?",
       "back": "MCP connects an agent to tools and data. A2A connects an agent to other agents."
     },
     {
@@ -659,6 +750,21 @@
       "kind": "definition",
       "front": "In a multi-agent system, how is the work divided?",
       "back": "Several agents have different roles, and they work together on one goal."
+    },
+    {
+      "id": "F-3.1.6-08",
+      "objectiveIds": [
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In client-side tool use, who runs the tool: the model or your application?",
+      "back": "Your application. The model only asks for the tool and gives the input values."
     }
   ]
 }

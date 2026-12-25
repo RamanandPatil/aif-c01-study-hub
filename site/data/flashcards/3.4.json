@@ -95,6 +95,21 @@
       "back": "How stable the output stays when the input changes slightly, for example with typing mistakes."
     },
     {
+      "id": "F-3.4.1-07",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/userguide/customize-fine-tune-evaluate-available-tasks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What does the MMLU benchmark test?",
+      "back": "Knowledge across 57 subjects. It shows general ability, not the quality for your own use case."
+    },
+    {
       "id": "F-3.4.2-01",
       "objectiveIds": [
         "3.4.2"
@@ -331,7 +346,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -346,7 +362,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/prompt-templates-builtin.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -401,6 +418,21 @@
       "kind": "difference",
       "front": "Online and on-demand evaluation of agents: what is the difference?",
       "back": "Online scores a sample of live traffic all the time. On-demand scores the sessions or tests that you choose."
+    },
+    {
+      "id": "F-3.4.4-08",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "In RAG evaluation, what is the difference between citation precision and citation coverage?",
+      "back": "Precision: are the cited passages cited correctly? Coverage: is the answer fully supported by citations, or are some missing?"
     },
     {
       "id": "F-3.4.5-01",

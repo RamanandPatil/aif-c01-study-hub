@@ -16,11 +16,9 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
         "https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/",
-        "https://aws.amazon.com/what-is/prompt-engineering/",
-        "https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+        "https://aws.amazon.com/what-is/prompt-engineering/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Parts of a prompt",
       "minutes": 10,
@@ -63,7 +61,7 @@
             "[instruction] Summarize the review.",
             "[context]     The reader is a hotel",
             "              manager in a hurry.",
-            "[input]       <review> ... </review>",
+            "[input]       <review>...</review>",
             "[output]      Max 2 bullets.",
             "[negative]    Do not name guests."
           ]
@@ -339,7 +337,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Prompt engineering techniques",
       "minutes": 13,
@@ -414,11 +412,11 @@
           "meaning": "Several prompts in a row, each one doing one part of the task."
         },
         {
-          "term": "Self-consistency",
+          "term": "Self-consistency [BEYOND EXAM]",
           "meaning": "Ask the same question several times and take the most common answer. It costs more."
         },
         {
-          "term": "Tree of thoughts",
+          "term": "Tree of thoughts [BEYOND EXAM]",
           "meaning": "The model explores several lines of reasoning and compares them. It suits harder problems, with more effort."
         }
       ],
@@ -652,7 +650,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Benefits and best practices of prompting",
       "minutes": 12,
@@ -674,7 +672,7 @@
           },
           {
             "title": "Structure it",
-            "text": "Separate the instructions, the data and the examples. For long prompts, AWS advises you to place the question at the end."
+            "text": "Separate the instructions, the data and the examples. AWS advises you to place the question or instruction at the end."
           },
           {
             "title": "Experiment",
@@ -971,7 +969,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensec06-bp01.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/results.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Risks and limits of prompting",
       "minutes": 14,
@@ -1054,6 +1052,10 @@
         {
           "term": "Red teaming",
           "meaning": "Attacking your own system on purpose to find weak points."
+        },
+        {
+          "term": "Obfuscated attack [BEYOND EXAM]",
+          "meaning": "A harmful instruction in a changed form, such as other spelling, another language or encoded text, so that a filter does not notice it."
         }
       ],
       "analogy": "You know SQL injection: user input is read as part of the command. **Hijacking** is the same idea with natural language. The important difference is that there is no perfect \"prepared statement\" for prompts, so you cannot remove the risk completely. Design as if the model could be taken over: what could it reach then? **Poisoning** is like a harmful package in your build: the code runs correctly, but the source was bad. **Exposure** is like a stack trace with passwords in the response.",
@@ -1299,8 +1301,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -1490,12 +1491,12 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
             "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which Amazon Bedrock feature stores, tests and versions prompts?",
+          "stem": "Which Amazon Bedrock feature keeps the texts that you send to models in one place, with variables and numbered snapshots?",
           "options": [
             {
               "id": "a",
@@ -1521,7 +1522,7 @@
           "correct": [
             "c"
           ],
-          "clue": "The name of the feature says what it organizes."
+          "clue": "The \"texts that you send to models\" are prompts."
         },
         {
           "id": "C-3.2.5-02",
