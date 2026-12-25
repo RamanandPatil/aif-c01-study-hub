@@ -9,6 +9,7 @@ import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
 import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { choice, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
+import { markRead } from './updates.js';
 
 const COLUMNS = 6; // more do not fit on a phone
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -127,7 +128,7 @@ export async function render(root, { page, isCurrent }) {
           gateLinks(gate, {
             titles, changes: changelog.entries,
             onRead(id) {
-              save((next) => { if (!next.readChanges.includes(id)) next.readChanges.push(id); });
+              markRead(id);
               drawGates('title');
             },
           }))))));

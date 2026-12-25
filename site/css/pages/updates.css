@@ -14,6 +14,10 @@
 .page-updates .change-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
 .page-updates .change-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .page-updates .change-links a, .page-updates .chips a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.page-updates .change .button { margin-top: .5rem; }
+.page-updates .change .change-read { display: flex; align-items: center; gap: .5rem; min-height: var(--tap); margin-top: .5rem; }
+.page-updates .change-read:focus { outline: none; }
+.page-updates .change-read .icon { color: var(--correct); }
 .page-updates .level-high { background: var(--wrong-tint); color: var(--wrong); font-weight: 700; }
 .page-updates .level-medium { background: var(--warning-tint); color: var(--warning); font-weight: 700; }
 

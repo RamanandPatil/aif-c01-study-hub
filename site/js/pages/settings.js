@@ -9,7 +9,7 @@ import { goalForm } from './plan.js';
 import { choices, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 
-const when = (time) => new Date(time).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const when = (time) => new Date(time).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const lessonsIn = (progress) => Object.values(progress.lessons).filter((lesson) => lesson.completedAt).length;
 const summary = (progress) => `${lessonsIn(progress)} lessons done, ${progress.attempts.length} answers, ${Object.keys(progress.reviews).length} items in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
 

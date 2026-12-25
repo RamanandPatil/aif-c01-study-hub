@@ -12,9 +12,10 @@
   margin: 0; border: 0; background: none; cursor: pointer;
 }
 .choice input::before {
-  content: ''; width: 30px; height: 22px; border: 1.5px solid var(--control); border-radius: 50%; background: var(--paper);
+  content: ''; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--control); border-radius: 50%; background: var(--paper);
 }
-.choice input[type="checkbox"]::before { width: 24px; height: 24px; border-radius: 4px; }
+.choice input[type="checkbox"]::before { border-radius: 4px; color: var(--paper); font: 700 16px/1 var(--font); }
+.choice input[type="checkbox"]:checked::before { content: '\2713'; }
 .choice input:checked::before { background: var(--pencil); border-color: var(--pencil); }
 .choice:has(input:checked) { background: var(--tint); }
 .choices-row { display: flex; flex-wrap: wrap; column-gap: .25rem; }
@@ -37,7 +38,6 @@
 .stem { padding: 0; margin-bottom: 1rem; font-size: 1.1875rem; line-height: 1.5; }
 .options .choice { align-items: flex-start; padding-block: .375rem; border-bottom: 1px solid var(--rule); border-radius: 0; }
 .options .choice > span { padding-top: .5rem; }
-.player, .result, .marked { scroll-margin-top: 72px; }
 .player :focus, .result h2:focus { outline: none; }
 .player :focus-visible:not(h2, .marked) { outline: 3px solid var(--ink); }
 

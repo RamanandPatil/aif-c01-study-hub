@@ -4,23 +4,37 @@ A free study website for the **AWS Certified AI Practitioner (AIF-C01)** exam.
 
 **Live site:** https://ramanandpatil.github.io/aif-c01-study-hub/
 
-> Status: under construction. The site shell and one sample objective (1.1.1) are ready. Run `npm run status` for exact counts.
+It follows AWS exam guide version 1.2. A script checks the official AWS exam pages three times a week.
 
-## What it will have
+## What is inside
 
-- Lessons for all 69 study objectives of exam guide version 1.2
-- Flashcards with spaced review
-- Practice quizzes and four full mock exams
-- Cheat sheets and service comparisons
-- Progress tracking, saved only in your browser
-- Exam guide checks three times a week
+| Part | Amount |
+|---|---|
+| Lessons, one for each objective, with a 3-question check | 69 |
+| Flashcards with spaced review | More than 400 |
+| Practice questions | More than 400 |
+| Mock exams of 65 questions, 90 minutes | 4 |
+| Diagnostic test | 20 questions |
+| Service pages, comparisons, glossary, cheat sheets, mnemonics, labs | See the Reference menu |
+
+`npm run status` prints the exact counts. A yellow **Verify** badge marks a fact that could not be checked on an AWS page.
+
+## How to study with it
+
+1. Open **Plan**. Set your start date, hours per week and exam date. The plan rebuilds each time.
+2. Open **Today** each study day and press **Start today's session**. The first session offers the diagnostic.
+3. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
+4. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
+5. Open **Settings** every week and press **Export progress**. That file is your only backup.
+
+On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install app** (Android). After the first visit the site also works offline, and a message tells you when you see the saved copy.
 
 ## First-time setup
 
 1. **Create the repo and make it public.** GitHub Pages needs a public repo on the free plan.
 2. **Turn on GitHub Pages.** Open **Settings > Pages**. Under **Build and deployment > Source**, choose **GitHub Actions**.
 3. **Merge the first pull request.** Open the **Actions** tab and wait for the **Deploy** run to turn green. Then open the live site.
-4. **Save the starting snapshots.** Open **Actions > Exam monitor > Run workflow**. This workflow arrives with the MONITOR package, so it is not in the list before that.
+4. **Save the starting snapshots.** Open **Actions > Exam monitor > Run workflow**.
 5. **Turn on alerts.** Choose **Watch > All activity** on the repo page, or check **Settings > Notifications** in your GitHub account. This way you hear about exam change issues.
 
 If the Deploy run fails at the "deploy" step, check step 2 first. Then open the failed run and choose **Re-run jobs**.
@@ -39,6 +53,17 @@ npm test            run the tests
 npm run validate    check all content files
 npm run status      count content against the minimum amounts
 npm run smoke       open every page in a browser (needs Playwright)
+npm run monitor -- --dry-run    check the AWS exam pages, and save nothing
+```
+
+These tests use the site like a learner. They also need Playwright:
+
+```
+node tests/site/browser.mjs      every address: phone, desktop, light, dark, keyboard
+node tests/site/flows.mjs        content updates, running mock, exam changes, offline message
+node tests/engine/browser.mjs    the first days of a learner
+node tests/exam/browser.mjs      a full mock exam
+node tests/extras/browser.mjs    reference pages, printing, offline use
 ```
 
 ## How it is built
@@ -51,11 +76,15 @@ npm run smoke       open every page in a browser (needs Playwright)
 | `tests/` | Tests |
 | `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
 
-To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live.
+To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
+
+## When AWS changes the exam
+
+The exam monitor opens a GitHub issue with the label `exam-update`, and the **Updates** page shows the change. Lessons on changed objectives get a **Verify** badge. The script never edits lessons or questions: read the issue, update the content, and open a pull request. If the last good check is more than 7 days old, the site shows a warning. Then open **Actions > Exam monitor** and look at the failed run.
 
 ## Your progress
 
-Progress stays in one browser on one device. It is lost if you clear the browser data.
+Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings.
 
 ## Disclaimer
 

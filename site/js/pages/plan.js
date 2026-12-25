@@ -17,8 +17,8 @@ const MASTERY_DAYS = 7;   // an objective is mastered 7 or more days after its l
 /** Weak domains get more time and strong ones less. No diagnostic: the same for all. */
 export const paceOf = (percent) => (percent === undefined ? 1 : percent < 50 ? 1.25 : percent >= 80 ? 0.8 : 1);
 
-export const longDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+export const longDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 /** The work that is left, in order, and the days it takes. */
 function workload({ objectives, progress, weeklyHours }) {

@@ -9,15 +9,15 @@ const LEGACY = 'Legacy or unlisted';
 /** Services outside the exam guide are one group of their own, so nobody learns them as exam services. */
 export const groupOf = (service) => (service.listStatus === 'in-scope' ? service.category : LEGACY);
 
-const bullets = (title, items) => items.length > 0 && [h('h3', {}, title), h('ul', {}, items.map((text) => h('li', {}, inline(text))))];
+const bullets = (level, title, items) => items.length > 0 && [h(level, {}, title), h('ul', {}, items.map((text) => h('li', {}, inline(text))))];
 
-function body(service, byId, flags) {
+function body(service, byId, flags, level = 'h3') {
   const similar = service.similar.map((id) => byId.get(id)).filter(Boolean);
   return h('div', { class: 'service-body' },
-    bullets('Choose it when', service.whenToUse),
-    bullets('Do not choose it when', service.whenNotToUse),
-    bullets('Clue words in questions', service.clues),
-    similar.length > 0 && [h('h3', {}, 'Easy to confuse with'), h('div', { class: 'chips' }, similar.map((other) => h('a', { class: 'chip', href: `#/services/${other.id}` }, other.name)))],
+    bullets(level, 'Choose it when', service.whenToUse),
+    bullets(level, 'Do not choose it when', service.whenNotToUse),
+    bullets(level, 'Clue words in questions', service.clues),
+    similar.length > 0 && [h(level, {}, 'Easy to confuse with'), h('div', { class: 'chips' }, similar.map((other) => h('a', { class: 'chip', href: `#/services/${other.id}` }, other.name)))],
     itemFooter(service, flags));
 }
 
@@ -31,7 +31,7 @@ export async function render(root, { page, params, query }) {
     if (!service) { notFound(root, page, params[0]); return; }
     root.append(crumb(page, groupOf(service)), h('h1', {}, service.name), h('p', { class: 'lead' }, inline(service.purpose)),
       ...(groupOf(service) === LEGACY ? [h('p', {}, h('span', { class: 'badge' }, LEGACY), ` Not in the exam guide's service list. Category: ${service.category}.`)] : []),
-      body(service, byId, flags));
+      body(service, byId, flags, 'h2'));
     return;
   }
 

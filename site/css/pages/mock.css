@@ -6,6 +6,7 @@
 .page-mock .soft { color: var(--pencil-soft); font-size: 1rem; }
 
 /* --- Exam --- */
+html:has(.page-mock .exam-bar) { scroll-padding-top: 132px; }
 .page-mock .button[hidden] { display: none; }
 .page-mock .exam-title { margin: 0; font-size: 1.0625rem; font-weight: 400; color: var(--pencil-soft); }
 .page-mock .exam-bar {

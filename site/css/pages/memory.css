@@ -1,6 +1,6 @@
 @import url("compare.css");
 /* Styles for the memory page only. Start every selector with .page-memory */
-.page-memory .trainer { min-height: 20rem; scroll-margin-top: 72px; }
+.page-memory .trainer { min-height: 20rem; }
 .page-memory .trainer h3:focus, .page-memory .clue-answer:focus { outline: none; }
 .page-memory .clue-card { margin-bottom: 1rem; padding: 1.25rem; border: 1.5px solid var(--control); border-radius: var(--radius); }
 .page-memory .clue { margin: 0; font-size: 1.3rem; line-height: 1.4; }

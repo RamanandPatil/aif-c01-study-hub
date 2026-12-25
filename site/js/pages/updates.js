@@ -1,6 +1,8 @@
 // Exam guide version, the last AWS check, detected changes and what to check again.
 import { loadChangelog, loadMonitorStatus, loadReviewFlags, loadSyllabus } from '../core/data.js';
+import { store } from '../core/store.js';
 import { h, icon, notice, pageHeader, verifyBadge } from '../core/ui.js';
+import { save } from './quiz.js';
 
 const DAY = 86_400_000;
 const STALE_DAYS = 7;
@@ -37,6 +39,25 @@ const showTime = (time) => new Date(time).toLocaleString('en-GB', { day: 'numeri
 const external = (href, text) => h('a', { href, rel: 'noopener' }, text);
 const objectiveLink = (id) => h('a', { class: 'chip', href: `#/learn/${id}`, 'aria-label': `Open lesson ${id}` }, id);
 
+/** Remembers that the learner read a change. The readiness gate asks for it. */
+export const markRead = (id) => save((progress) => { if (!progress.readChanges.includes(id)) progress.readChanges.push(id); });
+
+/** "I have read this", or the mark that it was read. */
+function readState(entry) {
+  const done = () => h('p', { class: 'change-read', tabindex: '-1' }, icon('check'), 'You have read this');
+  if (store.get().readChanges.includes(entry.id)) return done();
+  const button = h('button', {
+    type: 'button', class: 'button button-quiet', 'aria-label': `I have read this: ${entry.title}`,
+    onclick() {
+      markRead(entry.id);
+      const mark = done();
+      button.replaceWith(mark);
+      mark.focus();
+    },
+  }, 'I have read this');
+  return button;
+}
+
 const LEVELS = {
   high: ['alert', 'High'],
   medium: ['info', 'Medium'],
@@ -57,7 +78,8 @@ function changeItem(entry) {
     entry.objectiveIds.length > 0 && h('div', { class: 'chips' }, h('span', {}, 'Affected objectives:'), entry.objectiveIds.map(objectiveLink)),
     h('p', { class: 'change-links' },
       external(entry.sourceUrl, 'AWS page'),
-      entry.issueUrl && external(entry.issueUrl, 'GitHub issue')));
+      entry.issueUrl && external(entry.issueUrl, 'GitHub issue')),
+    entry.kind === 'exam' && readState(entry));
 }
 
 function changeList(entries) {

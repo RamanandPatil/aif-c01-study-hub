@@ -24,7 +24,8 @@ export function emptyProgress() {
     reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
     mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
     diagnostic: null,   // { completedAt, correct, total, percent, byDomain }
-    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }
+    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
+                        // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
     mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers }]
     mockInProgress: null, // { mockId, startedAt, answers, flagged }

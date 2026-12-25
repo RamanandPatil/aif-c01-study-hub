@@ -37,6 +37,10 @@ document.addEventListener('keydown', (event) => {
     menuButton.focus();
   }
 });
+// The open menu covers the page on a phone, so close it when the keyboard moves on.
+document.addEventListener('focusin', (event) => {
+  if (document.body.classList.contains('menu-open') && !event.target.closest('#menu, .topbar')) setMenu(false);
+});
 document.addEventListener('click', (event) => {
   if (document.body.classList.contains('menu-open')
     && !event.target.closest('#menu, #menu-button')) setMenu(false);
@@ -74,9 +78,29 @@ byId('search-form').addEventListener('submit', (event) => {
 // --- Problems with saved progress are shown, never hidden ---
 if (store.problem) byId('notices').append(notice('warning', store.problem));
 
+// --- No connection: say that this is the saved copy ---
+let savedCopy = false; // the service worker used its copy for the last file
+let offlineNotice = null;
+function showConnection() {
+  const show = !navigator.onLine || savedCopy;
+  if (show === Boolean(offlineNotice)) return;
+  offlineNotice?.remove();
+  offlineNotice = show ? notice('info', navigator.serviceWorker?.controller
+    ? 'No connection to the site. You see the copy from your last visit, so new content can be missing. Your progress is saved as usual.'
+    : 'You are offline, and this browser has no saved copy of the site. Pages that you did not open yet cannot load.') : null;
+  if (offlineNotice) byId('notices').append(offlineNotice);
+}
+navigator.serviceWorker?.addEventListener('message', ({ data }) => {
+  if (typeof data?.savedCopy === 'boolean') { savedCopy = data.savedCopy; showConnection(); }
+});
+window.addEventListener('offline', showConnection);
+window.addEventListener('online', () => { savedCopy = false; showConnection(); });
+showConnection();
+
 startRouter({
   main,
   onChange({ page, query }) {
+    setMenu(false); // also after the Back button
     for (const link of menu.querySelectorAll('a')) {
       if (link.dataset.page === page?.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

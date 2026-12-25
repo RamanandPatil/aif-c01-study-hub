@@ -4,10 +4,11 @@ import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
-import { percent } from '../core/scoring.js';
+import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
 import { todaysCards } from './flashcards.js';
+import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { longDay } from './plan.js';
 import { RECALL_COUNT, copyButton, dueQuestions, recallQuestions } from './quiz.js';
 
@@ -96,6 +97,14 @@ function readinessBar(result) {
     h('a', { class: 'link-row', href: '#/progress' }, 'See what is missing'));
 }
 
+/** A running mock comes before everything else, because its clock never stops. */
+function mockNotice(running, ended) {
+  const box = (title, text, href, label) => h('section', { class: 'state running-mock' }, h('h2', {}, title), h('p', {}, text), h('a', { class: 'button', href }, label));
+  if (ended) return box(`${mockTitle(ended.mockId)} is over`, 'The time ran out while you were away, so your answers were submitted for you.', reportHash(ended), 'See the report');
+  const end = new Date(mockDeadline(running)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, `#/mock/${running.mockId.replace('mock-', '')}`, 'Go back to the exam');
+}
+
 function awsCheck(status, today) {
   const day = status.lastSuccess ? dayString(new Date(status.lastSuccess)) : null;
   const text = `This site follows exam guide ${status.guideVersion}.`;
@@ -105,13 +114,9 @@ function awsCheck(status, today) {
     : h('p', {}, `${text} Last AWS check: ${longDay(day)}.`);
 }
 
-export async function render(root, { page }) {
+export async function render(root, { page, isCurrent }) {
   const syllabus = await loadSyllabus();
   const { tasks, objectives } = indexSyllabus(syllabus);
-  const progress = store.get();
-  const today = dayString();
-  const { startDate, examDate } = goalOf(progress);
-
   // One broken file must not hide the rest of the page, but it must be visible.
   const problems = [];
   const safely = async (promise, fallback) => {
@@ -121,6 +126,12 @@ export async function render(root, { page }) {
       return fallback;
     }
   };
+  const ended = await safely(settleExpired(), null);
+  if (!isCurrent()) return;
+  const progress = store.get();
+  const today = dayString();
+  const { startDate, examDate } = goalOf(progress);
+  const running = runningAttempt(progress);
   const [recall, questions, cards, next, diagnostic, changelog, monitor] = await Promise.all([
     safely(recallQuestions(progress, today), []), safely(dueQuestions(progress, today), []),
     safely(todaysCards(progress, today), { due: [], fresh: [] }), safely(nextLesson(tasks, progress), null),
@@ -139,11 +150,12 @@ export async function render(root, { page }) {
   root.append(
     pageHeader(page.title),
     ...[...new Set(problems)].map((text) => notice('warning', text)),
+    ...(running || ended ? [mockNotice(running, ended)] : []),
     h('dl', { class: 'facts' },
       h('div', {}, h('dt', {}, 'Days to the exam'), h('dd', {}, days < 0 ? h('a', { href: '#/plan' }, 'Set a new date') : days === 0 ? 'Today' : String(days))),
       h('div', {}, h('dt', {}, 'Reviews due now'), h('dd', {}, String(reviews))),
       h('div', {}, h('dt', {}, 'Mastered'), h('dd', {}, String(objectives.filter(({ id }) => mastery(progress, id).state === 'full').length), h('small', {}, ` of ${objectives.length}`)))),
-    ...(startDate > today ? [notice('info', h('span', {}, `Your plan starts on ${longDay(startDate)}. You can study earlier, or `, h('a', { href: '#/plan' }, 'change the date'), '.'))] : []),
+    ...(startDate > today ? [notice('info', h('p', {}, `Your plan starts on ${longDay(startDate)}. You can study earlier, or `, h('a', { href: '#/plan' }, 'change the date'), '.'))] : []),
     h('section', { class: 'session' }, h('h2', {}, 'Today\'s session'),
       steps.length ? h('ol', {}, steps.map((step) => h('li', { class: step.done ? 'is-done' : '' }, h('a', { href: step.href },
         step.done ? icon('check') : h('span', { class: 'dot', 'aria-hidden': 'true' }),

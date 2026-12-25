@@ -16,7 +16,7 @@ export async function render(root, { page }) {
     host.append(
       h('h2', {}, 'Your starting point'),
       h('p', { class: 'score' }, h('strong', {}, `${result.correct} of ${result.total}`), ` correct (${result.percent}%)`),
-      h('p', {}, `Taken on ${new Date(result.completedAt).toLocaleDateString(undefined, { dateStyle: 'long' })}. The diagnostic runs once, because you would remember the answers. Use Quiz to see how you improve.`),
+      h('p', {}, `Taken on ${new Date(result.completedAt).toLocaleDateString('en-GB', { dateStyle: 'long' })}. The diagnostic runs once, because you would remember the answers. Use Quiz to see how you improve.`),
       domainScores(result.byDomain, syllabus),
       h('div', { class: 'row' },
         h('a', { class: 'button', href: '#/plan' }, 'See my study plan'),

@@ -156,6 +156,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(networkFirst(event));
 });
 
+/** Tells the page if it got the saved copy, so that it can say so. */
+async function tell(event, savedCopy) {
+  const client = event.clientId && await self.clients.get(event.clientId);
+  if (client) client.postMessage({ savedCopy });
+}
+
 async function networkFirst(event) {
   const { request } = event;
   // Routes are hashes, so every page of the site is index.html.
@@ -164,7 +170,7 @@ async function networkFirst(event) {
   let timer;
   // Without a saved copy there is nothing better to do than wait, so this never ends.
   const tooSlow = new Promise((resolve) => {
-    timer = setTimeout(async () => { const copy = await saved(); if (copy) { silent = true; resolve(copy); } }, silent ? SILENT_TIMEOUT : NETWORK_TIMEOUT);
+    timer = setTimeout(async () => { const copy = await saved(); if (copy) { silent = true; tell(event, true); resolve(copy); } }, silent ? SILENT_TIMEOUT : NETWORK_TIMEOUT);
   });
   // 'no-cache' asks the server, because GitHub Pages lets browsers keep files for 10 minutes.
   const online = fetch(request, { cache: 'no-cache' }).then(async (response) => {
@@ -174,13 +180,15 @@ async function networkFirst(event) {
       caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
     }
     // A missing file must look missing. A server problem is like being offline.
-    return response.status >= 500 ? (await saved()) ?? response : response;
+    const copy = response.status >= 500 ? await saved() : null;
+    tell(event, Boolean(copy));
+    return copy ?? response;
   });
   try {
     return await Promise.race([online, tooSlow]);
   } catch (error) {
     const copy = await saved();
-    if (copy) return copy;
+    if (copy) { tell(event, true); return copy; }
     throw error;
   } finally {
     clearTimeout(timer);
