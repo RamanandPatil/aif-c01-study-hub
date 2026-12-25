@@ -193,7 +193,7 @@ export function questionReview(question, { selected, confidence = null, seed = '
     h('p', {}, h('strong', {}, 'The clue: '), inline(question.clue)),
     h('div', { class: 'row' },
       verifyBadge(question, flags),
-      h('a', { class: 'link-row', href: `#/learn/${mainObjective(question)}` }, `Open lesson ${mainObjective(question)}`),
+      location.hash !== `#/learn/${mainObjective(question)}` && h('a', { class: 'link-row', href: `#/learn/${mainObjective(question)}` }, `Open lesson ${mainObjective(question)}`),
       copyButton('Challenge this answer', () => challengePrompt(question, selected))),
     question.sourceUrls.length > 0 && sourceList(question.sourceUrls));
 }

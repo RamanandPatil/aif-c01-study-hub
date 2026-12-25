@@ -149,7 +149,8 @@ export async function render(root, { page }) {
         h('span', {}, step.label, h('small', {}, step.done && step.id !== 'lesson' ? 'Done' : step.detail))))))
         : h('p', {}, 'Nothing is due, and every lesson that exists is complete.'),
       open ? h('a', { class: 'button big', href: open.href }, started ? `Continue: ${open.label}` : 'Start today\'s session')
-        : h('p', { class: 'all-done' }, icon('check'), h('span', {}, 'Today\'s session is done. ', h('a', { href: '#/quiz' }, 'Take a mixed quiz'), ' if you have more time.')),
+        : h('p', { class: 'all-done' }, icon('check'), h('span', {}, steps.length ? 'Today\'s session is done. ' : '', h('a', { href: '#/quiz' }, 'Take a mixed quiz'), ' if you have more time.')),
+      steps.length > 0 && !next && h('p', {}, 'Every lesson that exists is complete. New ones appear here when they are ready.'),
       open?.id === 'diagnostic' && next && h('p', {}, h('a', { href: `#/learn/${next.id}` }, 'Skip it and start with the first lesson'))),
     ...(backupDue(progress, today) ? [notice('warning', h('span', {}, 'Your last backup is 7 or more days old, or missing. ', h('a', { href: '#/settings' }, 'Export your progress'), '.'))] : []),
     h('section', {}, h('h2', {}, 'Weakest objectives'),

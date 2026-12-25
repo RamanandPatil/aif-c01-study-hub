@@ -105,7 +105,7 @@ function itemRow(item) {
   return h('li', {}, h('span', { class: 'plan-other' }, item.title));
 }
 
-const hoursText = (minutes) => `${Math.round(minutes / 6) / 10} hours`;
+const hoursText = (minutes) => { const hours = Math.round(minutes / 6) / 10; return `${hours} ${hours === 1 ? 'hour' : 'hours'}`; };
 
 function planView(plan, progress) {
   if (!plan) {

@@ -115,7 +115,7 @@ export function redrawCheck(lesson, practice, progress, justAsked = [], random =
   return [...drawn, ...rest.slice(0, CHECK_SIZE - drawn.length)];
 }
 
-function checkSection(lesson, { flags, syllabus, next, isCurrent }) {
+function checkSection(lesson, { flags, syllabus, next, isCurrent, onState }) {
   const id = mainObjective(lesson);
   const host = h('div', {});
   const doneAt = store.get().lessons[id]?.completedAt;
@@ -127,6 +127,7 @@ function checkSection(lesson, { flags, syllabus, next, isCurrent }) {
       complete(progress, { score }) { if (score.correct === score.total) completeLesson(progress, id); },
       onFinish(result) {
         const passed = result.score.correct === result.score.total;
+        onState(STATES[mastery(store.get(), id).state]);
         const again = h('button', {
           type: 'button', class: 'button',
           async onclick() {
@@ -193,13 +194,14 @@ async function renderLesson(root, { objective, index, syllabus, isCurrent }) {
     }), nav);
     return;
   }
+  const state = h('span', {}, STATES[mastery(store.get(), objective.id).state]);
   root.append(
     crumb,
     h('header', { class: 'page-header' }, h('h1', {}, lesson.title),
-      h('p', { class: 'meta' }, `${lesson.minutes} minutes. `, STATES[mastery(store.get(), objective.id).state], '. ', verifyBadge(lesson, flags))),
+      h('p', { class: 'meta' }, `${lesson.minutes} minutes. `, state, '. ', verifyBadge(lesson, flags))),
     h('article', { class: 'lesson' }, ...lessonBody(lesson)),
     h('div', { class: 'row' }, copyButton('Explain differently', () => explainPrompt(lesson)), copyButton('Go deeper', () => deeperPrompt(lesson))),
-    checkSection(lesson, { flags, syllabus, next, isCurrent }),
+    checkSection(lesson, { flags, syllabus, next, isCurrent, onState: (text) => { state.textContent = text; } }),
     teachBack(lesson, objective.terms),
     sourceList(lesson.sourceUrls),
     h('p', { class: 'meta' }, `Last checked: ${lesson.lastVerified}. Exam guide ${lesson.guideVersion}.`),
