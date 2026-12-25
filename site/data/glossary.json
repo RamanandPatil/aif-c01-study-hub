@@ -1,5 +1,4118 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "G-a-b-test",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "A/B test",
+      "meaning": "Two groups of users get two versions at the same time, so you can compare the results. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-accuracy",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Accuracy",
+      "meaning": "The share of all answers that are correct. Misleading when one class is rare."
+    },
+    {
+      "id": "G-adaptability",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Adaptability",
+      "meaning": "One model can do many tasks and can be adjusted to new ones without a new build."
+    },
+    {
+      "id": "G-agent",
+      "objectiveIds": [
+        "2.1.6",
+        "3.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Agent",
+      "meaning": "Software that gets a goal, plans steps and uses tools to reach it."
+    },
+    {
+      "id": "G-agent2agent-a2a",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Agent2Agent (A2A)",
+      "meaning": "An open protocol that lets agents talk to other agents."
+    },
+    {
+      "id": "G-agentcore-gateway",
+      "objectiveIds": [
+        "2.1.6",
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AgentCore Gateway",
+      "meaning": "The part of Bedrock AgentCore that turns APIs and Lambda functions into tools for agents."
+    },
+    {
+      "id": "G-agentcore-identity",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AgentCore Identity",
+      "meaning": "The part of Bedrock AgentCore that lets agents sign in to AWS and other systems safely, for a user or for themselves."
+    },
+    {
+      "id": "G-agentcore-memory",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AgentCore Memory",
+      "meaning": "The part of Bedrock AgentCore that keeps context during a session and useful facts between sessions."
+    },
+    {
+      "id": "G-agentcore-policy",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AgentCore Policy",
+      "meaning": "Rules outside the agent code that allow or deny each tool call, before it runs at the gateway. The exam guide writes \"Policy in AgentCore\"."
+    },
+    {
+      "id": "G-agentic-ai",
+      "objectiveIds": [
+        "1.1.1",
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Agentic AI",
+      "meaning": "AI that works towards a goal with little supervision: it plans, uses tools and acts."
+    },
+    {
+      "id": "G-ai-assistant",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AI assistant",
+      "meaning": "A program that answers questions and helps with tasks in normal language."
+    },
+    {
+      "id": "G-ai-service-card",
+      "objectiveIds": [
+        "4.2.2",
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AI Service Card",
+      "meaning": "A page from AWS that explains the intended use, the limits and the design choices of an AI service or model."
+    },
+    {
+      "id": "G-algorithm",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Algorithm",
+      "meaning": "The method that learns from data. The result of the learning is the model."
+    },
+    {
+      "id": "G-anomaly-detection",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Anomaly detection",
+      "meaning": "Finding cases that are very different from the normal ones, such as strange payments."
+    },
+    {
+      "id": "G-application-security",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Application security",
+      "meaning": "Protecting the application itself, for example with input checks and a web firewall."
+    },
+    {
+      "id": "G-artificial-intelligence-ai",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Artificial intelligence (AI)",
+      "meaning": "Machines doing tasks that normally need human thinking. The widest term."
+    },
+    {
+      "id": "G-asynchronous-inference",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Asynchronous inference",
+      "meaning": "Requests wait in a queue and results come later. For large inputs and long processing."
+    },
+    {
+      "id": "G-auc",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AUC",
+      "meaning": "A number from 0 to 1 that shows how well a model separates two classes over all limits. 0.5 is random, 1 is perfect. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-audit-trail",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Audit trail",
+      "meaning": "A record of who did what and when, so that actions can be checked later."
+    },
+    {
+      "id": "G-automated-reasoning-checks",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/bedrock/guardrails/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Automated Reasoning checks",
+      "meaning": "A Bedrock Guardrails feature that checks answers against logical rules that you define."
+    },
+    {
+      "id": "G-availability",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Availability",
+      "meaning": "The share of time in which a system works and can be reached."
+    },
+    {
+      "id": "G-average-revenue-per-user-arpu",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.appsflyer.com/glossary/arpu/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Average revenue per user (ARPU)",
+      "meaning": "Total revenue in a period divided by the number of users in that period."
+    },
+    {
+      "id": "G-aws-privatelink",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "AWS PrivateLink",
+      "meaning": "A private connection from your network to AWS services, without the public internet."
+    },
+    {
+      "id": "G-balanced-dataset",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Balanced dataset",
+      "meaning": "Each class or group has enough examples, so the model does not learn only the largest one."
+    },
+    {
+      "id": "G-batch-inference",
+      "objectiveIds": [
+        "1.1.3",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Batch inference",
+      "meaning": "Many inputs are processed as one job. No user waits for the answer."
+    },
+    {
+      "id": "G-benchmark-dataset",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Benchmark dataset",
+      "meaning": "A fixed set of test tasks that is used to compare models in the same way."
+    },
+    {
+      "id": "G-bertscore",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "BERTScore",
+      "meaning": "A metric that compares the meaning of two texts with embeddings."
+    },
+    {
+      "id": "G-bias-statistical",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://www.nist.gov/news-events/news/2022/03/theres-more-ai-bias-biased-data-nist-report-highlights?pg=2"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Bias (statistical)",
+      "meaning": "A systematic error in one direction, for example because a model is too simple."
+    },
+    {
+      "id": "G-bias-unfair",
+      "objectiveIds": [
+        "1.1.1",
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-bias/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Bias (unfair)",
+      "meaning": "Results that are worse for some groups of people without a good reason."
+    },
+    {
+      "id": "G-bleu",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "BLEU",
+      "meaning": "A metric that counts shared words with a focus on precision. Mostly for translations."
+    },
+    {
+      "id": "G-business-metric",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Business metric",
+      "meaning": "A number that shows value for the company, such as cost per user or ROI."
+    },
+    {
+      "id": "G-catastrophic-forgetting",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Catastrophic forgetting",
+      "meaning": "A model loses old skills while it learns new data. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-chain-of-thought-prompting",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Chain-of-thought prompting",
+      "meaning": "Asking the model to work through its reasoning step by step before the answer."
+    },
+    {
+      "id": "G-chunking",
+      "objectiveIds": [
+        "2.1.1",
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Chunking",
+      "meaning": "Splitting long documents into smaller pieces, so the right piece can be found."
+    },
+    {
+      "id": "G-classification",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Classification",
+      "meaning": "Predicting a category from a known list, such as \"spam\" or \"not spam\"."
+    },
+    {
+      "id": "G-clustering",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Clustering",
+      "meaning": "Putting similar items into groups without labels."
+    },
+    {
+      "id": "G-code-generation",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://kiro.dev/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Code generation",
+      "meaning": "Creating or explaining program code from a description."
+    },
+    {
+      "id": "G-cold-start",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Cold start",
+      "meaning": "The extra waiting time when compute must start after a quiet period."
+    },
+    {
+      "id": "G-compliance",
+      "objectiveIds": [
+        "2.2.3",
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Compliance",
+      "meaning": "Following the laws, standards and company rules that apply to you."
+    },
+    {
+      "id": "G-computer-vision",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/computer-vision/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Computer vision",
+      "meaning": "AI that gets information from images and video."
+    },
+    {
+      "id": "G-concept-drift",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Concept drift",
+      "meaning": "The relation between the input and the correct answer changes over time."
+    },
+    {
+      "id": "G-confidence-score",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Confidence score",
+      "meaning": "A number that shows how sure the system is about a result. Low scores can go to a person."
+    },
+    {
+      "id": "G-confusion-matrix",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Confusion matrix",
+      "meaning": "A table with true and false positives and negatives."
+    },
+    {
+      "id": "G-content-filter",
+      "objectiveIds": [
+        "5.1.4",
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Content filter",
+      "meaning": "A Guardrails policy that blocks harmful content such as hate, insults, sexual content, violence and misconduct."
+    },
+    {
+      "id": "G-context-engineering",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Context engineering",
+      "meaning": "Choosing and arranging everything the model sees: instructions, history, documents, tools."
+    },
+    {
+      "id": "G-context-window",
+      "objectiveIds": [
+        "2.1.5",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Context window",
+      "meaning": "The largest number of tokens a model can handle in one request."
+    },
+    {
+      "id": "G-contextual-grounding-check",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Contextual grounding check",
+      "meaning": "A Guardrails check that finds answers that are not supported by the source or do not fit the question."
+    },
+    {
+      "id": "G-continuous-pre-training",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Continuous pre-training",
+      "meaning": "More training of an existing model on a large amount of unlabeled text. Also called continued pre-training."
+    },
+    {
+      "id": "G-controllability",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Controllability",
+      "meaning": "Having ways to watch and steer what an AI system does."
+    },
+    {
+      "id": "G-conversion-rate",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://advertising.amazon.com/blog/marketing-metrics"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Conversion rate",
+      "meaning": "The share of visitors who do the wanted action, such as buying."
+    },
+    {
+      "id": "G-cost-per-interaction",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Cost per interaction",
+      "meaning": "The average total cost of one conversation or request."
+    },
+    {
+      "id": "G-cost-benefit-analysis",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Cost-benefit analysis",
+      "meaning": "Comparing what a solution costs with what it brings, before you build it."
+    },
+    {
+      "id": "G-cross-domain-performance",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Cross-domain performance",
+      "meaning": "How well one model does in several fields or tasks, not only in one."
+    },
+    {
+      "id": "G-cross-region-inference",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Cross-Region inference",
+      "meaning": "Bedrock sends requests to several Regions, to handle more traffic."
+    },
+    {
+      "id": "G-curated-data-source",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Curated data source",
+      "meaning": "A source that people chose and checked for quality and permission to use."
+    },
+    {
+      "id": "G-custom-model",
+      "objectiveIds": [
+        "1.3.2",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Custom model",
+      "meaning": "A model that you trained or adapted with your own data."
+    },
+    {
+      "id": "G-customer-lifetime-value-clv",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://advertising.amazon.com/blog/marketing-metrics"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Customer lifetime value (CLV)",
+      "meaning": "The money that a customer brings during the whole relationship."
+    },
+    {
+      "id": "G-data-access-control",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data access control",
+      "meaning": "Rules that say who may read or change which data."
+    },
+    {
+      "id": "G-data-catalog",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data catalog",
+      "meaning": "A central list that says which data exists, where it is and what its structure is."
+    },
+    {
+      "id": "G-data-curation",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data curation",
+      "meaning": "Choosing, cleaning and organizing data so that it fits the task."
+    },
+    {
+      "id": "G-data-drift",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data drift",
+      "meaning": "The input data in production becomes different from the training data."
+    },
+    {
+      "id": "G-data-governance",
+      "objectiveIds": [
+        "5.2.2",
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data governance",
+      "meaning": "Rules and controls for data: who owns it, who may use it, how long it is kept."
+    },
+    {
+      "id": "G-data-integrity",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data integrity",
+      "meaning": "Data stays correct and is not changed without permission."
+    },
+    {
+      "id": "G-data-leakage-security",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data leakage (security)",
+      "meaning": "Private data gets out to people who must not see it."
+    },
+    {
+      "id": "G-data-leakage-training",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data leakage (training)",
+      "meaning": "Information from the test data gets into the training, so the test result looks too good. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-data-lifecycle",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data lifecycle",
+      "meaning": "The stages of data: create, store, use, share, archive, delete."
+    },
+    {
+      "id": "G-data-lineage",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data lineage",
+      "meaning": "The record of where data came from and what happened to it on the way."
+    },
+    {
+      "id": "G-data-logging",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data logging",
+      "meaning": "Recording what data or requests a system handled."
+    },
+    {
+      "id": "G-data-observation",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data observation",
+      "meaning": "Watching data and systems over time to see problems early."
+    },
+    {
+      "id": "G-data-poisoning",
+      "objectiveIds": [
+        "3.2.4",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data poisoning",
+      "meaning": "Someone puts false or harmful data into the training data or the documents."
+    },
+    {
+      "id": "G-data-quality",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data quality",
+      "meaning": "How correct, complete, fresh and consistent the data is."
+    },
+    {
+      "id": "G-data-residency",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/data-sovereignty/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data residency",
+      "meaning": "The rule about the country or Region where data must be stored or processed."
+    },
+    {
+      "id": "G-data-retention",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Data retention",
+      "meaning": "The rule about how long data is kept, and when it is deleted."
+    },
+    {
+      "id": "G-decision-support",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Decision support",
+      "meaning": "AI gives facts or a suggestion, and a person takes the final decision."
+    },
+    {
+      "id": "G-decision-tree",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Decision tree",
+      "meaning": "A model that asks simple questions one after another. People can read it easily."
+    },
+    {
+      "id": "G-deep-learning",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Deep learning",
+      "meaning": "ML that uses neural networks with many layers."
+    },
+    {
+      "id": "G-denied-topic",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Denied topic",
+      "meaning": "A subject that you tell Guardrails to refuse, such as investment advice."
+    },
+    {
+      "id": "G-deterministic",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Deterministic",
+      "meaning": "The same input always gives the same output."
+    },
+    {
+      "id": "G-development-cost",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Development cost",
+      "meaning": "The money for building the solution: people, data, training and tools."
+    },
+    {
+      "id": "G-differential-privacy",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
+        "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Differential privacy",
+      "meaning": "Adding controlled noise, so that nobody can find out facts about one person in the data."
+    },
+    {
+      "id": "G-diffusion-model",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Diffusion model",
+      "meaning": "A model that starts with noise and removes it step by step to create an image."
+    },
+    {
+      "id": "G-direct-preference-optimization-dpo",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Direct preference optimization (DPO)",
+      "meaning": "Training on pairs of a preferred and a rejected answer, without a separate reward model. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-discovery-prompting",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Discovery (prompting)",
+      "meaning": "Trying prompts to learn what a model can and cannot do. AWS gives no exact definition."
+    },
+    {
+      "id": "G-distillation",
+      "objectiveIds": [
+        "3.3.1",
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Distillation",
+      "meaning": "A small student model learns from the answers of a large teacher model."
+    },
+    {
+      "id": "G-diversity-data",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Diversity (data)",
+      "meaning": "The data covers many different people, places and situations."
+    },
+    {
+      "id": "G-domain-adaptation",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Domain adaptation",
+      "meaning": "Adapting a model to a field, such as law or medicine."
+    },
+    {
+      "id": "G-early-stopping",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Early stopping",
+      "meaning": "Ending the training before the model starts to learn noise. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-embedding",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Embedding",
+      "meaning": "A list of numbers that carries meaning. Similar things have similar numbers."
+    },
+    {
+      "id": "G-encryption-at-rest",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Encryption at rest",
+      "meaning": "Stored data is encrypted, for example with keys in AWS KMS."
+    },
+    {
+      "id": "G-encryption-in-transit",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Encryption in transit",
+      "meaning": "Data is encrypted while it moves over a network, with TLS."
+    },
+    {
+      "id": "G-end-user-risk",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "End user risk",
+      "meaning": "Harm to the people who use the system, for example from wrong health advice."
+    },
+    {
+      "id": "G-endpoint",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Endpoint",
+      "meaning": "The address where an application sends requests to a model."
+    },
+    {
+      "id": "G-ensemble",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Ensemble",
+      "meaning": "Several models work together, and their answers are combined. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-epoch",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Epoch",
+      "meaning": "One full pass of the training data through the model. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-excessive-agency",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cn/blogs/machine-learning/secure-a-generative-ai-assistant-with-owasp-top-10-mitigation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Excessive agency",
+      "meaning": "An AI system has more permissions or freedom than it needs, so a mistake does more damage. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-experiment-tracking",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Experiment tracking",
+      "meaning": "Saving the data, settings and results of every training run, so you can compare and repeat them."
+    },
+    {
+      "id": "G-explainability",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Explainability",
+      "meaning": "Being able to say in human words why a model gave a result."
+    },
+    {
+      "id": "G-exploratory-data-analysis-eda",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Exploratory data analysis (EDA)",
+      "meaning": "A first look at data with charts and statistics, to understand it and find problems."
+    },
+    {
+      "id": "G-exposure",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Exposure",
+      "meaning": "Private data or hidden instructions come out in the answer."
+    },
+    {
+      "id": "G-f1-score",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "F1 score",
+      "meaning": "One number that balances precision and recall."
+    },
+    {
+      "id": "G-fairness",
+      "objectiveIds": [
+        "1.1.1",
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://aws.amazon.com/what-is/ai-bias/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Fairness",
+      "meaning": "Thinking about the effects of a system on different groups of people."
+    },
+    {
+      "id": "G-faithfulness",
+      "objectiveIds": [
+        "3.4.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Faithfulness",
+      "meaning": "How well an answer keeps to the retrieved text, without invented facts."
+    },
+    {
+      "id": "G-false-negative-fn",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "False negative (FN)",
+      "meaning": "The model says \"no\", but the truth is \"yes\": a missed case."
+    },
+    {
+      "id": "G-false-positive-fp",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "False positive (FP)",
+      "meaning": "The model says \"yes\", but the truth is \"no\": a false alarm."
+    },
+    {
+      "id": "G-feature",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Feature",
+      "meaning": "One input of a model, such as age or distance."
+    },
+    {
+      "id": "G-feature-engineering",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Feature engineering",
+      "meaning": "Creating, changing and choosing the inputs of a model."
+    },
+    {
+      "id": "G-few-shot-prompting",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Few-shot prompting",
+      "meaning": "A prompt with a few examples of input and correct output."
+    },
+    {
+      "id": "G-fine-tuning",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Fine-tuning",
+      "meaning": "More training of an existing model with your own examples. The weights change."
+    },
+    {
+      "id": "G-forecasting",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Forecasting",
+      "meaning": "Predicting future values from past values over time."
+    },
+    {
+      "id": "G-foundation-model-fm",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Foundation model (FM)",
+      "meaning": "A very large model trained on broad data. It can do many tasks and can be adapted."
+    },
+    {
+      "id": "G-foundation-model-lifecycle",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Foundation model lifecycle",
+      "meaning": "The path of an FM: data selection, model selection, pre-training, fine-tuning, evaluation, deployment, feedback."
+    },
+    {
+      "id": "G-fraud-detection",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Fraud detection",
+      "meaning": "Finding payments or accounts that look dishonest, by learning from past cases."
+    },
+    {
+      "id": "G-generative-adversarial-network-gan",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Generative adversarial network (GAN)",
+      "meaning": "Two networks compete: one creates samples, and the other tries to find the fakes."
+    },
+    {
+      "id": "G-generative-ai-genai",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Generative AI (GenAI)",
+      "meaning": "AI that creates new content, such as text, images, audio or code."
+    },
+    {
+      "id": "G-generative-ai-security-scoping-matrix",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
+        "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/scoping-generative-ai-use-cases.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Generative AI Security Scoping Matrix",
+      "meaning": "An AWS model with five scopes, from using a public app to training your own model. It shows which security work is yours."
+    },
+    {
+      "id": "G-governance-policy",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Governance policy",
+      "meaning": "A written rule about how AI may be built and used."
+    },
+    {
+      "id": "G-graphrag",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "GraphRAG",
+      "meaning": "RAG that also follows the relationships between things in a graph."
+    },
+    {
+      "id": "G-ground-truth",
+      "objectiveIds": [
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Ground truth",
+      "meaning": "The checked, correct answer that you compare with."
+    },
+    {
+      "id": "G-grounding",
+      "objectiveIds": [
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Grounding",
+      "meaning": "Basing an answer on trusted source text."
+    },
+    {
+      "id": "G-guardrails",
+      "objectiveIds": [
+        "3.2.3",
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Guardrails",
+      "meaning": "Limits on what a model may take in or give out. In AWS: Amazon Bedrock Guardrails."
+    },
+    {
+      "id": "G-hallucination",
+      "objectiveIds": [
+        "2.2.2",
+        "5.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Hallucination",
+      "meaning": "False or invented content that the model presents as a fact."
+    },
+    {
+      "id": "G-hijacking",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Hijacking",
+      "meaning": "Text in the input takes over the model, so that it follows the attacker."
+    },
+    {
+      "id": "G-human-audit",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Human audit",
+      "meaning": "People check a sample of the results for errors and unfair patterns."
+    },
+    {
+      "id": "G-human-in-the-loop",
+      "objectiveIds": [
+        "1.2.1",
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Human in the loop",
+      "meaning": "A person checks or approves some of the results."
+    },
+    {
+      "id": "G-human-centered-design",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Human-centered design",
+      "meaning": "Designing AI around the needs of people: clear decisions, feedback and control."
+    },
+    {
+      "id": "G-hybrid-search",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Hybrid search",
+      "meaning": "Keyword search and vector search together."
+    },
+    {
+      "id": "G-hyperparameter",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Hyperparameter",
+      "meaning": "A setting that people choose before training, such as the learning rate."
+    },
+    {
+      "id": "G-iam-role",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "IAM role",
+      "meaning": "A set of permissions that a person or service takes for a short time."
+    },
+    {
+      "id": "G-in-context-learning",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "In-context learning",
+      "meaning": "The model follows examples in the prompt. Nothing is saved in the model."
+    },
+    {
+      "id": "G-inaccuracy",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Inaccuracy",
+      "meaning": "The output is wrong or not precise enough. Checks and good sources reduce it."
+    },
+    {
+      "id": "G-inclusivity",
+      "objectiveIds": [
+        "4.1.1",
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Inclusivity",
+      "meaning": "The system and its data work for all kinds of people, not only the largest group."
+    },
+    {
+      "id": "G-indirect-prompt-injection",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Indirect prompt injection",
+      "meaning": "The harmful instruction hides in outside content, such as a web page or an email."
+    },
+    {
+      "id": "G-inference-inferencing",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Inference (inferencing)",
+      "meaning": "Using a trained model on new input to get an output."
+    },
+    {
+      "id": "G-inference-profile",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Inference profile",
+      "meaning": "A Bedrock resource that names a model and the Regions to which requests can go."
+    },
+    {
+      "id": "G-infrastructure-protection",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Infrastructure protection",
+      "meaning": "Protecting networks and servers, for example with private connections and patches."
+    },
+    {
+      "id": "G-instruction-tuning",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Instruction tuning",
+      "meaning": "Fine-tuning with labeled pairs of an instruction and the ideal answer."
+    },
+    {
+      "id": "G-intellectual-property-infringement-claim",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Intellectual property infringement claim",
+      "meaning": "Someone says that AI output copies protected work, such as text, images or code."
+    },
+    {
+      "id": "G-intent",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Intent",
+      "meaning": "In Amazon Lex: what the user wants to do."
+    },
+    {
+      "id": "G-interpretability",
+      "objectiveIds": [
+        "4.2.1",
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Interpretability",
+      "meaning": "How well people can see and understand the inner workings of a model."
+    },
+    {
+      "id": "G-jailbreaking",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Jailbreaking",
+      "meaning": "A prompt that tries to get around the safety rules of a model."
+    },
+    {
+      "id": "G-k-fold-cross-validation",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "K-fold cross-validation",
+      "meaning": "Splitting data into k parts and testing on each part once, for a more reliable result. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-knowledge-base",
+      "objectiveIds": [
+        "1.2.4",
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Knowledge base",
+      "meaning": "A searchable store of documents that gives a model facts for its answers."
+    },
+    {
+      "id": "G-knowledge-cutoff",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/large-language-model/",
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Knowledge cutoff",
+      "meaning": "The date after which the model saw no training data."
+    },
+    {
+      "id": "G-label-quality-analysis",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Label quality analysis",
+      "meaning": "Checking whether the labels are correct and the same for similar cases."
+    },
+    {
+      "id": "G-labeled-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Labeled data",
+      "meaning": "Data where each example has the correct answer."
+    },
+    {
+      "id": "G-labeling",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Labeling",
+      "meaning": "Adding the correct answer to each example, by people or by software."
+    },
+    {
+      "id": "G-large-language-model-llm",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Large language model (LLM)",
+      "meaning": "A very large deep learning model that understands and writes language."
+    },
+    {
+      "id": "G-latency",
+      "objectiveIds": [
+        "2.2.3",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Latency",
+      "meaning": "The time until the answer arrives."
+    },
+    {
+      "id": "G-least-privilege",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Least privilege",
+      "meaning": "Giving only the permissions that are needed, and nothing more."
+    },
+    {
+      "id": "G-licensing",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Licensing",
+      "meaning": "The terms that say how you may use, change and share a model or data."
+    },
+    {
+      "id": "G-linear-regression",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Linear regression",
+      "meaning": "A simple model that adds weighted inputs to predict a number. Easy to interpret."
+    },
+    {
+      "id": "G-llm-as-a-judge",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "LLM-as-a-judge",
+      "meaning": "A second LLM scores the answers with rules that you write."
+    },
+    {
+      "id": "G-lora",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "LoRA",
+      "meaning": "A cheaper kind of fine-tuning that trains only a small set of extra weights. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-machine-learning-ml",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Machine learning (ML)",
+      "meaning": "A branch of AI. The system learns patterns from data."
+    },
+    {
+      "id": "G-managed-api",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "https://aws.amazon.com/bedrock/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Managed API",
+      "meaning": "You call a model through an API, and the provider runs all servers. Example: Amazon Bedrock."
+    },
+    {
+      "id": "G-masking",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Masking",
+      "meaning": "Hiding part of a private value, such as showing only the last four digits."
+    },
+    {
+      "id": "G-maximum-output-length",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Maximum output length",
+      "meaning": "A setting that limits how many tokens the model may write. It controls cost and length."
+    },
+    {
+      "id": "G-mean-absolute-error-mae",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Mean absolute error (MAE)",
+      "meaning": "The average size of the error when a model predicts numbers. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-memory-agent",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Memory (agent)",
+      "meaning": "What an agent keeps during a session (short-term) or between sessions (long-term)."
+    },
+    {
+      "id": "G-metadata-filter",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Metadata filter",
+      "meaning": "A condition, such as \"country = India\", that limits which documents can be found."
+    },
+    {
+      "id": "G-mlops",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "MLOps",
+      "meaning": "DevOps ideas for ML: automation, versions, monitoring and re-training."
+    },
+    {
+      "id": "G-modality",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Modality",
+      "meaning": "The type of data that a model takes in or creates: text, image, audio or video."
+    },
+    {
+      "id": "G-model",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model",
+      "meaning": "The result of training. It takes an input and returns an output."
+    },
+    {
+      "id": "G-model-card",
+      "objectiveIds": [
+        "4.2.2",
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model card",
+      "meaning": "A document about a model: purpose, limits, training data, results and risk rating."
+    },
+    {
+      "id": "G-model-context-protocol-mcp",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model Context Protocol (MCP)",
+      "meaning": "An open standard that connects agents to tools and data."
+    },
+    {
+      "id": "G-model-invocation-logging",
+      "objectiveIds": [
+        "5.1.4",
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model invocation logging",
+      "meaning": "A Bedrock setting that saves requests and answers for later checks."
+    },
+    {
+      "id": "G-model-monitoring",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model monitoring",
+      "meaning": "Watching the input and the results of a live model, to see when quality falls."
+    },
+    {
+      "id": "G-model-registry",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model registry",
+      "meaning": "A list of model versions with their approval status."
+    },
+    {
+      "id": "G-model-size",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Model size",
+      "meaning": "How many parameters a model has. Bigger models can often do more, but they cost more and answer more slowly."
+    },
+    {
+      "id": "G-multi-agent-system",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Multi-agent system",
+      "meaning": "Several agents with different roles work on one goal."
+    },
+    {
+      "id": "G-multilingual-model",
+      "objectiveIds": [
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Multilingual model",
+      "meaning": "A model that works in several languages. Test it in each language that you need."
+    },
+    {
+      "id": "G-multimodal-model",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Multimodal model",
+      "meaning": "A model that works with more than one type of data, such as text and images."
+    },
+    {
+      "id": "G-multiple-comments-prompting",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Multiple comments (prompting)",
+      "meaning": "Splitting instructions into several clear remarks or messages, not one big block. AWS gives no exact definition."
+    },
+    {
+      "id": "G-natural-language-processing-nlp",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/nlp/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Natural language processing (NLP)",
+      "meaning": "AI that works with human language."
+    },
+    {
+      "id": "G-negative-prompt",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Negative prompt",
+      "meaning": "A description of what the output must not contain."
+    },
+    {
+      "id": "G-neural-network",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Neural network",
+      "meaning": "A method with layers of connected nodes, inspired by the brain."
+    },
+    {
+      "id": "G-nondeterminism",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Nondeterminism",
+      "meaning": "The same input can give different outputs."
+    },
+    {
+      "id": "G-on-demand-pricing",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "On-demand pricing",
+      "meaning": "You pay for the tokens you use, with no commitment."
+    },
+    {
+      "id": "G-opaque-model",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Opaque model",
+      "meaning": "A model whose inner logic people cannot follow, such as a large neural network. Also called a black box."
+    },
+    {
+      "id": "G-open-source-model",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Open source model",
+      "meaning": "A model that others can inspect and use under a license. This can make it more transparent."
+    },
+    {
+      "id": "G-open-source-pre-trained-model",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Open source pre-trained model",
+      "meaning": "A model that others trained and shared. You use it as it is, or adapt it."
+    },
+    {
+      "id": "G-operational-limit",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Operational limit",
+      "meaning": "A practical limit of the business or the system, such as budget, speed, team skills or location."
+    },
+    {
+      "id": "G-orchestration",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Orchestration",
+      "meaning": "Deciding which step, tool or agent comes next."
+    },
+    {
+      "id": "G-output-validation",
+      "objectiveIds": [
+        "5.1.5",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cn/blogs/machine-learning/secure-a-generative-ai-assistant-with-owasp-top-10-mitigation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Output validation",
+      "meaning": "Checking the answer of a model before a person or a system uses it."
+    },
+    {
+      "id": "G-overfitting",
+      "objectiveIds": [
+        "1.1.1",
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Overfitting",
+      "meaning": "The model learned its training data too closely, so it does poorly on new data."
+    },
+    {
+      "id": "G-parameter-weight",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/hyperparameter-tuning/",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Parameter (weight)",
+      "meaning": "A number inside the model that is learned during training."
+    },
+    {
+      "id": "G-peft",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "PEFT",
+      "meaning": "Parameter-efficient fine-tuning: training only a small part of the weights. LoRA is one method. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-perplexity",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Perplexity",
+      "meaning": "A number that shows how well a language model predicts text. Lower is better. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-personally-identifiable-information-pii",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Personally identifiable information (PII)",
+      "meaning": "Data that points to a person, such as a name, an address or a phone number."
+    },
+    {
+      "id": "G-pipeline-ml",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Pipeline (ML)",
+      "meaning": "All the steps from collecting data to watching the model in production, in a fixed order."
+    },
+    {
+      "id": "G-pre-training",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Pre-training",
+      "meaning": "The first and largest training of a foundation model, on massive data that is mostly unlabeled."
+    },
+    {
+      "id": "G-precision",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Precision",
+      "meaning": "Of all \"yes\" answers, the share that is really \"yes\". TP / (TP + FP)."
+    },
+    {
+      "id": "G-privacy-enhancing-technology",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Privacy-enhancing technology",
+      "meaning": "A method that protects personal data while it is used, such as masking or differential privacy."
+    },
+    {
+      "id": "G-probabilistic",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Probabilistic",
+      "meaning": "The output is a likely answer, with a chance of being wrong."
+    },
+    {
+      "id": "G-production-readiness",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Production readiness",
+      "meaning": "The model and the system around it are tested, secure, monitored and can handle real traffic."
+    },
+    {
+      "id": "G-productivity",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Productivity",
+      "meaning": "How much work people finish in the same time."
+    },
+    {
+      "id": "G-prompt",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt",
+      "meaning": "The input that you give to a model."
+    },
+    {
+      "id": "G-prompt-caching",
+      "objectiveIds": [
+        "2.1.4",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt caching",
+      "meaning": "Bedrock keeps the repeated start of a prompt, so it is cheaper and faster to read again."
+    },
+    {
+      "id": "G-prompt-engineering",
+      "objectiveIds": [
+        "2.1.1",
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt engineering",
+      "meaning": "Improving the input to get better output. The model does not change."
+    },
+    {
+      "id": "G-prompt-filtering",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt filtering",
+      "meaning": "Checking the user input before it reaches the model."
+    },
+    {
+      "id": "G-prompt-injection",
+      "objectiveIds": [
+        "3.2.4",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt injection",
+      "meaning": "Input that tries to override the instructions of the developer."
+    },
+    {
+      "id": "G-prompt-template",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt template",
+      "meaning": "A prompt with blanks (variables) that are filled for each request."
+    },
+    {
+      "id": "G-prompt-versioning",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Prompt versioning",
+      "meaning": "Saving each tested state of a prompt with a number, so you can compare and go back."
+    },
+    {
+      "id": "G-provisioned-throughput",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Provisioned Throughput",
+      "meaning": "Fixed model capacity that you pay for by the hour, used or not."
+    },
+    {
+      "id": "G-quantization",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Quantization",
+      "meaning": "Storing the weights of a model with fewer digits, so it is smaller and faster. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-re-training",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Re-training",
+      "meaning": "Training the model again with newer data, for example after drift."
+    },
+    {
+      "id": "G-real-time-inference",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Real-time inference",
+      "meaning": "An always-on endpoint answers each request at once."
+    },
+    {
+      "id": "G-recall",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Recall",
+      "meaning": "Of all real \"yes\" cases, the share that the model found. TP / (TP + FN)."
+    },
+    {
+      "id": "G-recommendation-system",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Recommendation system",
+      "meaning": "A system that suggests products or content that fit a user. The AWS service is Amazon Personalize."
+    },
+    {
+      "id": "G-red-teaming",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Red teaming",
+      "meaning": "Attacking your own system on purpose to find weak points."
+    },
+    {
+      "id": "G-redundancy",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Redundancy",
+      "meaning": "Having spare capacity in a second place, so one failure does not stop the system."
+    },
+    {
+      "id": "G-regional-coverage",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Regional coverage",
+      "meaning": "The list of AWS Regions where a model or a feature can be used. Check it before you design."
+    },
+    {
+      "id": "G-regression",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Regression",
+      "meaning": "Predicting a number, such as a price."
+    },
+    {
+      "id": "G-regularization",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Regularization",
+      "meaning": "A method that keeps a model simpler, to reduce overfitting. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-reinforcement-fine-tuning-rft",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Reinforcement fine-tuning (RFT)",
+      "meaning": "Training with a score for each answer instead of a fixed correct answer. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-reinforcement-learning",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Reinforcement learning",
+      "meaning": "Learning by trial and error, with rewards and penalties."
+    },
+    {
+      "id": "G-repeatable-process",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Repeatable process",
+      "meaning": "The same steps give the same result each time, because they are automated and versioned."
+    },
+    {
+      "id": "G-representativeness",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Representativeness",
+      "meaning": "The data looks like the real users and situations, so no important group is missing."
+    },
+    {
+      "id": "G-reranking",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Reranking",
+      "meaning": "A second model sorts the found text pieces again, so that the best come first."
+    },
+    {
+      "id": "G-responsible-ai",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Responsible AI",
+      "meaning": "Building and using AI in a way that is fair, safe, open and under control."
+    },
+    {
+      "id": "G-responsiveness",
+      "objectiveIds": [
+        "2.2.1",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Responsiveness",
+      "meaning": "How quickly a system answers a user."
+    },
+    {
+      "id": "G-retrieval-augmented-generation-rag",
+      "objectiveIds": [
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Retrieval Augmented Generation (RAG)",
+      "meaning": "Find relevant data, add it to the prompt, then generate the answer."
+    },
+    {
+      "id": "G-return-on-investment-roi",
+      "objectiveIds": [
+        "1.3.6",
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Return on investment (ROI)",
+      "meaning": "The net gain compared with the cost."
+    },
+    {
+      "id": "G-review-cadence",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Review cadence",
+      "meaning": "How often you check a system, for example every three months."
+    },
+    {
+      "id": "G-review-strategy",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Review strategy",
+      "meaning": "What is checked in a review, who does it and how: technical, legal and responsible AI checks."
+    },
+    {
+      "id": "G-rlhf",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "RLHF",
+      "meaning": "Reinforcement learning from human feedback: people rank answers, and the model learns what they prefer."
+    },
+    {
+      "id": "G-rmse",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "RMSE",
+      "meaning": "A typical size of the error when a model predicts numbers. Large errors count more. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-robustness",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Robustness",
+      "meaning": "Good results also with unusual or hostile input."
+    },
+    {
+      "id": "G-rouge",
+      "objectiveIds": [
+        "3.4.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "ROUGE",
+      "meaning": "A metric that counts shared words with a focus on recall. Mostly for summaries."
+    },
+    {
+      "id": "G-safety",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Safety",
+      "meaning": "Reducing harmful output and misuse."
+    },
+    {
+      "id": "G-self-hosted-api",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Self-hosted API",
+      "meaning": "You run the model on your own endpoint, so you control it and also look after it."
+    },
+    {
+      "id": "G-semantic-search",
+      "objectiveIds": [
+        "2.1.1",
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Semantic search",
+      "meaning": "Search by meaning, not only by the same words."
+    },
+    {
+      "id": "G-semi-supervised-learning",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Semi-supervised learning",
+      "meaning": "Learning from a few labeled and many unlabeled examples."
+    },
+    {
+      "id": "G-serverless-inference",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Serverless inference",
+      "meaning": "An endpoint without servers to manage. It scales to zero when nobody uses it."
+    },
+    {
+      "id": "G-service-tier-bedrock",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Service tier (Bedrock)",
+      "meaning": "A choice between speed and price for on-demand requests: Priority, Standard, Flex, or Reserved."
+    },
+    {
+      "id": "G-shared-responsibility-model",
+      "objectiveIds": [
+        "5.1.1",
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Shared responsibility model",
+      "meaning": "AWS secures the cloud itself. You secure what you put in it."
+    },
+    {
+      "id": "G-single-shot-prompting",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Single-shot prompting",
+      "meaning": "A prompt with exactly one example. Also called one-shot."
+    },
+    {
+      "id": "G-slot",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Slot",
+      "meaning": "In Amazon Lex: a detail that the bot must collect, such as a date."
+    },
+    {
+      "id": "G-source-citation",
+      "objectiveIds": [
+        "5.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Source citation",
+      "meaning": "Showing which document an answer comes from."
+    },
+    {
+      "id": "G-specificity-and-concision",
+      "objectiveIds": [
+        "3.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Specificity and concision",
+      "meaning": "Saying exactly what you want, in few words. Vague or long prompts give weaker answers."
+    },
+    {
+      "id": "G-speech-recognition",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Speech recognition",
+      "meaning": "Turning spoken words into text. The AWS service is Amazon Transcribe."
+    },
+    {
+      "id": "G-stop-sequence",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Stop sequence",
+      "meaning": "A text that makes the model stop writing."
+    },
+    {
+      "id": "G-structured-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/structured-data/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Structured data",
+      "meaning": "Data with a fixed format, such as a table."
+    },
+    {
+      "id": "G-subgroup-analysis",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Subgroup analysis",
+      "meaning": "Checking the results of a model for each group of people separately."
+    },
+    {
+      "id": "G-summarization",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Summarization",
+      "meaning": "Making a long text short while keeping the main points."
+    },
+    {
+      "id": "G-supervised-learning",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Supervised learning",
+      "meaning": "Learning from labeled examples."
+    },
+    {
+      "id": "G-sustainability",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Sustainability",
+      "meaning": "Using less energy and hardware, for example with smaller models and managed services."
+    },
+    {
+      "id": "G-synthetic-data",
+      "objectiveIds": [
+        "3.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/preparing-data-for-supervised-fine-tuning-part-1-formatting-and-quality/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Synthetic data",
+      "meaning": "Data that is made by a model or a program. It must be checked. [BEYOND EXAM]"
+    },
+    {
+      "id": "G-system-prompt",
+      "objectiveIds": [
+        "3.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "System prompt",
+      "meaning": "Standing instructions from the developer for the whole conversation."
+    },
+    {
+      "id": "G-tabular-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Tabular data",
+      "meaning": "Data in rows and columns, like a spreadsheet or a database table."
+    },
+    {
+      "id": "G-task-completion-rate",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Task completion rate",
+      "meaning": "The share of tasks that the application finishes successfully."
+    },
+    {
+      "id": "G-task-engineering",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "needs-review",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Task engineering",
+      "meaning": "Shaping a business task so that a model can do it, for example by splitting it into steps. AWS gives no exact definition."
+    },
+    {
+      "id": "G-team-training-requirement",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Team training requirement",
+      "meaning": "The rule that people must learn safe and responsible AI use before they build or use it."
+    },
+    {
+      "id": "G-technical-debt",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Technical debt",
+      "meaning": "Extra work in the future because of quick solutions today."
+    },
+    {
+      "id": "G-temperature",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Temperature",
+      "meaning": "The setting that controls how random the output is."
+    },
+    {
+      "id": "G-test-set",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Test set",
+      "meaning": "Data that is kept until the end, for a fair final check."
+    },
+    {
+      "id": "G-threat-detection",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Threat detection",
+      "meaning": "Finding signs of an attack while it happens."
+    },
+    {
+      "id": "G-throughput",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Throughput",
+      "meaning": "How much work a system does in a time, such as tokens per minute."
+    },
+    {
+      "id": "G-time-series-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Time-series data",
+      "meaning": "Values recorded over time, where the order matters."
+    },
+    {
+      "id": "G-token",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Token",
+      "meaning": "The unit of text that a model reads and writes: a word, a part of a word or a sign."
+    },
+    {
+      "id": "G-token-based-pricing",
+      "objectiveIds": [
+        "2.1.4",
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Token-based pricing",
+      "meaning": "You pay for input tokens and output tokens. Longer prompts and answers cost more."
+    },
+    {
+      "id": "G-tokenization-privacy",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Tokenization (privacy)",
+      "meaning": "Replacing private data with a stand-in value. Not the same as splitting text into tokens."
+    },
+    {
+      "id": "G-tool-use",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/ai-agents/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Tool use",
+      "meaning": "An agent calls an API, a function or a database to get facts or to do something."
+    },
+    {
+      "id": "G-top-k",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Top-k",
+      "meaning": "The model chooses only among the k most likely tokens."
+    },
+    {
+      "id": "G-top-p",
+      "objectiveIds": [
+        "3.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Top-p",
+      "meaning": "The model chooses only among the most likely tokens whose chances add up to p."
+    },
+    {
+      "id": "G-toxicity",
+      "objectiveIds": [
+        "5.1.4",
+        "3.4.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Toxicity",
+      "meaning": "Harmful, insulting or offensive content."
+    },
+    {
+      "id": "G-training",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/machine-learning/",
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Training",
+      "meaning": "Building a model by learning from data."
+    },
+    {
+      "id": "G-transfer-learning",
+      "objectiveIds": [
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transfer-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Transfer learning",
+      "meaning": "Using a model that was trained for one task as the start for a related task."
+    },
+    {
+      "id": "G-transformer",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Transformer",
+      "meaning": "The neural network design behind most LLMs. It uses self-attention."
+    },
+    {
+      "id": "G-transparency",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Transparency",
+      "meaning": "Giving people the information they need to decide how to use an AI system."
+    },
+    {
+      "id": "G-transparency-standard",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Transparency standard",
+      "meaning": "A rule about what must be written down and told to users about an AI system."
+    },
+    {
+      "id": "G-underfitting",
+      "objectiveIds": [
+        "1.1.1",
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Underfitting",
+      "meaning": "The model learned too little, so it does poorly on training data and on new data."
+    },
+    {
+      "id": "G-unlabeled-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Unlabeled data",
+      "meaning": "Data without the correct answers."
+    },
+    {
+      "id": "G-unstructured-data",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Unstructured data",
+      "meaning": "Data without a fixed format, such as images, audio and free text."
+    },
+    {
+      "id": "G-unsupervised-learning",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/unsupervised-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Unsupervised learning",
+      "meaning": "Finding patterns in data without labels."
+    },
+    {
+      "id": "G-user-engagement",
+      "objectiveIds": [
+        "3.4.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "User engagement",
+      "meaning": "How often and how long people use the application."
+    },
+    {
+      "id": "G-user-feedback-mechanism",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "User feedback mechanism",
+      "meaning": "A way for users to rate or correct an answer, such as a report button."
+    },
+    {
+      "id": "G-user-satisfaction",
+      "objectiveIds": [
+        "3.4.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "User satisfaction",
+      "meaning": "How happy users are, for example from ratings or thumbs up and down."
+    },
+    {
+      "id": "G-validation-set",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Validation set",
+      "meaning": "Data for comparing versions of a model during tuning."
+    },
+    {
+      "id": "G-variance",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Variance",
+      "meaning": "How much a model changes when its training data changes. High variance leads to overfitting."
+    },
+    {
+      "id": "G-variational-autoencoder-vae",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Variational autoencoder (VAE)",
+      "meaning": "A model that compresses data and creates new samples from the compressed form."
+    },
+    {
+      "id": "G-vector",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Vector",
+      "meaning": "A list of numbers."
+    },
+    {
+      "id": "G-vector-database",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Vector database",
+      "meaning": "A database that stores embeddings and finds the nearest ones."
+    },
+    {
+      "id": "G-veracity",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Veracity",
+      "meaning": "The output is true and correct."
+    },
+    {
+      "id": "G-vulnerability-management",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Vulnerability management",
+      "meaning": "Finding and fixing known weaknesses in software."
+    },
+    {
+      "id": "G-zero-shot-prompting",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/prompt-engineering/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Zero-shot prompting",
+      "meaning": "A prompt with only an instruction and no example."
+    }
+  ]
 }
