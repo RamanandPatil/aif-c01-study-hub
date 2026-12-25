@@ -112,8 +112,8 @@ breaks('mock that changes one word of a practice question', (f) => {
 }, /almost the same/);
 breaks('mock question with the wrong mock number', (f) => { fullMock(f).items[0].id = 'M2-Q01'; }, /must start with M1-/);
 
-breaks('in-scope service without an entry', (f) => { f['services.json'].complete = true; }, /service S-bedrock \(Amazon Bedrock\) is missing/);
-breaks('missing comparison', (f) => { f['comparisons.json'].complete = true; }, /CMP-ai-services .* is missing/);
+breaks('in-scope service without an entry', (f) => { f['services.json'].items = f['services.json'].items.filter((item) => item.id !== 'S-bedrock'); }, /service S-bedrock \(Amazon Bedrock\) is missing/);
+breaks('missing comparison', (f) => { f['comparisons.json'].items = f['comparisons.json'].items.filter((item) => item.id !== 'CMP-ai-services'); }, /CMP-ai-services .* is missing/);
 
 test('warns when the correct option is too often the longest', () => {
   const files = realFiles();
