@@ -1,1 +1,43 @@
+@import url("quiz.css");
 /* Styles for the progress page only. Start every selector with .page-progress */
+.page-progress section { margin-bottom: 2.5rem; }
+.page-progress .soft { color: var(--pencil-soft); font-size: 1rem; }
+.page-progress .plain { list-style: none; padding: 0; margin: 0; }
+.page-progress summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; color: var(--ink); }
+.page-progress .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 .5rem; margin: 0 0 1.75rem; border-block: 1px solid var(--rule); }
+.page-progress .facts > div { display: flex; flex-direction: column; padding: .75rem 0; }
+.page-progress .facts dt { font-size: .9375rem; line-height: 1.3; color: var(--pencil-soft); }
+.page-progress .facts dd { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.page-progress .facts small { font-size: 1rem; font-weight: 400; }
+
+.page-progress .readiness { padding: 1.25rem 1rem .5rem; background: var(--tint); border-radius: var(--radius); }
+.page-progress .readiness h2:focus { outline: none; }
+.page-progress .gate-list { list-style: none; padding: 0; margin: 0; }
+.page-progress .gate-list > li { display: flex; gap: .75rem; padding: .875rem 0; border-top: 1px solid var(--rule); }
+.page-progress .gate-list > li > div { flex: 1; min-width: 0; }
+.page-progress .gate-list > li > .icon { margin-top: .1em; }
+.page-progress .is-passed > .icon { color: var(--correct); }
+.page-progress .is-open > .icon { color: var(--wrong); }
+.page-progress .gate-list h3, .page-progress .gate-list p { margin: 0; }
+
+/* One series, so one ink. Every column carries its value. */
+.page-progress .chart { margin: 1.25rem 0 1.5rem; max-width: 34rem; }
+.page-progress figcaption { font-weight: 700; }
+.page-progress .plot { position: relative; height: 150px; margin-top: 1.75rem; border-bottom: 1.5px solid var(--control); }
+.page-progress .chart ol { display: flex; list-style: none; margin: 0; padding: 0 2.75rem 0 0; }
+.page-progress .plot ol { height: 100%; }
+.page-progress .chart li { position: relative; flex: 1; max-width: 6rem; min-width: 0; text-align: center; }
+.page-progress .column { position: absolute; bottom: 0; left: 50%; width: 24px; transform: translateX(-50%); border-radius: 4px 4px 0 0; background: var(--pencil); }
+.page-progress .column.hollow { background: var(--paper); border: 2px solid var(--pencil); border-bottom: 0; }
+.page-progress .value { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; padding: 0 3px 2px; background: var(--paper); font-size: .9375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.page-progress .ticks { font-size: .9375rem; color: var(--pencil-soft); }
+.page-progress .target-line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--control); }
+.page-progress .target-line span { position: absolute; right: 0; top: -.7em; padding-left: .25rem; background: var(--paper); font-size: .9375rem; line-height: 1.4; color: var(--pencil-soft); }
+
+.page-progress .history li { padding: .75rem 0 .25rem; border-top: 1px solid var(--rule); }
+.page-progress .history-head { display: flex; justify-content: space-between; align-items: baseline; }
+.page-progress .history h3, .page-progress .history p, .page-progress .gaps p { margin: 0; }
+.page-progress .history strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.page-progress .gaps li { padding-bottom: .5rem; }
+.page-progress .sheet { margin-top: 1rem; }
+.page-progress .sheet .sheet-domain { margin-bottom: 0; }

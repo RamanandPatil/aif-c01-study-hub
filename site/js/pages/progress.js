@@ -1,6 +1,196 @@
-// First version. The EXAM-UI package builds this page.
-import { comingSoon } from '../core/ui.js';
+// Readiness gate, mastery map, scores over time, mock history and study streak.
+import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
+import { addDays, dayString, daysBetween } from '../core/dates.js';
+import { checkReadiness, firstAttempts, MOCK_PASS, SHOWN_POINTS } from '../core/readiness.js';
+import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
+import { clockText, percent } from '../core/scoring.js';
+import { store } from '../core/store.js';
+import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
+import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { choice, copyButton, save } from './quiz.js';
+import { progressText } from './today.js';
 
-export function render(root, { page }) {
-  comingSoon(root, page);
+const COLUMNS = 6; // more do not fit on a phone
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const fullDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Study days in a row. The current row is still alive when the last study day was yesterday. */
+export function streaks(studyDays, today = dayString()) {
+  const days = [...new Set(studyDays)].filter((day) => day <= today).sort();
+  let best = 0;
+  let row = 0;
+  days.forEach((day, i) => {
+    row = i > 0 && daysBetween(days[i - 1], day) === 1 ? row + 1 : 1;
+    best = Math.max(best, row);
+  });
+  const alive = days.length > 0 && daysBetween(days.at(-1), today) <= 1;
+  return { current: alive ? row : 0, best, total: days.length };
+}
+
+/** Share of correct answers in each week with answers, oldest first: [{ week, correct, total, percent }]. Weeks start on Monday. */
+export function weeklyScores(attempts, limit = COLUMNS) {
+  const weeks = {};
+  for (const attempt of attempts) {
+    if (!['check', 'practice', 'compare'].includes(attempt.source)) continue; // mocks have their own chart
+    const day = dayString(new Date(attempt.at));
+    const monday = addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
+    const week = weeks[monday] ??= { week: monday, correct: 0, total: 0 };
+    week.total += 1;
+    if (attempt.correct) week.correct += 1;
+  }
+  return Object.values(weeks).sort((a, b) => a.week.localeCompare(b.week)).slice(-limit)
+    .map((week) => ({ ...week, percent: percent(week.correct, week.total) }));
+}
+
+/** What a started objective still needs before it is mastered. */
+export function masteryGaps(progress, objectiveId, today = dayString()) {
+  const { state, lessonDone, recentOk, laterReviewOk } = mastery(progress, objectiveId);
+  if (state !== 'part') return [];
+  const answers = countedAttempts(progress, objectiveId).length;
+  const gaps = [];
+  if (!lessonDone) gaps.push('finish the lesson');
+  if (!recentOk) gaps.push(answers < 5 ? `answer ${count(5 - answers, 'more question')}` : 'get the last 5 answers right, without a guess');
+  if (!laterReviewOk) {
+    const from = lessonDone ? addDays(dayString(new Date(progress.lessons[objectiveId].completedAt)), 7) : null;
+    gaps.push(from && from > today ? `answer one correctly on ${shortDay(from)} or later` : from ? 'answer one more correctly now' : 'answer one correctly 7 days after the lesson');
+  }
+  return gaps;
+}
+
+/** A column for each score, with its value on top. `line`: a target, drawn across. */
+function columns(label, bars, line = null) {
+  return h('figure', { class: 'chart' },
+    h('figcaption', {}, label),
+    h('div', { class: 'plot' },
+      line !== null && h('div', { class: 'target-line', style: `bottom:${line}%`, 'aria-hidden': 'true' }, h('span', {}, `${line}%`)),
+      h('ol', {}, bars.map((bar) => h('li', { title: bar.title },
+        h('span', { class: 'value', style: `bottom:${bar.percent}%` }, `${Math.floor(bar.percent)}%`),
+        h('span', { class: `column${bar.hollow ? ' hollow' : ''}`, style: `height:${bar.percent}%`, 'aria-hidden': 'true' }))))),
+    h('ol', { class: 'ticks' }, bars.map((bar) => h('li', {}, bar.tick))));
+}
+
+function gateLinks(gate, { titles, changes, onRead }) {
+  if (gate.passed) return null;
+  if (gate.id === 'coverage') {
+    return h('details', {}, h('summary', {}, `Show ${gate.missing.length === 1 ? 'it' : `all ${gate.missing.length}`}`),
+      h('ul', { class: 'plain' }, gate.missing.map((id) => h('li', {}, h('a', { class: 'link-row', href: `#/learn/${id}` }, `${id} ${titles.get(id)}`)))));
+  }
+  if (gate.id === 'changes') {
+    return h('ul', { class: 'plain' }, changes.filter((change) => gate.missing.includes(change.id)).map((change) => h('li', {},
+      h('p', {}, h('strong', {}, change.title), ` ${change.summary}`),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'button button-quiet', onclick: () => onRead(change.id) }, 'I have read this'),
+        h('a', { class: 'link-row', href: '#/updates' }, 'Open Updates')))));
+  }
+  const details = gate.id === 'domains' && gate.missing.length > SHOWN_POINTS && h('details', {}, h('summary', {}, `Show all ${gate.missing.length}`),
+    h('ul', { class: 'plain' }, gate.missing.map((text) => h('li', {}, text))));
+  const [href, text] = { mocks: ['#/mock', 'Open Mock exam'], domains: ['#/mock', 'Open Mock exam'], mistakes: ['#/mistakes', 'Open Mistakes'] }[gate.id] ?? [];
+  return [details, href && h('a', { class: 'link-row', href }, text)];
+}
+
+export async function render(root, { page, isCurrent }) {
+  const [syllabus, changelog] = await Promise.all([loadSyllabus(), loadChangelog()]);
+  const problems = [];
+  // An exam whose time ran out while the page was closed counts now.
+  try { await settleExpired(); } catch (error) {
+    console.error(error);
+    problems.push(`A finished mock exam could not be marked yet. ${error.userMessage ?? 'Open Mock exam to try again.'}`);
+  }
+  if (!isCurrent()) return;
+  const { objectives } = indexSyllabus(syllabus);
+  const titles = new Map(objectives.map(({ id, title }) => [id, title]));
+  const today = dayString();
+  const progress = store.get();
+
+  const gateBox = h('section', { class: 'readiness', 'aria-labelledby': 'readiness-title' });
+  function drawGates(focusId) {
+    const { ready, gates } = checkReadiness({ progress: store.get(), objectiveIds: [...titles.keys()], changes: changelog.entries });
+    const left = gates.filter((gate) => !gate.passed).length;
+    clear(gateBox).append(
+      h('h2', { id: 'readiness-title', tabindex: '-1' }, ready ? 'Ready to book' : 'Not ready to book yet'),
+      h('p', {}, ready ? 'Every check passed. This is a strong sign, not a promise about the real exam.' : `${count(left, 'check is', 'checks are')} still open.`),
+      h('ul', { class: 'gate-list' }, gates.map((gate) => h('li', { class: gate.passed ? 'is-passed' : 'is-open' },
+        icon(gate.passed ? 'check' : 'cross'),
+        h('div', {},
+          h('h3', {}, gate.label, h('span', { class: 'visually-hidden' }, gate.passed ? ': passed' : ': open')),
+          h('p', {}, gate.detail),
+          gate.id === 'mocks' && gate.missing.length > 0 && h('p', {}, `Below ${MOCK_PASS}%: ${gate.missing.join('; ')}.`),
+          gate.id === 'outside' && choice({
+            type: 'checkbox', name: 'outside', value: 'yes', checked: gate.passed,
+            onchange(event) {
+              const passed = event.target.checked;
+              save((next) => { next.outsideExamPassedAt = passed ? new Date().toISOString() : null; });
+              drawGates('outside');
+            },
+          }, 'I passed one'),
+          gateLinks(gate, {
+            titles, changes: changelog.entries,
+            onRead(id) {
+              save((next) => { if (!next.readChanges.includes(id)) next.readChanges.push(id); });
+              drawGates('title');
+            },
+          }))))));
+    if (focusId === 'outside') gateBox.querySelector('input[name="outside"]').focus();
+    if (focusId === 'title') gateBox.querySelector('h2').focus();
+  }
+  drawGates();
+
+  const states = new Map(objectives.map(({ id }) => [id, mastery(progress, id).state]));
+  const total = (state) => [...states.values()].filter((entry) => entry === state).length;
+  const streak = streaks(progress.studyDays, today);
+  const running = runningAttempt(progress);
+  const fact = (name, value, small) => h('div', {}, h('dt', {}, name), h('dd', {}, String(value), small && h('small', {}, ` ${small}`)));
+
+  const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
+  const counted = new Set(firstAttempts(progress.mocks));
+  const mockBars = mocks.slice(-COLUMNS).map((mock) => ({
+    percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: `M${mock.mockId.replace('mock-', '')}`,
+    title: `${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}: ${mock.percent}%`,
+  }));
+  const weeks = weeklyScores(progress.attempts);
+  const started = objectives.filter(({ id }) => states.get(id) === 'part');
+
+  root.append(pageHeader(page.title, page.about),
+    ...problems.map((text) => notice('warning', text)),
+    ...(running ? [notice('info', h('span', {}, `${mockTitle(running.mockId)} is running. `, h('a', { href: `#/mock/${running.mockId.replace('mock-', '')}` }, 'Go back to it'), '.'))] : []),
+    h('dl', { class: 'facts' },
+      fact('Mastered', total('full'), `of ${objectives.length}`),
+      fact('Study streak', streak.current, streak.current === 1 ? 'day' : 'days'),
+      fact('Days studied', streak.total, streak.best > 1 ? `best row ${streak.best}` : '')),
+    gateBox,
+    h('section', {},
+      h('h2', {}, 'Scores over time'),
+      mocks.length ? columns(`Mock exams, oldest first${mocks.length > COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
+        : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
+      mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
+      weeks.length ? columns(`Practice answers correct, by week${weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : ''}`,
+        weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` })))
+        : h('p', {}, 'Your weekly practice scores appear here after the first questions.')),
+    h('section', {},
+      h('h2', {}, 'Mock history'),
+      mocks.length ? h('ul', { class: 'history plain' }, [...mocks].reverse().map((mock) => h('li', {},
+        h('div', { class: 'history-head' },
+          h('h3', {}, mockTitle(mock.mockId)), h('strong', {}, `${mock.percent}%`)),
+        h('p', {}, [
+          fullDay(dayString(new Date(mock.submittedAt))),
+          mock.startedAt && `${clockText(Math.max(0, Math.round((Date.parse(mock.submittedAt) - Date.parse(mock.startedAt)) / 1000)))} minutes`,
+          counted.has(mock) ? 'counts towards readiness' : 'does not count',
+        ].filter(Boolean).join(', ')),
+        mock.byDomain && h('p', {}, Object.entries(mock.byDomain).map(([id, score]) => `D${id} ${score.percent}%`).join(' · ')),
+        mock.startedAt && h('a', { class: 'link-row', href: reportHash(mock), 'aria-label': `Open the report of ${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}` }, 'Open the report'))))
+        : h('p', {}, 'No mock taken yet. ', h('a', { href: '#/mock' }, 'Open Mock exam'))),
+    h('section', {},
+      h('h2', {}, 'Mastery map'),
+      h('p', {}, `${total('full')} mastered, ${total('part')} started, ${total('empty')} not started. Tap a bubble to open its lesson.`),
+      h('p', { class: 'soft' }, 'Mastered means: the lesson is complete, the last 5 answers are right without a guess, and one answer 7 or more days after the lesson was right too.'),
+      started.length > 0 && h('details', {}, h('summary', {}, `What ${count(started.length, 'started objective')} still ${started.length === 1 ? 'needs' : 'need'}`),
+        h('ul', { class: 'plain gaps' }, started.map(({ id, title }) => {
+          const text = masteryGaps(progress, id, today).join(', ');
+          return h('li', {}, h('a', { class: 'link-row', href: `#/quiz/${id}` }, `${id} ${title}`), h('p', {}, `${text[0].toUpperCase()}${text.slice(1)}.`));
+        }))),
+      answerSheet(syllabus, (id) => states.get(id), { empty: 'not started', part: 'started', full: 'mastered' })),
+    copyButton('Copy progress for Claude', () => progressText({
+      progress: store.get(), syllabus, today, reviewsDue: dueItems(store.get().reviews, today, goalOf(store.get()).examDate).length,
+    })));
 }
