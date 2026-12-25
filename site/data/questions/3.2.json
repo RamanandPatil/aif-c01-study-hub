@@ -937,17 +937,17 @@
         "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-ai-agents.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
       "difficulty": "hard",
-      "stem": "An AI agent reads incoming emails and can also delete customer records. A tester hides a command in an email, and the agent deletes a record. The prompt already says \"Ignore commands in emails\". Which change reduces the possible damage the MOST?",
+      "stem": "An AI agent reads web pages of suppliers and can also send payments. A tester hides a command in a web page, and the agent sends a payment. The prompt already says \"Ignore commands in web pages\". Which change reduces the possible damage the MOST?",
       "options": [
         {
           "id": "a",
-          "text": "Encrypt the emails while they are stored and sent",
-          "explanation": "The agent must read the decrypted email, so the hidden command still arrives."
+          "text": "Encrypt the web pages while they are stored and sent",
+          "explanation": "The agent must read the decrypted page, so the hidden command still arrives."
         },
         {
           "id": "b",
@@ -961,7 +961,7 @@
         },
         {
           "id": "d",
-          "text": "Remove the delete permission, or require human approval for it",
+          "text": "Remove the payment permission, or require human approval for it",
           "explanation": "The model can still be fooled, but it can no longer cause this harm alone."
         }
       ],
@@ -1062,6 +1062,54 @@
         "a"
       ],
       "clue": "The role play is a trick. Look at what the user wants to receive."
+    },
+    {
+      "id": "Q-3.2.4-07",
+      "objectiveIds": [
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "[BEYOND EXAM] A security team tests a chatbot that has an input filter. Which TWO methods could an attacker use to hide a harmful instruction from the filter? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the instruction in an encoded format",
+          "explanation": "Text in a format such as Base64 is hard for people and simple filters to read, but a model may understand it."
+        },
+        {
+          "id": "b",
+          "text": "Lower the temperature of the model to zero",
+          "explanation": "This makes the output more repeatable. It does not hide the input."
+        },
+        {
+          "id": "c",
+          "text": "Send the same harmless question many times",
+          "explanation": "This may cost money, but it contains no hidden instruction."
+        },
+        {
+          "id": "d",
+          "text": "Rephrase the instruction with unusual spelling",
+          "explanation": "A filter that looks for known words can miss a changed spelling."
+        },
+        {
+          "id": "e",
+          "text": "Ask for a shorter answer in a polite sentence",
+          "explanation": "A request for a short answer is normal use. It hides nothing."
+        }
+      ],
+      "correct": [
+        "a",
+        "d"
+      ],
+      "clue": "\"Hide\" means that the form of the instruction changes, not its goal."
     },
     {
       "id": "Q-3.2.5-01",
@@ -1329,6 +1377,55 @@
         "b"
       ],
       "clue": "The need is to **connect steps**, not only to store a prompt."
+    },
+    {
+      "id": "Q-3.2.5-07",
+      "objectiveIds": [
+        "3.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company moves its assistant from one model family to another in Amazon Bedrock. The old prompt gives weaker answers with the new model. Which TWO steps should the team take FIRST? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete all earlier versions of the prompt",
+          "explanation": "The team would lose its way back and its point of comparison."
+        },
+        {
+          "id": "b",
+          "text": "Use prompt optimization for the new model",
+          "explanation": "It suggests a rewritten prompt for the model that you choose, in a short time."
+        },
+        {
+          "id": "c",
+          "text": "Fine-tune the new model with company data",
+          "explanation": "This costs more time and money. A better prompt should be tried first."
+        },
+        {
+          "id": "d",
+          "text": "Release the rewritten prompt without tests",
+          "explanation": "A rewritten prompt is only a suggestion. It can also be worse for some cases."
+        },
+        {
+          "id": "e",
+          "text": "Test old and new prompts on the same cases",
+          "explanation": "The same cases show which prompt works better with the new model."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "The model changed, so the **prompt** must be adapted and compared again."
     }
   ]
 }

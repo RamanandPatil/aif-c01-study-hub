@@ -21,9 +21,11 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-messages-adaptive-thinking.html",
+        "https://aws.amazon.com/bedrock/custom-model-import/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "How to choose a foundation model",
       "minutes": 12,
@@ -129,6 +131,14 @@
         {
           "term": "Intelligent prompt routing",
           "meaning": "Bedrock sends each request to one of two models in the same family, to balance quality and cost."
+        },
+        {
+          "term": "Extended thinking [BEYOND EXAM]",
+          "meaning": "Some models can reason in extra hidden or visible steps before they answer. This can help with hard problems, but the thinking tokens are billed as output and add delay."
+        },
+        {
+          "term": "Custom Model Import [BEYOND EXAM]",
+          "meaning": "A Bedrock feature that brings in supported models that you customized elsewhere, and runs them without servers."
         }
       ],
       "analogy": "It is like choosing an EC2 instance. You do not start with the largest one. You find the smallest instance that meets your load test, and you check hard limits such as memory first. Prompt caching is like keeping a compiled query plan: the fixed part is prepared once, and only the changing part is new work. The analogy stops at quality: a small instance gives the same answer more slowly, but a small model can give a worse answer.",
@@ -363,8 +373,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
         "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",
@@ -668,9 +677,10 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-ai-agents.html",
         "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-structured-create.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Retrieval Augmented Generation (RAG)",
       "minutes": 14,
@@ -761,8 +771,20 @@
           "meaning": "A condition, such as \"country = India\", that limits which chunks can be found."
         },
         {
-          "term": "Reranking",
+          "term": "Reranking [BEYOND EXAM]",
           "meaning": "A second model sorts the found chunks again, so the best ones come first."
+        },
+        {
+          "term": "Contextual grounding check",
+          "meaning": "A Bedrock Guardrails check. It scores if the answer is supported by the source and fits the question, and blocks answers below your threshold."
+        },
+        {
+          "term": "Structured data retrieval",
+          "meaning": "A knowledge base can turn a question into SQL and read the answer from a structured store, such as Amazon Redshift. No embeddings are needed for these tables."
+        },
+        {
+          "term": "Agentic retrieval [BEYOND EXAM]",
+          "meaning": "The system splits a complex question into smaller ones, searches several times, and checks if it found enough."
         }
       ],
       "analogy": "RAG is a read path with an index in front of the model. The documents are your source of truth, the vector store is a search index built from them, and the model is a stateless service that gets the needed records in each request. As with any index, it goes stale if you do not sync it. And if the search returns the wrong records, the service gives a wrong answer very politely.",
@@ -855,6 +877,10 @@
           {
             "trap": "After you upload a new file, answers change at once.",
             "truth": "The knowledge base must first ingest the change, usually with a sync."
+          },
+          {
+            "trap": "A RAG evaluation job blocks invented answers in production.",
+            "truth": "An evaluation **measures** quality. To block an answer at run time, use the contextual grounding check in Bedrock Guardrails."
           }
         ]
       },
@@ -1012,9 +1038,9 @@
         "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
         "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/semantic-caching-overview.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Where to store vectors on AWS",
       "minutes": 12,
@@ -1083,12 +1109,16 @@
           "meaning": "A PostgreSQL extension that adds a vector type and similarity search."
         },
         {
-          "term": "GraphRAG",
+          "term": "GraphRAG [BEYOND EXAM]",
           "meaning": "RAG that also uses the relationships between things, not only similar text."
         },
         {
           "term": "Similarity search",
           "meaning": "Finding the vectors that are nearest to the vector of the question. It is also called nearest neighbour search."
+        },
+        {
+          "term": "Semantic cache [BEYOND EXAM]",
+          "meaning": "A store of earlier questions and answers. If a new question has a similar meaning, the stored answer is returned and the model is not called."
         }
       ],
       "analogy": "You already choose storage by access pattern: a relational database for joins, a search cluster for text, a graph for relationships. Vectors do not change that rule. A vector index is one more **index type**, next to a B-tree. If your data is in PostgreSQL, adding pgvector is like adding an index. It is not like moving to a new platform.",
@@ -1128,6 +1158,12 @@
           "listStatus": "in-scope",
           "what": "A document database compatible with MongoDB that also supports vector search.",
           "chooseWhen": "Your application already uses MongoDB-style documents."
+        },
+        {
+          "service": "Amazon ElastiCache",
+          "listStatus": "in-scope",
+          "what": "ElastiCache for Valkey searches vectors in memory with very low latency.",
+          "chooseWhen": "You need real-time vector search or a semantic cache, and speed matters more than storage cost."
         }
       ],
       "tradeoffs": [
@@ -1210,12 +1246,12 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
             "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
           "difficulty": "easy",
-          "stem": "Which PostgreSQL extension adds vector storage and similarity search on Amazon Aurora and Amazon RDS?",
+          "stem": "Which PostgreSQL extension lets Amazon Aurora and Amazon RDS store embeddings and find the most similar ones?",
           "options": [
             {
               "id": "a",
@@ -1241,7 +1277,7 @@
           "correct": [
             "d"
           ],
-          "clue": "The name joins PostgreSQL and \"vector\"."
+          "clue": "Embeddings are vectors. Look for the extension made for that data type."
         },
         {
           "id": "C-3.1.4-02",
@@ -1253,7 +1289,7 @@
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1268,7 +1304,7 @@
             {
               "id": "b",
               "text": "Amazon ElastiCache",
-              "explanation": "It is an in-memory store for speed. It is not built to follow relationships."
+              "explanation": "It can search vectors in memory at high speed, but it is not built to follow relationships."
             },
             {
               "id": "c",
@@ -1295,7 +1331,7 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -1309,7 +1345,7 @@
             },
             {
               "id": "b",
-              "text": "Amazon Data Exchange",
+              "text": "AWS Data Exchange",
               "explanation": "It is for finding and using data sets from other companies."
             },
             {
@@ -1345,11 +1381,9 @@
         "https://aws.amazon.com/what-is/foundation-models/",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
         "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Cost tradeoffs of customization",
       "minutes": 14,
@@ -1421,7 +1455,7 @@
           "meaning": "More pre-training of an existing model on unlabeled domain text. The exam guide calls it continuous pre-training."
         },
         {
-          "term": "Reinforcement fine-tuning",
+          "term": "Reinforcement fine-tuning [BEYOND EXAM]",
           "meaning": "You define a reward that scores the answers, and the model learns to get higher scores. It needs no fixed correct answer for each example."
         },
         {
@@ -1577,12 +1611,12 @@
             "https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
           "difficulty": "medium",
-          "stem": "A game studio is happy with the quality of a large model, but it is too slow and too expensive for millions of short player chats. The studio wants a smaller model with similar quality for this task. Which method fits BEST?",
+          "stem": "An airline likes how a large model sorts its passenger emails by topic. At the current volume, the answers come too late and the monthly bill is too high. The airline wants a smaller model with similar quality for this one task. Which method fits BEST?",
           "options": [
             {
               "id": "a",
@@ -1667,10 +1701,11 @@
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/introduction.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops04-bp02.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/introduction.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "What AI agents do for a business",
       "minutes": 12,
@@ -1747,12 +1782,16 @@
           "meaning": "An open protocol that gives agents a standard way to connect to tools and data."
         },
         {
-          "term": "Agent2Agent (A2A)",
+          "term": "Agent2Agent (A2A) [BEYOND EXAM]",
           "meaning": "An open protocol that lets agents talk to other agents."
         },
         {
           "term": "Orchestration",
           "meaning": "Deciding which step, tool or agent comes next."
+        },
+        {
+          "term": "Tool use (function calling)",
+          "meaning": "The model decides that it needs a tool and asks for it with input values. In client-side mode, your application runs the tool and sends the result back."
         }
       ],
       "analogy": "An agent is like a workflow engine in which the **next step is decided at run time**. With a fixed workflow, you draw every branch before you deploy. With an agent, you give it the goal and a list of allowed API calls, and the model picks the branch. This is flexible, but less predictable. So treat it like any service with write access: least privilege, limits, logs, and approval for dangerous calls. If you can draw the complete flow in advance, a normal workflow is cheaper and easier to test.",
@@ -1833,6 +1872,10 @@
           {
             "trap": "Bedrock Agents is the default for a new project.",
             "truth": "Bedrock Agents Classic is closed to new customers. AWS now recommends AgentCore."
+          },
+          {
+            "trap": "The model runs the tool by itself.",
+            "truth": "It only **asks** for the tool. Your application, or Bedrock in server-side mode, runs it. This is where you check permissions."
           }
         ]
       },
