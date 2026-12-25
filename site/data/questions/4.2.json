@@ -1,6 +1,1061 @@
 {
   "schemaVersion": 1,
   "taskId": "4.2",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "Q-4.2.1-01",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Why are large neural networks called opaque?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People cannot read the reason for a result from their many parameters",
+          "explanation": "There are millions or billions of numbers, and no single one has a clear meaning."
+        },
+        {
+          "id": "b",
+          "text": "People cannot use them without a license from the company that built them",
+          "explanation": "Licensing is about permission, not about understanding."
+        },
+        {
+          "id": "c",
+          "text": "They store all training data in an encrypted form that nobody can open",
+          "explanation": "They store learned numbers, not encrypted copies of the data."
+        },
+        {
+          "id": "d",
+          "text": "They return results only as images that people must describe in words",
+          "explanation": "Many networks return text, numbers or classes."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Opaque means that you cannot look inside and understand."
+    },
+    {
+      "id": "Q-4.2.1-02",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A lender must give every rejected customer the exact reasons for the decision. A decision tree reaches 88% accuracy, and a deep network reaches 90%. The business target is 85%. Which choice BEST meets the requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The decision tree, because it meets the target and shows its reasons",
+          "explanation": "Both models are good enough, and only the tree gives the exact path to each decision."
+        },
+        {
+          "id": "b",
+          "text": "The deep network, because the most accurate model is always the best one",
+          "explanation": "The requirement is about exact reasons, and the network cannot give them directly."
+        },
+        {
+          "id": "c",
+          "text": "The deep network, because customers do not need to know the technical details",
+          "explanation": "The lender must give the reasons, so the details matter."
+        },
+        {
+          "id": "d",
+          "text": "Neither model, because explanations are possible only for generative AI",
+          "explanation": "Explanations are common for predictive models, and simple models are the easiest."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Both reach the target. Look at the word \"exact reasons\"."
+    },
+    {
+      "id": "Q-4.2.1-03",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team uses a complex model for demand planning. The managers do not trust it, because they do not know how it reacts to price changes. Which tool shows how the prediction changes when one input changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Partial dependence plot",
+          "explanation": "It shows the effect of one input on the predicted result."
+        },
+        {
+          "id": "b",
+          "text": "Confusion matrix",
+          "explanation": "It counts right and wrong classes. It does not show the effect of an input."
+        },
+        {
+          "id": "c",
+          "text": "Word filter",
+          "explanation": "It is a guardrail policy that blocks listed words."
+        },
+        {
+          "id": "d",
+          "text": "Model registry",
+          "explanation": "It stores versions of models and their status."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One input changes, and you want to see the effect."
+    },
+    {
+      "id": "Q-4.2.1-04",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A vendor publishes the purpose, the training data sources and the limits of its model. Nobody can say why the model gave one certain result. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor is transparent about the system, but the result is not explainable",
+          "explanation": "Openness about the system and a reason for one output are two different things."
+        },
+        {
+          "id": "b",
+          "text": "The result is explainable, but the vendor is not transparent about the system",
+          "explanation": "This is the wrong way around. The vendor does publish information."
+        },
+        {
+          "id": "c",
+          "text": "The model is interpretable, because the training data sources are known",
+          "explanation": "Interpretable means that people can follow the logic. Known data does not give that."
+        },
+        {
+          "id": "d",
+          "text": "The model is neither documented nor open, so it must be a decision tree",
+          "explanation": "The scenario lists documentation, and a decision tree would show its reasons."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One sentence is about information on the system, the other about one output."
+    },
+    {
+      "id": "Q-4.2.1-05",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/ml-best-practices-healthcare-life-sciences/model-interpretability.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team must decide how much explainability its new ML project needs. Which actions are good practice? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree with business and legal teams on the level before choosing a model",
+          "explanation": "The needed level influences which model types are possible."
+        },
+        {
+          "id": "b",
+          "text": "Try a simple model first and use a complex one only if it is needed",
+          "explanation": "A simple model is easier to explain, and it may already be good enough."
+        },
+        {
+          "id": "c",
+          "text": "Choose the most complex model and look for explanations after the release",
+          "explanation": "If the explanations are not good enough then, the project must start again."
+        },
+        {
+          "id": "d",
+          "text": "Ask the model to grade how explainable its own results are",
+          "explanation": "A model cannot judge what a regulator or a customer needs."
+        },
+        {
+          "id": "e",
+          "text": "Remove all documentation, so that nobody misunderstands the model",
+          "explanation": "This lowers transparency."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Good practice starts early and keeps things simple."
+    },
+    {
+      "id": "Q-4.2.1-06",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A chatbot adds a paragraph \"Why I gave this answer\" to each reply. The compliance officer accepts this as proof of how the model decided. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The paragraph is also generated text and may not show the real process",
+          "explanation": "A language model writes a likely explanation. It is not a record of its calculation."
+        },
+        {
+          "id": "b",
+          "text": "The paragraph makes the reply longer, so the reply can no longer be explained",
+          "explanation": "Length changes the cost, but it is not the problem with the proof."
+        },
+        {
+          "id": "c",
+          "text": "The paragraph turns the model into an interpretable model without permission",
+          "explanation": "The model stays opaque. Text does not change it."
+        },
+        {
+          "id": "d",
+          "text": "The paragraph is allowed only for models with fewer than one billion parameters",
+          "explanation": "No such rule exists."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Who wrote the explanation, and how?"
+    },
+    {
+      "id": "Q-4.2.2-01",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "What happens when a team edits the training details in an Amazon SageMaker model card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new version of the card is created",
+          "explanation": "Edits create new versions, so there is a record of the changes."
+        },
+        {
+          "id": "b",
+          "text": "The model is trained again with the new details",
+          "explanation": "A card is a document. It does not start training."
+        },
+        {
+          "id": "c",
+          "text": "The old card is deleted without a copy",
+          "explanation": "The older version stays as part of the record."
+        },
+        {
+          "id": "d",
+          "text": "The model is removed from its endpoint",
+          "explanation": "A card has no effect on deployment."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Governance needs a history of changes."
+    },
+    {
+      "id": "Q-4.2.2-02",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank has 40 models from different teams. The audit team wants the same facts for each model in one place: purpose, risk level, training and test results. Which solution needs the LEAST effort to build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a model card in Amazon SageMaker AI for each model",
+          "explanation": "Model Cards have fields for exactly these facts."
+        },
+        {
+          "id": "b",
+          "text": "Build an own web application with a database for the facts",
+          "explanation": "This works, but it takes much more effort than a ready feature."
+        },
+        {
+          "id": "c",
+          "text": "Turn on AWS CloudTrail in the accounts of all teams",
+          "explanation": "CloudTrail records API activity, not the purpose of a model."
+        },
+        {
+          "id": "d",
+          "text": "Ask a language model to describe each of the 40 models",
+          "explanation": "It would invent facts that it does not know."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The needed facts match the fields of an existing AWS feature."
+    },
+    {
+      "id": "Q-4.2.2-03",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A start-up downloads the weights of a popular model. The provider does not say which data was used for training. Which risk does this create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model may have unknown bias or legal problems from its data",
+          "explanation": "If the sources are unknown, nobody can check them for bias or rights."
+        },
+        {
+          "id": "b",
+          "text": "The model cannot be deployed on any AWS service",
+          "explanation": "Open weight models can be hosted, for example on SageMaker AI."
+        },
+        {
+          "id": "c",
+          "text": "The model will always give the same answer to every prompt",
+          "explanation": "Unknown data does not make a model deterministic."
+        },
+        {
+          "id": "d",
+          "text": "The model cannot be evaluated with own test prompts",
+          "explanation": "Evaluation needs only access to the model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What can nobody check if the data sources are secret?"
+    },
+    {
+      "id": "Q-4.2.2-04",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "Need 1: proof for an auditor of what model M was built for. Need 2: numbers that show if model M or model N answers our questions better. Which tools fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1: SageMaker Model Cards. 2: Bedrock Model Evaluations.",
+          "explanation": "A card documents the purpose. An evaluation gives scores for a comparison."
+        },
+        {
+          "id": "b",
+          "text": "1: Bedrock Model Evaluations. 2: SageMaker Model Cards.",
+          "explanation": "A card can store scores, but it does not produce them."
+        },
+        {
+          "id": "c",
+          "text": "1: Bedrock Guardrails. 2: AWS Artifact reports.",
+          "explanation": "Guardrails filters requests, and Artifact has compliance reports about AWS."
+        },
+        {
+          "id": "d",
+          "text": "1: AWS Config rules. 2: Amazon Inspector scans.",
+          "explanation": "These check resource settings and software vulnerabilities."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "One need is a document, the other is a measurement."
+    },
+    {
+      "id": "Q-4.2.2-05",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A media company wants to include an openly available model in a paid app. Which facts should it check in the license? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "If commercial use of the model is allowed",
+          "explanation": "Some licenses limit or forbid commercial use."
+        },
+        {
+          "id": "b",
+          "text": "If changed versions may be shared, and how",
+          "explanation": "Many licenses have conditions for changes and sharing."
+        },
+        {
+          "id": "c",
+          "text": "If the model gives answers in less than one second",
+          "explanation": "Speed is measured in a test. A license does not contain it."
+        },
+        {
+          "id": "d",
+          "text": "If the model has the best score on public benchmarks",
+          "explanation": "Benchmarks are in papers or reports."
+        },
+        {
+          "id": "e",
+          "text": "If the AWS account has enough quota for the instances",
+          "explanation": "Quotas are set in the AWS account."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "A license is about permission."
+    },
+    {
+      "id": "Q-4.2.2-06",
+      "objectiveIds": [
+        "4.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Why do evaluation results support transparency?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They give people evidence of what a model does well and badly",
+          "explanation": "With measured strengths and weaknesses, people can make informed choices."
+        },
+        {
+          "id": "b",
+          "text": "They show the exact calculation inside the neural network",
+          "explanation": "Scores describe the output. The inside stays opaque."
+        },
+        {
+          "id": "c",
+          "text": "They make the model legally free from any later claims",
+          "explanation": "A score is not legal protection."
+        },
+        {
+          "id": "d",
+          "text": "They hide weak results behind one high average number",
+          "explanation": "Good reports show weak results too."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Transparency means that people can make informed choices."
+    },
+    {
+      "id": "Q-4.2.3-01",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which measure shows how well a model does its task, and NOT how easy it is to understand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "F1 score",
+          "explanation": "F1 combines precision and recall. It measures performance."
+        },
+        {
+          "id": "b",
+          "text": "Number of rules in a small decision tree",
+          "explanation": "Fewer rules make the tree easier to follow, so this is about interpretability."
+        },
+        {
+          "id": "c",
+          "text": "Share of users who can explain the result in their own words",
+          "explanation": "This tests understanding."
+        },
+        {
+          "id": "d",
+          "text": "Number of inputs that a linear formula uses",
+          "explanation": "A short formula is easier to follow, so this is about interpretability."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Performance metrics count right and wrong results."
+    },
+    {
+      "id": "Q-4.2.3-02",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A water supplier wants to predict broken pumps. Engineers check each warning on site before any repair. No law asks for reasons. A complex model finds 20% more broken pumps than a simple one. Which choice fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The complex model, because the gain is large and people check each warning",
+          "explanation": "The impact of an error is limited by the check, so performance can count more."
+        },
+        {
+          "id": "b",
+          "text": "The simple model, because complex models are forbidden in the supply of water",
+          "explanation": "The scenario says that no law asks for reasons."
+        },
+        {
+          "id": "c",
+          "text": "The simple model, because a higher number of found pumps has no value",
+          "explanation": "Finding more broken pumps is the goal of the project."
+        },
+        {
+          "id": "d",
+          "text": "No model at all, because every AI model must be fully interpretable",
+          "explanation": "Not every use case needs full interpretability."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Look at the gain, the human check and the missing legal need."
+    },
+    {
+      "id": "Q-4.2.3-03",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An online school sets all content filters of its tutor to the highest strength. Now the tutor refuses questions about wars in history lessons. What is the BEST next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the strength of the violence filter and test with real questions",
+          "explanation": "This looks for a balance between safety and useful lessons."
+        },
+        {
+          "id": "b",
+          "text": "Turn off the guardrail for all pupils, because it does not work",
+          "explanation": "This removes all protection, also against real harm."
+        },
+        {
+          "id": "c",
+          "text": "Keep the setting, because a strict filter has no disadvantages",
+          "explanation": "The disadvantage is visible: useful questions are blocked."
+        },
+        {
+          "id": "d",
+          "text": "Train a new model from zero without any history books",
+          "explanation": "This is very expensive and removes the needed knowledge."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The filter is useful, but one setting is too strict."
+    },
+    {
+      "id": "Q-4.2.3-04",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "A company offers an AI hiring tool. Auditors ask for full details of the test results by group. Job applicants ask how the tool affects them. Competitors ask for the source code. Which approach balances transparency and protection BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Full test results for auditors, a clear summary for applicants, no code for competitors",
+          "explanation": "Each reader gets what is needed for an informed decision, and trade secrets stay protected."
+        },
+        {
+          "id": "b",
+          "text": "The same full details with source code for everybody who asks",
+          "explanation": "This exposes trade secrets and possible attack paths without a need."
+        },
+        {
+          "id": "c",
+          "text": "No information for anybody, because every detail could be a risk",
+          "explanation": "Then auditors and applicants cannot judge the tool, and trust is lost."
+        },
+        {
+          "id": "d",
+          "text": "Only a statement that the tool is fair, sent to all three groups",
+          "explanation": "A claim without evidence is not transparency."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Different readers need different levels of detail."
+    },
+    {
+      "id": "Q-4.2.3-05",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team compares a small decision tree with a deep network for a decision about social benefits. Which questions help to choose responsibly? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "How large is the difference in accuracy on new data?",
+          "explanation": "If it is small, the clear model is the better choice."
+        },
+        {
+          "id": "b",
+          "text": "Do people have a right to an explanation of the decision?",
+          "explanation": "If yes, interpretability has a high weight."
+        },
+        {
+          "id": "c",
+          "text": "Which of the two models has the more modern name?",
+          "explanation": "A name says nothing about quality or clarity."
+        },
+        {
+          "id": "d",
+          "text": "Which model produces the larger log files each day?",
+          "explanation": "This affects storage, not responsible choice."
+        },
+        {
+          "id": "e",
+          "text": "How many people in the team like neural networks?",
+          "explanation": "Personal taste is not a requirement."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "You need one question for each side of the tradeoff."
+    },
+    {
+      "id": "Q-4.2.3-06",
+      "objectiveIds": [
+        "4.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An explanation feature shows applicants the most similar past case, with the name and income of that person. Users like it. Which tradeoff did the team miss?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transparency against privacy",
+          "explanation": "The explanation is helpful, but it reveals personal data of another person."
+        },
+        {
+          "id": "b",
+          "text": "Latency against storage cost",
+          "explanation": "The scenario is not about speed or storage."
+        },
+        {
+          "id": "c",
+          "text": "Bias against variance",
+          "explanation": "These are two kinds of model error. They do not describe the exposed data."
+        },
+        {
+          "id": "d",
+          "text": "Precision against recall",
+          "explanation": "These metrics count prediction errors."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The explanation contains data about somebody else."
+    },
+    {
+      "id": "Q-4.2.4-01",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Why should an AI system show how confident it is in a result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So that people know when they should check more carefully",
+          "explanation": "Low confidence tells people to look again. This prevents blind trust."
+        },
+        {
+          "id": "b",
+          "text": "So that people never need to check a result again",
+          "explanation": "Even a very confident system can be wrong."
+        },
+        {
+          "id": "c",
+          "text": "So that the model learns faster during its first training",
+          "explanation": "A score on the screen has no effect on past training."
+        },
+        {
+          "id": "d",
+          "text": "So that the company can charge more for confident results",
+          "explanation": "Price is not the purpose of this design idea."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The score should change how a person behaves."
+    },
+    {
+      "id": "Q-4.2.4-02",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html",
+        "https://aws.amazon.com/what-is/human-in-the-loop/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital adds an AI tool that suggests the order of patients in the emergency room. After a month, nurses follow every suggestion, even when it is clearly wrong. Which design change helps MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show the reason and the confidence, and ask nurses to confirm critical cases",
+          "explanation": "Nurses can then see weak suggestions, and they must think before they accept."
+        },
+        {
+          "id": "b",
+          "text": "Hide the reason, so that nurses are not distracted from the suggestion",
+          "explanation": "Without a reason, it is even harder to notice an error."
+        },
+        {
+          "id": "c",
+          "text": "Remove the option to change the order, so that the process is faster",
+          "explanation": "Then nobody can correct a dangerous mistake."
+        },
+        {
+          "id": "d",
+          "text": "Show each suggestion in green, so that nurses feel more secure",
+          "explanation": "This increases trust without making the suggestions better."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The problem is blind trust."
+    },
+    {
+      "id": "Q-4.2.4-03",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A bank's new assistant sounds very natural, and many customers think that they are writing to an employee. Which action should the bank take FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell customers clearly that they are talking to an AI",
+          "explanation": "People can then make an informed choice. This is a basic part of transparency."
+        },
+        {
+          "id": "b",
+          "text": "Make the assistant answer more slowly, like a person",
+          "explanation": "This makes the wrong impression stronger."
+        },
+        {
+          "id": "c",
+          "text": "Give the assistant the name of a real employee",
+          "explanation": "This misleads the customers."
+        },
+        {
+          "id": "d",
+          "text": "Remove the assistant from all channels for good",
+          "explanation": "The assistant can stay, if customers know what it is."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The customers have a wrong idea about who is writing."
+    },
+    {
+      "id": "Q-4.2.4-04",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "hard",
+      "stem": "System 1 has a feedback button, and nobody reads the messages. System 2 has a feedback button, and a team reviews the messages each week and repairs problems. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only system 2 has a working feedback mechanism",
+          "explanation": "Feedback has a value only if somebody uses it to improve the system."
+        },
+        {
+          "id": "b",
+          "text": "Both systems are equal, because both have a button",
+          "explanation": "The button is only the start of the process."
+        },
+        {
+          "id": "c",
+          "text": "Only system 1 is human-centered, because it never changes",
+          "explanation": "People are heard only if their input has an effect."
+        },
+        {
+          "id": "d",
+          "text": "Neither system can improve, because models never change",
+          "explanation": "Prompts, data, filters and models can all be changed."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What happens after a user presses the button?"
+    },
+    {
+      "id": "Q-4.2.4-05",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city uses AI to help decide about parking permits. Which features follow human-centered design? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A letter that explains the main reasons in simple language",
+          "explanation": "Residents understand the decision."
+        },
+        {
+          "id": "b",
+          "text": "A way to ask for a new check by a person",
+          "explanation": "Residents can correct an error, and a human stays in control."
+        },
+        {
+          "id": "c",
+          "text": "A rule that decisions by the AI can never be changed",
+          "explanation": "This takes control away from people."
+        },
+        {
+          "id": "d",
+          "text": "A web page that shows only the source code of the model",
+          "explanation": "Most residents cannot use source code as an explanation."
+        },
+        {
+          "id": "e",
+          "text": "A longer form, so that fewer residents send a request",
+          "explanation": "This makes the service harder to use."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Which features help a resident to understand and to act?"
+    },
+    {
+      "id": "Q-4.2.4-06",
+      "objectiveIds": [
+        "4.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A team wants to know if the explanations in its app are good. Which test gives the BEST evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check if users make better decisions with the explanations",
+          "explanation": "The purpose of an explanation is to help people decide well, so this measures its effect."
+        },
+        {
+          "id": "b",
+          "text": "Count the words in each explanation and look for the longest",
+          "explanation": "Long texts are not automatically helpful."
+        },
+        {
+          "id": "c",
+          "text": "Ask the developers if the explanations are clear to them",
+          "explanation": "Developers know the system too well. They are not the target users."
+        },
+        {
+          "id": "d",
+          "text": "Measure how fast the explanations appear on the screen",
+          "explanation": "Speed is useful, but it does not show if people understand."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "What is an explanation for?"
+    }
+  ]
 }

@@ -1,6 +1,2359 @@
 {
   "schemaVersion": 1,
   "taskId": "4.1",
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "L-4.1.1",
+      "objectiveIds": [
+        "4.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+        "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Features of responsible AI",
+      "minutes": 14,
+      "oneSentence": "Responsible AI means building and running AI so that it is **fair, safe, truthful, reliable and under control**, not only accurate.",
+      "whyItMatters": "A model can score well in tests and still harm people. It can treat one group worse, state false facts, or break when a user types something strange.\n\nThe exam describes a problem in a short story and asks which **feature of responsible AI** is missing. You get the mark by matching the symptom to the right word.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask who is affected",
+            "text": "List the people who use the system and the people it makes decisions about. This is where **fairness** and **inclusivity** start."
+          },
+          {
+            "title": "Check the results for each group",
+            "text": "Compare results between groups. Unequal results are a sign of **bias**."
+          },
+          {
+            "title": "Check the truth",
+            "text": "Does the output match real facts? That is **veracity**, also called truthfulness."
+          },
+          {
+            "title": "Stress the system",
+            "text": "Send typing mistakes, rare cases and hostile input. A **robust** system still gives correct results."
+          },
+          {
+            "title": "Block harm",
+            "text": "Reduce harmful output and misuse. That is **safety**."
+          },
+          {
+            "title": "Keep control",
+            "text": "Add ways to monitor and steer the system, protect data, explain outputs, and tell people that AI is used. AWS calls these controllability, privacy and security, explainability, and transparency."
+          },
+          {
+            "title": "Give it an owner",
+            "text": "**Governance** makes sure that these checks happen every time, not once."
+          }
+        ],
+        "diagram": {
+          "alt": "Each symptom points to one feature. Worse for one group: fairness. False facts: veracity. Breaks on odd input: robustness. Harmful output: safety. Some people cannot use it: inclusivity.",
+          "lines": [
+            "SYMPTOM               MISSING",
+            "worse for one group   fairness",
+            "false facts           veracity",
+            "breaks on odd input   robustness",
+            "harmful output        safety",
+            "some cannot use it    inclusivity"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Bias",
+          "meaning": "An unfair or systematic lean in the data or the results, for or against a group."
+        },
+        {
+          "term": "Fairness",
+          "meaning": "The system considers its impact on different groups and does not treat some of them worse without a good reason."
+        },
+        {
+          "term": "Inclusivity",
+          "meaning": "The system works for many kinds of people: languages, accents, ages, abilities and cultures."
+        },
+        {
+          "term": "Robustness",
+          "meaning": "The system stays correct with unexpected or hostile input."
+        },
+        {
+          "term": "Safety",
+          "meaning": "The system avoids harmful output and is hard to misuse."
+        },
+        {
+          "term": "Veracity",
+          "meaning": "The output is true. A hallucination is a failure of veracity."
+        },
+        {
+          "term": "Explainability",
+          "meaning": "People can understand and evaluate why the system gave an output."
+        },
+        {
+          "term": "Transparency",
+          "meaning": "People get enough information to make informed choices about using the system."
+        },
+        {
+          "term": "Controllability",
+          "meaning": "You can monitor and steer what the system does."
+        },
+        {
+          "term": "Privacy and security",
+          "meaning": "Data and models are obtained, used and protected properly."
+        },
+        {
+          "term": "Governance",
+          "meaning": "Rules, roles and best practices across everyone who supplies and runs the AI."
+        }
+      ],
+      "analogy": "Compare it with the non-functional requirements of a backend service. Accuracy is like \"the endpoint returns the right result\". **Robustness** is input validation and fault tolerance, **safety** is rate limits and blocked operations, **controllability** is feature flags and a kill switch, and **transparency** is your public API documentation. A service without them passes the demo and fails in production.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Filters harmful content, blocked topics, personal data and ungrounded answers in inputs and outputs.",
+          "chooseWhen": "You need safety and veracity checks while users work with the application."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Includes evaluation jobs that can measure accuracy, robustness and toxicity of a model.",
+          "chooseWhen": "You want to compare models before release."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Includes Model Cards, which record the intended use, risk rating and evaluation results of a model.",
+          "chooseWhen": "You need transparency and governance for your models."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Measured bias and explained predictions. It is closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Tests by group, human reviews and filters cost time and money. A public failure usually costs more."
+        },
+        {
+          "aspect": "speed",
+          "text": "Each check on inputs and outputs can add some delay to an answer."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A change that makes results more equal between groups can lower the average score a little."
+        },
+        {
+          "aspect": "risk",
+          "text": "The features can pull against each other. A very strict safety filter may block harmless questions."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"works less well for one age group, region or gender\"",
+            "pointsTo": "Fairness, or bias"
+          },
+          {
+            "clue": "\"states facts that are not true\"",
+            "pointsTo": "Veracity"
+          },
+          {
+            "clue": "\"typing mistakes, unusual or adversarial input\"",
+            "pointsTo": "Robustness"
+          },
+          {
+            "clue": "\"toxic, violent or dangerous content\"",
+            "pointsTo": "Safety"
+          },
+          {
+            "clue": "\"people who speak with an accent or use a screen reader\"",
+            "pointsTo": "Inclusivity"
+          },
+          {
+            "clue": "\"tell users that they talk to an AI\"",
+            "pointsTo": "Transparency"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Mixing up veracity and robustness.",
+            "truth": "Veracity asks if the output is true. Robustness asks if it stays correct when the input is unusual."
+          },
+          {
+            "trap": "Thinking that high accuracy means fair.",
+            "truth": "An average hides groups. Check the results for each group."
+          },
+          {
+            "trap": "Mixing up fairness and inclusivity.",
+            "truth": "Fairness is about equal treatment in the results. Inclusivity is about designing for everybody who needs the system."
+          },
+          {
+            "trap": "Treating safety and security as the same.",
+            "truth": "Safety is about harmful output and misuse. Security is about protecting data, models and access."
+          }
+        ]
+      },
+      "memoryHook": "**\"FIRS-VB\": Fair, Inclusive, Robust, Safe, Veracious, not Biased.** Picture a judge in court: the judge treats all sides equally (**fair**), provides interpreters (**inclusive**), is not confused by tricks (**robust**), keeps order (**safe**) and wants the truth (**veracity**).",
+      "rememberThis": [
+        "Fairness: compare the results between groups.",
+        "Veracity = true. Robust = still correct with strange input.",
+        "Safety = no harmful output and little misuse.",
+        "Inclusivity = it works for all kinds of people.",
+        "A high average score proves none of these."
+      ],
+      "altExplanation": "Think of a public bus service.\n\nIf buses skip one part of town, the service is not **fair**. If a person in a wheelchair cannot get in, it is not **inclusive**. If one snowy day stops all buses, it is not **robust**. If the brakes are bad, it is not **safe**. If the timetable shows wrong times, it lacks **veracity**.\n\nThe bus company may still report \"95% of trips on time\". The average looks good, and every one of these problems is still there.",
+      "check": [
+        {
+          "id": "C-4.1.1-01",
+          "objectiveIds": [
+            "4.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+            "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which feature of responsible AI means that the output of a system is truthful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Veracity",
+              "explanation": "Veracity is about correct and truthful output. A hallucination is a failure of veracity."
+            },
+            {
+              "id": "b",
+              "text": "Inclusivity",
+              "explanation": "Inclusivity is about serving many kinds of people. It does not say if the output is true."
+            },
+            {
+              "id": "c",
+              "text": "Controllability",
+              "explanation": "Controllability means that you can monitor and steer the system. A controlled system can still state false facts."
+            },
+            {
+              "id": "d",
+              "text": "Privacy",
+              "explanation": "Privacy is about how personal data is obtained, used and protected."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The key word is \"truthful\"."
+        },
+        {
+          "id": "C-4.1.1-02",
+          "objectiveIds": [
+            "4.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+            "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A tax assistant gives correct answers. When users make small spelling mistakes in the same questions, many answers become wrong. Which feature of responsible AI is weak?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Robustness",
+              "explanation": "A robust system stays correct when the input is unexpected or imperfect. Here small mistakes break it."
+            },
+            {
+              "id": "b",
+              "text": "Fairness",
+              "explanation": "Fairness compares groups of people. The scenario describes a change in the input, not in the group."
+            },
+            {
+              "id": "c",
+              "text": "Transparency",
+              "explanation": "Transparency is about information that lets people make informed choices. The problem here is wrong answers."
+            },
+            {
+              "id": "d",
+              "text": "Privacy",
+              "explanation": "No personal data is exposed in this scenario."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The answers fail only when the input has small mistakes."
+        },
+        {
+          "id": "C-4.1.1-03",
+          "objectiveIds": [
+            "4.1.1"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A translation app gives true and safe results, but it does not support sign language users or people with a strong accent. Which feature should the team improve FIRST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inclusivity",
+              "explanation": "The system leaves out groups of people who need it. Designing for them is inclusivity."
+            },
+            {
+              "id": "b",
+              "text": "Veracity",
+              "explanation": "The scenario says that the results are true."
+            },
+            {
+              "id": "c",
+              "text": "Safety",
+              "explanation": "The scenario says that the results are safe."
+            },
+            {
+              "id": "d",
+              "text": "Governance",
+              "explanation": "Governance sets rules and owners. It helps in general, but the direct gap is that some people cannot use the app."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The results are good, but some people cannot use the app at all."
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.2",
+      "objectiveIds": [
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+        "https://aws.amazon.com/bedrock/guardrails/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://aws.amazon.com/bedrock/evaluations/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Tools for responsible AI",
+      "minutes": 16,
+      "oneSentence": "**Amazon Bedrock Guardrails** checks what goes into and comes out of a model, and other AWS tools help you **evaluate, document and monitor** the model.",
+      "whyItMatters": "You cannot control responsible behaviour with a prompt alone. A user can talk the model out of its instructions. You need a control that sits **outside** the model.\n\nThe exam likes one question most: which tool, or which guardrail policy, fits this need? The tools look similar, so learn what each one checks and **when** it works: before release, or on every request.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Create a guardrail",
+            "text": "In Amazon Bedrock you choose policies and set how strict they are."
+          },
+          {
+            "title": "Content filters",
+            "text": "Block harmful text or images in six categories: hate, insults, sexual, violence, misconduct and prompt attack. You set the strength for each category."
+          },
+          {
+            "title": "Denied topics",
+            "text": "Describe topics that the application must not discuss, such as investment advice."
+          },
+          {
+            "title": "Word filters",
+            "text": "Block exact words, such as swear words or the names of competitors."
+          },
+          {
+            "title": "Sensitive information filters",
+            "text": "Block or mask personal data, such as phone numbers, in inputs and outputs."
+          },
+          {
+            "title": "Contextual grounding checks",
+            "text": "Score if the answer is supported by the source and fits the question. This finds hallucinations in RAG and summaries."
+          },
+          {
+            "title": "Automated Reasoning checks",
+            "text": "Compare an answer with rules that you define, using mathematical logic. They report findings. They do not block by themselves."
+          },
+          {
+            "title": "Runtime order",
+            "text": "The input is checked first. If it is blocked, the user gets your message and you pay no model inference charge. If it passes, the model answers, and the answer is checked too."
+          }
+        ],
+        "diagram": {
+          "alt": "A request passes the input check, then the model, then the output check. A blocked request gets a fixed message.",
+          "lines": [
+            "user input",
+            "   |",
+            "   v",
+            "[guardrail: input] -bad-> message",
+            "   | ok",
+            "   v",
+            "[model]",
+            "   |",
+            "   v",
+            "[guardrail: output] -bad-> message",
+            "   | ok",
+            "   v",
+            "answer to user"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Amazon Bedrock Guardrails",
+          "meaning": "Safeguards for GenAI applications that you configure. They work on inputs and outputs, and can be used with models outside Bedrock through the ApplyGuardrail API."
+        },
+        {
+          "term": "Content filter",
+          "meaning": "A guardrail policy that blocks harmful categories and prompt attacks."
+        },
+        {
+          "term": "Denied topic",
+          "meaning": "A subject that you describe in plain words and that the application must refuse."
+        },
+        {
+          "term": "Contextual grounding check",
+          "meaning": "A guardrail policy with two scores: grounding (is it supported by the source?) and relevance (does it answer the question?)."
+        },
+        {
+          "term": "Automated Reasoning check",
+          "meaning": "A guardrail policy that uses logic to validate statements against your own rules."
+        },
+        {
+          "term": "ApplyGuardrail API",
+          "meaning": "Runs a guardrail on text without calling a Bedrock model."
+        },
+        {
+          "term": "AI Service Card",
+          "meaning": "A document from AWS about one AWS AI service: intended uses, limits and responsible AI design."
+        },
+        {
+          "term": "Human review",
+          "meaning": "People check outputs where a mistake would be serious."
+        }
+      ],
+      "analogy": "A guardrail is like an API gateway in front of a service. It validates the request, rejects bad ones before they reach the backend, and can also filter the response. The backend (the model) does not need to change. **Bedrock evaluation** is the test suite before release, and a **model card** is the README.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Filters inputs and outputs with six kinds of policy.",
+          "chooseWhen": "You need safety, topic, privacy or grounding controls on every request."
+        },
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Evaluation jobs score models with datasets, people or a judge model.",
+          "chooseWhen": "You want to measure toxicity, accuracy or robustness before release."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Model Cards document a model. Open source tools such as fmeval, SHAP and Evidently can run there for evaluation, explanations and monitoring.",
+          "chooseWhen": "You train or host your own models."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Bias metrics and explanations. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon SageMaker Model Monitor",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Watched deployed models for drift. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon Augmented AI (A2I)",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Human review of predictions. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "You pay for guardrail evaluation. A blocked input saves the model charge."
+        },
+        {
+          "aspect": "speed",
+          "text": "Checks add some time to each request."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Filters work with likelihood. A strict setting blocks more harm, and also more harmless text."
+        },
+        {
+          "aspect": "risk",
+          "text": "A guardrail does not repair a biased model. It filters single inputs and outputs, so you still need evaluation by group."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"must not discuss\", \"refuse questions about\"",
+            "pointsTo": "Denied topics"
+          },
+          {
+            "clue": "\"mask\" or \"redact\" personal data",
+            "pointsTo": "Sensitive information filters"
+          },
+          {
+            "clue": "\"hate, violence, insults\"",
+            "pointsTo": "Content filters"
+          },
+          {
+            "clue": "\"answer is not supported by the retrieved document\"",
+            "pointsTo": "Contextual grounding check"
+          },
+          {
+            "clue": "\"validate against policy rules with mathematical logic\"",
+            "pointsTo": "Automated Reasoning checks"
+          },
+          {
+            "clue": "\"block this list of words\"",
+            "pointsTo": "Word filters"
+          },
+          {
+            "clue": "\"same safeguards for a model outside Amazon Bedrock\"",
+            "pointsTo": "ApplyGuardrail API"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Using Guardrails to measure a model before release.",
+            "truth": "Guardrails works at runtime. Use Bedrock evaluation jobs to measure and compare models."
+          },
+          {
+            "trap": "Using a word filter for a whole topic.",
+            "truth": "A word filter matches words. A topic can be described in endless ways, so use a denied topic."
+          },
+          {
+            "trap": "Thinking that Automated Reasoning checks block content.",
+            "truth": "They only detect and report. Your application decides what to do."
+          },
+          {
+            "trap": "Thinking that Guardrails removes bias from a model.",
+            "truth": "It filters inputs and outputs. It does not change the model or compare results between groups."
+          }
+        ]
+      },
+      "memoryHook": "**\"Cats Don't Wear Suits, Good Animals!\"**: **C**ontent filters, **D**enied topics, **W**ord filters, **S**ensitive information, **G**rounding checks, **A**utomated Reasoning.",
+      "rememberThis": [
+        "Guardrails checks the input and the output, on every request.",
+        "Topic = denied topics. Exact words = word filters. Personal data = sensitive information filters.",
+        "Grounding check: supported by the source? Relevant to the question?",
+        "Automated Reasoning checks report. They do not block.",
+        "Before release: Bedrock evaluation. At runtime: Guardrails. Documentation: Model Cards."
+      ],
+      "altExplanation": "Think of a museum.\n\nAt the entrance, staff check bags (**input check**). At the exit, they check again (**output check**). They have a list of forbidden items (**word filters**), they stop anything dangerous (**content filters**), they do not allow some activities such as filming (**denied topics**), and they cover private information on documents (**sensitive information filters**). A guide checks that each sign matches the archive (**grounding check**).\n\nThe staff do not repair the paintings. In the same way, a guardrail does not improve the model. Experts who examined the paintings before the opening did the **evaluation**.",
+      "check": [
+        {
+          "id": "C-4.1.2-01",
+          "objectiveIds": [
+            "4.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which Amazon Bedrock Guardrails policy hides phone numbers and other personal data in a response?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sensitive information filters",
+              "explanation": "These filters find personal data and can block or mask it."
+            },
+            {
+              "id": "b",
+              "text": "Denied topics",
+              "explanation": "This policy refuses subjects that you describe. It does not look for personal data in a normal answer."
+            },
+            {
+              "id": "c",
+              "text": "Contextual grounding checks",
+              "explanation": "These checks compare the answer with a source. Personal data that is in the source would pass."
+            },
+            {
+              "id": "d",
+              "text": "Content filters",
+              "explanation": "These filters look for harmful categories, such as hate and violence."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Personal data\" and \"hides\" point to one policy."
+        },
+        {
+          "id": "C-4.1.2-02",
+          "objectiveIds": [
+            "4.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A bank's chatbot must never give investment advice, however the customer phrases the question. Which guardrail policy fits BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Denied topics",
+              "explanation": "You describe the topic in plain words, and the guardrail refuses questions about it in any wording."
+            },
+            {
+              "id": "b",
+              "text": "Word filters",
+              "explanation": "Word filters match words that you list. Customers can ask for advice without using them."
+            },
+            {
+              "id": "c",
+              "text": "Content filters",
+              "explanation": "Content filters cover harmful categories. A question about shares is not harmful content."
+            },
+            {
+              "id": "d",
+              "text": "Automated Reasoning checks",
+              "explanation": "These checks validate statements against rules and only report the result."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"However the customer phrases the question\" excludes a list of words."
+        },
+        {
+          "id": "C-4.1.2-03",
+          "objectiveIds": [
+            "4.1.2"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+            "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "What is the main difference between Amazon Bedrock Guardrails and an Amazon Bedrock evaluation job?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guardrails filters live requests, and an evaluation job measures model quality.",
+              "explanation": "Guardrails works on each input and output. Evaluation gives scores that help you choose or test a model."
+            },
+            {
+              "id": "b",
+              "text": "Guardrails retrains the model, and an evaluation job filters its live output.",
+              "explanation": "Guardrails never changes the model, and an evaluation job filters nothing."
+            },
+            {
+              "id": "c",
+              "text": "Guardrails works only on images, and an evaluation job works only on text.",
+              "explanation": "Guardrails works on text too. The difference is the purpose."
+            },
+            {
+              "id": "d",
+              "text": "Guardrails is used before the release, and an evaluation job runs on each request.",
+              "explanation": "This is the wrong way around."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Ask when each tool works: on each request, or as a test."
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.3",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/sus_sus_region_a2.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Responsible model choice",
+      "minutes": 12,
+      "oneSentence": "Choose the **smallest model that does the job well**, and count energy use and social impact, not only the score.",
+      "whyItMatters": "A very large model uses more computing power for every request. If a small model solves the task, the large one wastes money **and** energy, millions of times.\n\nThe exam guide names **environmental considerations** and **sustainability** for this topic. Good news for you: the greener choice is very often the cheaper one too.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Ask if you need GenAI at all",
+            "text": "A rule, a search or a small ML model may be enough."
+          },
+          {
+            "title": "Start with an existing model",
+            "text": "Training from zero needs huge computing power. Try prompts and RAG first, then fine-tuning."
+          },
+          {
+            "title": "Pick the right size",
+            "text": "Test small models with your own prompts. Take a bigger one only when the small one fails your target."
+          },
+          {
+            "title": "Make the model lighter",
+            "text": "**Distillation** teaches a small model to copy a large one. **Quantization** stores its numbers with less precision. **Pruning** removes parts that matter little."
+          },
+          {
+            "title": "Use hardware well",
+            "text": "Serverless and auto scaling avoid idle servers. Purpose-built chips, AWS Trainium for training and AWS Inferentia for inference, do more work for the same energy."
+          },
+          {
+            "title": "Choose the place",
+            "text": "If rules and latency allow, choose an AWS Region where the electricity has a lower carbon intensity."
+          },
+          {
+            "title": "Measure and repeat",
+            "text": "Track emissions with the AWS Customer Carbon Footprint Tool. Retrain only when monitoring shows that you must."
+          }
+        ],
+        "diagram": {
+          "alt": "Ask in this order, from least energy to most: no AI, existing small model, existing larger model, fine-tuning, training from zero.",
+          "lines": [
+            "LEAST ENERGY",
+            "  rules or search, no GenAI",
+            "  small existing model + prompt",
+            "  larger existing model",
+            "  fine-tune an existing model",
+            "  train a model from zero",
+            "MOST ENERGY"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Environmental considerations",
+          "meaning": "The energy, water, hardware and emissions that a model needs over its life."
+        },
+        {
+          "term": "Sustainability",
+          "meaning": "Meeting today's needs without harming the future. For AI: less resource use for the same result."
+        },
+        {
+          "term": "Carbon intensity",
+          "meaning": "How much carbon is released to make one unit of electricity. It differs between places."
+        },
+        {
+          "term": "Distillation",
+          "meaning": "A large teacher model trains a smaller, cheaper student model."
+        },
+        {
+          "term": "Quantization",
+          "meaning": "Storing the numbers of a model with less precision, so it needs less memory and power."
+        },
+        {
+          "term": "AWS Trainium and AWS Inferentia",
+          "meaning": "Chips made by AWS for training (Trainium) and inference (Inferentia)."
+        },
+        {
+          "term": "AWS Customer Carbon Footprint Tool",
+          "meaning": "Shows the estimated emissions of your AWS use."
+        }
+      ],
+      "analogy": "You already do this with infrastructure: you do not run a small batch job on the biggest instance. **Right-sizing** a model is the same idea. A model that is ten times larger than needed is an oversized instance that runs for every single request.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Serverless access to models of many sizes, and model distillation.",
+          "chooseWhen": "You want to compare sizes and avoid idle servers."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Training and hosting with auto scaling, and tools to compress models.",
+          "chooseWhen": "You run your own models."
+        },
+        {
+          "service": "Amazon EC2",
+          "listStatus": "in-scope",
+          "what": "Offers instances with AWS Trainium and AWS Inferentia chips.",
+          "chooseWhen": "You need your own efficient hardware for training or inference."
+        },
+        {
+          "service": "AWS Well-Architected Tool",
+          "listStatus": "in-scope",
+          "what": "Reviews a workload against best practices. Sustainability is one of the six pillars.",
+          "chooseWhen": "You want a structured review."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Smaller models and no idle servers lower the bill and the energy use together."
+        },
+        {
+          "aspect": "speed",
+          "text": "Small models usually answer faster."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "A smaller model can be weaker on hard or broad tasks. Test before you decide."
+        },
+        {
+          "aspect": "risk",
+          "text": "Choosing only by carbon can break other rules. Data residency and latency still count when you pick a Region."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"reduce environmental impact\" or \"carbon footprint\"",
+            "pointsTo": "Smaller model, efficient hardware, managed serverless service"
+          },
+          {
+            "clue": "\"same quality on a narrow task with less energy\"",
+            "pointsTo": "Distillation or a small fine-tuned model"
+          },
+          {
+            "clue": "\"servers are idle at night\"",
+            "pointsTo": "Serverless or auto scaling"
+          },
+          {
+            "clue": "\"energy-efficient training chips\"",
+            "pointsTo": "AWS Trainium"
+          },
+          {
+            "clue": "\"energy-efficient inference chips\"",
+            "pointsTo": "AWS Inferentia"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Choosing the largest model to be safe.",
+            "truth": "It costs more energy for each request. Choose the smallest model that meets the target."
+          },
+          {
+            "trap": "Thinking only about training.",
+            "truth": "Training happens from time to time. Inference happens on every request, so it can become the larger part."
+          },
+          {
+            "trap": "Retraining on a fixed schedule without a reason.",
+            "truth": "Retrain when monitoring shows drift. Each training run uses energy."
+          },
+          {
+            "trap": "Mixing up Trainium and Inferentia.",
+            "truth": "Train-ium is for training. Infer-entia is for inference."
+          }
+        ]
+      },
+      "memoryHook": "**\"Take the bicycle before the truck.\"** For a letter, a bicycle is enough. For the chips: **Train**ium **train**s, **Infer**entia **infer**s.",
+      "rememberThis": [
+        "Choose the smallest model that meets your target.",
+        "Reuse before you train: prompt, RAG, fine-tuning, and only then training from zero.",
+        "Distillation, quantization and pruning make models lighter.",
+        "Serverless and auto scaling avoid idle hardware.",
+        "Trainium = training. Inferentia = inference."
+      ],
+      "altExplanation": "You need to bring one letter across town each day.\n\nA 30-ton truck can do it, and so can a bicycle. The truck burns fuel on **every** trip, so the waste grows each day. The very large model is the truck.\n\nFirst ask if the letter could be an e-mail (no GenAI). Then try the bicycle (a small model). If one day you need to move a piano, take the truck for that trip only. And do not build your own truck factory (training from zero) if you can rent one.",
+      "check": [
+        {
+          "id": "C-4.1.3-01",
+          "objectiveIds": [
+            "4.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which choice usually lowers the energy use of a GenAI application?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The smallest model that meets the quality target",
+              "explanation": "A smaller model needs less computing for each request."
+            },
+            {
+              "id": "b",
+              "text": "The newest model with the most parameters",
+              "explanation": "More parameters usually need more computing for each request."
+            },
+            {
+              "id": "c",
+              "text": "A model that is trained again from zero each month",
+              "explanation": "Training from zero needs very large amounts of computing."
+            },
+            {
+              "id": "d",
+              "text": "A larger maximum length for every response",
+              "explanation": "Longer output means more tokens and more computing."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Think about the computing power for each request."
+        },
+        {
+          "id": "C-4.1.3-02",
+          "objectiveIds": [
+            "4.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A company hosts its own model on servers that run all day. Requests arrive only during office hours. Which change reduces energy waste MOST directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scale the servers down when no requests arrive",
+              "explanation": "Auto scaling or a serverless option removes idle capacity, which is the waste here."
+            },
+            {
+              "id": "b",
+              "text": "Write longer prompts so that the servers stay busy",
+              "explanation": "This adds work without any benefit."
+            },
+            {
+              "id": "c",
+              "text": "Train the model again every night on the idle servers",
+              "explanation": "This uses the idle time, but it uses more energy, not less."
+            },
+            {
+              "id": "d",
+              "text": "Move the prompts to a second Region as a copy",
+              "explanation": "A copy adds more resources."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The waste is idle time outside office hours."
+        },
+        {
+          "id": "C-4.1.3-03",
+          "objectiveIds": [
+            "4.1.3"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus01-bp01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A team wants to reduce the environmental impact of a model that sorts support tickets into five groups. A very large model and a small distilled model both reach the target accuracy. What should the team choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The distilled model, because it needs less computing per ticket",
+              "explanation": "Both meet the target, so the lighter model is the responsible choice."
+            },
+            {
+              "id": "b",
+              "text": "The large model, because more parameters are always safer",
+              "explanation": "Size does not make a model safe, and here it adds no quality."
+            },
+            {
+              "id": "c",
+              "text": "Both models together, because two answers are more reliable",
+              "explanation": "This uses even more energy, and the target is already met."
+            },
+            {
+              "id": "d",
+              "text": "A new model trained from zero, because then the data is known",
+              "explanation": "Training from zero is the choice with the highest energy use."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Both models meet the target. Only the resource use is different."
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.4",
+      "objectiveIds": [
+        "4.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://aws.amazon.com/legal/bedrock/third-party-models/",
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/",
+        "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Legal risks of GenAI",
+      "minutes": 14,
+      "oneSentence": "GenAI can create **legal and business damage**: copyright claims, unfair decisions, false statements, harm to users and lost trust.",
+      "whyItMatters": "With normal software, you know what the output will be. With GenAI, the output is new each time, and **your company** is responsible for it when customers see it.\n\nThe exam gives a short incident and asks for the **risk** or for the best way to reduce it. Learn five risks and one or two controls for each.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Intellectual property (IP) claims",
+            "text": "The output can look like protected text, images or code. The owner may claim infringement. Controls: check the license and terms of the model, look for **indemnity**, and review content before you publish it."
+          },
+          {
+            "title": "Biased output",
+            "text": "A model can treat groups unfairly in hiring, lending or insurance. That can break laws against discrimination. Controls: test by subgroup, and let people decide in important cases."
+          },
+          {
+            "title": "Hallucinations",
+            "text": "The model states something false with confidence. Someone may act on it. Controls: RAG, grounding checks, human review."
+          },
+          {
+            "title": "End user risk",
+            "text": "A user gets harmful or dangerous advice, or shares private data. Controls: guardrails, clear limits, warnings."
+          },
+          {
+            "title": "Loss of customer trust",
+            "text": "Each of these risks can become news. Trust is slow to win and fast to lose. Controls: tell people that AI is used, and correct mistakes quickly."
+          },
+          {
+            "title": "Read the terms",
+            "text": "Check who owns the output, how your input is used, and what the provider promises. Consumer tools often have weaker terms than business services."
+          }
+        ],
+        "diagram": {
+          "alt": "Five risks and the first control for each: IP claim, check terms and indemnity. Biased output, test by subgroup. Hallucination, ground and review. End user harm, guardrails. Lost trust, be open about AI.",
+          "lines": [
+            "RISK             FIRST CONTROL",
+            "IP claim         terms, indemnity",
+            "biased output    test by subgroup",
+            "hallucination    grounding, review",
+            "end user harm    guardrails, limits",
+            "lost trust       be open about AI"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Intellectual property (IP)",
+          "meaning": "Creations that the law protects, such as texts, images, brands and inventions."
+        },
+        {
+          "term": "Infringement claim",
+          "meaning": "A statement by the owner that someone used protected work without permission."
+        },
+        {
+          "term": "Indemnity",
+          "meaning": "A promise in a contract to cover the costs of certain claims against you."
+        },
+        {
+          "term": "Hallucination",
+          "meaning": "Output that sounds right but is false or invented."
+        },
+        {
+          "term": "End user risk",
+          "meaning": "Possible harm to the people who use the system or act on its output."
+        },
+        {
+          "term": "Loss of customer trust",
+          "meaning": "Customers stop believing or using the company after bad AI behaviour."
+        },
+        {
+          "term": "End user license agreement (EULA)",
+          "meaning": "The terms that you accept when you use a model or an application."
+        },
+        {
+          "term": "EU AI Act",
+          "meaning": "A law of the European Union that sets rules by risk level. Some uses are prohibited, and high-risk uses have strict duties."
+        }
+      ],
+      "analogy": "Compare it with an open source library in your product. You check its license, you test it, and you are still responsible to your customer when it fails. A model is the same: a **third-party dependency with legal terms**, plus output that nobody has seen before.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Gives access to models from many providers. Each has its own terms. AWS offers uncapped IP indemnity for generally available Amazon Nova models.",
+          "chooseWhen": "You want models with business terms, and your inputs are not used to train them."
+        },
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Reduces harmful and ungrounded output.",
+          "chooseWhen": "You need to lower end user risk and hallucinations."
+        },
+        {
+          "service": "AWS Artifact",
+          "listStatus": "in-scope",
+          "what": "Gives compliance reports and agreements of AWS.",
+          "chooseWhen": "Your legal team or auditor asks for evidence about AWS itself."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Legal review and human checks cost money. A lawsuit or a fine costs much more."
+        },
+        {
+          "aspect": "speed",
+          "text": "Human approval slows publishing. Use it where a mistake is serious."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Grounding lowers hallucinations but does not remove them."
+        },
+        {
+          "aspect": "risk",
+          "text": "Indemnity has conditions and covers certain claims only. It does not protect you from biased or false output."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"generated image looks like a well-known character\"",
+            "pointsTo": "IP infringement claim"
+          },
+          {
+            "clue": "\"invented a court case, a rule or a price\"",
+            "pointsTo": "Hallucination"
+          },
+          {
+            "clue": "\"rejects applicants from one group more often\"",
+            "pointsTo": "Biased output, discrimination risk"
+          },
+          {
+            "clue": "\"provider covers the cost of copyright claims\"",
+            "pointsTo": "Indemnity"
+          },
+          {
+            "clue": "\"customers stop using the service after wrong answers\"",
+            "pointsTo": "Loss of customer trust"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that the model provider carries all the risk.",
+            "truth": "The company that uses the output is responsible to its customers. Contract terms cover only some claims."
+          },
+          {
+            "trap": "Thinking that generated content is always free to use.",
+            "truth": "It can be close to protected work, and the terms decide who owns it."
+          },
+          {
+            "trap": "Thinking that a disclaimer solves everything.",
+            "truth": "A warning helps with transparency. High-risk decisions still need review and controls."
+          },
+          {
+            "trap": "Mixing up hallucination and bias.",
+            "truth": "Hallucination is false content. Bias is unfair treatment of a group."
+          }
+        ]
+      },
+      "memoryHook": "**\"I Be Losing Every Hearing\"**: **I**P claims, **B**iased output, **L**ost trust, **E**nd user risk, **H**allucinations. Picture a company that keeps losing in court.",
+      "rememberThis": [
+        "Five risks: IP claims, biased output, lost trust, end user risk, hallucinations.",
+        "Your company is responsible for what its AI tells customers.",
+        "IP: check license, terms, output ownership and indemnity.",
+        "Hallucination: ground with RAG, check, and let people review.",
+        "Indemnity covers certain claims, not unfair or false output."
+      ],
+      "altExplanation": "Imagine a new employee who writes very well and very fast, but never says \"I am not sure\".\n\nOne day this person copies a page from a famous book (**IP claim**). The next day they invite only men to interviews (**biased output**). Then they invent a refund rule (**hallucination**), and a customer follows unsafe advice (**end user risk**). A newspaper writes about it, and customers leave (**lost trust**).\n\nYou cannot tell the judge \"the employee did it\". You hired them. So you check the contract, limit what they may decide alone, and review important work.",
+      "check": [
+        {
+          "id": "C-4.1.4-01",
+          "objectiveIds": [
+            "4.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+            "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is a hallucination in generative AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Output that sounds right but is false or invented",
+              "explanation": "The model produces likely words, and these can form a false statement."
+            },
+            {
+              "id": "b",
+              "text": "Output that copies the exact text of a protected book",
+              "explanation": "This is an intellectual property risk. The text may be correct."
+            },
+            {
+              "id": "c",
+              "text": "Output that arrives too late for the user to act on it",
+              "explanation": "This is a latency problem."
+            },
+            {
+              "id": "d",
+              "text": "Output that treats one group of people worse than all others",
+              "explanation": "This is biased output."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The word is about truth, not about ownership, speed or groups."
+        },
+        {
+          "id": "C-4.1.4-02",
+          "objectiveIds": [
+            "4.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A design agency publishes a poster made with an image model. An artist says that the poster is very close to her protected work and asks for payment. Which legal risk is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Intellectual property infringement claim",
+              "explanation": "The artist says that her protected work was used without permission."
+            },
+            {
+              "id": "b",
+              "text": "Biased model output",
+              "explanation": "Bias is unfair treatment of a group. No group is treated unfairly here."
+            },
+            {
+              "id": "c",
+              "text": "Hallucination",
+              "explanation": "A hallucination is false information. A poster that looks like other work is not a false statement."
+            },
+            {
+              "id": "d",
+              "text": "Data residency violation",
+              "explanation": "Data residency is about the place where data is stored."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The artist owns a protected work and makes a claim."
+        },
+        {
+          "id": "C-4.1.4-03",
+          "objectiveIds": [
+            "4.1.4"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+            "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+            "https://aws.amazon.com/legal/bedrock/third-party-models/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A company wants to lower the cost risk of copyright claims about generated content. What should it check FIRST when it compares model providers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "If the provider offers indemnity, and under which conditions",
+              "explanation": "Indemnity is a promise to cover costs of certain claims, and its conditions decide when it applies."
+            },
+            {
+              "id": "b",
+              "text": "If the provider has the model with the highest benchmark score",
+              "explanation": "A good score says nothing about legal protection."
+            },
+            {
+              "id": "c",
+              "text": "If the provider offers the lowest price for each output token",
+              "explanation": "A low price does not cover a claim."
+            },
+            {
+              "id": "d",
+              "text": "If the provider has the shortest response time in the Region",
+              "explanation": "Speed has no effect on copyright claims."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Who pays when a claim arrives?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.5",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Qualities of a good dataset",
+      "minutes": 12,
+      "oneSentence": "A model can only be as fair and correct as its data, so the dataset must be **inclusive, diverse, balanced and curated**.",
+      "whyItMatters": "A model learns whatever the data shows. If one group is missing, the model does not know that group. If old decisions were unfair, the model learns to repeat them.\n\nIt is cheaper to repair the data than to repair a model that customers already use. The exam describes a data problem and asks which **quality** is missing.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Define the users",
+            "text": "Write down who will use the system or be affected by it. The data should look like them."
+          },
+          {
+            "title": "Collect from many sources",
+            "text": "Different places, languages, ages and situations give **diversity**. Leaving nobody out gives **inclusivity**."
+          },
+          {
+            "title": "Curate",
+            "text": "Choose trusted sources, remove copies and errors, and check the rights to use the data. Keep a record of the source."
+          },
+          {
+            "title": "Check the balance",
+            "text": "Count the examples for each group and each class. Look for groups with very few."
+          },
+          {
+            "title": "Repair gaps",
+            "text": "Collect more data for small groups. If you cannot, use **resampling**, weights or synthetic data, and check that you create no new problem."
+          },
+          {
+            "title": "Check the labels",
+            "text": "Ask several people to label the same items and compare them. Fix or remove bad labels."
+          },
+          {
+            "title": "Repeat",
+            "text": "The world changes. Review the dataset regularly."
+          }
+        ],
+        "diagram": {
+          "alt": "Before: group A has many examples and group B has few. After collecting more data for B, both groups have a similar number.",
+          "lines": [
+            "BEFORE (unbalanced)",
+            "group A  ####################",
+            "group B  ##",
+            "AFTER (more data for B)",
+            "group A  ####################",
+            "group B  ##################"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Inclusivity (of data)",
+          "meaning": "All relevant groups are present, also small ones."
+        },
+        {
+          "term": "Diversity (of data)",
+          "meaning": "The data covers many different people, situations and sources."
+        },
+        {
+          "term": "Curated data source",
+          "meaning": "A source that people selected, checked and cleaned on purpose, with a known origin."
+        },
+        {
+          "term": "Balanced dataset",
+          "meaning": "Groups or classes have a similar number of examples, so none dominates."
+        },
+        {
+          "term": "Representative dataset",
+          "meaning": "The mix in the data matches the real users or the real situation."
+        },
+        {
+          "term": "Class imbalance",
+          "meaning": "One group or class has far more examples than another."
+        },
+        {
+          "term": "Resampling",
+          "meaning": "Changing the number of examples: more from a small group, or fewer from a large one."
+        },
+        {
+          "term": "Data augmentation",
+          "meaning": "Making extra examples by changing existing ones, for example turning an image."
+        }
+      ],
+      "analogy": "Think of load tests. If you test only with traffic from one country and one browser, everything looks fine until real users arrive. A good test set covers all clients, also the rare ones. Training data works the same way: **what is missing in the data fails in production**.",
+      "onAws": [
+        {
+          "service": "AWS Glue DataBrew",
+          "listStatus": "in-scope",
+          "what": "Cleans and prepares data in a visual tool, without code.",
+          "chooseWhen": "You need to profile and clean data before training."
+        },
+        {
+          "service": "AWS Glue",
+          "listStatus": "in-scope",
+          "what": "Prepares and moves data, and catalogs it.",
+          "chooseWhen": "You build data pipelines from many sources."
+        },
+        {
+          "service": "AWS Data Exchange",
+          "listStatus": "in-scope",
+          "what": "Offers data from third-party providers.",
+          "chooseWhen": "Your own data has gaps and you need more sources."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Runs your bias checks and training. AWS shows how to calculate bias metrics with open source libraries.",
+          "chooseWhen": "You want to test the balance of the data before training."
+        },
+        {
+          "service": "Amazon SageMaker Ground Truth",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Data labeling with people. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "Collecting data from small groups is expensive, but it is often the only real repair."
+        },
+        {
+          "aspect": "speed",
+          "text": "Curation takes time before training starts. It saves time later."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Balancing can change the average score a little, and usually helps the small groups."
+        },
+        {
+          "aspect": "risk",
+          "text": "Synthetic data and copies can repeat old errors, or add new ones. Check them too."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"few examples from older customers\"",
+            "pointsTo": "Unbalanced or not inclusive data"
+          },
+          {
+            "clue": "\"data from one city, used in the whole country\"",
+            "pointsTo": "Not diverse, not representative"
+          },
+          {
+            "clue": "\"collected from random websites without checks\"",
+            "pointsTo": "Not curated"
+          },
+          {
+            "clue": "\"add more examples from the group that is missing\"",
+            "pointsTo": "Best repair for bias in the data"
+          },
+          {
+            "clue": "\"99% normal, 1% fraud\"",
+            "pointsTo": "Class imbalance"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Thinking that more data always helps.",
+            "truth": "More of the same data keeps the gap. You need data from the missing groups."
+          },
+          {
+            "trap": "Removing the column with gender or age and calling the data fair.",
+            "truth": "Other columns, such as a postcode, can still point to the group. Then you also cannot measure fairness."
+          },
+          {
+            "trap": "Mixing up balanced and representative.",
+            "truth": "Balanced: similar numbers in each group. Representative: the same mix as in reality. Choose by the goal."
+          },
+          {
+            "trap": "Repairing the model first when the data is the cause.",
+            "truth": "Start with the data. Tuning cannot add people who are missing."
+          }
+        ]
+      },
+      "memoryHook": "**\"A good salad\"**: many ingredients (**diverse**), nothing important left out (**inclusive**), not 90% onions (**balanced**), and washed and chosen by hand (**curated**).",
+      "rememberThis": [
+        "Inclusive: no relevant group is missing.",
+        "Diverse: many kinds of people, places and situations.",
+        "Balanced: no group or class dominates.",
+        "Curated: chosen, checked and cleaned, with a known source.",
+        "Best repair for a data gap: collect data from the missing group."
+      ],
+      "altExplanation": "You want to write a cookbook for the whole country.\n\nIf you visit only one village, the book is not **diverse**. If you skip people who cook without meat, it is not **inclusive**. If you have 200 soups and 2 desserts, it is not **balanced**. If you copy recipes from strangers without cooking them, it is not **curated**.\n\nVisiting the same village 50 more times gives you more recipes, but it does not solve any of these problems.",
+      "check": [
+        {
+          "id": "C-4.1.5-01",
+          "objectiveIds": [
+            "4.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What does it mean that a dataset is balanced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The groups or classes have a similar number of examples",
+              "explanation": "No group dominates, so the model can learn each of them."
+            },
+            {
+              "id": "b",
+              "text": "The files in the dataset have a similar size in storage",
+              "explanation": "File size says nothing about groups or classes."
+            },
+            {
+              "id": "c",
+              "text": "The dataset has the same number of rows and columns",
+              "explanation": "The shape of the table is not important for balance."
+            },
+            {
+              "id": "d",
+              "text": "The dataset is split equally into training and test data",
+              "explanation": "A split is a different step. An unbalanced dataset can also be split."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Balance is about the numbers for each group or class."
+        },
+        {
+          "id": "C-4.1.5-02",
+          "objectiveIds": [
+            "4.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A model that recognizes crop diseases was trained with photos from one valley. It fails in regions with other soil and light. Which quality did the training data lack?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Diversity",
+              "explanation": "The data covered only one kind of place, so the model does not know other conditions."
+            },
+            {
+              "id": "b",
+              "text": "Encryption",
+              "explanation": "Encryption protects data. It has no effect on what the model can recognize."
+            },
+            {
+              "id": "c",
+              "text": "Low latency",
+              "explanation": "Latency is a quality of a service, not of a training dataset."
+            },
+            {
+              "id": "d",
+              "text": "Compression",
+              "explanation": "Compression changes the file size, not the variety of the photos."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "All photos came from \"one valley\"."
+        },
+        {
+          "id": "C-4.1.5-03",
+          "objectiveIds": [
+            "4.1.5"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "A speech model works badly for children. Only 1% of the recordings in the training data come from children. Which action is the BEST first step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Collect more recordings from children",
+              "explanation": "This adds the missing group to the data, which is the cause of the problem."
+            },
+            {
+              "id": "b",
+              "text": "Collect more recordings from adults",
+              "explanation": "More of the same data makes the gap larger."
+            },
+            {
+              "id": "c",
+              "text": "Delete the information about the age of speakers",
+              "explanation": "The recordings stay the same, and the team can no longer see the gap."
+            },
+            {
+              "id": "d",
+              "text": "Use a larger model with the same recordings",
+              "explanation": "A larger model cannot learn from recordings that do not exist."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Find the cause: what is missing in the data?"
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.6",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://aws.amazon.com/what-is/overfitting/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Effects of bias and variance",
+      "minutes": 14,
+      "oneSentence": "**Bias** and **variance** are two kinds of model error: too simple misses the pattern (underfitting), too sensitive learns the noise (overfitting), and both can hurt people.",
+      "whyItMatters": "The word **bias** has two meanings in the exam. **Statistical bias** means that a model is too simple. **Societal bias** means that a group of people is treated unfairly. If you mix them up, you lose easy marks.\n\nThe second part is the effect. A model with poor fit or unfair data gives wrong answers, and the wrong answers often hit some groups harder than others.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Train and test",
+            "text": "Measure the error on training data and on new data. You need both numbers."
+          },
+          {
+            "title": "High bias",
+            "text": "Both errors are high. The model is too simple and misses the pattern. This is **underfitting**."
+          },
+          {
+            "title": "High variance",
+            "text": "The training error is low, but the error on new data is high. The model learned noise by heart. This is **overfitting**."
+          },
+          {
+            "title": "Find the balance",
+            "text": "A good model has low error on both. Less bias often brings more variance, and the other way round. This is the **bias-variance tradeoff**."
+          },
+          {
+            "title": "Repair underfitting",
+            "text": "Use a more capable model, better input features or longer training."
+          },
+          {
+            "title": "Repair overfitting",
+            "text": "Use more and more varied data, a simpler model, **regularization** or **early stopping**."
+          },
+          {
+            "title": "Look at the groups",
+            "text": "Calculate the error for each demographic group. A group with few examples often has the highest error."
+          }
+        ],
+        "diagram": {
+          "alt": "Underfit: high error on training and new data. Good fit: low on both. Overfit: low on training data, high on new data.",
+          "lines": [
+            "          TRAINING   NEW DATA",
+            "          ERROR      ERROR",
+            "underfit  high       high",
+            "good fit  low        low",
+            "overfit   low        high",
+            "underfit = high bias",
+            "overfit  = high variance"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Bias (statistical)",
+          "meaning": "Error because the model is too simple. It misses the real pattern."
+        },
+        {
+          "term": "Variance",
+          "meaning": "How much the model changes when the training data changes a little. High variance means that it reacts to noise."
+        },
+        {
+          "term": "Underfitting",
+          "meaning": "Poor results on training data and on new data. High bias."
+        },
+        {
+          "term": "Overfitting",
+          "meaning": "Very good results on training data, poor results on new data. High variance."
+        },
+        {
+          "term": "Bias (societal)",
+          "meaning": "Unfair results for a group of people."
+        },
+        {
+          "term": "Demographic group",
+          "meaning": "People with a shared feature, such as age, gender or region."
+        },
+        {
+          "term": "Inaccuracy",
+          "meaning": "Wrong outputs. It can hit all users, or mostly one group."
+        },
+        {
+          "term": "Regularization",
+          "meaning": "A method that keeps a model simpler, so that it does not follow noise."
+        },
+        {
+          "term": "Early stopping",
+          "meaning": "Ending the training before the model starts to learn noise."
+        },
+        {
+          "term": "K-fold cross-validation",
+          "meaning": "Testing a model several times on different parts of the data to find overfitting."
+        }
+      ],
+      "analogy": "**Overfitting** is like code that is written to pass exactly the existing unit tests, with hard-coded values. It looks perfect until a new input arrives. **Underfitting** is like one generic `if` for every case: simple, stable and wrong almost everywhere.",
+      "onAws": [
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Trains and tunes models, and lets you compare training and validation results.",
+          "chooseWhen": "You train your own model and need to find overfitting or underfitting."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Measured bias between groups before and after training. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "More varied data repairs overfitting well, but it costs money to collect."
+        },
+        {
+          "aspect": "speed",
+          "text": "Simple models train and answer faster. They may underfit."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "You cannot push bias and variance to zero at the same time. Look for the lowest error on new data."
+        },
+        {
+          "aspect": "risk",
+          "text": "A small average error can hide a large error for one group."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"high accuracy in training, low accuracy in production\"",
+            "pointsTo": "Overfitting, high variance"
+          },
+          {
+            "clue": "\"poor results on training data and on test data\"",
+            "pointsTo": "Underfitting, high bias"
+          },
+          {
+            "clue": "\"model is too simple\"",
+            "pointsTo": "High bias"
+          },
+          {
+            "clue": "\"model is very sensitive to small changes in the training data\"",
+            "pointsTo": "High variance"
+          },
+          {
+            "clue": "\"worse for one demographic group\"",
+            "pointsTo": "Societal bias, fairness problem"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Reading \"high bias\" always as unfair to people.",
+            "truth": "Next to variance or underfitting, it means that the model is too simple."
+          },
+          {
+            "trap": "Repairing underfitting with regularization.",
+            "truth": "Regularization makes a model simpler. That makes underfitting worse."
+          },
+          {
+            "trap": "Judging by the training score.",
+            "truth": "Only results on new data show if the model is useful."
+          },
+          {
+            "trap": "Thinking that overfitting affects all groups in the same way.",
+            "truth": "Groups with few examples often suffer more, because the model has less to learn from."
+          }
+        ]
+      },
+      "memoryHook": "Picture a dartboard. **High bias**: all darts are close together, but far from the centre. **High variance**: the darts are spread everywhere. For the words: **U**nderfit = **U**nder-learned = high **bias**. **O**verfit = **O**ver-learned = high **variance**.",
+      "rememberThis": [
+        "Underfitting = high bias = poor on training data and new data.",
+        "Overfitting = high variance = good on training data, poor on new data.",
+        "Bias has two meanings: too simple a model, or unfair to a group.",
+        "Overfit: more varied data, simpler model, regularization, early stopping.",
+        "Always check the errors for each group."
+      ],
+      "altExplanation": "Two students prepare for an exam.\n\nThe first one reads only the chapter titles. This student fails the practice test **and** the real exam: **underfitting**, high bias. The second one learns all practice answers by heart. The practice test is perfect, but the real exam has new questions, and the student fails: **overfitting**, high variance.\n\nThe good student understands the topic and passes both. Now imagine that the course book never mentions one region of the country. All three students give poor answers about it. That is the **societal** meaning of bias, and learning harder does not repair the book.",
+      "check": [
+        {
+          "id": "C-4.1.6-01",
+          "objectiveIds": [
+            "4.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/overfitting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "Which problem does a model with high variance usually have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Overfitting",
+              "explanation": "High variance means that the model follows small details and noise in the training data."
+            },
+            {
+              "id": "b",
+              "text": "Underfitting",
+              "explanation": "Underfitting belongs to high bias: the model is too simple."
+            },
+            {
+              "id": "c",
+              "text": "High latency",
+              "explanation": "Latency is the time to answer. It has no link to variance."
+            },
+            {
+              "id": "d",
+              "text": "Data leakage",
+              "explanation": "Data leakage is information from the test data that enters training. It is a different problem."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Variance describes a strong reaction to the training data."
+        },
+        {
+          "id": "C-4.1.6-02",
+          "objectiveIds": [
+            "4.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/overfitting/"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "A model that predicts ferry delays has an error of 31% on the training data and 32% on new data. The target is 8%. What describes the problem BEST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "High bias, because the model misses the pattern everywhere",
+              "explanation": "Both errors are high and close together. The model is too simple."
+            },
+            {
+              "id": "b",
+              "text": "High variance, because the model learned the noise in the data",
+              "explanation": "With high variance, the training error would be low."
+            },
+            {
+              "id": "c",
+              "text": "Societal bias, because one group is treated worse",
+              "explanation": "The scenario gives no results for groups of people."
+            },
+            {
+              "id": "d",
+              "text": "A good fit, because both errors are almost equal",
+              "explanation": "Equal is not enough. Both are far from the target."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Compare both errors with the target, not only with each other."
+        },
+        {
+          "id": "C-4.1.6-03",
+          "objectiveIds": [
+            "4.1.6"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://aws.amazon.com/what-is/overfitting/",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "hard",
+          "stem": "In which sentence does \"bias\" mean the statistical kind, and not unfair treatment of people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\"The model is too simple, so it has high bias and underfits.\"",
+              "explanation": "Here bias is an error of a model that misses the pattern."
+            },
+            {
+              "id": "b",
+              "text": "\"The model has a bias against applicants over 60 years.\"",
+              "explanation": "This is unfair treatment of an age group."
+            },
+            {
+              "id": "c",
+              "text": "\"The audit found bias, because one region gets fewer loans.\"",
+              "explanation": "This is about unequal results between groups."
+            },
+            {
+              "id": "d",
+              "text": "\"The team removed bias by adding data from women.\"",
+              "explanation": "This repairs unfair results for a group."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Look for the words next to \"bias\": people, or model fit."
+        }
+      ]
+    },
+    {
+      "id": "L-4.1.7",
+      "objectiveIds": [
+        "4.1.7"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      ],
+      "lastVerified": "2026-12-25",
+      "guideVersion": "1.2",
+      "title": "Detecting bias and checking trust",
+      "minutes": 14,
+      "oneSentence": "You find bias and untrue output by **checking labels, comparing groups, and letting people audit** the system, before release and while it runs.",
+      "whyItMatters": "Bias does not show an error message. The average score looks fine, the service is up, and still one group gets worse results.\n\nThe exam guide names three methods: **label quality analysis**, **subgroup analysis** and **human audits**. Each one finds a different kind of problem, so match the method to the question.",
+      "howItWorks": {
+        "steps": [
+          {
+            "title": "Check the labels",
+            "text": "Let several people label the same items. If they often disagree, the rules are unclear or the labels are poor. Mix in items with known answers to test the people."
+          },
+          {
+            "title": "Check the data by group",
+            "text": "Count the examples and the positive labels for each group. A big difference is a warning."
+          },
+          {
+            "title": "Check the results by group",
+            "text": "Calculate accuracy, false positives and false negatives for each group. This is **subgroup analysis**. Look at combinations too, such as older women."
+          },
+          {
+            "title": "Check for truth",
+            "text": "Compare outputs with trusted sources. For RAG, use grounding checks. Bedrock evaluation jobs can score correctness."
+          },
+          {
+            "title": "Let people audit",
+            "text": "Experts review samples, look for harm that numbers miss, and check if the process follows the rules. This is a **human audit**."
+          },
+          {
+            "title": "Watch production",
+            "text": "Users and data change. Track the results by group and set alarms."
+          },
+          {
+            "title": "Act and record",
+            "text": "Repair the data or the model, test again, and write down what you did."
+          }
+        ],
+        "diagram": {
+          "alt": "Labels are checked before training, groups after training, and people audit the system during use. The results lead to repairs, and the cycle starts again.",
+          "lines": [
+            "BEFORE TRAINING",
+            "  label quality: do people agree?",
+            "        |",
+            "AFTER TRAINING",
+            "  subgroup analysis: equal results?",
+            "        |",
+            "IN USE",
+            "  human audits + monitoring",
+            "        |",
+            "  repair ---> start again"
+          ]
+        }
+      },
+      "terms": [
+        {
+          "term": "Label quality analysis",
+          "meaning": "Checking if the labels in the data are correct and consistent."
+        },
+        {
+          "term": "Annotator agreement",
+          "meaning": "How often different people give the same label to the same item."
+        },
+        {
+          "term": "Subgroup analysis",
+          "meaning": "Calculating the results for each group separately, not only the average."
+        },
+        {
+          "term": "Human audit",
+          "meaning": "A planned review of data, outputs or processes by people."
+        },
+        {
+          "term": "Trustworthiness",
+          "meaning": "People can rely on the system: it is correct, fair and safe, and this is shown with evidence."
+        },
+        {
+          "term": "Truthfulness",
+          "meaning": "The output matches the facts."
+        },
+        {
+          "term": "False positive rate and false negative rate",
+          "meaning": "How often the model says yes when no is right, and no when yes is right. Compare them between groups."
+        },
+        {
+          "term": "Drift",
+          "meaning": "Data or results in production change over time."
+        },
+        {
+          "term": "Disparate impact [BEYOND EXAM]",
+          "meaning": "A metric that divides the rate of good outcomes of one group by the rate of another. A value near 1 means similar rates."
+        }
+      ],
+      "analogy": "**Subgroup analysis** is like looking at error rates per endpoint and per region, not only the global rate. A global error rate of 0.5% can hide one region with 20%. **Label quality analysis** is checking that your test assertions are right. A **human audit** is the security review that no scanner can replace.",
+      "onAws": [
+        {
+          "service": "Amazon Bedrock",
+          "listStatus": "in-scope",
+          "what": "Evaluation jobs score models automatically, with people or with a judge model.",
+          "chooseWhen": "You check a GenAI model for correctness or harmful output."
+        },
+        {
+          "service": "Amazon Bedrock Guardrails",
+          "listStatus": "in-scope",
+          "what": "Contextual grounding checks find answers without support in the source.",
+          "chooseWhen": "You check truthfulness during use."
+        },
+        {
+          "service": "Amazon SageMaker AI",
+          "listStatus": "in-scope",
+          "what": "Runs open source tools. AWS points to pandas and scikit-learn for bias metrics, SHAP for explanations and Evidently for monitoring.",
+          "chooseWhen": "You check your own ML model by group."
+        },
+        {
+          "service": "Amazon CloudWatch",
+          "listStatus": "in-scope",
+          "what": "Collects metrics and sends alarms. You can send your own metrics, such as accuracy by group.",
+          "chooseWhen": "You want an alarm when a group result gets worse."
+        },
+        {
+          "service": "Amazon SageMaker Clarify",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Bias metrics and explanations. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon SageMaker Model Monitor",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Drift and bias monitoring. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        },
+        {
+          "service": "Amazon Augmented AI (A2I)",
+          "listStatus": "legacy-or-unlisted",
+          "what": "Human review of predictions. Closed to new customers.",
+          "chooseWhen": "Only if you already use it."
+        }
+      ],
+      "tradeoffs": [
+        {
+          "aspect": "cost",
+          "text": "People are expensive. Use automatic checks for everything and people for samples and high-risk cases."
+        },
+        {
+          "aspect": "speed",
+          "text": "Metrics by group are fast. Audits take days or weeks."
+        },
+        {
+          "aspect": "accuracy",
+          "text": "Very small groups give unstable numbers. Collect enough test data for each group."
+        },
+        {
+          "aspect": "risk",
+          "text": "Fairness metrics can disagree with each other. Decide with experts which one fits your case."
+        }
+      ],
+      "examLens": {
+        "clues": [
+          {
+            "clue": "\"people who label the data disagree\"",
+            "pointsTo": "Label quality analysis"
+          },
+          {
+            "clue": "\"compare accuracy for each age group\"",
+            "pointsTo": "Subgroup analysis"
+          },
+          {
+            "clue": "\"experts review samples of decisions\"",
+            "pointsTo": "Human audit"
+          },
+          {
+            "clue": "\"results get worse for new customers over time\"",
+            "pointsTo": "Monitoring for drift"
+          },
+          {
+            "clue": "\"check if answers are true\"",
+            "pointsTo": "Fact-checking or grounding against trusted sources"
+          }
+        ],
+        "traps": [
+          {
+            "trap": "Trusting one average number.",
+            "truth": "Always ask for the result of each group."
+          },
+          {
+            "trap": "Checking for bias once, before release.",
+            "truth": "Users and data change. Keep checking in production."
+          },
+          {
+            "trap": "Thinking that a tool can replace people.",
+            "truth": "Numbers show a difference. People decide if it is unfair and what to do."
+          },
+          {
+            "trap": "Recommending SageMaker Clarify for a new project.",
+            "truth": "It is closed to new customers. Older study material still names it, so know what it did."
+          }
+        ]
+      },
+      "memoryHook": "**\"LSH: Look, Split, Humans\"**. **L**ook at the labels, **S**plit the results by group, let **H**umans audit.",
+      "rememberThis": [
+        "Label quality analysis: are the labels right, and do people agree?",
+        "Subgroup analysis: results for each group, not the average.",
+        "Human audits: people find problems that numbers miss.",
+        "Check before release and also in production.",
+        "SageMaker Clarify measured bias, but it is closed to new customers."
+      ],
+      "altExplanation": "A school wants to know if its marking is fair.\n\nFirst, two teachers mark the same 50 papers. If their marks differ a lot, the marking rules are the problem: **label quality analysis**. Then the school compares the average mark of each class and each group of students: **subgroup analysis**. Finally, an outside inspector reads some papers and talks to students: **human audit**.\n\nThe average mark of the whole school would have shown none of these problems.",
+      "check": [
+        {
+          "id": "C-4.1.7-01",
+          "objectiveIds": [
+            "4.1.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "recall",
+          "difficulty": "easy",
+          "stem": "What is subgroup analysis?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Measuring the results of a model for each group separately",
+              "explanation": "It shows differences that an average over all users hides."
+            },
+            {
+              "id": "b",
+              "text": "Grouping similar customers without using any labels",
+              "explanation": "This is clustering, a type of unsupervised learning."
+            },
+            {
+              "id": "c",
+              "text": "Splitting a long document into smaller parts for search",
+              "explanation": "This is chunking."
+            },
+            {
+              "id": "d",
+              "text": "Dividing a large model over several servers",
+              "explanation": "This is a way to run large models."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "\"Sub\" and \"group\" describe who is measured."
+        },
+        {
+          "id": "C-4.1.7-02",
+          "objectiveIds": [
+            "4.1.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "scenario",
+          "difficulty": "medium",
+          "stem": "Three people label the same 500 product photos as \"damaged\" or \"fine\". They agree on only 58% of them. What should the team do FIRST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make the labeling rules clearer and label the photos again",
+              "explanation": "Low agreement shows that the labels are not reliable, and unclear rules are a common cause."
+            },
+            {
+              "id": "b",
+              "text": "Train the model now and increase the number of training rounds",
+              "explanation": "The model would learn from labels that are often wrong."
+            },
+            {
+              "id": "c",
+              "text": "Choose a larger model, because large models ignore wrong labels",
+              "explanation": "Large models also learn wrong labels."
+            },
+            {
+              "id": "d",
+              "text": "Remove the test data, because the photos are too difficult to label",
+              "explanation": "Without test data, nobody can see how good the model is."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "The problem appears before any training."
+        },
+        {
+          "id": "C-4.1.7-03",
+          "objectiveIds": [
+            "4.1.7"
+          ],
+          "status": "verified",
+          "sourceUrls": [
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp05.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
+          ],
+          "lastVerified": "2026-12-25",
+          "guideVersion": "1.2",
+          "type": "multiple-choice",
+          "style": "comparison",
+          "difficulty": "medium",
+          "stem": "Which need is a human audit better for than an automatic metric?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To judge if rejected applications got a reasonable explanation",
+              "explanation": "This needs judgement and context, which people have."
+            },
+            {
+              "id": "b",
+              "text": "To count all the wrong predictions among two million records",
+              "explanation": "A program does this in seconds."
+            },
+            {
+              "id": "c",
+              "text": "To calculate the false positive rate for each age group",
+              "explanation": "This is a formula, so a metric is the right tool."
+            },
+            {
+              "id": "d",
+              "text": "To measure the average response time of the endpoint",
+              "explanation": "Monitoring does this automatically."
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "clue": "Which task cannot be written as a simple formula?"
+        }
+      ]
+    }
+  ]
 }
