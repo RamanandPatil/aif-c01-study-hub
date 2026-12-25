@@ -18,7 +18,7 @@ Scope: Domains 4 and 5 (tasks 4.1, 4.2, 5.1, 5.2), mocks 1 to 4, the diagnostic,
 | Content | Before | Now |
 |---|---|---|
 | Services | 67 | 72 |
-| Glossary terms | 286 | 290 |
+| Glossary terms | 286 | 296 |
 | Beyond the exam | 26 | 32 |
 | Active questions per mock | 65 | 65 |
 
@@ -45,6 +45,7 @@ Scope: Domains 4 and 5 (tasks 4.1, 4.2, 5.1, 5.2), mocks 1 to 4, the diagnostic,
 
 - Services: SageMaker Canvas, Nova Act, AWS WAF, Amazon Cognito, AWS Step Functions.
 - Glossary: NIST AI RMF, membership inference, model inversion, content provenance.
+- Glossary, asked for by AUDIT-A: CNN, RNN, self-supervised learning, small language model, reasoning tokens, Intelligent Prompt Routing. The facts and sources come from the lessons that AUDIT-A checked.
 - [BEYOND EXAM]: NIST AI RMF, attacks on training data, content provenance, the Well-Architected AI lenses, Bedrock Data Automation, workflow or agent.
 
 ## Three weakest objectives

@@ -746,6 +746,20 @@
       "meaning": "The share of visitors who do the wanted action, such as buying."
     },
     {
+      "id": "G-cnn",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Convolutional neural network (CNN)",
+      "meaning": "A neural network that finds features in images, such as edges and shapes."
+    },
+    {
       "id": "G-cost-per-interaction",
       "objectiveIds": [
         "3.4.5"
@@ -1997,6 +2011,20 @@
       "meaning": "Someone says that AI output copies protected work, such as text, images or code."
     },
     {
+      "id": "G-intelligent-prompt-routing",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Intelligent Prompt Routing",
+      "meaning": "An Amazon Bedrock feature that sends each request to a suitable model of one family, to balance quality and cost."
+    },
+    {
       "id": "G-intent",
       "objectiveIds": [
         "1.2.5"
@@ -3046,6 +3074,20 @@
       "meaning": "An always-on endpoint answers each request at once."
     },
     {
+      "id": "G-reasoning-tokens",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Reasoning tokens",
+      "meaning": "Tokens that some models use to think before the answer. In Amazon Nova 2 they are billed as output tokens."
+    },
+    {
       "id": "G-recall",
       "objectiveIds": [
         "1.3.6"
@@ -3072,6 +3114,20 @@
       "guideVersion": "1.2",
       "term": "Recommendation system",
       "meaning": "A system that suggests products or content that fit a user. The AWS service is Amazon Personalize."
+    },
+    {
+      "id": "G-rnn",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/recurrent-neural-network/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Recurrent neural network (RNN)",
+      "meaning": "A neural network that reads sequences step by step, such as words or time series."
     },
     {
       "id": "G-red-teaming",
@@ -3387,6 +3443,20 @@
       "meaning": "You run the model on your own endpoint, so you control it and also look after it."
     },
     {
+      "id": "G-self-supervised-learning",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Self-supervised learning",
+      "meaning": "The model makes its own labels from unlabeled data, such as guessing a hidden word."
+    },
+    {
       "id": "G-semantic-search",
       "objectiveIds": [
         "2.1.1",
@@ -3486,6 +3556,20 @@
       "guideVersion": "1.2",
       "term": "Slot",
       "meaning": "In Amazon Lex: a detail that the bot must collect, such as a date."
+    },
+    {
+      "id": "G-small-language-model",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/industries/opportunities-for-telecoms-with-small-language-models/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "term": "Small language model (SLM)",
+      "meaning": "A smaller language model for narrow tasks. It needs less compute and memory, so it can run on a device."
     },
     {
       "id": "G-source-citation",
