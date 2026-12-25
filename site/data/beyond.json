@@ -1,5 +1,455 @@
 {
   "schemaVersion": 1,
-  "complete": false,
-  "items": []
+  "complete": true,
+  "items": [
+    {
+      "id": "BX-bias-variance-tradeoff",
+      "objectiveIds": [
+        "1.1.1",
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "The bias and variance tradeoff",
+      "summary": "Why a more complex model is not always better.",
+      "body": "A simple model has high **bias**: it misses the pattern. A very complex model has high **variance**: small changes in the training data change it a lot.\n\nThe aim is the point between the two, where results on **new** data are best. You find it with a validation set, not with the training score."
+    },
+    {
+      "id": "BX-reduce-overfitting",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Five ways to reduce overfitting",
+      "summary": "The exam asks what overfitting is. At work you must also fix it.",
+      "body": "**More and more varied data** is the first choice. **Data augmentation** makes changed copies, such as turned images.\n\n**Early stopping** ends the training when the validation score stops getting better. **Regularization** gives a penalty for large weights: L1 can push weights to zero, and L2 makes them small. **Pruning** or feature selection removes inputs that do not help. **Dropout** switches off random parts of a neural network during training."
+    },
+    {
+      "id": "BX-cross-validation",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "K-fold cross-validation",
+      "summary": "A fairer test when you have little data.",
+      "body": "Split the data into k equal parts, for example five. Train on four parts and test on the fifth. Repeat until each part was the test part once. Then take the average.\n\nYou get a more reliable score than from one split. The price is k training runs, so it is not common for very large models."
+    },
+    {
+      "id": "BX-ensembles",
+      "objectiveIds": [
+        "4.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Ensembles: bagging and boosting",
+      "summary": "Many weak models can beat one strong model.",
+      "body": "**Bagging** trains many models at the same time on different samples, and combines their votes. It mainly reduces variance.\n\n**Boosting** trains models one after another. Each new model works on the errors of the last one. For data in tables, boosted trees are still a very good first choice, and they are often cheaper than a neural network."
+    },
+    {
+      "id": "BX-auc-threshold",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "AUC and the decision threshold",
+      "summary": "The same model can have high recall or high precision. You choose.",
+      "body": "Many classifiers return a probability. A **threshold** turns it into yes or no. A lower threshold finds more real cases (recall goes up) and also gives more false alarms (precision usually goes down).\n\n**AUC** measures how well the model separates the two classes over **all** thresholds. 0.5 is like a coin, and 1.0 is perfect. Use AUC to compare models. Then use the business cost of each error to choose the threshold."
+    },
+    {
+      "id": "BX-regression-metrics",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Metrics for numbers: MAE, RMSE, R2",
+      "summary": "Precision and recall do not work when the answer is a price.",
+      "body": "**MAE** is the average size of the error, in the same unit as the answer. **RMSE** is similar, but it punishes large errors more. **R2** tells how much of the variation the model explains, and 1 is perfect.\n\nExample: errors of 1, 1 and 10. MAE is 4. RMSE is about 5.8, because of the one big error. Choose RMSE when one big mistake is much worse than many small ones."
+    },
+    {
+      "id": "BX-gan-vae-diffusion",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "GAN, VAE and diffusion",
+      "summary": "Three ways to create images, in one minute.",
+      "body": "A **GAN** has two networks: one makes fakes, and the other tries to find them. Both get better. A **VAE** presses data into a small space, and creates new samples from that space.\n\nA **diffusion** model learns to remove noise. It starts with pure noise and cleans it step by step until an image appears. The exam guide names only diffusion, but the other two can appear as wrong options."
+    },
+    {
+      "id": "BX-chunking-strategies",
+      "objectiveIds": [
+        "2.1.1",
+        "3.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Chunking strategies",
+      "summary": "Bad chunks are a very common reason for bad RAG answers.",
+      "body": "**Fixed-size** chunks are simple, and a small overlap keeps sentences together. **Hierarchical** chunks search in small pieces, but send the larger parent piece to the model. **Semantic** chunks cut where the meaning changes, and they need extra model calls.\n\nStart with the default. Look at the pieces that were found for ten real questions. Change the strategy only when you see the problem there."
+    },
+    {
+      "id": "BX-hybrid-rerank-graph",
+      "objectiveIds": [
+        "3.1.3",
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Hybrid search, reranking and GraphRAG",
+      "summary": "Three upgrades for RAG, and when each one helps.",
+      "body": "**Hybrid search** joins keywords and vectors. It helps with product codes and names, where the exact word matters. **Reranking** takes the first results and sorts them again with a second model. It adds a little time and cost, and often gives better context.\n\n**GraphRAG** also follows relationships between things. It helps with questions such as \"Which suppliers of this customer are affected?\" It is more work to build, so do not start with it."
+    },
+    {
+      "id": "BX-lora-peft",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "LoRA and PEFT",
+      "summary": "Fine-tuning without changing the whole model.",
+      "body": "**PEFT** means parameter-efficient fine-tuning. The large model stays frozen, and you train only a small number of extra weights. **LoRA** is the best-known method.\n\nAWS writes that PEFT works with a few thousand labeled examples, while full fine-tuning needs tens of thousands. The small set of extra weights is also easy to store and to exchange."
+    },
+    {
+      "id": "BX-dpo-rlhf-rft",
+      "objectiveIds": [
+        "3.3.3",
+        "3.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html",
+        "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "RLHF, DPO and reinforcement fine-tuning",
+      "summary": "Three ways to teach what a good answer is.",
+      "body": "**RLHF**: people rank answers, a reward model learns from the ranking, and then the reward model trains the LLM. **DPO** uses pairs of a preferred and a rejected answer directly, without a reward model. It is simpler.\n\n**Reinforcement fine-tuning** (RFT) gives each answer a score, from code or from a judge model. It is useful when you can check an answer, but cannot write the perfect one. A bad scoring rule teaches bad behavior."
+    },
+    {
+      "id": "BX-catastrophic-forgetting",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Catastrophic forgetting",
+      "summary": "A model can lose old skills while it learns new ones.",
+      "body": "When you train a model for a long time only on your own data, its weights move away from the general knowledge. It then does well on your topic and worse on everything else.\n\nWays to reduce the risk: mix general data into the training, use a small learning rate, train only a few weights with LoRA, and always test the old skills again after the training."
+    },
+    {
+      "id": "BX-nova-forge",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/nova/forge/",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Nova Forge: start from an earlier checkpoint",
+      "summary": "Between fine-tuning and building your own model.",
+      "body": "With Amazon Nova Forge, a company can start from an earlier checkpoint of a Nova model and mix its own data with training data from Amazon. The aim is deep knowledge of a field with less forgetting.\n\nIt is for large teams with much data and a real budget. For the exam, remember only the order: prompt, RAG, fine-tuning, continued pre-training, own model."
+    },
+    {
+      "id": "BX-quantization-pruning",
+      "objectiveIds": [
+        "4.1.3",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
+        "https://aws.amazon.com/blogs/machine-learning/optimize-generative-ai-workloads-for-environmental-sustainability/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Quantization and pruning",
+      "summary": "Make a model smaller and cheaper to run.",
+      "body": "**Quantization** stores each weight with fewer bits, for example 8 instead of 16. The model needs less memory and energy, and loses a little quality. **Pruning** removes weights that do almost nothing.\n\n**Distillation** is different: it trains a new, smaller model from the answers of a large one. All three support the goal of sustainability in Domain 4."
+    },
+    {
+      "id": "BX-trainium-inferentia",
+      "objectiveIds": [
+        "4.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ai/machine-learning/trainium/",
+        "https://aws.amazon.com/ai/machine-learning/inferentia/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "AWS Trainium and AWS Inferentia",
+      "summary": "AWS chips for AI, outside the in-scope list.",
+      "body": "**Trainium** is made for training and running large models. **Inferentia** is made for inference. The idea of both is lower cost and less energy than general GPU servers for suitable models.\n\nYour code must work with the AWS Neuron tools, so test your model first. When you use Amazon Bedrock, AWS chooses the hardware for you."
+    },
+    {
+      "id": "BX-shap-surrogates",
+      "objectiveIds": [
+        "4.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "SHAP and surrogate models",
+      "summary": "How do you explain a black box?",
+      "body": "**SHAP** gives each input a part of the result: \"high income added 12 points, late payments took away 30\". A **partial dependence plot** shows how the result changes when one input changes.\n\nA **surrogate model** is a simple model that copies the answers of the complex one, so people can read it. All three explain from the outside. They are not proof of what really happens inside the model."
+    },
+    {
+      "id": "BX-privacy-dp-federated",
+      "objectiveIds": [
+        "5.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
+        "https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Differential privacy, federated learning and clean rooms",
+      "summary": "Learn from data without seeing the persons behind it.",
+      "body": "**Differential privacy** adds controlled noise, so nobody can tell if one person is in the data. **Federated learning** trains the model where the data is, and sends only updates of the model to the center.\n\n**AWS Clean Rooms** lets companies analyze data together without showing each other the raw records. More privacy often means a little less exact results."
+    },
+    {
+      "id": "BX-eu-ai-act",
+      "objectiveIds": [
+        "5.2.3",
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/ai/responsible-ai/aws-eu-ai-act-center/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "The EU AI Act: dates and roles",
+      "summary": "Not in the exam guide, but every company with users in the EU asks about it.",
+      "body": "The law came into force on 1 August 2024 and starts in steps. Banned practices: 2 February 2025. General-purpose AI models: 2 August 2025. General application and transparency: 2 August 2026. Most high-risk systems: 2 December 2027. High-risk AI in regulated products: 2 August 2028. The dates are from an AWS page, checked on 26 December 2026.\n\nTwo roles matter: the **provider** builds or sells the AI system, and the **deployer** uses it. If you build an application on a foundation model, you can have duties of your own. Ask a lawyer for real decisions."
+    },
+    {
+      "id": "BX-iso-42001",
+      "objectiveIds": [
+        "5.2.1",
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/aws-achieves-iso-iec-420012023-artificial-intelligence-management-system-accredited-certification/",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "ISO/IEC 42001 and AWS",
+      "summary": "The first international standard for managing AI.",
+      "body": "ISO/IEC 42001 describes an **AI management system**: roles, risk checks, controls and regular improvement. It is about how the organization works, not about one model.\n\nAWS got this certification in November 2024 for some services, Amazon Bedrock among them. This does not make **your** application certified. The certificate of AWS covers only the part of AWS."
+    },
+    {
+      "id": "BX-agentcore-parts",
+      "objectiveIds": [
+        "2.1.6",
+        "2.3.1",
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "The parts of Amazon Bedrock AgentCore",
+      "summary": "What each part does, in the order in which you need it.",
+      "body": "**Runtime** hosts the agent. **Gateway** turns APIs and Lambda functions into tools. **Memory** keeps the context. **Browser** and **Code Interpreter** are ready tools in a safe place.\n\n**Identity** handles sign-in to other systems. **Policy** checks each tool call at the gateway with fixed rules, and denies it if no rule allows it. **Observability** shows each step, and **Evaluations** scores the quality. You can use the parts one by one, with any framework."
+    },
+    {
+      "id": "BX-mcp-vs-a2a-in-depth",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "MCP and A2A in one design",
+      "summary": "They do not compete. Large systems use both.",
+      "body": "Example: a travel agent asks a hotel agent of another company for rooms. That talk is **A2A**. The hotel agent reads its booking database with a tool. That connection is **MCP**.\n\nSecurity needs care in both. A tool description is also text that the model reads, so an unsafe MCP server can carry an injection. Use only servers that you trust, and give each one the least permission."
+    },
+    {
+      "id": "BX-owasp-llm-risks",
+      "objectiveIds": [
+        "5.1.4",
+        "3.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/cn/blogs/machine-learning/secure-a-generative-ai-assistant-with-owasp-top-10-mitigation/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Security risks of LLM applications, from the OWASP list",
+      "summary": "Names that security teams use every day.",
+      "body": "OWASP keeps a public list of the ten largest risks for LLM applications. An AWS article about the 2025 list covers six of them: **prompt injection**, **sensitive information disclosure**, **improper output handling**, **excessive agency**, **vector and embedding weaknesses**, and **unbounded consumption**.\n\nTwo are easy to miss. **Improper output handling**: you run or show model output without a check, for example as SQL. **Unbounded consumption**: an attacker sends huge requests, and you pay. Use limits, quotas and budgets."
+    },
+    {
+      "id": "BX-indirect-injection-defence",
+      "objectiveIds": [
+        "3.2.4",
+        "5.1.1",
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Defence against indirect prompt injection",
+      "summary": "No single control is enough, so use layers.",
+      "body": "The attack hides in a web page, an email or a document that your agent reads. The user did nothing wrong. **Layer 1**: treat all outside content as data, and mark it clearly in the prompt. **Layer 2**: filter input and tool results with guardrails.\n\n**Layer 3**: least privilege for each tool, and fixed policies outside the model. **Layer 4**: a person approves payments, deletes and messages. **Layer 5**: log each step and set alarms. The question to ask is: if the model is tricked, what is the worst that it can do?"
+    },
+    {
+      "id": "BX-automated-reasoning",
+      "objectiveIds": [
+        "5.1.5",
+        "4.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://aws.amazon.com/bedrock/guardrails/",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Automated Reasoning checks in Guardrails",
+      "summary": "Logic instead of probability.",
+      "body": "You give your rules as a document, for example a leave policy. Bedrock turns them into formal logic. Each answer is then checked against the rules, and you get a result with the reason.\n\nIt is good for clear rules with yes or no results. It is not made for opinions or open topics. It costs $0.17 for each 1,000 text units and policy (checked 26 December 2026), a little more than the other checks."
+    },
+    {
+      "id": "BX-prompt-caching-numbers",
+      "objectiveIds": [
+        "2.1.4",
+        "3.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Prompt caching: order matters",
+      "summary": "A small change in your prompt can remove the saving.",
+      "body": "The cache works on the **start** of the prompt. Put the parts that never change first: system prompt, tools, long documents. Put the question of the user last. If you write the date and time in the first line, the prefix is new each time and nothing is reused.\n\nSome models charge more for writing to the cache than for normal input, and all supported models charge less for reading. So caching pays off when the same prefix comes again before the cache expires."
+    },
+    {
+      "id": "BX-context-rot-and-layers",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
+      ],
+      "lastVerified": "2026-12-26",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Context engineering for long-running agents",
+      "summary": "More context is not always better.",
+      "body": "A long history costs tokens in every step, and important facts can get lost in it. Good agents keep a **short working context** and store the rest outside: in files, in memory or in a knowledge base.\n\nCommon methods: summarize old steps, load documents only when they are needed, give each sub-agent only its part, and remove tool results that nobody needs any more."
+    }
+  ]
 }
