@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
+import { addDays, dayString, daysBetween } from '../../site/js/core/dates.js';
 import { goalOf } from '../../site/js/core/review.js';
 import { memoryStorage } from '../helpers.mjs';
 
@@ -30,7 +31,22 @@ test('version 2 progress keeps its exam date and hours', () => {
   const old = { ...VERSION_1, version: 2, diagnostic: null, sessions: {}, daily: null };
   const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(old) }));
   assert.equal(store.problem, null);
-  assert.deepEqual(goalOf(store.get()), { startDate: '2027-01-01', weeklyHours: 6, examDate: '2027-02-01', autoTarget: false });
+  assert.deepEqual(goalOf(store.get(), '2026-12-26'), {
+    startDate: '2026-12-19', weeklyHours: 6, examDate: '2027-02-01', autoTarget: false, entered: { hours: 6, date: '2027-02-01', keepHours: true },
+  });
+});
+
+test('version 3: a plan with the old default start moves to the day of the last change', () => {
+  const upgrade = (plan, examDate, updatedAt = '2026-12-26T04:00:00.000Z') => {
+    const { settings, plan: after } = normalize({ ...VERSION_1, version: 3, updatedAt, plan, settings: { examDate, weeklyHours: 5, theme: 'dark' } });
+    return [after.startDate, settings.examDate, settings.weeklyHours];
+  };
+  const day = dayString(new Date('2026-12-26T04:00:00.000Z')); // local time
+  const shift = daysBetween('2027-01-01', day);
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-04-26'), [day, addDays('2027-04-26', shift), 5]);
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: false }, '2027-04-26'), [day, '2027-04-26', 5], 'a chosen exam date never moves');
+  assert.deepEqual(upgrade({ startDate: '2027-01-15', autoTarget: true }, '2027-05-10'), ['2027-01-15', '2027-05-10', 5], 'another start stays');
+  assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-07-07', '2027-01-20T10:00:00.000Z'), ['2027-01-01', '2027-07-07', 5], 'a plan that has started stays');
 });
 
 test('a version 1 backup can be imported', () => {
@@ -48,6 +64,7 @@ const bad = {
   'a note that is a number': (p) => { p.notes.x = 5; },
   'a wrong exam date': (p) => { p.settings.examDate = '2027-02-31'; },
   'a wrong start date': (p) => { p.plan = { startDate: 'soon', autoTarget: true }; },
+  'a plan with wrong entered values': (p) => { p.plan = { startDate: '2027-01-01', autoTarget: true, entered: { hours: 3, date: 'soon', keepHours: false } }; },
   'a plan without a target choice': (p) => { p.plan = { startDate: '2027-01-01' }; },
   'wrong weekly hours': (p) => { p.settings.weeklyHours = 'many'; },
   'a wrong study day': (p) => { p.studyDays = [7]; },

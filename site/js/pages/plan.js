@@ -2,7 +2,7 @@
 // fits the start date, the target date, the weekly hours and the lessons that are left.
 import { indexSyllabus, loadSyllabus } from '../core/data.js';
 import { addDays, dayString, daysBetween, isDay } from '../core/dates.js';
-import { DEFAULT_GOAL, goalOf } from '../core/review.js';
+import { goalOf } from '../core/review.js';
 import { store } from '../core/store.js';
 import { h, icon, notice, pageHeader } from '../core/ui.js';
 import { choice, save } from './quiz.js';
@@ -63,13 +63,14 @@ export function hoursFor({ objectives, progress, startDate, examDate, today = da
 
 /** Saves a new target after the amount of work changed, unless the learner chose the date. */
 export function updateTarget(progress, objectives, today = dayString()) {
-  const { startDate, weeklyHours, autoTarget } = goalOf(progress);
-  if (autoTarget) saveGoal(progress, { startDate, weeklyHours, autoTarget, examDate: targetDate({ objectives, progress, startDate, weeklyHours, today }) });
+  const goal = goalOf(progress, today);
+  const { startDate, weeklyHours } = goal;
+  if (goal.autoTarget) saveGoal(progress, { ...goal, examDate: targetDate({ objectives, progress, startDate, weeklyHours, today }) });
 }
 
-function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget }) {
+function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, entered }) {
   Object.assign(progress.settings, { examDate, weeklyHours });
-  progress.plan = { startDate, autoTarget };
+  progress.plan = { startDate, autoTarget, entered: { ...entered } };
 }
 
 /**
@@ -79,7 +80,7 @@ function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget }) {
  *   or { past: true } when the target date is not after today
  */
 export function buildPlan({ objectives, progress, today = dayString() }) {
-  const { startDate, weeklyHours, examDate } = goalOf(progress);
+  const { startDate, weeklyHours, examDate } = goalOf(progress, today);
   const from = firstDay(startDate, today);
   const days = daysBetween(from, examDate); // study days: up to the day before the exam
   if (days < 1) return { weeks: [], left: [], realistic: false, past: true };
@@ -117,6 +118,7 @@ export function buildPlan({ objectives, progress, today = dayString() }) {
  */
 export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} } = {}) {
   const goal = goalOf(store.get());
+  const entered = { ...goal.entered };
   const problem = h('p', { class: 'form-problem', role: 'alert' });
   const start = h('input', { type: 'date', id: 'start-date', name: 'startDate', value: goal.startDate });
   const hours = h('input', { type: 'number', id: 'weekly-hours', name: 'weeklyHours', min: '0.5', max: MAX_HOURS, step: '0.5', inputmode: 'decimal', value: goal.weeklyHours, 'aria-describedby': 'target-help' });
@@ -127,21 +129,15 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   const status = h('p', { class: 'goal-status', role: 'status' });
   const hoursOk = () => !hours.validity.badInput && Number(hours.value) >= 0.5 && Number(hours.value) <= MAX_HOURS;
   const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value;
-  let startIsMine = !goal.autoTarget && goal.startDate !== DEFAULT_GOAL.startDate;
-  let startBefore = goal.startDate;
-  let hoursBefore = goal.weeklyHours;
+  const calculated = {}; // what each mode showed last, to show the same again
 
   function showMode() {
     target.readOnly = automatic.checked;
-    help.textContent = automatic.checked
+    const unsaved = store.get().plan ? '' : store.get().studyDays.length
+      ? ' The start is the first day you studied.' : ' Until you save or start to study, the start date is always today.';
+    help.textContent = `${automatic.checked
       ? 'The target moves when you change the start date or the hours. Booked your exam? Turn this off and enter the real date.'
-      : 'Enter your exam date. The start date becomes today, and the weekly hours are calculated. You can change both.';
-  }
-  /** With a chosen exam date, study starts today, unless the learner chose another start. */
-  function startToday() {
-    if (startIsMine || start.value <= dayString()) return;
-    startBefore = start.value;
-    start.value = dayString();
+      : 'Enter your exam date, and the weekly hours are calculated. You can change them.'}${unsaved}`;
   }
   /** Fills in the field that the site calculates, and shows the result before it is saved. */
   function recalculate() {
@@ -149,9 +145,24 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
     if (isDay(start.value)) {
       const input = { objectives, progress: store.get(), startDate: start.value };
       if (automatic.checked && hoursOk()) target.value = targetDate({ ...input, weeklyHours: Number(hours.value) });
-      if (!automatic.checked && targetOk()) hours.value = hoursFor({ ...input, examDate: target.value });
+      if (!automatic.checked && !entered.keepHours && targetOk()) hours.value = hoursFor({ ...input, examDate: target.value });
     }
     preview();
+  }
+  /** Turning the calculation on or off never loses a value that the learner typed. */
+  function switchMode() {
+    calculated[automatic.checked ? 'hours' : 'target'] = { start: start.value, hours: hours.value, target: target.value };
+    if (automatic.checked) hours.value = entered.hours;
+    else {
+      if (entered.date) target.value = entered.date;
+      if (entered.keepHours) hours.value = entered.hours;
+    }
+    showMode();
+    const before = calculated[automatic.checked ? 'target' : 'hours'];
+    const same = before?.start === start.value && (automatic.checked ? Number(before.hours) === Number(hours.value) : before.target === target.value);
+    if (same) { target.value = before.target; hours.value = before.hours; }
+    // Without a chosen date there is nothing to calculate yet.
+    if (same || (!automatic.checked && !entered.date)) { problem.textContent = ''; preview(); } else recalculate();
   }
   function preview() {
     const complete = isDay(start.value) && hoursOk() && targetOk();
@@ -159,7 +170,10 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
       ? `${automatic.checked ? `Target: ${longDay(target.value)}` : `${hours.value} ${Number(hours.value) === 1 ? 'hour' : 'hours'} a week from ${longDay(start.value)} to ${longDay(target.value)}`}. Not saved yet.` : '';
     onChange(complete ? values() : null);
   }
-  const values = () => ({ startDate: start.value, weeklyHours: Number(hours.value), examDate: target.value, autoTarget: automatic.checked });
+  const values = () => ({
+    startDate: start.value, weeklyHours: Number(hours.value), examDate: target.value, autoTarget: automatic.checked,
+    entered: automatic.checked ? entered : { ...entered, date: target.value },
+  });
   const refuse = (field, text) => { problem.textContent = text; field.focus(); };
 
   const form = h('form', {
@@ -173,6 +187,7 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
       if (target.value <= start.value) { refuse(target, 'The target date must be after the start date.'); return; }
       problem.textContent = '';
       const saved = save((progress) => saveGoal(progress, values()));
+      showMode();
       status.textContent = saved ? 'Saved.' : '';
       onSaved(saved);
     },
@@ -183,20 +198,18 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   h('div', { class: 'goal-auto' }, auto, help, status),
   problem,
   h('button', { type: 'submit', class: 'button' }, 'Save'));
-  start.addEventListener('input', () => { startIsMine = true; recalculate(); });
-  target.addEventListener('input', () => { startToday(); recalculate(); });
-  hours.addEventListener('input', () => { if (automatic.checked) recalculate(); else { problem.textContent = ''; preview(); } });
-  automatic.addEventListener('input', () => {
-    if (automatic.checked) { // back to what the learner had before
-      if (!startIsMine) start.value = startBefore;
-      hours.value = hoursBefore;
-    } else {
-      if (hoursOk()) hoursBefore = hours.value;
-      startToday();
-    }
-    showMode();
+  start.addEventListener('input', recalculate);
+  target.addEventListener('input', () => {
+    if (isDay(target.value)) entered.date = target.value;
+    entered.keepHours = false; // a new date asks for new hours
     recalculate();
   });
+  hours.addEventListener('input', () => {
+    if (hoursOk()) entered.hours = Number(hours.value);
+    if (!automatic.checked) entered.keepHours = true;
+    recalculate();
+  });
+  automatic.addEventListener('input', switchMode);
   showMode();
   return form;
 }

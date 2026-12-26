@@ -9,7 +9,7 @@ Last updated: 2026-12-25
 - `review.js`: spaced review, mastery, mistakes, weak objectives, recall and mixing of topics.
 - 20 diagnostic questions, 4 / 5 / 5 / 3 / 3. 16 multiple choice, 4 multiple response. Style: 5 recall, 11 scenario, 4 comparison.
 - Export and import of progress, export of cards to Anki, and the five buttons that copy a prompt for Claude.
-- Study goal: start date, weekly hours and target date, all editable on Plan and in Settings. The defaults are 1 January 2027 and 3 hours a week. The site calculates the target (7 July 2027), and it moves with the start date and the hours. Turn the calculation off to enter a booked date, which never moves: the start becomes today and the weekly hours are calculated backwards (`hoursFor`). The page follows the form before it is saved. Progress format version 3 adds `plan`.
+- Study goal: start date, weekly hours and target date, all editable on Plan and in Settings. The defaults are today and 3 hours a week. The site calculates the target, and it moves with the start date and the hours. Turn the calculation off to enter a booked date, which never moves: the weekly hours are calculated backwards (`hoursFor`). The page follows the form before it is saved. Progress format version 3 adds `plan`, version 4 adds `plan.entered` and replaces the old default start.
 - Tests: `tests/engine/*.test.mjs` run with `npm test`. `node tests/engine/browser.mjs [folder]` plays a learner's first days in a real browser (needs Playwright).
 
 ## Next
@@ -29,7 +29,9 @@ Nothing in this package. Waiting for review.
 | The plan keeps the order of the exam guide. Domains below 50% in the diagnostic get 25% more time, from 80% they get 20% less | Every objective must be taught anyway for the readiness gate |
 | Plan estimates: 40 minutes for a lesson with its practice, 2.5 hours for a mock with its review, 20% of the time for daily reviews | My estimates, not AWS numbers. The page says so. Change `MINUTES` in `plan.js` |
 | A calculated target date is saved, not calculated again every day | If it moved every day, the plan could never tell me that I am late |
-| With a chosen exam date, a start date still on the default (1 January 2027) becomes today. A start the learner typed stays | Ramanand asked for today as the start. Going back to the calculated date restores the earlier start and hours |
+| Without a saved goal the plan starts today, and from the first day of study it starts on that day | A default start must not move forward each day while I am already studying |
+| A saved start of 1 January 2027 (the old default) moves to the day of the last change, once, if that day is earlier | Ramanand asked for the current date as default. The site cannot know if the date was typed or the default |
+| Values I type are kept when the target calculation is switched on or off. A new exam date calculates new hours, a new start does so only if I did not type the hours | Ramanand asked that switching overwrites nothing |
 | A calculated target date has one spare week | One missed week is normal |
 | After the first week a quiz takes about 3 in 10 questions from older topics. A checkbox turns it off | "Mix topics in every quiz" |
 

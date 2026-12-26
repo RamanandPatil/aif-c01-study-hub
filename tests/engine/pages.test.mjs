@@ -31,12 +31,23 @@ const itemsOf = (plan) => plan.weeks.flatMap((week) => week.items);
 
 test('plan: the default goal is what the plan calculates for it', () => {
   const progress = emptyProgress();
-  assert.deepEqual(goalOf(progress), { startDate: '2027-01-01', weeklyHours: 3, examDate: DEFAULT_GOAL.examDate, autoTarget: true });
-  assert.equal(targetDate({ objectives, progress, ...DEFAULT_GOAL, today }), DEFAULT_GOAL.examDate);
+  const goal = goalOf(progress, today);
+  assert.deepEqual(goal, {
+    startDate: today, weeklyHours: 3, examDate: addDays(today, DEFAULT_GOAL.days), autoTarget: true, entered: { hours: 3, date: null, keepHours: false },
+  });
+  assert.equal(targetDate({ objectives, progress, ...goal, today }), goal.examDate);
   const plan = buildPlan({ objectives, progress, today });
   assert.equal(plan.realistic, true);
-  assert.equal(plan.started, false);
-  assert.equal(plan.weeks[0].start, '2027-01-01');
+  assert.equal(plan.started, true);
+  assert.equal(plan.weeks[0].start, today);
+});
+
+test('plan: without a saved goal the start stops moving on the first day of study', () => {
+  const progress = emptyProgress();
+  assert.equal(goalOf(progress, '2027-01-10').startDate, '2027-01-10');
+  progress.studyDays = ['2027-01-12', '2027-01-10'];
+  const later = goalOf(progress, '2027-03-01');
+  assert.deepEqual([later.startDate, later.examDate], ['2027-01-10', addDays('2027-01-10', DEFAULT_GOAL.days)]);
 });
 
 test('plan: a later start moves the target and every week by the same days', () => {
@@ -83,7 +94,9 @@ test('plan: a chosen exam date gives the weekly hours, and those hours fit', () 
 });
 
 test('plan: after the start date it counts from today', () => {
-  const plan = buildPlan({ objectives, progress: emptyProgress(), today: '2027-02-10' });
+  const progress = emptyProgress();
+  progress.studyDays = ['2027-01-01'];
+  const plan = buildPlan({ objectives, progress, today: '2027-02-10' });
   assert.equal(plan.started, true);
   assert.equal(plan.weeks[0].start, '2027-02-10');
   assert.equal(plan.realistic, false, 'nothing done in six weeks, so the old target is too early');
@@ -271,5 +284,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2027-01-01\. Exam target: 2027-07-07 \(194 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-06-30 \(187 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });
