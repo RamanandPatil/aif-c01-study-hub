@@ -1,0 +1,68 @@
+# Opens every outside link of the content once and lists the ones that do not work.
+# Starts only by hand. Changes nothing. A link that this runner cannot open is not
+# always dead (some sites refuse scripts), so check it before you replace it.
+name: Link check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Open each link once
+        run: |
+          cat > "$RUNNER_TEMP/links.mjs" <<'SCRIPT'
+          import { appendFileSync, globSync, readFileSync } from 'node:fs';
+
+          const found = new Map(); // address -> files that use it
+          const collect = (value, file) => {
+            if (typeof value === 'string') {
+              for (const [match] of value.matchAll(/https:\/\/[^\s"'<>)`\]]+/g)) {
+                const url = match.replace(/[.,;:*]+$/, '').split('#')[0];
+                found.set(url, (found.get(url) ?? new Set()).add(file));
+              }
+            } else if (value && typeof value === 'object') Object.values(value).forEach((entry) => collect(entry, file));
+          };
+          for (const file of globSync('site/data/**/*.json')) collect(JSON.parse(readFileSync(file, 'utf8')), file.replace('site/data/', ''));
+
+          const path = (url) => new URL(url).host.replace(/^www\./, '') + new URL(url).pathname.replace(/\/(index\.html)?$/, '');
+          async function open(url) {
+            try {
+              const response = await fetch(url, { headers: { 'user-agent': 'aif-c01-study-hub-link-check', 'accept-language': 'en' }, signal: AbortSignal.timeout(30_000) });
+              const text = await response.text();
+              const title = text.match(/<title[^>]*>([^<]*)/i)?.[1].trim().slice(0, 90) ?? '';
+              const kind = [404, 410].includes(response.status) ? 'DEAD' : !response.ok ? 'NOT OPENED' : path(response.url) !== path(url) ? 'MOVED' : 'OK';
+              return { url, kind, detail: `${response.status} ${kind === 'MOVED' ? `now ${response.url} ` : ''}"${title}"` };
+            } catch (error) {
+              return { url, kind: 'NOT OPENED', detail: error.cause?.code ?? error.name };
+            }
+          }
+
+          const queue = [...found.keys()].sort();
+          const results = [];
+          await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) results.push(await open(queue.shift())); }));
+
+          const lines = [];
+          for (const kind of ['DEAD', 'NOT OPENED', 'MOVED', 'OK']) {
+            const list = results.filter((result) => result.kind === kind).sort((a, b) => a.url.localeCompare(b.url));
+            lines.push(`## ${kind}: ${list.length}`, '', ...list.map(({ url, detail }) => `- ${url} : ${detail} : ${[...found.get(url)].join(', ')}`), '');
+          }
+          console.log(lines.join('\n'));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);
+          SCRIPT
+          node "$RUNNER_TEMP/links.mjs"
