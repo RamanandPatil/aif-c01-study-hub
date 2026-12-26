@@ -263,7 +263,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+        "https://aws.amazon.com/what-is/explainable-ai/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

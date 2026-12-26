@@ -1,6 +1,6 @@
 # FINAL-CHECK: status
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 A check of every requirement in `docs/SPEC.md` against the finished site, and of the content against the official AWS pages.
 
@@ -22,6 +22,16 @@ A check of every requirement in `docs/SPEC.md` against the finished site, and of
 | Only the 17 confusing sets from the spec | 7 more comparisons with 3 questions each, all about exam topics |
 | The message "you see the saved copy" could stay after the connection was back | Fixed in `js/core/app.js`. `tests/site/flows.mjs` showed it in about half of its runs, and passed 12 of 12 after the fix |
 
+## Link check
+
+`.github/workflows/link-check.yml` starts only by hand and opens each outside link of the content once. The run of 26 December 2026 opened all 470 links: 464 worked, 1 was dead and 5 led to another address.
+
+| Link | Result |
+|---|---|
+| Strands Agents quickstart | Dead. Replaced by the new address |
+| Four AWS pages that AWS removed (they led to a general page) | Replaced by a current AWS page, or removed where the item has other sources |
+| AWS Artifact console link | Fine. It leads to the right page |
+
 ## Decisions
 
 - The extra comparisons count towards mastery, so they contain exam topics only. Beyond topics never count.
@@ -29,7 +39,7 @@ A check of every requirement in `docs/SPEC.md` against the finished site, and of
 
 ## Not verified
 
-- 408 of 434 older outside links were not opened by a check (see `AUDIT-SITE.md`). The sources of the new items were read, except where an item uses the sources of its lesson.
+- One link was added after the run: the PDF of a retired AWS white paper, for card F-4.2.1-05. A stored copy of it was read, not the live file.
 - The live site, a real phone, iPhone Safari and a printer.
 - The labs were never run in an AWS account. LAB-09 still says "Verify".
 - Three terms of the exam guide have no AWS definition: "using multiple comments", "discovery", "task engineering".

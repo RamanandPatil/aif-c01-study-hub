@@ -842,7 +842,6 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-ai-agents.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
       ],
       "lastVerified": "2026-12-25",
