@@ -21,7 +21,7 @@ It follows AWS exam guide version 1.2. A script checks the official AWS exam pag
 
 ## How to study with it
 
-1. Open **Plan**. Set your start date, hours per week and exam date. The plan rebuilds each time.
+1. Open **Plan**. It starts with today and 3 hours a week, and calculates a target date. Change the start date or the hours, and the target moves. Exam booked? Turn off **Calculate the target date for me** and enter the date: the page then calculates the weekly hours, and you can change them. Press **Save** to rebuild the plan.
 2. Open **Today** each study day and press **Start today's session**. The first session offers the diagnostic.
 3. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
 4. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
@@ -52,7 +52,7 @@ npm run serve       open the site at http://localhost:8080/aif-c01-study-hub/
 npm test            run the tests
 npm run validate    check all content files
 npm run status      count content against the minimum amounts
-npm run smoke       open every page in a browser (needs Playwright)
+npm run smoke       open every page in a browser: phone, desktop, light, dark (needs Playwright)
 npm run monitor -- --dry-run    check the AWS exam pages, and save nothing
 ```
 
@@ -73,10 +73,14 @@ node tests/extras/browser.mjs    reference pages, printing, offline use
 | `site/` | The website. Only this folder is published |
 | `site/data/` | All content, as JSON files |
 | `scripts/` | Checks and tools |
+| `monitor/` | The exam monitor: pages to watch, and the last saved text of each page |
+| `.github/workflows/` | Deploy, check of pull requests, exam monitor, link check |
 | `tests/` | Tests |
 | `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
 
 To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
+
+Links to AWS pages can break. Start **Actions > Link check > Run workflow** now and then. It opens every outside link once and lists the ones that do not work. A link that works can still lead to a page that says something else, so read the page before you use it as a source.
 
 ## When AWS changes the exam
 
