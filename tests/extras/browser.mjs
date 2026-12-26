@@ -249,6 +249,15 @@ await step('offline after one visit: every page opens, also ones never opened be
   await page.context().setOffline(false);
 });
 
+await step('a data file opened in a tab does not replace the saved site', async () => {
+  await page.goto(`${home}data/changelog.json`);
+  await page.waitForTimeout(300); // the copy is saved after the answer
+  await page.context().setOffline(true);
+  await page.goto(`${home}#/today`);
+  await page.locator('main h1').waitFor();
+  await page.context().setOffline(false);
+});
+
 await step('online, changed content shows at once', async () => {
   changed.set('data/services.json', (text) => text.replace('"name": "Amazon Bedrock"', '"name": "Bedrock CHANGED"'));
   await page.goto(`${home}#/services/S-bedrock`);

@@ -6,6 +6,7 @@ import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
+import { OUTSIDE_EXAM_URL } from './plan.js';
 import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { choice, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
@@ -86,8 +87,8 @@ function gateLinks(gate, { titles, changes, onRead }) {
   }
   const details = gate.id === 'domains' && gate.missing.length > SHOWN_POINTS && h('details', {}, h('summary', {}, `Show all ${gate.missing.length}`),
     h('ul', { class: 'plain' }, gate.missing.map((text) => h('li', {}, text))));
-  const [href, text] = { mocks: ['#/mock', 'Open Mock exam'], domains: ['#/mock', 'Open Mock exam'], mistakes: ['#/mistakes', 'Open Mistakes'] }[gate.id] ?? [];
-  return [details, href && h('a', { class: 'link-row', href }, text)];
+  const [href, text] = { mocks: ['#/mock', 'Open Mock exam'], domains: ['#/mock', 'Open Mock exam'], mistakes: ['#/mistakes', 'Open Mistakes'], outside: [OUTSIDE_EXAM_URL, 'Open AWS Skill Builder'] }[gate.id] ?? [];
+  return [details, href && h('a', { class: 'link-row', href, rel: 'noopener' }, text)];
 }
 
 export async function render(root, { page, isCurrent }) {
