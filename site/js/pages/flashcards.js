@@ -85,7 +85,8 @@ export async function render(root, { page, params, query, isCurrent }) {
       onKey = null;
       if (daily) {
         save((progress) => {
-          if (progress.daily?.day !== today) progress.daily = { day: today, done: [] };
+          const day = dayString(); // the page can be open since yesterday
+          if (progress.daily?.day !== day) progress.daily = { day, done: [] };
           progress.daily.done.push('cards');
         });
       }

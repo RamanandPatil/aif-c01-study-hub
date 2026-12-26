@@ -7,6 +7,7 @@ import { addDays, dayString, daysBetween, isDay } from './dates.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
+const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
 export const VERSION = 4;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
@@ -87,6 +88,19 @@ const ENTRY_RULES = {
   readChanges: (entry) => typeof entry === 'string',
 };
 
+const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+/** An unfinished question set, see newSession() in quiz.js. */
+const isQuestionSet = (set) => listOfTexts(set.ids) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
+  && listOfTexts(set.checked) && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && listOfTexts(answer.selected));
+/** A damaged session is dropped and not refused: it is only a bookmark, and the rest of the progress matters more. */
+const SESSION_RULES = {
+  quiz: isQuestionSet,
+  diagnostic: isQuestionSet,
+  labs: (labs) => Object.values(labs).every(listOfTexts),
+  memory: ({ missed }) => listOfTexts(missed),
+  final48: ({ done }) => listOfTexts(done),
+};
+
 /**
  * Checks and upgrades saved or imported data. Fields that are missing get their
  * default. Fields this version does not know are kept.
@@ -112,6 +126,9 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(ENTRY_RULES)) {
     if (!Object.values(current[key]).every(isValid)) throw new ProgressError(`The progress file is damaged: an entry in "${key}" has the wrong form.`);
   }
+  for (const [key, isValid] of Object.entries(SESSION_RULES)) {
+    if (current.sessions[key] && !isValid(current.sessions[key])) delete current.sessions[key];
+  }
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
@@ -132,10 +149,12 @@ export function createStore(storage, now = () => new Date()) {
   let problem = storage ? null : BLOCKED;
   let progress = emptyProgress();
   let lastText = null; // what this tab last read or wrote
+  let unreadable = false; // the saved progress is damaged
+  let locked = false; // the damaged progress has no copy yet, so only an import or a reset may replace it
 
   /** Reads the saved progress when it changed, for example in another tab. Returns true when it did. */
   function read() {
-    if (!canSave) return false;
+    if (!canSave || locked) return false;
     let saved;
     try {
       saved = storage.getItem(STORAGE_KEY);
@@ -158,12 +177,13 @@ export function createStore(storage, now = () => new Date()) {
         problem = `${error.message} Nothing you do now is saved.`;
         return false;
       }
+      unreadable = true;
       try {
-        storage.setItem(`${STORAGE_KEY}.damaged`, saved);
+        storage.setItem(DAMAGED_KEY, saved);
         lastText = saved;
-        problem = 'Your saved progress could not be read. A copy was kept in this browser. Import your last backup in Settings.';
+        problem = 'Your saved progress could not be read. A copy was kept in this browser. In Settings you can download that copy and import your last backup.';
       } catch {
-        canSave = false; // no room for the copy, so leave the original alone
+        locked = true; // no room for the copy, so leave the original alone
         problem = 'Your saved progress could not be read, and nothing you do now is saved. Import your last backup in Settings.';
       }
       return false;
@@ -176,7 +196,7 @@ export function createStore(storage, now = () => new Date()) {
   function commit(next) {
     progress = next;
     let saved = false;
-    if (canSave) {
+    if (canSave && !locked) {
       try {
         const text = JSON.stringify(progress);
         storage.setItem(STORAGE_KEY, text);
@@ -189,6 +209,14 @@ export function createStore(storage, now = () => new Date()) {
       }
     }
     tell();
+    return saved;
+  }
+
+  /** An import or a reset is the learner's own choice, so it also replaces damaged progress. */
+  function replaceAll(next) {
+    locked = false;
+    const saved = commit(next);
+    if (saved && unreadable) { unreadable = false; problem = null; tell(); }
     return saved;
   }
 
@@ -229,10 +257,15 @@ export function createStore(storage, now = () => new Date()) {
 
     /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */
     importText(text) {
-      return commit(this.readBackup(text));
+      return replaceAll(this.readBackup(text));
     },
 
-    reset: () => commit(emptyProgress()),
+    reset: () => replaceAll(emptyProgress()),
+
+    /** The text of progress that could not be read, or null. */
+    damagedText() {
+      try { return storage?.getItem(DAMAGED_KEY) ?? (locked ? storage.getItem(STORAGE_KEY) : null); } catch { return null; }
+    },
 
     /** Takes over changes from another tab. */
     refresh() { if (read()) tell(); },

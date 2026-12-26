@@ -26,6 +26,8 @@ test('search: every word must match, and short words are whole words', () => {
   assert.ok(matches('top-p', 'Temperature and top-p'));
   for (const text of ['', '  ', '?', '**']) assert.equal(searchPatterns(text).length, 0, text);
   assert.doesNotThrow(() => searchPatterns('c++ (x [a'));
+  for (const [query, text] of [['LLMs', 'An LLM writes text'], ['FMs', 'An FM is large'], ['APIs', 'One API'], ['bias', 'Biased or bias'], ['AWS', 'AWS'], ['LLM', 'Many LLMs']]) assert.ok(matches(query, text), query);
+  assert.ok(!matches('ais', 'train'));
 });
 
 test('search: the best match comes first in the real content', () => {

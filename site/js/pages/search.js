@@ -12,13 +12,17 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
  * One pattern for each word. Long words match anywhere, so "vector" finds "pgvector".
  * Words of 1 to 3 letters must be whole words, or "ai" would find "train". A plural
- * also finds the singular.
+ * also finds the singular, also of short words: "LLMs" finds "LLM".
  */
 export function searchPatterns(query) {
   const words = [...new Set(plain(query).split(/[\s,;:"“”?!()]+/).filter((word) => /[\p{L}\p{N}]/u.test(word)))];
   return words.map((word) => {
+    const whole = (text) => `(?<![\\p{L}\\p{N}])${escape(text)}s?(?![\\p{L}\\p{N}])`;
+    const plural = word.length > 2 && /[^s]s$/.test(word);
+    if (word.length <= 3) return new RegExp(plural ? `${whole(word)}|${whole(word.slice(0, -1))}` : whole(word), 'u');
+    if (word.length === 4 && plural) return new RegExp(`${escape(word)}|${whole(word.slice(0, -1))}`, 'u');
     const stem = word.length > 4 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word;
-    return new RegExp(word.length <= 3 ? `(?<![\\p{L}\\p{N}])${escape(word)}s?(?![\\p{L}\\p{N}])` : escape(stem), 'u');
+    return new RegExp(escape(stem), 'u');
   });
 }
 
@@ -62,7 +66,12 @@ export const lessonText = (lesson) => ({
 /** The glossary by first letter, for people who do not know the word yet. Digits and signs come first, under "0-9". */
 export function byLetter(items) {
   const sorted = [...items].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
-  return Map.groupBy(sorted, (item) => (/^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9'));
+  const groups = new Map(); // not Map.groupBy: iPhones before iOS 17.4 do not have it
+  for (const item of sorted) {
+    const letter = /^[a-z]/i.test(item.term) ? item.term[0].toUpperCase() : '0-9';
+    groups.set(letter, [...(groups.get(letter) ?? []), item]);
+  }
+  return groups;
 }
 
 async function browse(root) {

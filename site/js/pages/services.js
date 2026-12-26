@@ -63,7 +63,7 @@ export async function render(root, { page, params, query }) {
         found.filter((service) => groupOf(service) === name).map(row)));
     }
   }
-  root.append(h('form', { class: 'filters', role: 'search', onsubmit: (event) => event.preventDefault(), oninput: draw },
+  root.append(h('form', { class: 'filters', role: 'search', 'aria-label': 'Services', onsubmit: (event) => event.preventDefault(), oninput: draw },
     h('div', { class: 'field' }, h('label', { for: 'service-search' }, 'Find a service or a clue word'), search),
     h('div', { class: 'field' }, h('label', { for: 'service-group' }, 'Category'), select)), status, list);
   draw();

@@ -125,3 +125,38 @@ test('a full storage is reported, and the problem goes away when saving works ag
 });
 
 test('normalize keeps empty progress as it is', () => assert.deepEqual(normalize(emptyProgress()), emptyProgress()));
+
+test('damaged progress without room for a copy: nothing writes over it, but an import or a reset may', () => {
+  for (const replace of [(store) => store.importText(JSON.stringify(emptyProgress())), (store) => store.reset()]) {
+    const storage = memoryStorage({ [STORAGE_KEY]: '{bad' });
+    const { setItem } = storage;
+    storage.setItem = (key, value) => { if (key.endsWith('.damaged')) throw new Error('quota'); setItem(key, value); };
+    const store = createStore(storage);
+    assert.equal(store.update((p) => { p.notes['1.1'] = 'new'; }), false);
+    assert.equal(storage.getItem(STORAGE_KEY), '{bad');
+    assert.equal(store.damagedText(), '{bad');
+    assert.equal(replace(store), true, 'the choice of the learner is saved');
+    assert.equal(store.problem, null);
+    assert.equal(store.update((p) => { p.notes['1.1'] = 'new'; }), true);
+    assert.equal(createStore(storage).get().notes['1.1'], 'new');
+  }
+});
+
+test('damaged progress can be downloaded, and the warning ends after an import', () => {
+  const store = createStore(memoryStorage({ [STORAGE_KEY]: '{bad' }));
+  assert.equal(store.damagedText(), '{bad');
+  assert.match(store.problem, /could not be read/);
+  store.importText(JSON.stringify(emptyProgress()));
+  assert.equal(store.problem, null);
+  assert.equal(store.damagedText(), '{bad', 'the copy stays');
+  assert.equal(createStore(memoryStorage()).damagedText(), null);
+});
+
+test('a damaged unfinished session is dropped, and everything else is kept', () => {
+  const good = { ids: ['Q-1.1.1-01'], index: 0, seed: 'x', checked: [], answers: { 'Q-1.1.1-01': { selected: ['a'], confidence: null } } };
+  const keep = (sessions) => normalize({ ...emptyProgress(), notes: { 1.1: 'mine' }, sessions });
+  assert.deepEqual(keep({ quiz: good, labs: { 'LAB-01': ['x'] } }).sessions, { quiz: good, labs: { 'LAB-01': ['x'] } });
+  const bad = keep({ quiz: { ...good, index: 1 }, diagnostic: { ids: ['DG-01'] }, labs: { 'LAB-01': 3 }, memory: {}, final48: { done: 'x' } });
+  assert.deepEqual(bad.sessions, {});
+  assert.equal(bad.notes['1.1'], 'mine');
+});
