@@ -734,9 +734,11 @@
         "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
         "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://aws.amazon.com/what-is/data-masking/",
+        "https://docs.aws.amazon.com/databrew/latest/dg/personal-information-protection.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Secure data engineering",
       "minutes": 14,
@@ -1000,9 +1002,10 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp03.html",
-            "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html"
+            "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html",
+            "https://aws.amazon.com/what-is/data-masking/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1104,7 +1107,9 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
-        "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/",
+        "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-auto-agents.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1406,9 +1411,10 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+            "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1502,9 +1508,11 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
         "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/model-inference.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Hallucination detection and grounding",
       "minutes": 13,

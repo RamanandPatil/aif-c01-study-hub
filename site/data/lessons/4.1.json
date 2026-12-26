@@ -14,9 +14,10 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
         "https://aws.amazon.com/blogs/machine-learning/considerations-for-addressing-the-core-dimensions-of-responsible-ai-for-amazon-bedrock-applications/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
-        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Features of responsible AI",
       "minutes": 14,
@@ -362,9 +363,10 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html",
-        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+        "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Tools for responsible AI",
       "minutes": 16,
@@ -1360,9 +1362,11 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
-        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
+        "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp03.html",
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Qualities of a good dataset",
       "minutes": 12,
@@ -1599,9 +1603,10 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
-            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+            "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+            "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -1691,9 +1696,10 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Effects of bias and variance",
       "minutes": 14,
@@ -2017,9 +2023,10 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Detecting bias and checking trust",
       "minutes": 14,

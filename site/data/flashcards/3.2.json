@@ -224,9 +224,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does experimentation mean in prompt engineering?",
@@ -270,9 +271,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-prompt-optimization.html",
+        "https://aws.amazon.com/blogs/machine-learning/aws-generative-ai-model-agility-solution-a-comprehensive-guide-to-migrating-llms-for-generative-ai-production/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "You switch to a new FM and keep your old prompt. What must you do?",
@@ -393,9 +396,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A developer put a database password in the system prompt. Why is this a risk?",

@@ -10,7 +10,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
+        "https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-canvas-for-exploratory-data-analysis/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -85,9 +86,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-transform.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "[BEYOND EXAM] What is imputation?",
@@ -100,9 +102,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-transform.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "[BEYOND EXAM] What does one-hot encoding do?",
@@ -360,7 +363,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -390,7 +394,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/mlops/"
+        "https://aws.amazon.com/what-is/mlops/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

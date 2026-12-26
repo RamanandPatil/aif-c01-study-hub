@@ -168,7 +168,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genperf02-bp03.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost01-bp01.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -263,7 +264,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://www.appsflyer.com/glossary/arpu/",
-        "https://advertising.amazon.com/blog/marketing-metrics"
+        "https://advertising.amazon.com/blog/marketing-metrics",
+        "https://advertising.amazon.com/library/guides/customer-acquisition"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -285,7 +287,7 @@
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A shop wants more visitors to complete a purchase after it adds a GenAI helper. Which metric fits?",
-      "back": "Conversion rate: buyers divided by visitors."
+      "back": "Conversion rate: the share of visitors who buy."
     },
     {
       "id": "F-2.2.4-04",

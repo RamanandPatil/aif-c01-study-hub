@@ -11,7 +11,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -26,7 +27,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -277,7 +279,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/structured-data/"
+        "https://docs.aws.amazon.com/timestream/latest/developerguide/concepts.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -298,7 +300,7 @@
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Give three examples of unstructured data.",
-      "back": "Images, audio recordings and free text such as emails."
+      "back": "Audio, video and free text, such as chat messages or documents. Photos also belong here."
     },
     {
       "id": "F-1.1.4-05",
