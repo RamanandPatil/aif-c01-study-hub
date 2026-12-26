@@ -14,7 +14,7 @@ Accuracy check of all lessons and flashcards in Domains 1 to 5. The question was
 | New source pages compared with the content before use | All pages that this change adds |
 | Wrong AWS facts found | 0 |
 | Text corrected | 5 flashcards, 3 lessons |
-| Flashcards with a better or an extra source | 43 |
+| Flashcards with a better or an extra source | 42 |
 | Lessons with a better or an extra source | 28 |
 | Lesson checks with a better or an extra source | 10 (question text not changed) |
 
