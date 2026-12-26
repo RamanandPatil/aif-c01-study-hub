@@ -56,9 +56,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "What is the difference between modality and multi-lingual?",
@@ -636,9 +637,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
-        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+        "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/",
+        "https://aws.amazon.com/blogs/machine-learning/optimizing-costs-of-generative-ai-applications-on-aws/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "RAG needs no training. Which costs does it add?",
@@ -712,9 +714,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/ai-agents/"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/understanding.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/orchestration-models.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A process has the same five fixed steps every time. Is an AI agent the best choice?",

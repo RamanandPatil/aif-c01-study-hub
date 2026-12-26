@@ -26,7 +26,8 @@
         "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
         "https://aws.amazon.com/what-is/deep-learning-in-ai/",
-        "https://aws.amazon.com/what-is/recurrent-neural-network/"
+        "https://aws.amazon.com/what-is/recurrent-neural-network/",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -268,7 +269,8 @@
           "status": "verified",
           "sourceUrls": [
             "https://aws.amazon.com/what-is/artificial-intelligence/",
-            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
@@ -311,7 +313,8 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
-            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/"
+            "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+            "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
@@ -1034,7 +1037,8 @@
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
         "https://aws.amazon.com/sagemaker/ai/features/",
-        "https://aws.amazon.com/blogs/machine-learning/time-series-forecasting-with-amazon-sagemaker-automl/"
+        "https://aws.amazon.com/blogs/machine-learning/time-series-forecasting-with-amazon-sagemaker-automl/",
+        "https://docs.aws.amazon.com/timestream/latest/developerguide/concepts.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

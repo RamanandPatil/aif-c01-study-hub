@@ -18,7 +18,9 @@
         "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
         "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/understanding.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -652,7 +654,7 @@
             " |",
             " +-- a number --------> REGRESSION",
             " |                      (labels)",
-            " +-- known group ---> CLASSIFICATIO",
+            " +-- known group --> CLASSIFICATION",
             " |                      (labels)",
             " +-- unknown groups --> CLUSTERING",
             "                        (no labels)"
@@ -915,7 +917,8 @@
         "https://aws.amazon.com/what-is/agentic-ai/",
         "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
         "https://aws.amazon.com/transcribe/features/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html",
+        "https://aws.amazon.com/blogs/machine-learning/transition-your-amazon-forecast-usage-to-amazon-sagemaker-canvas/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1619,7 +1622,9 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
         "https://aws.amazon.com/what-is/generative-ai/",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://aws.amazon.com/what-is/edge-inference/",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1761,7 +1766,7 @@
           },
           {
             "trap": "Thinking that an FM explains itself when you ask why.",
-            "truth": "It writes a believable reason. That is not proof of how it reached the answer."
+            "truth": "It writes a believable reason, and that text can sound sure and still be wrong. It is not proof of how it reached the answer."
           },
           {
             "trap": "Thinking that traditional ML needs no data work.",

@@ -11,7 +11,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -26,7 +27,9 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/understanding.html",
+        "https://aws.amazon.com/what-is/human-in-the-loop/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -56,7 +59,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/understanding.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -453,7 +457,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
+        "https://aws.amazon.com/what-is/edge-inference/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -468,13 +473,14 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A foundation model writes a reason for its own decision. Is this a reliable explanation for a regulator?",
-      "back": "No. It is believable text, not proof of how the model reached the decision."
+      "back": "No. The text can sound sure and still be wrong. It is not proof of how the model reached the decision."
     },
     {
       "id": "F-1.2.6-05",

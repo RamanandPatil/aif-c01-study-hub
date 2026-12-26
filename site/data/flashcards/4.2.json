@@ -241,9 +241,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "Why should you not publish the full system prompt of a chatbot?",
@@ -302,9 +304,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html",
+        "https://aws.amazon.com/what-is/human-centered-ai/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is human-centered design for AI?",
@@ -348,9 +351,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec07.html",
+        "https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/",
+        "https://artificialintelligenceact.eu/article/14/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is automation bias?",

@@ -1074,7 +1074,8 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
