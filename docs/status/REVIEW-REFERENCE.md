@@ -57,8 +57,8 @@ About 100 entries had a link that opened, but the page did not contain the fact,
 - The definitions are in our own words. Not every sentence was matched with a sentence on an AWS page.
 - Three exam guide terms have no AWS definition: G-discovery-prompting, G-multiple-comments-prompting, G-task-engineering. They keep the "Verify" badge.
 - LAB-09 keeps the badge: the names of the tabs in the Textract demo are not on any page that was read. No lab was run in an AWS account.
-- Practice and mock questions were outside this check. 79 of them still use one of the weak pages above, often next to a better one. The answers were solved again in AUDIT-A, AUDIT-B and AUDIT-C. Only the links need work.
+- Practice and mock questions were outside this check. 79 of them cite a page that was too weak for some fact in this check. For many of them the page is fine, or a better page stands next to it. Nobody has compared them one by one. The answers were solved again in AUDIT-A, AUDIT-B and AUDIT-C.
 
 ## Requests
 
-- Owner of `data/questions/` and `data/mocks/`: compare the sources of the 79 questions with the table above, and replace the weak links.
+- Owner of `data/questions/` and `data/mocks/`: compare the sources of the 79 questions with the table above, and replace the links that do not support the answer.
