@@ -3,11 +3,11 @@
 // Change saved progress only through store.update(). To change the format, raise
 // VERSION and add one step to MIGRATIONS. Never edit an old step.
 
-import { isDay } from './dates.js';
+import { addDays, dayString, daysBetween, isDay } from './dates.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
-export const VERSION = 3;
+export const VERSION = 4;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -16,7 +16,7 @@ export function emptyProgress() {
     updatedAt: null,
     lastExportAt: null,
     settings: { examDate: null, weeklyHours: null, theme: 'system' },
-    plan: null,         // { startDate, autoTarget }. null: the default goal. Read it with goalOf() in review.js
+    plan: null,         // { startDate, autoTarget, entered? }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
                         //   source: check | practice | diagnostic | mock | compare | beyond
@@ -36,6 +36,8 @@ export function emptyProgress() {
   };
 }
 
+const OLD_START = '2027-01-01';
+
 /** MIGRATIONS[n] turns version n into version n + 1. */
 const MIGRATIONS = {
   // 2 counts lapses for each review. Its other new fields start with their defaults.
@@ -47,6 +49,17 @@ const MIGRATIONS = {
   }),
   // 3 adds `plan`, which starts with its default.
   2: (old) => old,
+  // 4 ends the old default start of 1 January 2027. A plan saved with it before that day starts on the
+  // day of the last change instead, and a calculated target moves by the same number of days.
+  3: (old) => {
+    const day = isTime(old.updatedAt) ? dayString(new Date(old.updatedAt)) : dayString();
+    if (old.plan?.startDate !== OLD_START || day >= OLD_START) return old;
+    const { examDate } = old.settings ?? {};
+    return {
+      ...old, plan: { ...old.plan, startDate: day },
+      settings: old.plan.autoTarget && isDay(examDate) ? { ...old.settings, examDate: addDays(examDate, daysBetween(OLD_START, day)) } : old.settings,
+    };
+  },
 };
 
 export class ProgressError extends Error {}
@@ -54,6 +67,10 @@ export class ProgressError extends Error {}
 function isObject(value) { return typeof value === 'object' && value !== null && !Array.isArray(value); }
 const isTime = (value) => typeof value === 'string' && !Number.isNaN(Date.parse(value));
 const isTimeOrNull = (value) => value === null || value === undefined || isTime(value);
+
+/** The optional `plan.entered`, see goalOf() in review.js. */
+const isEntered = (entered) => entered === undefined || (isObject(entered) && entered.hours > 0
+  && (entered.date === null || isDay(entered.date)) && typeof entered.keepHours === 'boolean');
 
 /** What each entry must look like. Without this, one bad entry in an import could break every page. */
 const ENTRY_RULES = {
@@ -99,7 +116,7 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
     || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !isObject(current.diagnostic?.byDomain))
-    || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean'))
+    || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean' && isEntered(current.plan.entered)))
     || (current.daily !== null && !Array.isArray(current.daily?.done))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }

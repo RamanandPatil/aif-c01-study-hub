@@ -57,7 +57,7 @@ export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, 
 /** A short text block for Claude, for the `coach` command. */
 export function progressText({ progress, syllabus, today = dayString(), reviewsDue = null }) {
   const { objectives } = indexSyllabus(syllabus);
-  const { startDate, examDate, weeklyHours, autoTarget } = goalOf(progress);
+  const { startDate, examDate, weeklyHours, autoTarget } = goalOf(progress, today);
   const objective = new Map(objectives.map((entry) => [entry.id, entry]));
   const openIds = Object.entries(progress.mistakes).filter(([, mistake]) => !mistake.resolvedAt);
   const states = objectives.map(({ id }) => mastery(progress, id));

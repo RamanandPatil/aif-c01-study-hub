@@ -9,26 +9,30 @@ import { addDays, dayString, daysBetween } from './dates.js';
 import { ID_PATTERNS, mainObjective } from './ids.js';
 import { isCorrect, shuffle } from './scoring.js';
 
-/** The study goal until the learner saves another one. A test checks that the target fits the plan. */
-export const DEFAULT_GOAL = { startDate: '2027-01-01', weeklyHours: 3, examDate: '2027-07-07' };
+/** The study goal until the learner saves one. `days`: from start to target. A test checks that it fits the plan. */
+export const DEFAULT_GOAL = { weeklyHours: 3, days: 187 };
 
 /**
- * The study goal: { startDate, weeklyHours, examDate, autoTarget }. Read it here, not in
- * progress.settings, because nothing is saved there until the learner changes the goal.
- * autoTarget: the site calculates the target date. false: the learner chose it.
+ * The study goal: { startDate, weeklyHours, examDate, autoTarget, entered }. Read it here, not
+ * in progress.settings, because nothing is saved there until the learner saves a goal.
+ *   autoTarget: the site calculates the target date. false: the learner chose it.
+ *   entered: what the learner typed, so that switching autoTarget loses nothing:
+ *     { hours, date: chosen exam date or null, keepHours: with a chosen date, use `hours` and do not calculate them }
+ * Without a saved goal the plan starts on the first day of study. Before that it starts today.
  */
-export function goalOf(progress) {
+export function goalOf(progress, today = dayString()) {
   const { examDate, weeklyHours } = progress.settings;
   const saved = progress.plan;
-  const goal = {
-    startDate: saved?.startDate ?? DEFAULT_GOAL.startDate,
-    weeklyHours: weeklyHours ?? DEFAULT_GOAL.weeklyHours,
-    examDate: examDate ?? DEFAULT_GOAL.examDate,
-    autoTarget: saved?.autoTarget ?? !examDate,
+  const autoTarget = saved?.autoTarget ?? !examDate;
+  const hours = weeklyHours ?? DEFAULT_GOAL.weeklyHours;
+  let startDate = saved?.startDate ?? progress.studyDays.reduce((first, day) => (day < first ? day : first), today);
+  // An exam date saved before start dates existed can be today or earlier.
+  if (!saved && examDate && examDate <= startDate) startDate = addDays(examDate, -1);
+  return {
+    startDate, weeklyHours: hours, autoTarget,
+    examDate: examDate ?? addDays(startDate, DEFAULT_GOAL.days),
+    entered: saved?.entered ?? { hours, date: autoTarget ? null : examDate, keepHours: !autoTarget },
   };
-  // An exam date saved before start dates existed can be earlier than the default start.
-  if (!saved && goal.examDate <= goal.startDate) goal.startDate = addDays(goal.examDate, -1);
-  return goal;
 }
 
 /** Days to wait after each successful review. */
@@ -175,7 +179,7 @@ export function recordAnswer(progress, { question, selected, confidence = null, 
   }
   if (ID_PATTERNS.question.test(question.id)) {
     progress.reviews[question.id] = applyReview(progress.reviews[question.id] ?? null, gradeFromAnswer(attempt),
-      { today, examDate: goalOf(progress).examDate });
+      { today, examDate: goalOf(progress, today).examDate });
   }
   return attempt;
 }
@@ -183,7 +187,7 @@ export function recordAnswer(progress, { question, selected, confidence = null, 
 /** Saves the grade of one flashcard. */
 export function recordCard(progress, cardId, grade, now = new Date()) {
   const today = dayString(now);
-  progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: goalOf(progress).examDate });
+  progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: goalOf(progress, today).examDate });
   markStudied(progress, today);
 }
 
@@ -243,7 +247,7 @@ export function interleave(items) {
 
 /** Picks questions: due for review first, then new ones, then the ones seen longest ago. */
 export function pickQuestions(pool, count, { progress, today = dayString(), random = Math.random }) {
-  const due = new Set(dueItems(progress.reviews, today, goalOf(progress).examDate));
+  const due = new Set(dueItems(progress.reviews, today, goalOf(progress, today).examDate));
   const lastSeen = {};
   for (const { itemId, at } of progress.attempts) if (!(lastSeen[itemId] > at)) lastSeen[itemId] = at;
   const rank = ({ id }) => (due.has(id) ? 0 : lastSeen[id] ? 2 : 1);

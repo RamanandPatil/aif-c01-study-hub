@@ -111,7 +111,7 @@ await step('the plan rebuilds when the date or the hours change, and warns', asy
   await link(page, 'See my study plan').click();
   const target = page.getByLabel('Target exam date');
   const start = page.getByLabel('Start date');
-  assert.equal(await start.inputValue(), '2027-01-01');
+  assert.equal(await start.inputValue(), '2027-01-04', 'the default start is today');
   assert.equal(await page.getByLabel('Study hours per week').inputValue(), '3');
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
   await look(page, 'plan-default');
@@ -148,40 +148,56 @@ await step('the plan rebuilds when the date or the hours change, and warns', asy
   await hours.fill('8');
   await button(page, 'Save').click();
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
-  assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false });
+  assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false, entered: { hours: 8, date: '2027-05-01', keepHours: true } });
   await look(page, 'plan');
 });
 
-await step('a chosen exam date starts the plan today, and going back to the calculated date restores the rest', async () => {
+await step('switching the target calculation on and off keeps every value I entered', async () => {
   const early = await open();
   await early.clock.setSystemTime(new Date('2026-12-26T09:00:00'));
-  await go(early, '#/plan');
-  await early.reload();
-  const field = (name) => early.getByLabel(name).inputValue();
-  const goal = async () => [await field('Start date'), await field('Study hours per week'), await field('Target exam date')];
-  const first = await goal();
-  assert.equal(first[0], '2027-01-01');
-  const box = early.getByText('Calculate the target date for me');
-  await box.click();
-  assert.equal(await field('Start date'), '2026-12-26');
-  await early.getByLabel('Target exam date').fill('2027-04-01');
-  await early.locator('.weeks h2', { hasText: 'This week' }).waitFor();
-  assert.ok(Number(await field('Study hours per week')) > Number(first[1]));
-  await box.click();
-  assert.deepEqual(await goal(), first);
-  // A start date that I choose stays.
-  await box.click();
-  await early.getByLabel('Start date').fill('2027-02-01');
-  await early.getByLabel('Target exam date').fill('2027-05-01');
-  assert.equal(await field('Start date'), '2027-02-01');
-  await go(early, '#/settings');
-  await early.getByText('Calculate the target date for me').click();
-  await early.getByLabel('Target exam date').fill('2027-04-01');
-  await early.locator('.goal-status', { hasText: 'hours a week from' }).waitFor();
-  await button(early, 'Save').click();
-  await early.locator('.goal-status', { hasText: 'Saved.' }).waitFor();
-  const { settings, plan } = await saved(early);
-  assert.deepEqual([settings.examDate, plan], ['2027-04-01', { startDate: '2026-12-26', autoTarget: false }]);
+  for (const name of ['plan', 'settings']) {
+    await go(early, '#/today');
+    await early.evaluate(() => localStorage.clear());
+    await go(early, `#/${name}`);
+    await early.reload();
+    const field = (label) => early.getByLabel(label);
+    const [start, hours, target] = [field('Start date'), field('Study hours per week'), field('Target exam date')];
+    const goal = async () => [await start.inputValue(), await hours.inputValue(), await target.inputValue()];
+    const box = early.getByText('Calculate the target date for me');
+    const first = await goal();
+    assert.deepEqual(first, ['2026-12-26', '3', '2027-07-01'], 'the default: today, 3 hours');
+    await box.click();
+    assert.deepEqual(await goal(), first, 'nothing entered, nothing changed');
+    await target.fill('2027-04-01');
+    const own = await goal();
+    assert.ok(Number(own[1]) > 3, 'the hours are calculated from the date');
+    for (let i = 0; i < 2; i += 1) {
+      await box.click();
+      assert.deepEqual(await goal(), first);
+      await box.click();
+      assert.deepEqual(await goal(), own);
+    }
+    // Hours and a start that I type stay in both modes.
+    await hours.fill('7.5');
+    await start.fill('2027-01-10');
+    assert.deepEqual(await goal(), ['2027-01-10', '7.5', '2027-04-01']);
+    await box.click();
+    const auto = await goal();
+    assert.deepEqual(auto.slice(0, 2), ['2027-01-10', '7.5']);
+    await box.click();
+    assert.deepEqual(await goal(), ['2027-01-10', '7.5', '2027-04-01']);
+    // Also after saving in the other mode and a reload.
+    await box.click();
+    await button(early, 'Save').click();
+    await early.locator('.goal-status', { hasText: 'Saved.' }).waitFor();
+    await early.reload();
+    assert.deepEqual(await goal(), auto);
+    await box.click();
+    assert.deepEqual(await goal(), ['2027-01-10', '7.5', '2027-04-01']);
+    // A new date asks for new hours.
+    await target.fill('2027-03-01');
+    assert.ok(Number(await hours.inputValue()) > 7.5);
+  }
 });
 
 await step('a missed check shows another explanation and new questions; all 3 correct completes the lesson', async () => {
