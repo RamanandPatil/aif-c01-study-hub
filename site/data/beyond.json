@@ -336,14 +336,15 @@
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
         "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
-        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "label": "[BEYOND EXAM]",
       "title": "The parts of Amazon Bedrock AgentCore",
       "summary": "What each part does, in the order in which you need it.",
-      "body": "**Runtime** hosts the agent. **Gateway** turns APIs and Lambda functions into tools. **Memory** keeps the context. **Browser** and **Code Interpreter** are ready tools in a safe place.\n\n**Identity** handles sign-in to other systems. **Policy** checks each tool call at the gateway with fixed rules, and denies it if no rule allows it. **Observability** shows each step, and **Evaluations** scores the quality. You can use the parts one by one, with any framework."
+      "body": "**Runtime** hosts the agent. **Gateway** turns APIs and Lambda functions into tools. **Memory** keeps the context. **Browser** and **Code Interpreter** are ready tools in a safe place.\n\n**Identity** handles sign-in to other systems. **Policy** checks each tool call at the gateway with fixed rules, and denies it if no rule allows it. **Observability** shows each step, and **Evaluations** scores the quality. You can use the parts one by one, with any framework.\n\nAWS keeps adding parts. **Harness** runs the whole agent loop for you, so you write less code. **Registry** is a catalog of agents and tools. **Optimization** helps to improve an agent, and **Payments** lets an agent pay for things or take payments."
     },
     {
       "id": "BX-mcp-vs-a2a-in-depth",
@@ -352,7 +353,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agent-to-agent-protocols.html",
         "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
       ],
       "lastVerified": "2026-12-26",
@@ -649,12 +651,12 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "label": "[BEYOND EXAM]",
       "title": "Model providers and the life of a model in Amazon Bedrock",
       "summary": "Who makes the models, and what happens when a version gets old.",
-      "body": "Models in Bedrock come from Amazon (Nova, Titan embeddings) and from other companies, for example Anthropic (Claude), Meta (Llama), Mistral AI, Cohere, DeepSeek, OpenAI, Stability AI and AI21 Labs. The list changes often, so check the model page before you plan.\n\nA model version is **Active**, then **Legacy**, then at its **end of life**. A Legacy version still works for existing users, but it has an end date. After the end of life, requests fail.\n\nWhat to do: write down the model version that you use, watch the dates, keep a test set, and test your prompts again with the new version before you change."
+      "body": "Models in Bedrock come from Amazon (Nova, Titan embeddings) and from other companies, for example Anthropic (Claude), Meta (Llama), Mistral AI, Cohere, DeepSeek, OpenAI, Google, NVIDIA, Moonshot AI, MiniMax, Stability AI and AI21 Labs. The list changes often, so check the model page before you plan.\n\nA model version is **Active**, then **Legacy**, then at its **end of life**. The Legacy phase lasts at least 6 months. New customers cannot start with a Legacy version, and existing customers may lose access after 15 days without use. Nobody can buy new Provisioned Throughput for it, and the provider may raise the price in the last part of the phase. After the end of life, requests fail.\n\nWhat to do: write down the model version that you use, watch the dates, keep a test set, and test your prompts again with the new version before you change."
     },
     {
       "id": "BX-agent-memory-kinds",
@@ -747,14 +749,15 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/cloud-adoption-framework/"
+        "https://aws.amazon.com/cloud-adoption-framework/",
+        "https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.pdf"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "label": "[BEYOND EXAM]",
       "title": "The AWS Cloud Adoption Framework",
       "summary": "Six perspectives to check if a company is ready.",
-      "body": "The AWS CAF puts the work into six perspectives: **Business, People, Governance, Platform, Security, Operations**. The first three are mainly about the organization. The last three are mainly about technology.\n\nAWS also publishes a CAF white paper for AI. Use the perspectives as a checklist: Is there a business goal? Do people have the skills? Are there rules? Is the data platform ready? Is it secure? Who runs it?\n\nDo not mix it up with the **Well-Architected Framework**. CAF is about the company and its plan. Well-Architected is about the design of one workload."
+      "body": "The AWS CAF puts the work into six perspectives: **Business, People, Governance, Platform, Security, Operations**. The first three are mainly about the organization. The last three are mainly about technology.\n\nAWS also publishes a CAF white paper for AI, as a PDF. Use the perspectives as a checklist: Is there a business goal? Do people have the skills? Are there rules? Is the data platform ready? Is it secure? Who runs it?\n\nDo not mix it up with the **Well-Architected Framework**. CAF is about the company and its plan. Well-Architected is about the design of one workload."
     },
     {
       "id": "BX-threat-modeling",
