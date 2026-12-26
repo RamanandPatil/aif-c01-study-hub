@@ -1241,7 +1241,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://aws.amazon.com/what-is/explainable-ai/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
       "lastVerified": "2026-12-26",
@@ -1611,7 +1612,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://aws.amazon.com/what-is/explainable-ai/",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
       ],
       "lastVerified": "2026-12-26",
@@ -2290,7 +2292,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://aws.amazon.com/what-is/explainable-ai/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2549,7 +2552,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://aws.amazon.com/what-is/explainable-ai/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
       "lastVerified": "2026-12-26",
@@ -3103,7 +3107,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/model-explainability-aws-ai-ml/interpretability-versus-explainability.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
+        "https://aws.amazon.com/what-is/explainable-ai/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

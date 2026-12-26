@@ -568,7 +568,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
-        "https://strandsagents.com/docs/user-guide/quickstart/python/"
+        "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1549,8 +1549,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
-        "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

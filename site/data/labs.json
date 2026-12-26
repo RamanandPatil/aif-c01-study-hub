@@ -530,7 +530,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://strandsagents.com/docs/user-guide/quickstart/python/",
+        "https://strandsagents.com/docs/user-guide/sdk/quickstart/python/",
         "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
         "https://aws.amazon.com/bedrock/pricing/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
