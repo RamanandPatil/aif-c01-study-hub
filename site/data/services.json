@@ -56,7 +56,8 @@
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
         "https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/",
-        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -951,7 +952,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -965,7 +967,7 @@
       ],
       "whenNotToUse": [
         "You need joins and complex SQL. Use Amazon Aurora or Amazon RDS.",
-        "You need similarity search on vectors. Use a store that is made for it, such as OpenSearch Service."
+        "You need full-text search together with vector search. DynamoDB can search vectors, but for both in one engine use OpenSearch Service."
       ],
       "similar": [
         "S-documentdb",
@@ -1056,7 +1058,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1124,7 +1127,9 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1138,7 +1143,7 @@
         "A fixed rule or a simple calculation is enough, with no ML."
       ],
       "whenNotToUse": [
-        "The job runs for hours, or needs a GPU. Use Amazon EC2, a container service or SageMaker AI."
+        "One run needs hours, or you train a model. A normal function stops after 30 minutes at most. Use Amazon EC2, a container service or SageMaker AI."
       ],
       "similar": [
         "S-ec2",
@@ -2220,14 +2225,16 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "name": "AWS Security Hub",
       "category": "Security",
       "listStatus": "legacy-or-unlisted",
-      "purpose": "Brings security findings from several AWS services into one place and checks your account against best practices. AWS pages also call it AWS Security Hub CSPM. AWS lists it as out of scope for this exam.",
+      "purpose": "Collects security findings from services such as Amazon GuardDuty and Amazon Inspector, and shows them in one place. A separate service, AWS Security Hub CSPM, checks your account against security best practices and sends its findings here. AWS lists Security Hub as out of scope for this exam.",
       "whenToUse": [
         "You use several security services and want one view."
       ],

@@ -34,7 +34,8 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
-        "https://kiro.dev/"
+        "https://kiro.dev/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/monitoring.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -176,7 +177,8 @@
         "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
         "https://aws.amazon.com/what-is/generative-ai/",
         "https://aws.amazon.com/what-is/agentic-ai/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agent-to-agent-protocols.html",
         "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
         "https://aws.amazon.com/bedrock/pricing/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html",
@@ -188,7 +190,8 @@
         "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
         "https://kiro.dev/",
         "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
-        "https://aws.amazon.com/transform/faq/"
+        "https://aws.amazon.com/transform/faq/",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -272,7 +275,7 @@
           "points": [
             "One agent with tools for a simple goal. **Multi-agent** when tasks need different roles.",
             "An orchestrator decides who works next. Agents share results by messages.",
-            "AgentCore parts: Runtime, Memory, Gateway, Identity, Policy, Observability, Evaluations, Browser, Code Interpreter."
+            "AgentCore parts, for example: Runtime, Memory, Gateway, Identity, Policy, Observability, Evaluations, Browser, Code Interpreter."
           ]
         },
         {
@@ -340,15 +343,19 @@
         "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
-        "https://aws.amazon.com/what-is/prompt-engineering/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
         "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html",
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -375,7 +382,7 @@
             "Prepare: documents, chunks, embeddings, vector store.",
             "Ask: question, search, add the text to the prompt, answer with sources.",
             "Managed on AWS: **Bedrock Knowledge Bases**.",
-            "Vector stores: **OpenSearch Service**, **Aurora** and **RDS for PostgreSQL**, **Neptune**."
+            "Vector stores: **OpenSearch Service**, **Aurora** and **RDS for PostgreSQL**, **Neptune**. Also S3 Vectors and DynamoDB."
           ]
         },
         {
@@ -492,7 +499,8 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
         "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensus03-bp01.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://aws.amazon.com/ai/responsible-ai/resources/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -630,7 +638,8 @@
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
         "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
         "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
-        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/"
+        "https://aws.amazon.com/blogs/security/implementing-data-governance-on-aws-automation-tagging-and-lifecycle-strategy-part-1/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
