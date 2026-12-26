@@ -7,7 +7,7 @@ import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { buildPlan, hoursFor, targetDate, updateTarget } from '../../site/js/pages/plan.js';
 import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -61,6 +61,25 @@ test('plan: a date I chose never moves, and more hours bring a calculated date c
   assert.equal(progress.settings.examDate, '2027-04-01');
   const target = (weeklyHours) => targetDate({ objectives, progress, startDate: '2027-01-01', weeklyHours, today });
   assert.ok(target(5) < target(3));
+});
+
+test('plan: a chosen exam date gives the weekly hours, and those hours fit', () => {
+  const progress = emptyProgress();
+  const hours = (examDate, startDate = today) => hoursFor({ objectives, progress, startDate, examDate, today });
+  assert.ok(hours('2027-03-01') > hours('2027-04-01') && hours('2027-04-01') > hours('2027-07-01'));
+  assert.ok(hours('2027-04-01', '2027-02-01') > hours('2027-04-01'), 'a later start needs more hours');
+  for (const examDate of ['2027-01-20', '2027-02-10', '2027-04-01', '2027-07-01', '2028-07-01']) {
+    const fits = (weeklyHours) => {
+      const p = emptyProgress();
+      Object.assign(p.settings, { examDate, weeklyHours });
+      p.plan = { startDate: today, autoTarget: false };
+      return buildPlan({ objectives, progress: p, today }).realistic;
+    };
+    assert.equal(fits(hours(examDate)), true, examDate);
+  }
+  assert.equal(hours('2026-12-28'), 80, 'no number of hours is enough, so the plan warns');
+  // The two calculations agree with each other.
+  for (const weeklyHours of [3, 5, 8]) assert.equal(hours(targetDate({ objectives, progress, startDate: today, weeklyHours, today })), weeklyHours);
 });
 
 test('plan: after the start date it counts from today', () => {

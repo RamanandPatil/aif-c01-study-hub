@@ -89,7 +89,7 @@ export async function render(root, { page }) {
     heading.querySelector('h1').tabIndex = -1;
     root.append(heading,
       ...(store.problem ? [notice('warning', store.problem)] : []),
-      h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, (saved) => { if (saved) toast('Saved. Your plan is up to date.'); })),
+      h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
       h('section', {}, h('h2', {}, 'Look'), theme),
       h('section', {}, h('h2', {}, 'Your progress'),
         notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
