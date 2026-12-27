@@ -72,6 +72,24 @@ Ramanand approved these on 27 December 2026.
 - Each week shows about one optional lab, once its lessons are done or planned. Labs take about 7 hours in all and are **not** in the hours of the plan, because the exam has no hands-on part.
 - Every plan has 4 mocks. A mock below 90%, or a domain below 85%, adds a new mock if one exists. So mocks 5 and 6 are a reserve and do not move the target date of a new learner.
 
+## All open requests, checked on 27 December 2026
+
+Every "Requests" section in `docs/status/` was read again. These are done, although their file still lists them:
+
+| From | Request | Result |
+|---|---|---|
+| AUDIT-QUESTIONS | Better source for F-4.1.5-05 | Done in PR 34 |
+| AUDIT-QUESTIONS-2 | End of AWS Data Exchange in `services.json` and `FOUNDATION.md` | Done in PR 34 |
+| COVERAGE-PLAN | 40% review time | Done, see above |
+| AUDIT-A | Glossary entries, such as CNN, RNN and Small language model | All exist |
+| REFERENCES | One blog link opened the Chinese AWS site | Now the English page, opened and checked |
+| AUDIT-LESSONS-CARDS, REVIEW-REFERENCE | Check the sources of the questions | Done in PR 29 and PR 33 |
+| CONTENT-D2, EXAM-UI, EXTRAS-UI, MOCKS-B, MONITOR, REFERENCE | Page and layout points | Done, see `AUDIT-SITE.md` |
+
+Still marked "Verify" on the site, because no AWS page settles them: three guide terms without a definition ("using multiple comments", "discovery", "task engineering"), card F-4.2.4-07 and the tab names in LAB-09. No question depends on them.
+
+The rule "Require deployments to succeed" on `main` blocks the exam monitor. A real run on 27 December 2026 was refused with "Missing successful active github-pages deployment". The rule must be off.
+
 ## Requests
 
 None.
