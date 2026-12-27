@@ -300,5 +300,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-06-30 \(187 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-08-29 \(247 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });

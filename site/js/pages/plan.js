@@ -12,7 +12,7 @@ export const MINUTES = { lesson: 40, mock: 150, outsideExam: 150, finalReview: 1
 export const MOCKS = 4;
 /** The AWS page with the official practice material. The exam page of AWS links to it (read on 26 December 2026). */
 export const OUTSIDE_EXAM_URL = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
-const REVIEW_SHARE = 0.2; // daily recall and card reviews
+const REVIEW_SHARE = 0.4; // daily recall and card reviews. From a simulation of every study day, December 2026
 const MAX_HOURS = 80;     // a week
 const MAX_DAYS = 5 * 365; // a target like the year 9999 would freeze the page
 const SPARE_DAYS = 7;     // in a calculated target date, so that one missed week is not a problem

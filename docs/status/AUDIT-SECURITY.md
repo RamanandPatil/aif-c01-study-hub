@@ -56,6 +56,10 @@ Security and architecture review of the site code, saved progress, offline copy,
 - **Monthly link check:** `scripts/check-links.mjs`. Only a page that answers 404 or 410 three times counts as dead and opens an issue. When more than a quarter of the links cannot be opened, the run fails and reports nothing.
 - **Fixed on the way:** the message "No connection to the site" could stay for up to a minute after the connection was back, because each file of a page made the site wait longer.
 
+## Plan: more time for reviews
+
+The study plan review simulated every study day and found that reviews need more than the planned 20% of the time. `REVIEW_SHARE` is now 40%, about 103 hours in total. From 27 December 2026: 3 h a week ends 31 August 2027, 5 h ends 27 May, 6 h ends 3 May, 8 h ends 3 April. Saved progress version 5 moves a calculated target to match. A date that the learner chose stays.
+
 ## Requests
 
 None.
