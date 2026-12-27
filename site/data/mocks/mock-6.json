@@ -2111,7 +2111,7 @@
         {
           "id": "d",
           "text": "Stop all requests today, because a Legacy model no longer answers",
-          "explanation": "A current user can normally continue until the end-of-life date. This gives time for tests."
+          "explanation": "Customers who use the model regularly can normally continue until the end-of-life date. This gives time for tests."
         }
       ],
       "correct": [

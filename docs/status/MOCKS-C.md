@@ -33,9 +33,18 @@ The owner of the site code agreed to these lines in this pull request.
 | `scripts/lib/validate.mjs` | The text of one warning says "mocks 1 to 6" |
 | `docs/SPEC.md` | Two lines with the number of mocks: 6 x 65 = 390 |
 
+## Independent review (2026-12-27)
+
+A second reviewer, who did not write the questions, checked both mocks.
+
+- All 130 questions solved without the saved answers: 0 mismatches. All explanations and calculations read: no error.
+- Compared with all other questions on the site: no copy.
+- 52 cited pages opened, among them the 16 that were new on the site. The other links come from earlier audits.
+- Fixed: one source each in M5-Q14, M5-Q19 and M5-Q48 did not support the point, and an explanation in M6-Q48 now says that only regular users keep a Legacy model.
+
 ## Next
 
-Nothing in this package. An independent audit should solve both mocks again.
+Nothing in this package.
 
 ## Decisions
 

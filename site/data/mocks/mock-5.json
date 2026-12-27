@@ -590,7 +590,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-shapley-values.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
       ],
       "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
@@ -804,7 +804,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06-bp01.html"
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/"
       ],
       "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
@@ -2099,7 +2099,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-multi-region-fundamentals/fundamental-1.html"
       ],
       "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
