@@ -24,10 +24,8 @@ Security and architecture review of the site code, saved progress, offline copy,
 
 ## Known limits
 
-- The `main` branch has no protection. This is a repo setting, so Ramanand decides.
 - All GitHub Pages sites of one account share one browser storage. Another project page under `ramanandpatil.github.io` could read or change the progress. Only an own domain separates them.
 - GitHub Pages cannot send security headers, so the policy is in `index.html`. It cannot forbid that another site shows this one in a frame.
-- The browser tests run only by hand, not on GitHub, because Playwright is a third-party package.
 
 ## Not verified
 
@@ -50,6 +48,13 @@ Security and architecture review of the site code, saved progress, offline copy,
 
 - It shows bare addresses. Page titles, or sources for one section of a lesson, need a new optional field in `CONTENT_SCHEMA.md` and `validate.mjs`. Ramanand must approve that.
 - Its label says "AWS sources", but some links are not AWS, for example `www.appsflyer.com` and `www.business.qld.gov.au`. Show AWS links and other links apart.
+
+## Follow-up: ideas 2, 3 and 4 are built
+
+- **Combine progress:** the rules are in `js/core/merge.js`. Both devices end with the same data, and combining twice changes nothing. A running mock is not copied, because it would end on both devices.
+- **Browser tests on every pull request:** the job `browser` in `validate.yml`. Playwright is installed only there, in a fixed version.
+- **Monthly link check:** `scripts/check-links.mjs`. Only a page that answers 404 or 410 three times counts as dead and opens an issue. When more than a quarter of the links cannot be opened, the run fails and reports nothing.
+- **Fixed on the way:** the message "No connection to the site" could stay for up to a minute after the connection was back, because each file of a page made the site wait longer.
 
 ## Requests
 

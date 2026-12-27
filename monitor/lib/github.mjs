@@ -1,8 +1,9 @@
-// The few GitHub calls the monitor needs. Every failed call throws, because the
+// The few GitHub calls the exam monitor and the link check need. Every failed call throws, because the
 // monitor must not save a change that nobody was told about.
 
 const LABELS = {
   'exam-update': { color: 'b60205', description: 'AWS changed the AIF-C01 exam guide or a related page' },
+  'dead-link': { color: 'd93f0b', description: 'An outside link on the site does not work any more' },
   'monitor-broken': { color: 'fbca04', description: 'The exam monitor cannot read an AWS page' },
 };
 

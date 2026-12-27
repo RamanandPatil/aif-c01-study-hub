@@ -241,7 +241,7 @@ Drill these often:
     ├── deploy.yml
     ├── validate.yml
     ├── exam-monitor.yml
-    └── link-check.yml            started by hand, opens every outside link
+    └── link-check.yml            monthly: opens every outside link
 ```
 
 ## Built for parallel work
@@ -291,7 +291,7 @@ Every page must also have:
 
 - Save progress in the browser (`localStorage`), with a version number and safe upgrades when the format changes.
 - Tell me clearly on the Settings page that progress stays on that one device and browser, and is lost if I clear browser data.
-- **Export / Import** as a JSON file, so I can move between phone and laptop and keep backups. Remind me to export every 7 days.
+- **Export / Import** as a JSON file, so I can move between phone and laptop and keep backups. An import can combine the progress of both devices, or replace the progress on this one. Remind me to export every 7 days.
 - Track progress by stable content ID, so content updates never wipe my history. Never reuse an ID for different content.
 
 ## Working with Claude from the site
@@ -456,7 +456,7 @@ The text for the optional weekly Claude check is in `WORK_PLAN.md`.
 
 **`deploy.yml`:** runs on push to `main` and on `workflow_dispatch`. It validates first, then publishes only the `site/` folder with the official GitHub Pages actions. Look up the current major version of each action before you write it. As of December 2026 they are `checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v5` and `deploy-pages@v5`. If validation fails, nothing is published and the old site stays live.
 
-**`validate.yml`:** runs on every PR. `validate-content.mjs` must fail when:
+**`validate.yml`:** runs on every PR. It also runs the browser tests, with Playwright installed only on GitHub. `validate-content.mjs` must fail when:
 
 - A JSON file is broken or a required field is missing
 - An ID is duplicated, or points to an objective that does not exist

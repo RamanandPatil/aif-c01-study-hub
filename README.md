@@ -41,7 +41,10 @@ If the Deploy run fails at the "deploy" step, check step 2 first. Then open the 
 
 ### If you protect the main branch
 
-The exam monitor saves its results with a commit to `main`. A branch rule that requires pull requests can block that commit. Leave `main` without that rule, or let GitHub Actions bypass it.
+The exam monitor saves its results with a commit to `main`. In **Settings > Rules > Rulesets**, use only **Restrict deletions** and **Block force pushes**. These rules block the monitor or your own merges:
+
+- **Restrict updates** and **Require a pull request before merging**: the monitor cannot save. You also cannot approve your own pull request.
+- **Require deployments to succeed**: the site is published only after a merge, so this can never pass before it.
 
 ## Use it on your computer
 
@@ -54,6 +57,7 @@ npm run validate    check all content files
 npm run status      count content against the minimum amounts
 npm run smoke       open every page in a browser: phone, desktop, light, dark (needs Playwright)
 npm run monitor -- --dry-run    check the AWS exam pages, and save nothing
+npm run links       open every outside link and list the dead ones
 ```
 
 These tests use the site like a learner. They also need Playwright:
@@ -78,9 +82,9 @@ node tests/extras/browser.mjs    reference pages, printing, offline use
 | `tests/` | Tests |
 | `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
 
-To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
+To change content, edit the JSON file, run `npm run validate`, and open a pull request. Every pull request is checked, also in a browser. A merge to `main` publishes the site. If a check fails, the old site stays live. If you add a file to `site/`, add it to the list in `site/sw.js` too, or it is missing offline.
 
-Links to AWS pages can break. Start **Actions > Link check > Run workflow** now and then. It opens every outside link once and lists the ones that do not work. A link that works can still lead to a page that says something else, so read the page before you use it as a source.
+Links to AWS pages can break. On the first day of each month the **Link check** opens every outside link, and opens an issue with the label `dead-link` when a page is gone. You can also start it by hand under **Actions > Link check > Run workflow**. The run also lists links that moved or that could not be opened. A link that works can still lead to a page that says something else, so read the page before you use it as a source.
 
 ## When AWS changes the exam
 
@@ -89,6 +93,8 @@ The exam monitor opens a GitHub issue with the label `exam-update`, and the **Up
 ## Your progress
 
 Progress stays in one browser on one device. It is lost if you clear the browser data. Content updates do not touch it, because it is saved by content ID. To move to another device, use **Export** and **Import** in Settings.
+
+You study on a phone and a laptop? Export on the first, import the file on the second and choose **Combine both**. Then export on the second and combine on the first. Both now have all answers, lessons, reviews, notes and mock exams. Each device keeps its own study goal, and a mock exam that is still running is not copied. **Replace it** deletes the progress of the device and uses only the file.
 
 ## Disclaimer
 

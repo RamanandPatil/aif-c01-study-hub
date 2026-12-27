@@ -4,6 +4,7 @@
 // VERSION and add one step to MIGRATIONS. Never edit an old step.
 
 import { addDays, dayString, daysBetween, isDay } from './dates.js';
+import { mergeProgress } from './merge.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
@@ -270,6 +271,13 @@ export function createStore(storage, now = () => new Date()) {
     /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */
     importText(text) {
       return replaceAll(this.readBackup(text));
+    },
+
+    /** Adds the progress of a backup file to the progress of this device. Throws like importText(). */
+    mergeText(text) {
+      const backup = this.readBackup(text);
+      read(); // another tab may have saved since
+      return replaceAll({ ...mergeProgress(progress, backup), updatedAt: now().toISOString() });
     },
 
     /** Deletes everything, also the copy of progress that could not be read. */

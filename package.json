@@ -12,6 +12,7 @@
     "validate": "node scripts/validate-content.mjs",
     "status": "node scripts/status.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "links": "node scripts/check-links.mjs",
     "monitor": "node scripts/check-exam-updates.mjs"
   }
 }
