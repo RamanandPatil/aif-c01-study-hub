@@ -90,6 +90,60 @@ add('every detail page opens on a phone, and fits', async () => {
   await page.context().close();
 });
 
+add('references: lessons, sections, notes, cards, clues and glossary link to AWS', async () => {
+  const page = await open();
+  const links = (selector) => page.locator(`${selector} a[target="_blank"]`);
+  await go(page, '#/learn/1.1.1');
+  const list = page.getByRole('region', { name: 'Official AWS references' });
+  assert.match(await list.locator('a').first().getAttribute('href'), /ai-practitioner-01-domain1\.html$/);
+  assert.equal(await list.locator('a').count(), files['lessons/1.1.json'].items[0].sourceUrls.length + 1);
+  for (const name of ['terms', 'services']) await page.locator('summary', { hasText: `AWS references for these ${name}` }).click();
+  assert.ok(await links('.lesson .sources').count() >= 4);
+  await look(page, 'references-lesson');
+  await go(page, '#/learn/1.3.6'); // some of its sources are not from AWS
+  await page.getByText('Other sources, not from AWS').waitFor();
+  await look(page, 'references-other');
+  await go(page, '#/learn/2.1');
+  assert.match(await links('main').first().getAttribute('href'), /domain2\.html$/);
+  await look(page, 'references-task');
+  await go(page, '#/learn');
+  assert.equal(await links('main').count(), 5);
+  await go(page, '#/notes/1.1');
+  assert.equal(await page.locator('.note .sources').count(), 5);
+  await page.locator('.note .sources summary').first().click();
+  await look(page, 'references-notes');
+  await go(page, '#/flashcards/1.1.1');
+  await button(page, 'Start').click();
+  assert.equal(await page.locator('.sources').count(), 0, 'nothing before the answer');
+  await button(page, 'Show answer').click();
+  await page.locator('.flashcard .sources summary').click();
+  await look(page, 'references-card');
+  await go(page, '#/memory');
+  assert.ok(await page.locator('.mnemonic .sources').count() > 20);
+  await button(page, 'Start 10 clues').click();
+  await button(page, 'Show the answer').click();
+  await page.locator('.clue-answer .sources summary').click();
+  await look(page, 'references-clue');
+  await go(page, '#/search');
+  await page.locator('.letter > summary').nth(1).click();
+  await page.locator('.letter[open] .sources summary').first().click();
+  await look(page, 'references-glossary');
+  await go(page, '#/search?q=overfitting');
+  await page.locator('.found .sources summary').first().click();
+  await look(page, 'references-search');
+  await page.context().close();
+});
+
+add('references: a lesson opens without the glossary and the services list', async () => {
+  const page = await open({}, true);
+  await page.route(/data\/(glossary|services)\.json/, (route) => route.fulfill({ status: 503, body: '' }));
+  await go(page, '#/learn/1.1.1');
+  await page.getByRole('region', { name: 'Official AWS references' }).waitFor();
+  assert.equal(await page.locator('.state-error').count(), 0);
+  assert.equal(await page.locator('.lesson .sources').count(), 0);
+  await page.context().close();
+});
+
 add('compare: answer the questions of one set', async () => {
   const page = await open();
   await go(page, '#/compare/CMP-pricing-modes');
@@ -157,7 +211,7 @@ add('final 48 hours: weak cards and a checklist that saves', async () => {
     store.update((p) => { recordCard(p, 'F-1.1.1-02', 'again'); });
   });
   await go(page, '#/final48');
-  await page.locator('.explained summary').click();
+  await page.locator('.explained > summary').click();
   await page.locator('.checklist input').first().check();
   await look(page, 'final48');
   await page.reload();

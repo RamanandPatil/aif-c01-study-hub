@@ -104,6 +104,7 @@ const FILES = [
   'js/core/ids.js',
   'js/core/pages.js',
   'js/core/readiness.js',
+  'js/core/references.js',
   'js/core/review.js',
   'js/core/router.js',
   'js/core/scoring.js',

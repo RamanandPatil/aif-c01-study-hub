@@ -1,6 +1,7 @@
 // #/notes is the list of tasks, #/notes/1.1 the short notes of one task and the learner's own notes.
 import { active, indexSyllabus, loadLessons, loadSyllabus } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { store } from '../core/store.js';
 import { emptyState, h, inline, pageHeader, verifyBadge } from '../core/ui.js';
 import { reviewFlags, save } from './quiz.js';
@@ -68,7 +69,8 @@ export async function render(root, { page, params }) {
         h('h2', {}, h('a', { href: `#/learn/${id}` }, `${id} ${lesson.title}`), ' ', verifyBadge(lesson, flags)),
         h('p', {}, inline(lesson.oneSentence)),
         h('ul', {}, lesson.rememberThis.map((text) => h('li', {}, inline(text)))),
-        h('p', {}, h('strong', {}, 'Memory hook: '), inline(lesson.memoryHook)));
+        h('p', {}, h('strong', {}, 'Memory hook: '), inline(lesson.memoryHook)),
+        sourceList(lesson.sourceUrls));
     }),
     ...(missing.length ? [h('p', { class: 'state' }, `Not written yet: ${missing.map((objective) => `${objective.id} ${objective.title}`).join(', ')}.`)] : []),
     own.element,
