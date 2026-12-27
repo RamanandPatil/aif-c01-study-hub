@@ -241,9 +241,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/digital-sovereignty-lens/dssec07-bp02.html",
+        "https://aws.amazon.com/what-is/data-masking/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is tokenization in data security?",
@@ -349,9 +350,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+        "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "Direct or indirect prompt injection: what is the difference?",
@@ -409,9 +411,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-auto-agents.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is excessive agency?",
@@ -546,9 +549,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/model-inference.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What is output validation?",

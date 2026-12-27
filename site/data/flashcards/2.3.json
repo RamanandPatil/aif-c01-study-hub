@@ -292,7 +292,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/service-tiers/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

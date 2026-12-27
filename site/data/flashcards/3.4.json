@@ -86,9 +86,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-semantic-robustness-evaluation.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "In automatic model evaluation, what does robustness measure?",
@@ -300,9 +301,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A model has great test scores, but the business sees no benefit. What is a likely cause?",
@@ -379,9 +381,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
-        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/"
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available/",
+        "https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service scores agents by session, trace and tool call?",
@@ -411,9 +414,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/online-evaluations.html",
-        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-demand-evaluations.html"
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-demand-evaluations.html",
+        "https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "Online and on-demand evaluation of agents: what is the difference?",

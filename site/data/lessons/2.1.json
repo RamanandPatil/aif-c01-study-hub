@@ -21,7 +21,9 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html",
         "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html",
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-reel.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

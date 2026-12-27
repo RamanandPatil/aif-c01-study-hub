@@ -20,7 +20,9 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/mlops-checklist/training.html",
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
+        "https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-canvas-for-exploratory-data-analysis/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-transform.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -266,7 +268,8 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/sagemaker/latest/dg/data-prep.html",
-            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+            "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html",
+            "https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-canvas-for-exploratory-data-analysis/"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
@@ -1336,7 +1339,9 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
         "https://aws.amazon.com/sagemaker/ai/features/",
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/management-governance.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1532,7 +1537,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://aws.amazon.com/what-is/mlops/"
+            "https://aws.amazon.com/what-is/mlops/",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/introduction.html"
           ],
           "lastVerified": "2026-12-26",
           "guideVersion": "1.2",

@@ -13,12 +13,13 @@
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
         "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
         "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
-        "https://docs.aws.amazon.com/artifact/",
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
         "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+        "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -243,9 +244,9 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/artifact/"
+            "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "recall",
@@ -382,9 +383,11 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://aws.amazon.com/smart-business/resources-for-smb/data-lifecycle-management/",
+        "https://aws.amazon.com/compare/the-difference-between-monitoring-and-observability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Data governance strategies",
       "minutes": 14,
@@ -586,7 +589,7 @@
       },
       "memoryHook": "**Residency = address. Retention = expiry date. Logging = diary. Monitoring = smoke alarm. Observation = detective.**",
       "rememberThis": [
-        "Lifecycle: collect, store, use, archive, delete, with a rule for each stage.",
+        "Lifecycle: create or collect, store, use and share, archive, delete, with a rule for each stage.",
         "Residency = where. Retention = how long.",
         "S3 Lifecycle moves or deletes. S3 Object Lock prevents deletion.",
         "Geographic inference keeps processing in an area. Global does not.",
@@ -743,9 +746,10 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
         "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/",
         "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/",
-        "https://aws.amazon.com/what-is/human-in-the-loop/"
+        "https://aws.amazon.com/what-is/human-in-the-loop/",
+        "https://aws.amazon.com/blogs/security/ai-lifecycle-risk-management-iso-iec-420012023-for-ai-governance/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Governance processes",
       "minutes": 15,
@@ -1055,9 +1059,10 @@
           "status": "verified",
           "sourceUrls": [
             "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+            "https://aws.amazon.com/blogs/security/ai-lifecycle-risk-management-iso-iec-420012023-for-ai-governance/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",

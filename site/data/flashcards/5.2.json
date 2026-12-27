@@ -40,9 +40,9 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/artifact/"
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "which-service",
       "front": "Which AWS service gives you SOC and ISO reports about AWS?",
@@ -103,10 +103,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/artifact/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "An auditor asks about your own application. Is a report from AWS Artifact enough?",
@@ -136,13 +136,14 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+        "https://aws.amazon.com/smart-business/resources-for-smb/data-lifecycle-management/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "Name the main stages of the data lifecycle.",
-      "back": "Collect, store, use, archive, delete."
+      "back": "Create or collect, store, use and share, archive, delete."
     },
     {
       "id": "F-5.2.2-03",
@@ -197,10 +198,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
+        "https://aws.amazon.com/compare/the-difference-between-monitoring-and-observability/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "difference",
       "front": "Monitoring or observation: what is the difference?",
@@ -258,13 +259,14 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+        "https://aws.amazon.com/blogs/security/ai-lifecycle-risk-management-iso-iec-420012023-for-ai-governance/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "definition",
       "front": "What does \"review cadence\" mean?",
-      "back": "How often a review takes place, for example each quarter and after every incident."
+      "back": "How often a review takes place, for example once a year and after every major change or incident."
     },
     {
       "id": "F-5.2.3-05",
@@ -274,9 +276,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/shadow-generative-ai.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "Employees paste customer data into a public chat tool. What are the two basic governance answers?",
