@@ -137,6 +137,9 @@ test('next actions: always three, and they fit the result', () => {
   }
   assert.match(actions(30, 0)[0].text, /35 questions had no answer/);
   assert.match(actions(65, 0)[0].text, /Take Mock exam 2/);
+  const outside = nextActions({ attempt: {}, wrong: [], objectives, nextMock: 3, outsideNext: true });
+  assert.match(outside[0].text, /official practice exam/);
+  assert.match(outside[1].text, /Take Mock exam 3/);
   assert.match(actions(0, 65)[0].href, /^#\/learn\/\d\.\d\.\d$/);
 });
 

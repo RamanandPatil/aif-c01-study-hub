@@ -64,6 +64,14 @@ The study plan review simulated every study day and found that reviews need more
 
 A mock has only about 9 questions in Domain 4 and in Domain 5. With 9, 2 mistakes gave 77% and failed the old rule of 85% in every mock. Ramanand decided on 27 December 2026 to add the last 3 mocks together: at most 4 mistakes in 27. The rule of 90% in each of the 3 mocks stays.
 
+## Plan: official exam after mock 2, labs, and reserve mocks
+
+Ramanand approved these on 27 December 2026.
+
+- The official AWS practice exam comes after mock 2, in the plan and in the next actions of a mock report.
+- Each week shows about one optional lab, once its lessons are done or planned. Labs take about 7 hours in all and are **not** in the hours of the plan, because the exam has no hands-on part.
+- Every plan has 4 mocks. A mock below 90%, or a domain below 85%, adds a new mock if one exists. So mocks 5 and 6 are a reserve and do not move the target date of a new learner.
+
 ## Requests
 
 None.

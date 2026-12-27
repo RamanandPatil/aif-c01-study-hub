@@ -16,6 +16,7 @@ import {
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
+import { OUTSIDE_AFTER, OUTSIDE_EXAM_URL } from './plan.js';
 import { choice, choices, domainScores, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -104,7 +105,7 @@ export function mistakePattern(wrong) {
 }
 
 /** The three most useful next steps: [{ text, href, link }]. */
-export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
+export function nextActions({ attempt, wrong, objectives, nextMock = null, outsideNext = false }) {
   const actions = [];
   const missed = {};
   for (const { question } of wrong) missed[mainObjective(question)] = (missed[mainObjective(question)] ?? 0) + 1;
@@ -126,6 +127,7 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
   if (wrong.length) actions.push({ text: 'Retest your mistakes. Each needs one correct answer to a different question.', href: '#/mistakes', link: 'Open Mistakes' });
+  if (outsideNext) actions.push({ text: 'Take the official practice exam on AWS Skill Builder before your next mock. It can show gaps that this site misses.', href: OUTSIDE_EXAM_URL, link: 'Open AWS Skill Builder' });
   if (nextMock) actions.push({ text: `Take ${mockTitle(`mock-${nextMock}`)} when your mistakes are fixed.`, href: `#/mock/${nextMock}`, link: `Open mock ${nextMock}` });
   actions.push(
     { text: 'See what is still missing before you book the exam.', href: '#/progress', link: 'Open Progress' },
@@ -389,6 +391,7 @@ async function reportPage(root, { number, file, time, syllabus }) {
   const counts = firstAttempts(store.get().mocks).includes(attempt);
   const taken = new Set(store.get().mocks.map((mock) => mock.mockId));
   const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`)) ?? null;
+  const outsideNext = taken.size >= OUTSIDE_AFTER && !store.get().outsideExamPassedAt;
   const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
   const missing = (attempt.total ?? questions.length) - questions.length;
   const summary = h('div', {});
@@ -404,8 +407,8 @@ async function reportPage(root, { number, file, time, syllabus }) {
         h('p', { class: 'soft' }, 'The site makes a first guess. Correct it below each wrong answer, because only you know the reason.'),
       ] : []),
       h('h2', {}, 'Your next three actions'),
-      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock }).map(({ text, href, link }) =>
-        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href }, link)))));
+      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock, outsideNext }).map(({ text, href, link }) =>
+        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href, rel: 'noopener' }, link)))));
   }
   drawSummary();
 
