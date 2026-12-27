@@ -228,9 +228,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -271,9 +272,9 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+        "https://aws.amazon.com/what-is/open-weight-model/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -490,9 +491,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-deployment.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -533,9 +535,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "https://aws.amazon.com/compliance/shared-responsibility-model/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -576,9 +579,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -974,9 +978,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/mlops/"
+        "https://aws.amazon.com/what-is/mlops/",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",

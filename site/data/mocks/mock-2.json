@@ -1329,9 +1329,9 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1878,9 +1878,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",

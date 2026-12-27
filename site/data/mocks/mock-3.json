@@ -2138,9 +2138,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
-        "https://aws.amazon.com/what-is/structured-data/"
+        "https://aws.amazon.com/what-is/structured-data/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "recall",
@@ -2711,9 +2712,10 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html",
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
+        "https://docs.aws.amazon.com/pdfs/whitepapers/latest/ml-best-practices-healthcare-life-sciences/ml-best-practices-healthcare-life-sciences.pdf"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
