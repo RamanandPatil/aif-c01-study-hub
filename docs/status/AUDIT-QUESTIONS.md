@@ -52,15 +52,20 @@ Better source added or used instead:
 | M4-Q14 | Delete data after different times |
 | M4-Q40 | Postal code can stand in for a removed attribute |
 
+## Same bad links in other content
+
+Fixed in the same pull request, because Ramanand's production review covers these files. Only the link changed, so `lastVerified` stays as it was.
+
+| Item | Now |
+|---|---|
+| L-3.1.6, L-3.2.4, L-5.1.4, F-5.1.4-06 | Generative AI Lens, GENSEC05-BP01: least privilege, user confirmation, excessive agency |
+| G-soc-report, BX-compliance-words | "What is AWS Artifact?": download of SOC and ISO reports |
+
 ## Requests
 
-Files of other packages with the same bad links. Not changed here.
-
-| Item | Link | Suggested link |
-|---|---|---|
-| L-3.1.6, L-3.2.4, L-5.1.4, F-5.1.4-06 | `.../security-reference-architecture-generative-ai/gen-auto-agents.html` | `https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensec05-bp01.html`, if it fits the text |
-| G-soc-report, BX-compliance-words | `https://docs.aws.amazon.com/artifact/` | `https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html` |
-| F-4.1.5-05 | Its sources do not describe the exact case | Add the finance fairness paper that M4-Q40 now cites |
+| Item | Request |
+|---|---|
+| F-4.1.5-05 | Its sources do not describe the exact case. Add the finance fairness paper that M4-Q40 now cites |
 
 ## Facts not verified
 
@@ -68,4 +73,4 @@ None in the questions. All 799 stay `verified`.
 
 ## Next
 
-Ramanand reviews and merges the pull request. Then fix the links under "Requests".
+Ramanand reviews and merges the pull request. Then add the source under "Requests".
