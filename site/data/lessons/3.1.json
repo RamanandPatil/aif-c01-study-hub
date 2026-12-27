@@ -1705,7 +1705,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/introduction.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/orchestration-models.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-auto-agents.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensec05-bp01.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

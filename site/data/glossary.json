@@ -4213,7 +4213,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/security-compliance/",
-        "https://docs.aws.amazon.com/artifact/"
+        "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       ],
       "lastVerified": "2026-12-25",
       "guideVersion": "1.2",

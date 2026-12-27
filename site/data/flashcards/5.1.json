@@ -412,7 +412,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/owasp-top-ten.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/gen-auto-agents.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensec05-bp01.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
