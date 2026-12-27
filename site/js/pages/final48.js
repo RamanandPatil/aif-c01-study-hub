@@ -2,12 +2,13 @@
 import { active, indexSyllabus, loadCheatsheets, loadFlashcards, loadLessons, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { ID_PATTERNS, domainOf, mainObjective, taskOf } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { goalOf, strength } from '../core/review.js';
 import { store } from '../core/store.js';
 import { h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
 import { linkList } from './compare.js';
 import { checklist } from './labs.js';
-import { loadForObjectives, reviewFlags, save, sourceList } from './quiz.js';
+import { loadForObjectives, reviewFlags, save } from './quiz.js';
 
 const CARD_LIMIT = 20;
 
@@ -116,7 +117,7 @@ export async function render(root, { page }) {
     weakest.length ? h('p', {}, 'The cards you got wrong most often. Say the answer, then open it.')
       : h('p', {}, 'None yet. Cards that you mark "Again" in Flashcards appear here.'),
     ...weakest.map((card) => h('details', { class: 'explained' }, h('summary', {}, h('span', {}, inline(card.front))),
-      h('p', {}, h('strong', {}, inline(card.back)), ' ', verifyBadge(card, flags)))),
+      h('p', {}, h('strong', {}, inline(card.back)), ' ', verifyBadge(card, flags)), sourceList(card.sourceUrls))),
     h('div', { class: 'row' }, h('a', { class: 'button', href: '#/flashcards/weak' }, 'Review cards of my weak areas')),
   ].filter(Boolean));
 }

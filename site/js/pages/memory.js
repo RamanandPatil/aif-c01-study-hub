@@ -1,6 +1,7 @@
 // Mnemonics, and the "clue word to answer" trainer: say the answer first, then look.
 import { active, loadMnemonics, loadSyllabus } from '../core/data.js';
 import { domainOf, mainObjective } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, h, inline, pageHeader, verifyBadge } from '../core/ui.js';
@@ -66,7 +67,7 @@ export async function render(root, { page }) {
         onclick() {
           const answer = h('div', { class: 'clue-answer', tabindex: '-1' },
             h('p', { class: 'clue' }, h('strong', {}, inline(clue.answer))), h('p', {}, inline(clue.why)),
-            verifyBadge(clue, flags), lessonLinks(clue.objectiveIds));
+            verifyBadge(clue, flags), lessonLinks(clue.objectiveIds), sourceList(clue.sourceUrls));
           card.append(answer);
           show.replaceWith(h('div', { class: 'row', role: 'group', 'aria-label': 'Did you know it?' },
             h('button', { type: 'button', class: 'button', onclick: () => mark(clue, true) }, 'I knew it'),
@@ -95,7 +96,7 @@ export async function render(root, { page }) {
     const found = mnemonics.filter(inDomain(select.value));
     clear(list).append(...(found.length ? found.map((item) => h('article', { class: 'mnemonic' },
       h('h3', {}, item.title, ' ', verifyBadge(item, flags)),
-      h('p', { class: 'hook' }, inline(item.hook)), h('p', {}, inline(item.explains)), lessonLinks(item.objectiveIds)))
+      h('p', { class: 'hook' }, inline(item.hook)), h('p', {}, inline(item.explains)), lessonLinks(item.objectiveIds), sourceList(item.sourceUrls)))
       : [h('p', {}, 'No mnemonic for this topic. Each lesson has its own memory hook.')]));
   }
 

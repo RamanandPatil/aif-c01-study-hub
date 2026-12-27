@@ -52,8 +52,11 @@
 .is-wrong .icon, .is-wrong .marked-tag { color: var(--wrong); }
 .marked-tag { font-weight: 700; font-size: .9375rem; }
 .sources summary { display: list-item; align-content: center; min-height: var(--tap); cursor: pointer; }
-.sources li { overflow-wrap: anywhere; }
-.sources a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.sources ul { margin-top: .25rem; }
+.sources li { padding: .125rem 0; overflow-wrap: anywhere; }
+.sources a { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); }
+.sources small { display: block; margin-top: -.25rem; font-size: .9375rem; color: var(--pencil-soft); }
+.sources .sources-other { margin: 1rem 0 .25rem; font-size: 1rem; font-weight: 700; }
 
 /* --- Result --- */
 .score { font-size: 1.3rem; }

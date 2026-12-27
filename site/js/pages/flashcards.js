@@ -2,6 +2,7 @@
 import { indexSyllabus, loadFlashcards, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { ID_PATTERNS, domainOf, mainObjective } from '../core/ids.js';
+import { sourceList } from '../core/references.js';
 import { applyReview, dueItems, dueOn, goalOf, interleave, recordCard } from '../core/review.js';
 import { shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
@@ -117,7 +118,8 @@ export async function render(root, { page, params, query, isCurrent }) {
           show();
         };
         const back = h('div', { class: 'back', tabindex: '-1' }, h('p', {}, inline(card.back)),
-          h('div', { class: 'row' }, verifyBadge(card, flags), h('a', { class: 'link-row', href: `#/learn/${mainObjective(card)}` }, `Lesson ${mainObjective(card)}`)));
+          h('div', { class: 'row' }, verifyBadge(card, flags), h('a', { class: 'link-row', href: `#/learn/${mainObjective(card)}` }, `Lesson ${mainObjective(card)}`)),
+          sourceList(card.sourceUrls));
         flip.replaceWith(h('div', { class: 'grades', role: 'group', 'aria-label': 'How well did you know it?' }, GRADES.map(([value, label], i) =>
           h('button', { type: 'button', class: `button${value === 'good' ? '' : ' button-quiet'}`, onclick: () => grade(value) },
             h('span', {}, label), h('small', {}, value === 'again' ? 'repeat now' : inDays(daysBetween(today, dueOn(applyReview(record, value, { today, examDate }), examDate))),

@@ -1,10 +1,11 @@
 // Comparison tables with their deciding clue and test questions. Also exports the small
 // parts that every reference page uses. Their styles are in css/pages/compare.css.
 import { active, loadComparisons, loadSyllabus } from '../core/data.js';
+import { sourceList } from '../core/references.js';
 import { pickQuestions } from '../core/review.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, pageHeader, verifyBadge } from '../core/ui.js';
-import { newSession, playQuestions, resultView, reviewFlags, sourceList } from './quiz.js';
+import { newSession, playQuestions, resultView, reviewFlags } from './quiz.js';
 
 const DRILL_COUNT = 10;
 
@@ -23,7 +24,7 @@ export const lessonLinks = (objectiveIds) => h('div', { class: 'chips' }, h('spa
 export const itemFooter = (item, flags) => [
   verifyBadge(item, flags),
   item.objectiveIds.length > 0 && lessonLinks(item.objectiveIds),
-  item.sourceUrls.length > 0 && sourceList(item.sourceUrls),
+  sourceList(item.sourceUrls),
 ];
 
 export function notFound(root, page, id) {

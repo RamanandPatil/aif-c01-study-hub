@@ -1,10 +1,11 @@
 // #/learn is the list, #/learn/1.1 one task, #/learn/1.1.1 one lesson with its check.
-import { active, indexSyllabus, loadLessons, loadQuestions, loadSyllabus } from '../core/data.js';
-import { mainObjective } from '../core/ids.js';
+import { active, indexSyllabus, loadGlossary, loadLessons, loadQuestions, loadServices, loadSyllabus } from '../core/data.js';
+import { domainOf, mainObjective } from '../core/ids.js';
+import { describe, examGuideUrl, matchReferences, sectionReferences, sourceGroups } from '../core/references.js';
 import { completeLesson, mastery, pickQuestions } from '../core/review.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, pageHeader, paragraphs, toast, verifyBadge } from '../core/ui.js';
-import { copyButton, loadForObjectives, newSession, playQuestions, resultView, reviewFlags, sourceList } from './quiz.js';
+import { copyButton, loadForObjectives, newSession, playQuestions, resultView, reviewFlags } from './quiz.js';
 
 const STATES = { empty: 'Not started', part: 'Started', full: 'Mastered' };
 const CHECK_SIZE = 3;
@@ -61,6 +62,11 @@ function objectiveList(task, progress) {
   }));
 }
 
+const examGuideLink = (id) => {
+  const url = examGuideUrl(id);
+  return h('a', { class: 'link-row', href: url, rel: 'noopener', target: '_blank' }, `Official AWS ${describe(url).name.toLowerCase()}`);
+};
+
 function renderList(root, page, syllabus) {
   const progress = store.get();
   const all = syllabus.domains.flatMap((domain) => domain.tasks.flatMap((task) => task.objectives));
@@ -68,6 +74,7 @@ function renderList(root, page, syllabus) {
   root.append(pageHeader(page.title, page.about), h('p', {}, `${done} of ${all.length} lessons done.`),
     ...syllabus.domains.map((domain) => h('section', {},
       h('h2', { class: 'domain-title' }, `${domain.id} ${domain.title} `, h('span', { class: 'sheet-weight' }, `${domain.weight}%`)),
+      h('p', {}, examGuideLink(domain.tasks[0].id)),
       domain.tasks.map((task) => {
         const finished = task.objectives.filter((o) => progress.lessons[o.id]?.completedAt).length;
         return h('details', { class: 'task', open: finished > 0 && finished < task.objectives.length },
@@ -82,7 +89,22 @@ const section = (title, ...content) => h('section', {}, h('h2', {}, title), ...c
 const pairs = (list) => h('dl', { class: 'pairs' }, list.map(([term, ...text]) => h('div', {}, h('dt', {}, term), h('dd', {}, ...text))));
 const ASPECTS = { cost: 'Cost', speed: 'Speed', accuracy: 'Accuracy', risk: 'Risk' };
 
-function lessonBody(lesson) {
+/**
+ * AWS pages for the terms and services of a lesson, from the glossary and the services list.
+ * They are extra: when a file does not load, the lesson still opens, with its own references.
+ */
+async function sectionPages(lesson) {
+  const load = (loading) => loading.then((file) => active(file.items), (error) => { console.warn(error); return []; });
+  const [glossary, services] = await Promise.all([load(loadGlossary()), load(loadServices())]);
+  // The same word can mean something else in another domain, such as "agent".
+  const sameDomain = glossary.filter((item) => item.objectiveIds.some((id) => domainOf(id) === domainOf(mainObjective(lesson))));
+  return {
+    terms: matchReferences(lesson.terms.map((entry) => entry.term), sameDomain, (item) => item.term),
+    onAws: matchReferences(lesson.onAws.map((entry) => entry.service), services, (item) => item.name),
+  };
+}
+
+function lessonBody(lesson, pages) {
   const { steps, diagram } = lesson.howItWorks;
   return [
     section('In one sentence', h('p', { class: 'one-sentence' }, inline(lesson.oneSentence))),
@@ -90,11 +112,11 @@ function lessonBody(lesson) {
     section('How it works',
       h('ol', { class: 'steps' }, steps.map((step) => h('li', {}, h('strong', {}, inline(step.title)), h('p', {}, inline(step.text))))),
       diagram && h('pre', { role: 'img', 'aria-label': diagram.alt }, diagram.lines.join('\n'))),
-    lesson.terms.length > 0 && section('Terms', pairs(lesson.terms.map(({ term, meaning }) => [term, inline(meaning)]))),
+    lesson.terms.length > 0 && section('Terms', pairs(lesson.terms.map(({ term, meaning }) => [term, inline(meaning)])), sectionReferences('AWS references for these terms', pages.terms)),
     lesson.analogy && section('Analogy', ...paragraphs(lesson.analogy)),
     lesson.onAws.length > 0 && section('On AWS', pairs(lesson.onAws.map((entry) => [
       h('span', {}, entry.service, entry.listStatus !== 'in-scope' && h('span', { class: 'badge legacy' }, 'Legacy or unlisted')),
-      h('p', {}, inline(entry.what)), h('p', {}, h('strong', {}, 'Choose it when: '), inline(entry.chooseWhen))]))),
+      h('p', {}, inline(entry.what)), h('p', {}, h('strong', {}, 'Choose it when: '), inline(entry.chooseWhen))])), sectionReferences('AWS references for these services', pages.onAws)),
     section('Tradeoffs', pairs(lesson.tradeoffs.map(({ aspect, text }) => [ASPECTS[aspect] ?? aspect, inline(text)]))),
     section('Exam lens',
       h('h3', {}, 'Clue words'), pairs(lesson.examLens.clues.map(({ clue, pointsTo }) => [inline(clue), 'Points to: ', inline(pointsTo)])),
@@ -194,17 +216,21 @@ async function renderLesson(root, { objective, index, syllabus, isCurrent }) {
     }), nav);
     return;
   }
+  const pages = await sectionPages(lesson);
+  if (!isCurrent()) return;
   const state = h('span', {}, STATES[mastery(store.get(), objective.id).state]);
   root.append(
     crumb,
     h('header', { class: 'page-header' }, h('h1', {}, lesson.title),
       h('p', { class: 'meta' }, `${lesson.minutes} minutes. `, state, '. ', verifyBadge(lesson, flags))),
-    h('article', { class: 'lesson' }, ...lessonBody(lesson)),
+    h('article', { class: 'lesson' }, ...lessonBody(lesson, pages)),
     h('div', { class: 'row' }, copyButton('Explain differently', () => explainPrompt(lesson)), copyButton('Go deeper', () => deeperPrompt(lesson))),
     checkSection(lesson, { flags, syllabus, next, isCurrent, onState: (text) => { state.textContent = text; } }),
     teachBack(lesson, objective.terms),
-    sourceList(lesson.sourceUrls),
-    h('p', { class: 'meta' }, `Last checked: ${lesson.lastVerified}. Exam guide ${lesson.guideVersion}.`),
+    h('section', { class: 'sources', 'aria-labelledby': 'references' }, h('h2', { id: 'references' }, 'Official AWS references'),
+      h('p', {}, 'Read these pages when you want the details from AWS itself. Each link opens in a new tab.'),
+      sourceGroups([examGuideUrl(objective.id), ...lesson.sourceUrls]),
+      h('p', { class: 'meta' }, `Last checked: ${lesson.lastVerified}. Exam guide ${lesson.guideVersion}.`)),
     nav);
 }
 
@@ -217,7 +243,7 @@ export async function render(root, { page, params, isCurrent }) {
   if (objective) { await renderLesson(root, { objective, index, syllabus, isCurrent }); return; }
   const task = index.task(id);
   if (task) {
-    root.append(h('p', { class: 'crumb' }, h('a', { href: '#/learn' }, 'Learn'), ` / Task ${task.id}`), h('h1', {}, task.title), objectiveList(task, store.get()));
+    root.append(h('p', { class: 'crumb' }, h('a', { href: '#/learn' }, 'Learn'), ` / Task ${task.id}`), h('h1', {}, task.title), h('p', {}, examGuideLink(task.id)), objectiveList(task, store.get()));
     return;
   }
   root.append(pageHeader(page.title), emptyState({
