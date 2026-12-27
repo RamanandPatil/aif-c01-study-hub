@@ -121,7 +121,7 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
     actions.push({ text: `Study ${worst[0]} ${title} again. You missed ${count(worst[1], 'question')} on it.`, href: `#/learn/${worst[0]}`, link: `Open lesson ${worst[0]}` });
   }
   if (domain && domain[1].percent < DOMAIN_PASS) {
-    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}%.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
+    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}% over 3 mocks.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
   }
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
@@ -368,7 +368,7 @@ function startPage(root, { number, file, onStart }) {
       h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
       h('li', {}, 'You can move freely, change answers and flag questions. Everything is saved after each tap.'),
       h('li', {}, 'A blank counts as wrong. There is no penalty for a guess.'),
-      !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain.`)),
+      !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain over your last 3 mocks.`)),
     ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat mock exam ${number}` : 'Start the exam')]));
 }
 

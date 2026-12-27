@@ -60,6 +60,10 @@ Security and architecture review of the site code, saved progress, offline copy,
 
 The study plan review simulated every study day and found that reviews need more than the planned 20% of the time. `REVIEW_SHARE` is now 40%, about 103 hours in total. From 27 December 2026: 3 h a week ends 31 August 2027, 5 h ends 27 May, 6 h ends 3 May, 8 h ends 3 April. Saved progress version 5 moves a calculated target to match. A date that the learner chose stays.
 
+## Readiness: domains over 3 mocks together
+
+A mock has only about 9 questions in Domain 4 and in Domain 5. With 9, 2 mistakes gave 77% and failed the old rule of 85% in every mock. Ramanand decided on 27 December 2026 to add the last 3 mocks together: at most 4 mistakes in 27. The rule of 90% in each of the 3 mocks stays.
+
 ## Requests
 
 None.

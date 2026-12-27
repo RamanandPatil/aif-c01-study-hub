@@ -380,7 +380,7 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 Show "Ready to book" only when all of these are true:
 
 - 3 new full mocks in a row at 90% or higher
-- No domain below 85% in any of those mocks
+- No domain below 85% when those 3 mocks are added together
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
 - I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
