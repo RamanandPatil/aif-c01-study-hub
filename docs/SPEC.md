@@ -199,7 +199,7 @@ Drill these often:
 /
 ├── README.md                     setup, how to use, how to update
 ├── CLAUDE.md                     short rules every thread loads automatically
-├── package.json                  all commands: serve, test, validate, status, monitor
+├── package.json                  all commands: serve, test, validate, status, smoke, monitor
 ├── docs/
 │   ├── SPEC.md                   this file
 │   ├── WORK_PLAN.md              the work packages
@@ -226,16 +226,22 @@ Drill these often:
 │       └── monitor-status.json   written by the monitor
 ├── monitor/
 │   ├── sources.json              pages to watch
+│   ├── objective-map.json        objective IDs for the order on the AWS pages
+│   ├── lib/                      parts of the monitor script
 │   └── snapshots/                last known text of each page
 ├── scripts/
 │   ├── check-exam-updates.mjs
 │   ├── validate-content.mjs
-│   └── status.mjs                prints content counts against the minimum
+│   ├── status.mjs                prints content counts against the minimum
+│   ├── serve.mjs                 local web server
+│   ├── smoke.mjs                 opens every page in a browser
+│   └── lib/                      shared parts of the scripts
 ├── tests/<area>/
 └── .github/workflows/
     ├── deploy.yml
     ├── validate.yml
-    └── exam-monitor.yml
+    ├── exam-monitor.yml
+    └── link-check.yml            started by hand, opens every outside link
 ```
 
 ## Built for parallel work
@@ -255,7 +261,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my exam date and weekly hours. Rebuilds when I change either one. Warns me if it is not realistic. |
+| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
@@ -271,8 +277,8 @@ Several threads work on this repo at the same time, so the structure must preven
 | **Progress** | Mastery map of all 69 objectives, scores over time, mock history, study streak, readiness gate checklist. |
 | **Updates** | Exam guide version, date of the last check, detected changes, affected objectives, link to the GitHub issue. |
 | **Final 48 hours** | Top traps, all cheat sheets, my weakest cards, exam-day checklist. |
-| **Settings** | Exam date, weekly hours, theme, export / import / reset progress. |
-| **Search** | One search box over lessons, services, glossary and cards. |
+| **Settings** | Start date, weekly hours, exam date (the same form as Plan), theme, export / import / reset progress. |
+| **Search** | One search box over lessons, services, glossary and cards. Without a search word, the page lists all glossary terms from A to Z. |
 
 Every page must also have:
 
