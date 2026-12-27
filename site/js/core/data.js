@@ -76,7 +76,7 @@ export const loadFlashcards = (taskId) => load(`flashcards/${taskId}.json`, hasL
 export const loadQuestions = (taskId) => load(`questions/${taskId}.json`, hasList('items'));
 
 // --- Exams ---
-export const MOCK_NUMBERS = [1, 2, 3, 4];
+export const MOCK_NUMBERS = [1, 2, 3, 4, 5, 6];
 export const loadMock = (number) => load(`mocks/mock-${number}.json`, hasList('items'));
 export const loadDiagnostic = () => load('diagnostic.json', hasList('items'));
 

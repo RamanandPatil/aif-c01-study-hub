@@ -257,7 +257,7 @@ export function validateData(files, { today = dayString() } = {}) {
   for (const path of Object.keys(files)) {
     const [folder, name] = path.split('/');
     if (TASK_KINDS.includes(folder) && !tasks.some((task) => `${task.id}.json` === name)) error(path, 'there is no such task in the syllabus');
-    if (folder === 'mocks' && !MOCK_FILES.includes(path)) warn(path, 'the site only lists mocks 1 to 4. Add the number to MOCK_NUMBERS in data.js and MOCK_FILES in content.mjs');
+    if (folder === 'mocks' && !MOCK_FILES.includes(path)) warn(path, 'the site only lists mocks 1 to 6. Add the number to MOCK_NUMBERS in data.js and MOCK_FILES in content.mjs');
   }
 
   // --- exams -------------------------------------------------------------------

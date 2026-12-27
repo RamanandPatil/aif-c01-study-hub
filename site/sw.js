@@ -76,6 +76,8 @@ const FILES = [
   'data/mocks/mock-2.json',
   'data/mocks/mock-3.json',
   'data/mocks/mock-4.json',
+  'data/mocks/mock-5.json',
+  'data/mocks/mock-6.json',
   'data/monitor-status.json',
   'data/questions/1.1.json',
   'data/questions/1.2.json',
