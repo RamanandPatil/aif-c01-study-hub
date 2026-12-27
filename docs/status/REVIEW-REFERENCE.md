@@ -1,6 +1,6 @@
 # REVIEW-REFERENCE: status
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 A new check of the reference content (services, comparisons, glossary, cheat sheets, mnemonics, labs, Beyond) and of the documentation.
 
@@ -45,12 +45,12 @@ About 100 entries had a link that opened, but the page did not contain the fact,
 - FOUNDATION: more AWS changes that break older study material.
 - REFERENCE and WORK_PLAN: marked as a record of the work, because the numbers and open points are older than the site.
 
-## Problems in SPEC.md and CONTENT_SCHEMA.md (not changed, Ramanand decides)
+## SPEC.md and CONTENT_SCHEMA.md
 
-1. SPEC, "Repo structure": `link-check.yml`, `scripts/serve.mjs`, `scripts/smoke.mjs`, `scripts/lib/`, `monitor/lib/` and `monitor/objective-map.json` are missing.
-2. SPEC, "Pages and features", Plan and Settings: they name only the exam date and the weekly hours. Now there is also a start date, a calculated target date, and weekly hours calculated from a booked exam date.
-3. SPEC, "Pages and features": the glossary list is not mentioned. It is on the Search page.
-4. CONTENT_SCHEMA, Lessons: a diagram line may have 38 characters. Measured earlier on a 380 px phone, only 35 fitted. The styles changed after that, so this is a question of wording, not a fault on the site.
+Ramanand approved the update on 27 December 2026.
+
+- SPEC now lists the missing files and folders, describes the Plan and Settings pages as they work now, and names the glossary list on the Search page.
+- CONTENT_SCHEMA needed no change. This report first said that a diagram line of 38 characters may be too wide for a phone. That was wrong: measured again at 320, 360 and 380 px, 38 characters fit.
 
 ## Not verified
 
