@@ -1620,7 +1620,7 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
             "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-response",
           "style": "recall",
@@ -1635,7 +1635,7 @@
             {
               "id": "b",
               "text": "BLEU for image quality",
-              "explanation": "BLEU compares text with text."
+              "explanation": "BLEU compares a text with a reference text. It cannot score a picture."
             },
             {
               "id": "c",
@@ -2015,7 +2015,7 @@
             "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
             "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -2040,7 +2040,7 @@
             {
               "id": "d",
               "text": "A simpler model with fewer parameters",
-              "explanation": "The model does not change."
+              "explanation": "The method only looks at the results from outside. The model keeps its size and its parameters."
             }
           ],
           "correct": [
@@ -2805,7 +2805,7 @@
             "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
             "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -2830,7 +2830,7 @@
             {
               "id": "d",
               "text": "Amazon Inspector",
-              "explanation": "It searches for weak software."
+              "explanation": "It scans workloads for software vulnerabilities. It does not record what users do."
             }
           ],
           "correct": [
@@ -2849,7 +2849,7 @@
             "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
             "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -2874,7 +2874,7 @@
             {
               "id": "d",
               "text": "AWS Budgets",
-              "explanation": "It watches cost and usage."
+              "explanation": "It watches cost and usage, not the settings of databases."
             }
           ],
           "correct": [
@@ -3279,7 +3279,7 @@
             "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
             "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-response",
           "style": "scenario",
@@ -3299,7 +3299,7 @@
             {
               "id": "c",
               "text": "Amazon Polly",
-              "explanation": "It reads text aloud."
+              "explanation": "It reads text aloud. Nobody asked for speech here."
             },
             {
               "id": "d",
@@ -3755,7 +3755,7 @@
             "https://aws.amazon.com/what-is/reinforcement-learning/",
             "https://aws.amazon.com/what-is/foundation-models/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -3765,7 +3765,7 @@
             {
               "id": "a",
               "text": "1: supervised. 2: self-supervised.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two terms. Labels made by people mean supervised. Labels that come from the data itself mean self-supervised."
             },
             {
               "id": "b",
@@ -3908,7 +3908,7 @@
             "https://aws.amazon.com/what-is/machine-learning/",
             "https://aws.amazon.com/what-is/unsupervised-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -3923,7 +3923,7 @@
             {
               "id": "b",
               "text": "Regression",
-              "explanation": "This predicts a number."
+              "explanation": "Regression predicts a number, such as hours watched. The service wants to find groups."
             },
             {
               "id": "c",
@@ -3952,7 +3952,7 @@
             "https://aws.amazon.com/what-is/machine-learning/",
             "https://aws.amazon.com/what-is/unsupervised-learning/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -3967,7 +3967,7 @@
             {
               "id": "b",
               "text": "1: regression. 2: classification.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two terms. Regression gives a number, and classification gives a category such as yes or no."
             },
             {
               "id": "c",
@@ -4159,7 +4159,7 @@
             "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
             "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -4169,7 +4169,7 @@
             {
               "id": "a",
               "text": "1: Aurora PostgreSQL with pgvector. 2: Neptune.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two stores. Neptune is made for long chains of links. Tables with conditions fit a relational database."
             },
             {
               "id": "b",
@@ -4321,7 +4321,7 @@
             "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
             "https://aws.amazon.com/transform/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4336,7 +4336,7 @@
             {
               "id": "b",
               "text": "Strands Agents",
-              "explanation": "This needs programming."
+              "explanation": "This is an SDK for developers. The sales managers do not write code."
             },
             {
               "id": "c",
@@ -4366,7 +4366,7 @@
             "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
             "https://aws.amazon.com/transform/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -4376,7 +4376,7 @@
             {
               "id": "a",
               "text": "1: Strands Agents. 2: Kiro.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two tools. Kiro helps a person to write software. Strands Agents is code that you put inside your own agent."
             },
             {
               "id": "b",
@@ -4525,7 +4525,7 @@
             "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -4540,7 +4540,7 @@
             {
               "id": "b",
               "text": "1: AWS PrivateLink. 2: IAM.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two services. PrivateLink does not decide who may call the model, and IAM does not change the network path."
             },
             {
               "id": "c",
@@ -4686,7 +4686,7 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4711,7 +4711,7 @@
             {
               "id": "d",
               "text": "A prompt template",
-              "explanation": "This is a reusable prompt."
+              "explanation": "A prompt template is a reusable prompt. It records nothing about tables."
             }
           ],
           "correct": [
@@ -4731,7 +4731,7 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4741,7 +4741,7 @@
             {
               "id": "a",
               "text": "A model card",
-              "explanation": "This describes a model."
+              "explanation": "A model card describes one model. It does not help people to find datasets."
             },
             {
               "id": "b",
@@ -4756,7 +4756,7 @@
             {
               "id": "d",
               "text": "Model distillation",
-              "explanation": "This makes a smaller model."
+              "explanation": "Distillation trains a smaller model from a larger one. It does not describe data."
             }
           ],
           "correct": [
@@ -4776,7 +4776,7 @@
             "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
             "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -4791,7 +4791,7 @@
             {
               "id": "b",
               "text": "1: a Model Card. 2: a source citation.",
-              "explanation": "This is the wrong way around."
+              "explanation": "This swaps the two terms. A Model Card does not show the source of one answer, and a citation does not describe a model."
             },
             {
               "id": "c",
@@ -4899,7 +4899,7 @@
             "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
             "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-26",
+          "lastVerified": "2026-12-27",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4914,7 +4914,7 @@
             {
               "id": "b",
               "text": "Chain-of-thought prompting",
-              "explanation": "This asks for reasoning steps."
+              "explanation": "This asks the model to write its reasoning steps. The prompt here does not do that."
             },
             {
               "id": "c",

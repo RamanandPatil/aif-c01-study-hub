@@ -398,9 +398,10 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -410,7 +411,7 @@
         {
           "id": "a",
           "text": "AWS Data Exchange",
-          "explanation": "Data Exchange lets customers find, subscribe to and use data from other companies."
+          "explanation": "Data Exchange lets customers find, subscribe to and use data from other companies. AWS accepts no new subscribers after 15 January 2027 and ends support on 28 February 2028, but the service is still in the exam's service list."
         },
         {
           "id": "b",

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-27
 
-Scope: all 799 active questions (lesson checks, practice, diagnostic, 4 mocks, comparison questions).
+Scope: 799 active questions (practice, diagnostic, 4 mocks, comparison questions). The first version of this file also named the lesson checks. That was wrong: the 207 lesson checks were not in the 799. AUDIT-QUESTIONS-2.md covers them.
 
 ## Done
 

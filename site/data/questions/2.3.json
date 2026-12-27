@@ -10,10 +10,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://kiro.dev/",
         "https://kiro.dev/about/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -673,12 +674,12 @@
         "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
         "https://aws.amazon.com/bedrock/faqs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "Several AWS services process health data for a clinic. The clinic wants the traffic between its VPC and Amazon Bedrock to stay on the AWS network, without an internet gateway. What should it use?",
+      "stem": "A clinic uses Amazon Bedrock to process health data. It wants the traffic between its VPC and Amazon Bedrock to stay on the AWS network, without an internet gateway. What should it use?",
       "options": [
         {
           "id": "a",
@@ -704,7 +705,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Not over the public internet\" is a network requirement."
+      "clue": "\"Stay on the AWS network\" is a requirement for the network path, not for the content."
     },
     {
       "id": "Q-2.3.3-04",
@@ -895,7 +896,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
         "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -926,7 +927,7 @@
       "correct": [
         "a"
       ],
-      "clue": "Combine \"charged by the hour\" with \"low, irregular use\"."
+      "clue": "Provisioned Throughput is charged by the hour. Combine this with \"low, irregular use\"."
     },
     {
       "id": "Q-2.3.4-03",
@@ -981,7 +982,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/service-tiers/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1012,7 +1013,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Lower price\", \"30 seconds more would be fine\" and \"without asynchronous jobs\" leave one option."
+      "clue": "\"Lower price\", \"30 seconds more would be fine\" and \"without changing to asynchronous jobs\" leave one option."
     },
     {
       "id": "Q-2.3.4-05",

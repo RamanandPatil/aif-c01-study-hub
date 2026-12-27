@@ -628,7 +628,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -648,7 +648,7 @@
         {
           "id": "c",
           "text": "Share of users who can explain the result in their own words",
-          "explanation": "This tests understanding."
+          "explanation": "This tests how well people understand the result, so it is about interpretability."
         },
         {
           "id": "d",
@@ -979,7 +979,7 @@
         "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp10.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -999,7 +999,7 @@
         {
           "id": "c",
           "text": "Give the assistant the name of a real employee",
-          "explanation": "This misleads the customers."
+          "explanation": "This misleads the customers even more, because they would think that a person writes."
         },
         {
           "id": "d",

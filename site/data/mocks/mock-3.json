@@ -107,7 +107,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -121,7 +121,7 @@
         },
         {
           "id": "b",
-          "text": "It removes harmful words from the input before processing",
+          "text": "It removes harmful words from the input before the model reads it",
           "explanation": "This is a job of filters such as guardrails, outside the model design."
         },
         {
@@ -237,7 +237,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06-bp01.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -251,7 +251,7 @@
         },
         {
           "id": "b",
-          "text": "Fine-tune the model each week with the newest parts list",
+          "text": "Fine-tune the model again each week with the newest version of the parts list",
           "explanation": "This changes the model, not its context. It is also a slow way to handle facts that change."
         },
         {
@@ -280,7 +280,7 @@
         "https://docs.aws.amazon.com/nova/latest/userguide/prompting-examples.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -299,7 +299,7 @@
         },
         {
           "id": "c",
-          "text": "Pre-train a new model on insurance claims",
+          "text": "Pre-train a new model on a large set of insurance claims",
           "explanation": "This is extremely expensive, and the cause is in the prompt."
         },
         {
@@ -2370,7 +2370,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
         "https://aws.amazon.com/what-is/prompt-engineering/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2379,7 +2379,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Increase the maximum output length so that both texts fit",
+          "text": "Increase the maximum output length so that both texts fit into the answer",
           "explanation": "More space does not tell the model which text is the instruction."
         },
         {
@@ -2456,7 +2456,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2470,7 +2470,7 @@
         },
         {
           "id": "b",
-          "text": "A guardrail that accepts requests from private subnets",
+          "text": "A guardrail that accepts requests only from the private subnets of the VPC",
           "explanation": "A guardrail checks content. It does not create a network connection."
         },
         {
@@ -2758,7 +2758,7 @@
         "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -2777,7 +2777,7 @@
         },
         {
           "id": "c",
-          "text": "Users who know the purpose of the system get worse answers",
+          "text": "Users who know the purpose of the system get worse answers from the model",
           "explanation": "Knowing the purpose does not change the output of the model."
         },
         {
@@ -2885,7 +2885,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-prereq-structured.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -2904,7 +2904,7 @@
         },
         {
           "id": "c",
-          "text": "A knowledge base with PDF copies of the sales tables",
+          "text": "A knowledge base with PDF copies of the sales tables from each month",
           "explanation": "Similarity search finds text that looks related. It does not count rows reliably, and the copies become old."
         },
         {
@@ -3237,7 +3237,7 @@
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -3251,7 +3251,7 @@
         },
         {
           "id": "b",
-          "text": "The number of parameters of the model behind the assistant",
+          "text": "The number of parameters of the language model that is used by the assistant",
           "explanation": "Model size is a technical fact and not a result for the office."
         },
         {
@@ -3366,7 +3366,7 @@
         "https://aws.amazon.com/what-is/machine-learning/",
         "https://aws.amazon.com/what-is/unsupervised-learning/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -3397,7 +3397,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Learns from the labeled clips and also from the unlabeled ones.\""
+      "clue": "It \"learns from the labeled clips and also from the many unlabeled ones\"."
     }
   ]
 }

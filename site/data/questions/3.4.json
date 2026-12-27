@@ -323,7 +323,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-quality.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -354,7 +354,7 @@
       "correct": [
         "a"
       ],
-      "clue": "The task is translation: \"bilingual\"."
+      "clue": "\"Translates manuals from German into Spanish\": look for the translation metric."
     },
     {
       "id": "Q-3.4.2-02",

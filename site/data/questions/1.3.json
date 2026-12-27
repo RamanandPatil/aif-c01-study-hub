@@ -359,7 +359,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -390,7 +390,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Train a custom model\" is not always expensive. Look at the type and size of the task."
+      "clue": "Look at the type and size of the task: one prediction from a table, with 15 years of labeled records."
     },
     {
       "id": "Q-1.3.2-05",
@@ -895,7 +895,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/mlops/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -910,17 +910,17 @@
         {
           "id": "b",
           "text": "Version control for application code",
-          "explanation": "DevOps has this already."
+          "explanation": "Software teams use version control for code already. MLOps extends it to data and models."
         },
         {
           "id": "c",
           "text": "Automatic tests before each release",
-          "explanation": "DevOps has this already."
+          "explanation": "Automatic tests of code are a normal DevOps practice. MLOps also tests the quality of data and models."
         },
         {
           "id": "d",
           "text": "Monitoring of server errors and speed",
-          "explanation": "DevOps has this already."
+          "explanation": "DevOps teams watch errors and speed already. MLOps also watches the quality of predictions."
         }
       ],
       "correct": [
@@ -1067,7 +1067,7 @@
         "https://aws.amazon.com/what-is/mlops/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1087,7 +1087,7 @@
         {
           "id": "c",
           "text": "Let each team keep its own notes in private files",
-          "explanation": "This is how knowledge gets lost."
+          "explanation": "Other teams cannot repeat work from private notes. The knowledge is lost when people leave."
         },
         {
           "id": "d",

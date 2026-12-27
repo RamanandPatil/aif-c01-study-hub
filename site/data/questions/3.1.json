@@ -1468,7 +1468,7 @@
         "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
         "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1499,7 +1499,7 @@
       "correct": [
         "d"
       ],
-      "clue": "\"Six examples\" and \"almost no budget\" point to the lowest step of the ladder."
+      "clue": "\"Six example emails\" and \"almost no budget\" point to the lowest step of the ladder."
     },
     {
       "id": "Q-3.1.5-03",

@@ -98,7 +98,7 @@
         "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/",
         "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -123,7 +123,7 @@
         {
           "id": "d",
           "text": "Amazon SageMaker Model Cards",
-          "explanation": "They document models."
+          "explanation": "A model card documents one model. It does not check an AWS account."
         }
       ],
       "correct": [
@@ -156,7 +156,7 @@
         {
           "id": "b",
           "text": "1: AWS Config. 2: AWS Artifact.",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the two services. Config knows nothing about audits of AWS, and Artifact knows nothing about your bucket."
         },
         {
           "id": "c",
@@ -183,7 +183,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -208,7 +208,7 @@
         {
           "id": "d",
           "text": "AWS Budgets",
-          "explanation": "It watches costs."
+          "explanation": "It sends alerts about cost and usage. It does not scan software."
         }
       ],
       "correct": [
@@ -494,7 +494,7 @@
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -509,7 +509,7 @@
         {
           "id": "b",
           "text": "1: Amazon CloudWatch alarm. 2: S3 Lifecycle.",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the two services. CloudWatch cannot move files, and a Lifecycle rule does not measure response times."
         },
         {
           "id": "c",
@@ -587,7 +587,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -607,7 +607,7 @@
         {
           "id": "c",
           "text": "Raise the limit of the alarm so that it is silent on each Friday",
-          "explanation": "This hides the problem."
+          "explanation": "This hides the problem. The number of tokens stays high, and nobody looks for the reason."
         },
         {
           "id": "d",
@@ -799,7 +799,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -814,7 +814,7 @@
         {
           "id": "b",
           "text": "A is scope 5 and B is scope 2, so team A owns more of the security work",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the scopes. Buying software with GenAI features is scope 2, and training an own model is scope 5."
         },
         {
           "id": "c",

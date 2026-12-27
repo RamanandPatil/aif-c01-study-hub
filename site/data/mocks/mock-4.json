@@ -1290,7 +1290,7 @@
         "https://aws.amazon.com/transform/",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -1321,7 +1321,7 @@
       "correct": [
         "d"
       ],
-      "clue": "\"Modernize older applications\" with AI agents."
+      "clue": "\"Modernize older\" applications, with AI agents."
     },
     {
       "id": "M4-Q29",
@@ -2002,7 +2002,7 @@
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
         "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "comparison",
@@ -2039,7 +2039,7 @@
         "b",
         "e"
       ],
-      "clue": "\"Who\" and \"what was it before\" are two different kinds of history."
+      "clue": "\"Who made the change\" and \"what the setting was before\" are two different kinds of history."
     },
     {
       "id": "M4-Q45",
