@@ -164,8 +164,11 @@ async function tell(event, savedCopy) {
 
 async function networkFirst(event) {
   const { request } = event;
-  // Routes are hashes, so every page of the site is index.html.
-  const key = request.mode === 'navigate' ? self.registration.scope : request.url;
+  // Routes are hashes, so every page of the site is index.html. Any other address, such as a data
+  // file opened in a tab, keeps its own key, or it would replace the saved site.
+  const home = self.registration.scope;
+  const [address] = request.url.split(/[?#]/);
+  const key = address === home || address === `${home}index.html` ? home : request.url;
   const saved = async () => (await caches.open(CACHE_NAME)).match(key, { ignoreSearch: true });
   let timer;
   // Without a saved copy there is nothing better to do than wait, so this never ends.

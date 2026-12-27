@@ -127,7 +127,7 @@ export async function render(root, { page, isCurrent }) {
     }
   };
   const ended = await safely(settleExpired(), null);
-  if (!isCurrent()) return;
+  if (!isCurrent()) return undefined;
   const progress = store.get();
   const today = dayString();
   const { startDate, examDate } = goalOf(progress);
@@ -175,4 +175,13 @@ export async function render(root, { page, isCurrent }) {
     h('h2', { class: 'sheet-title' }, 'Your answer sheet'),
     h('p', {}, `One bubble for each of the ${objectives.length} objectives. A bubble fills in when you master its objective.`),
     answerSheet(syllabus, (id) => mastery(progress, id).state, { empty: 'not started', part: 'started', full: 'mastered' }));
+
+  // An installed app can wake up days later with this page still open. Load the new day, and the
+  // newest site. Without a connection or a saved copy a reload would only show a browser error.
+  const wake = () => {
+    if (!document.hidden && dayString() !== today && (navigator.onLine || navigator.serviceWorker?.controller)) location.reload();
+  };
+  document.addEventListener('visibilitychange', wake);
+  window.addEventListener('focus', wake);
+  return () => { document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); };
 }

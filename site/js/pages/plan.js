@@ -10,8 +10,11 @@ import { choice, save } from './quiz.js';
 /** Minutes of work. Estimates: they are shown to the learner on the page. */
 export const MINUTES = { lesson: 40, mock: 150, outsideExam: 150, finalReview: 180 };
 export const MOCKS = 4;
+/** The AWS page with the official practice material. The exam page of AWS links to it (read on 26 December 2026). */
+export const OUTSIDE_EXAM_URL = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
 const REVIEW_SHARE = 0.2; // daily recall and card reviews
 const MAX_HOURS = 80;     // a week
+const MAX_DAYS = 5 * 365; // a target like the year 9999 would freeze the page
 const SPARE_DAYS = 7;     // in a calculated target date, so that one missed week is not a problem
 const MASTERY_DAYS = 7;   // an objective is mastered 7 or more days after its lesson
 
@@ -30,15 +33,21 @@ function workload({ objectives, progress, weeklyHours }) {
   const lessonMinutes = items.reduce((sum, item) => sum + item.minutes, 0);
   const taken = new Set(progress.mocks.map((mock) => mock.mockId));
   for (let n = 1; n <= MOCKS; n += 1) {
-    if (!taken.has(`mock-${n}`)) items.push({ type: 'mock', title: `Mock exam ${n}, and a review of every mistake`, minutes: MINUTES.mock });
+    if (!taken.has(`mock-${n}`)) items.push({ type: 'mock', href: `#/mock/${n}`, title: `Mock exam ${n}, and a review of every mistake`, minutes: MINUTES.mock });
   }
-  if (!progress.outsideExamPassedAt) items.push({ type: 'outside', title: 'Official practice exam on AWS Skill Builder', minutes: MINUTES.outsideExam });
-  items.push({ type: 'final', title: 'Final review: cheat sheets, weak areas, open mistakes', minutes: MINUTES.finalReview });
+  if (!progress.outsideExamPassedAt) items.push({ type: 'outside', href: OUTSIDE_EXAM_URL, title: 'Official practice exam on AWS Skill Builder', minutes: MINUTES.outsideExam });
+  items.push({ type: 'final', href: '#/final48', title: 'Final review: cheat sheets, weak areas, open mistakes', minutes: MINUTES.finalReview });
 
   const needed = items.reduce((sum, item) => sum + item.minutes, 0);
   const perDay = (weeklyHours * 60 * (1 - REVIEW_SHARE)) / 7;
   const daysNeeded = Math.max(Math.ceil(needed / perDay), lessonsLeft ? Math.ceil(lessonMinutes / perDay) + MASTERY_DAYS : 0);
   return { items, lessonsLeft, needed, perDay, daysNeeded };
+}
+
+/** The fewest whole hours a week that make the plan realistic in this many days. null: even 80 are not enough. */
+function wholeHoursFor(input, days) {
+  for (let weeklyHours = 1; weeklyHours <= MAX_HOURS; weeklyHours += 1) if (workload({ ...input, weeklyHours }).daysNeeded <= days) return weeklyHours;
+  return null;
 }
 
 /** The first day to study: the start date, or today when the start is in the past. */
@@ -76,13 +85,13 @@ function saveGoal(progress, { startDate, weeklyHours, examDate, autoTarget, ente
 /**
  * @param {{objectives: {id, title, domainId}[], progress: object, today?: string}} input
  * @returns { weeks: [{ start, end, minutes, items: [{ type, id?, title, minutes }] }], left: items that do not fit,
- *     started, realistic, neededHours, availableHours, hoursPerWeekNeeded, earliestDate, lessonsLeft }
+ *     started, realistic, neededHours, availableHours, hoursPerWeekNeeded (null: impossible), earliestDate, lessonsLeft }
  *   or { past: true } when the target date is not after today
  */
 export function buildPlan({ objectives, progress, today = dayString() }) {
   const { startDate, weeklyHours, examDate } = goalOf(progress, today);
   const from = firstDay(startDate, today);
-  const days = daysBetween(from, examDate); // study days: up to the day before the exam
+  const days = Math.min(daysBetween(from, examDate), MAX_DAYS); // study days: up to the day before the exam
   if (days < 1) return { weeks: [], left: [], realistic: false, past: true };
   const { items, lessonsLeft, needed, perDay, daysNeeded } = workload({ objectives, progress, weeklyHours });
   const available = perDay * days;
@@ -106,7 +115,7 @@ export function buildPlan({ objectives, progress, today = dayString() }) {
     tooLateForMastery: needed <= available && daysNeeded > days,
     neededHours: Math.ceil(needed / (1 - REVIEW_SHARE) / 60),
     availableHours: Math.floor((weeklyHours * days) / 7),
-    hoursPerWeekNeeded: Math.ceil((needed / (1 - REVIEW_SHARE) / 60) / (days / 7)), hoursPerDay: Math.round((weeklyHours / 7) * 10) / 10,
+    hoursPerWeekNeeded: wholeHoursFor({ objectives, progress }, days), hoursPerDay: Math.round((weeklyHours / 7) * 10) / 10,
     earliestDate: addDays(from, daysNeeded),
   };
 }
@@ -128,7 +137,8 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
   const help = h('p', { id: 'target-help', class: 'plan-hours' });
   const status = h('p', { class: 'goal-status', role: 'status' });
   const hoursOk = () => !hours.validity.badInput && Number(hours.value) >= 0.5 && Number(hours.value) <= MAX_HOURS;
-  const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value;
+  const tooFar = () => target.value > addDays(dayString(), MAX_DAYS);
+  const targetOk = () => isDay(target.value) && target.value > dayString() && target.value > start.value && !tooFar();
   const calculated = {}; // what each mode showed last, to show the same again
 
   function showMode() {
@@ -185,6 +195,7 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
       if (automatic.checked) recalculate();
       if (!isDay(target.value) || target.value <= dayString()) { refuse(target, 'Choose a target date after today.'); return; }
       if (target.value <= start.value) { refuse(target, 'The target date must be after the start date.'); return; }
+      if (tooFar()) { refuse(automatic.checked ? start : target, 'The target date must be within 5 years from today.'); return; }
       problem.textContent = '';
       const saved = save((progress) => saveGoal(progress, values()));
       showMode();
@@ -216,20 +227,20 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
 
 function itemRow(item) {
   if (item.type === 'lesson') return h('li', {}, h('a', { href: `#/learn/${item.id}` }, `${item.id} ${item.title}`));
-  return h('li', {}, h('span', { class: 'plan-other' }, item.title));
+  return h('li', {}, h('a', { class: 'plan-other', href: item.href, rel: item.type === 'outside' ? 'noopener' : null }, item.title));
 }
 
 const hoursText = (minutes) => { const hours = Math.round(minutes / 6) / 10; return `${hours} ${hours === 1 ? 'hour' : 'hours'}`; };
 
 function planView(plan, progress) {
-  if (!plan) return notice('info', 'Enter a start date, your weekly hours and an exam date after both today and the start date. The plan appears here.');
+  if (!plan) return notice('info', 'Enter a start date, your weekly hours and an exam date after both today and the start date, within 5 years. The plan appears here.');
   if (plan.past) return notice('warning', 'Your target date is today or in the past. Enter a new date above, or press Save to calculate it again.');
   const { weeklyHours } = goalOf(progress);
   const verdict = plan.realistic
     ? h('p', { class: 'verdict' }, icon('check'), h('span', {}, `This plan fits. The work that is left takes about ${plan.neededHours} hours. With ${weeklyHours} hours a week you have about ${plan.availableHours}.${plan.hoursPerDay > 2 ? ` That is ${plan.hoursPerDay} hours every day, so check that you really have the time.` : ''}`))
     : notice('warning', plan.tooLateForMastery
-      ? `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. Move the exam to ${longDay(plan.earliestDate)} or later, or study more hours each week.`
-      : `This is not realistic. You need about ${plan.neededHours} hours and have about ${plan.availableHours}. ${plan.hoursPerWeekNeeded <= 80 ? `Study about ${plan.hoursPerWeekNeeded} hours a week, or move` : 'Move'} the exam to ${longDay(plan.earliestDate)} or later.`);
+      ? `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. Move the exam to ${longDay(plan.earliestDate)} or later${plan.hoursPerWeekNeeded ? `, or study about ${plan.hoursPerWeekNeeded} hours a week` : ''}.`
+      : `This is not realistic. You need about ${plan.neededHours} hours and have about ${plan.availableHours}. ${plan.hoursPerWeekNeeded ? `Study about ${plan.hoursPerWeekNeeded} hours a week, or move` : 'Move'} the exam to ${longDay(plan.earliestDate)} or later.`);
   return h('div', {}, verdict,
     !progress.diagnostic && h('p', {}, h('a', { href: '#/diagnostic' }, 'Take the diagnostic'), ' to give your weaker domains more time in this plan.'),
     progress.diagnostic && h('p', {}, 'Lessons in domains below 50% in your diagnostic get more time. Domains at 80% or higher get less.'),

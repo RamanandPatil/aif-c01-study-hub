@@ -76,7 +76,24 @@ byId('search-form').addEventListener('submit', (event) => {
 });
 
 // --- Problems with saved progress are shown, never hidden ---
-if (store.problem) byId('notices').append(notice('warning', store.problem));
+let shownProblem = null;
+let problemNotice = null;
+function showProblem() {
+  if (store.problem === shownProblem) return;
+  shownProblem = store.problem;
+  problemNotice?.remove();
+  problemNotice = shownProblem ? notice('warning', shownProblem) : null;
+  if (problemNotice) byId('notices').append(problemNotice);
+}
+store.subscribe(showProblem);
+showProblem();
+
+// Ask the browser not to delete the progress when the device runs low on space. Only after the
+// first change, because Firefox shows a question.
+const stopAsking = store.subscribe(() => {
+  stopAsking();
+  navigator.storage?.persist?.().catch(() => {});
+});
 
 // --- No connection: say that this is the saved copy ---
 let savedCopy = false; // the service worker used its copy for the last file

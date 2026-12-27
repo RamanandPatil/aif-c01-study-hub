@@ -36,14 +36,25 @@ export function navigate(id, params, query) {
   location.hash = buildHash(id, params, query);
 }
 
+/** Some browsers remember that a script failed to load, so only a reload of the site can try it again. */
+async function loadPageCode(id) {
+  try { return await import(`../pages/${id}.js`); } catch (cause) {
+    throw Object.assign(new Error(cause.message, { cause }), {
+      reload: true, userMessage: 'The code of this page did not load. Check your connection, then try again. Your saved progress is safe.',
+    });
+  }
+}
+
 function loadPageCss(id) {
   const key = `page-css-${id}`;
   if (document.getElementById(key)) return Promise.resolve();
   return new Promise((resolve) => {
     // A missing stylesheet must not block the page, so an error also resolves.
-    document.head.append(h('link', {
-      id: key, rel: 'stylesheet', href: `css/pages/${id}.css`, onload: resolve, onerror: resolve,
-    }));
+    const link = h('link', {
+      id: key, rel: 'stylesheet', href: `css/pages/${id}.css`, onload: resolve,
+      onerror() { link.remove(); resolve(); }, // the next visit tries again
+    });
+    document.head.append(link);
   });
 }
 
@@ -67,7 +78,7 @@ export function startRouter({ main, onChange = () => {} }) {
 
     try {
       if (page) {
-        const [module] = await Promise.all([import(`../pages/${page.id}.js`), loadPageCss(page.id)]);
+        const [module] = await Promise.all([loadPageCode(page.id), loadPageCss(page.id)]);
         if (!isCurrent()) return;
         const result = await module.render(root, { page, params, query, navigate, isCurrent });
         if (!isCurrent()) {
@@ -89,7 +100,7 @@ export function startRouter({ main, onChange = () => {} }) {
         title: `${page.title} could not open`,
         message: error?.userMessage ?? 'Something went wrong while opening this page.',
         details: error?.message,
-        action: h('button', { type: 'button', class: 'button', onclick: () => show({ moveFocus: true }) }, 'Try again'),
+        action: h('button', { type: 'button', class: 'button', onclick: () => (error?.reload ? location.reload() : show({ moveFocus: true })) }, 'Try again'),
       }));
     }
 

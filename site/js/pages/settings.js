@@ -41,6 +41,7 @@ export async function render(root, { page }) {
 
   function draw() {
     const progress = store.get();
+    const damaged = store.damagedText();
     const place = h('div', {});
     const problem = h('p', { class: 'form-problem', role: 'alert' });
     const file = h('input', {
@@ -92,7 +93,9 @@ export async function render(root, { page }) {
       h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
       h('section', {}, h('h2', {}, 'Look'), theme),
       h('section', {}, h('h2', {}, 'Your progress'),
-        notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
+        notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days. Safari can also delete it when you use Safari for 7 days without a visit here. To avoid that on an iPhone, add the site to the Home Screen and study there: it keeps its own progress, so export in Safari and import in the new app.'),
+        damaged && h('div', {}, notice('warning', 'This browser has a copy of progress that could not be read. Keep the file, because the text in it can perhaps be repaired.'),
+          h('p', {}, h('button', { type: 'button', class: 'button button-quiet', onclick: () => download(`aif-c01-unreadable-${dayString()}.txt`, damaged, 'text/plain') }, 'Download the unreadable copy'))),
         backupDue(progress) && notice('warning', 'It is time for a new backup.'),
         h('p', {}, progress.lastExportAt ? `Last export: ${when(progress.lastExportAt)}.` : 'You have not exported yet.'),
         h('div', { class: 'row' }, exportButton(), copyButton('Copy progress for Claude', () => progressText({ progress: store.get(), syllabus }))),

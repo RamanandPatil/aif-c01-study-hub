@@ -133,6 +133,22 @@ test('plan: warns when there is not enough time, and its advice works', () => {
   assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), plan: { startDate: today, autoTarget: false }, settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
 });
 
+test('plan: the advised weekly hours work for every date, or no hours are advised', () => {
+  for (let days = 1; days <= 120; days += 1) {
+    const plan = planFor(days, 1);
+    assert.equal(plan.realistic, false);
+    if (plan.hoursPerWeekNeeded === null) assert.equal(planFor(days, 80).realistic, false, `${days} days`);
+    else {
+      assert.equal(planFor(days, plan.hoursPerWeekNeeded).realistic, true, `${days} days`);
+      if (plan.hoursPerWeekNeeded > 1) assert.equal(planFor(days, plan.hoursPerWeekNeeded - 1).realistic, false, `${days} days`);
+    }
+  }
+});
+
+test('plan: a target in the year 9999 cannot freeze the page', () => {
+  assert.ok(buildPlan({ objectives, today, progress: { ...emptyProgress(), settings: { examDate: '9999-12-31', weeklyHours: 3 } } }).weeks.length <= 261);
+});
+
 test('plan: hours alone are not enough, mastery needs a week', () => {
   const plan = planFor(5, 80);
   assert.equal(plan.realistic, false);

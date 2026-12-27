@@ -35,6 +35,48 @@ const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('aif
 const main = (page, role, name) => page.locator('main').getByRole(role, { name });
 
 const tests = {
+  'page code that did not load can be tried again': () => visit(async ({ page, go }) => {
+    await page.route('**/pages/labs.js', (route) => route.abort());
+    await go('#/labs');
+    await page.getByText('The code of this page did not load').waitFor();
+    await page.unroute('**/pages/labs.js');
+    const reloaded = page.waitForEvent('load');
+    await main(page, 'button', 'Try again').click();
+    await reloaded; // Safari and Firefox never load a failed script again without this
+    await main(page, 'heading', 'Labs').waitFor();
+  }),
+
+  'a target date in the year 9999 is refused and freezes nothing': () => visit(async ({ page, go }) => {
+    await go('#/plan');
+    await page.getByLabel('Calculate the target date for me').uncheck();
+    await page.locator('#exam-date').fill('9999-12-31');
+    await main(page, 'button', 'Save').click();
+    await page.getByText('within 5 years from today').waitFor();
+    assert.equal(await saved(page), null);
+  }),
+
+  'Today shows the new day when the app wakes up': () => visit(async ({ page, go }) => {
+    await page.clock.install({ time: new Date('2027-01-04T22:00:00') });
+    await go('#/today');
+    await page.evaluate(() => { window.old = true; window.dispatchEvent(new Event('focus')); });
+    assert.equal(await page.evaluate(() => window.old), true, 'the same day: nothing happens');
+    await page.clock.setSystemTime(new Date('2027-01-05T08:00:00'));
+    const reloaded = page.waitForEvent('load');
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await reloaded;
+    await main(page, 'heading', 'Today').first().waitFor();
+  }),
+
+  'a change that is not saved is reported on every page, and the message goes away': () => visit(async ({ page, go }) => {
+    await go('#/flashcards');
+    await page.evaluate(() => { window.realSet = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('quota'); }; });
+    await page.locator('#theme-button').click();
+    await page.locator('#notices').getByText('was not saved').waitFor();
+    await page.evaluate(() => { Storage.prototype.setItem = window.realSet; });
+    await page.locator('#theme-button').click();
+    await page.locator('#notices').getByText('was not saved').waitFor({ state: 'detached' });
+  }),
+
   'a content update keeps every answer, review, lesson, note and score': () => visit(async ({ page, go, state }) => {
     await go('#/today');
     await page.evaluate(async () => {
