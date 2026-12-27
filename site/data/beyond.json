@@ -858,6 +858,28 @@
       "title": "More AWS AI names you may meet",
       "summary": "PartyRock, HealthScribe, Amazon Connect and SageMaker Unified Studio.",
       "body": "These names are not in the exam list. One line for each is enough.\n\n**PartyRock:** a website to learn GenAI. You describe a small app in words, and it builds it.\n\n**AWS HealthScribe:** listens to a talk between a patient and a doctor, and drafts the clinical notes.\n\n**Amazon Connect:** a contact center in the cloud, with AI help for the agents who answer calls.\n\n**Amazon SageMaker Unified Studio:** one place for data, analytics and AI work, with help for code and SQL. It is not the same as SageMaker AI, which is the service to build and host models."
+    },
+    {
+      "id": "BX-special-versions",
+      "objectiveIds": [
+        "1.2.5",
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html",
+        "https://docs.aws.amazon.com/redshift/latest/dg/machine_learning.html",
+        "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html",
+        "https://docs.aws.amazon.com/datazone/latest/userguide/what-is-datazone.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "Special versions of services you know",
+      "summary": "Medical text, medical speech, call centers, ML in SQL, and two data services.",
+      "body": "An answer option can show a name that you never studied. Most of these names are a special version of a service that you know.\n\n**Amazon Comprehend Medical:** finds conditions, medicines and protected health information in clinical text.\n\n**Amazon Transcribe Medical:** turns medical speech into text, such as notes that a doctor dictates.\n\n**Amazon Transcribe Call Analytics:** turns call center audio into text and adds insight, such as the sentiment of the customer.\n\n**Amazon Redshift ML:** lets analysts use machine learning from inside the data warehouse.\n\n**Amazon MemoryDB:** a durable in-memory database that works with Valkey and Redis OSS. It can also search vectors.\n\n**Amazon DataZone:** a place to catalog, find, share and govern data across a company."
     }
   ]
 }

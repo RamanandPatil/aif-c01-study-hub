@@ -488,9 +488,10 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp03.html",
-        "https://aws.amazon.com/blogs/machine-learning/tune-ml-models-for-additional-objectives-like-fairness-with-sagemaker-automatic-model-tuning/"
+        "https://aws.amazon.com/blogs/machine-learning/tune-ml-models-for-additional-objectives-like-fairness-with-sagemaker-automatic-model-tuning/",
+        "https://pages.awscloud.com/rs/112-TZM-766/images/Fairness.Measures.for.Machine.Learning.in.Finance.pdf"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "kind": "scenario",
       "front": "A team deletes the gender column to be fair. Why is this not enough?",

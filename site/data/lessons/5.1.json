@@ -406,9 +406,10 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp07.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html",
-        "https://aws.amazon.com/what-is/open-weight-model/"
+        "https://aws.amazon.com/what-is/open-weight-model/",
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "title": "Source citation and data origins",
       "minutes": 13,
@@ -512,7 +513,7 @@
         {
           "service": "AWS Data Exchange",
           "listStatus": "in-scope",
-          "what": "Data from third-party providers, under clear terms.",
+          "what": "Data from third-party providers, under clear terms. No new subscribers after 15 January 2027, and AWS ends it on 28 February 2028.",
           "chooseWhen": "You want outside data with a known origin."
         }
       ],

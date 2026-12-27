@@ -128,6 +128,36 @@
       "back": "No. Inputs and outputs are not used for training and are not shared with model providers."
     },
     {
+      "id": "F-5.1.1-09",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "You want to encrypt training data with a key that you control. Which AWS service manages the key?",
+      "back": "AWS KMS. It creates encryption keys and controls who can use them."
+    },
+    {
+      "id": "F-5.1.1-10",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "An AI application needs an outside API key that changes regularly. Where do you store it?",
+      "back": "AWS Secrets Manager. It stores passwords and API keys, and can rotate them."
+    },
+    {
       "id": "F-5.1.2-01",
       "objectiveIds": [
         "5.1.2"
@@ -464,6 +494,39 @@
       "kind": "definition",
       "front": "[BEYOND EXAM] Which four questions does threat modeling ask?",
       "back": "What do we build? What can go wrong? What do we do about it? Was it good enough?"
+    },
+    {
+      "id": "F-5.1.4-10",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Encryption at rest or in transit: what does each one protect?",
+      "back": "At rest: stored data, for example in Amazon S3 with AWS KMS keys. In transit: data that moves over a network, with TLS."
+    },
+    {
+      "id": "F-5.1.4-11",
+      "objectiveIds": [
+        "5.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A chatbot must not reveal personal data. Name three controls against data leakage.",
+      "back": "A filter that masks personal data, least-privilege access to data, and no sensitive data in prompts or training sets."
     },
     {
       "id": "F-5.1.5-01",

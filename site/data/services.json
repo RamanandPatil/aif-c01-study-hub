@@ -603,20 +603,22 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "name": "AWS Data Exchange",
       "category": "Analytics",
       "listStatus": "in-scope",
-      "purpose": "A marketplace-style service to find, subscribe to and use data from other companies.",
+      "purpose": "A marketplace-style service to find, subscribe to and use data from other companies. AWS ends it on 28 February 2028 and takes no new subscribers after 15 January 2027. The exam guide still lists it.",
       "whenToUse": [
         "Your own data is not enough, and you want to buy or subscribe to data such as weather or market data."
       ],
       "whenNotToUse": [
         "You want to move your own data between systems. Use AWS Glue.",
-        "You want to analyze data together with a partner without showing it. Look at AWS Clean Rooms."
+        "You want to analyze data together with a partner without showing it. Look at AWS Clean Rooms.",
+        "You start a new project after 15 January 2027. AWS recommends Data as a Service (DaaS) on AWS Marketplace."
       ],
       "similar": [
         "S-glue",

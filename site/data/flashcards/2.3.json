@@ -377,6 +377,69 @@
       "kind": "which-service",
       "front": "Easy requests should go to a cheaper model and hard ones to a stronger model of the same family. Which Amazon Bedrock feature does this?",
       "back": "Intelligent Prompt Routing. It predicts the quality of each model for a request and routes the request through one endpoint."
+    },
+    {
+      "id": "F-2.3.4-08",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "AWS Budgets or AWS Cost Explorer: what is the difference?",
+      "back": "Budgets warns you when cost passes your limit. Cost Explorer shows and analyzes what you spent."
+    },
+    {
+      "id": "F-2.3.4-09",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "Users in many countries must load generated images quickly. Which AWS service delivers copies from places near them?",
+      "back": "Amazon CloudFront. It is a content delivery network (CDN)."
+    },
+    {
+      "id": "F-2.3.4-10",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "The same data is read again and again and must come back at once. Which AWS service keeps it in memory?",
+      "back": "Amazon ElastiCache. It is a managed in-memory cache."
+    },
+    {
+      "id": "F-2.3.4-11",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A model is not offered in the AWS Region where your data must stay. Which cost tradeoff factor is this?",
+      "back": "Regional coverage. Models, features and prices differ by Region, so check this before you choose a model."
     }
   ]
 }

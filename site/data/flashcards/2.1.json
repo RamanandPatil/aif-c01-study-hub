@@ -112,6 +112,36 @@
       "back": "The largest number of tokens the model can handle in one request."
     },
     {
+      "id": "F-2.1.1-08",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a foundation model (FM)?",
+      "back": "A very large model trained on broad data. You can use or adapt it for many different tasks."
+    },
+    {
+      "id": "F-2.1.1-09",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "scenario",
+      "front": "A user uploads a photo of a broken part and asks a question about it in text. Which kind of model can answer?",
+      "back": "A multi-modal model. It works with more than one type of data, here image and text."
+    },
+    {
       "id": "F-2.1.2-01",
       "objectiveIds": [
         "2.1.2"
@@ -498,6 +528,52 @@
       "kind": "difference",
       "front": "[BEYOND EXAM] Episodic or semantic memory of an agent: what is the difference?",
       "back": "Episodic: past events. Semantic: general facts."
+    },
+    {
+      "id": "F-2.1.6-08",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/agentic-ai/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is workflow orchestration in an agentic system?",
+      "back": "Coordinating the steps, tools and agents in the right order, and handling errors."
+    },
+    {
+      "id": "F-2.1.6-09",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "An agent needs a small piece of your own code as a tool, with no servers to manage. Which AWS service can run it?",
+      "back": "AWS Lambda. It runs code on demand, and you pay only for the compute time you use."
+    },
+    {
+      "id": "F-2.1.6-10",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A chat application must read and write session data by key within milliseconds. Which AWS database fits?",
+      "back": "Amazon DynamoDB. It is a key-value and document database with single-digit millisecond response at any scale."
     }
   ]
 }

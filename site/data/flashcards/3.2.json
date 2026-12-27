@@ -202,6 +202,21 @@
       "back": "The model answers the same question several times, and the most common answer is used."
     },
     {
+      "id": "F-3.2.2-08",
+      "objectiveIds": [
+        "3.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is zero-shot prompting?",
+      "back": "You give the task without any example. The prompt stays short, and it is often enough for simple tasks."
+    },
+    {
       "id": "F-3.2.3-01",
       "objectiveIds": [
         "3.2.3"
