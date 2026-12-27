@@ -41,6 +41,16 @@ test('index.html and css use relative links, so the sub-path works', async () =>
   assert.match(html, /Not affiliated with or endorsed by AWS/);
 });
 
+test('text can never become code: a strict policy, and no unsafe calls', async () => {
+  const [, policy] = (await read('index.html')).match(/Content-Security-Policy" content="([^"]+)"/);
+  assert.match(policy, /^default-src 'self';/);
+  assert.doesNotMatch(policy, /unsafe|https?:|\*|data:|blob:/);
+  for (const name of await readdir(new URL('js/', site), { recursive: true })) {
+    if (!name.endsWith('.js')) continue;
+    assert.doesNotMatch(await read(`js/${name}`), /\b(?:innerHTML|outerHTML|insertAdjacentHTML|srcdoc|DOMParser)\b|document\.write|\beval\(|new Function|javascript:/, name);
+  }
+});
+
 test('sw.js has the build marker that deploy.yml replaces', async () => {
   assert.match(await read('sw.js'), /'__BUILD_ID__'/);
   assert.match(await readFile(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8'), /__BUILD_ID__/);

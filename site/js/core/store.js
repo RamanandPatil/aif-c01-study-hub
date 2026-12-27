@@ -73,6 +73,17 @@ const isTimeOrNull = (value) => value === null || value === undefined || isTime(
 const isEntered = (entered) => entered === undefined || (isObject(entered) && entered.hours > 0
   && (entered.date === null || isDay(entered.date)) && typeof entered.keepHours === 'boolean');
 
+const optional = (isValid) => (value) => value === undefined || isValid(value);
+const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+/** A result of scoreQuestions() in scoring.js, and one of its domains. */
+const isScore = (score) => isObject(score) && [score.correct, score.total, score.percent].every(Number.isFinite);
+const isByDomain = (byDomain) => isObject(byDomain) && Object.values(byDomain).every(isScore);
+/** Fields that an attempt can lack. When they are there, the report and Progress pages use them. */
+const MOCK_FIELDS = {
+  startedAt: isTime, minutes: Number.isFinite, ids: listOfTexts, flagged: listOfTexts, reasons: isObject, byDomain: isByDomain,
+  answers: (answers) => isObject(answers) && Object.values(answers).every(listOfTexts),
+};
+
 /** What each entry must look like. Without this, one bad entry in an import could break every page. */
 const ENTRY_RULES = {
   lessons: (entry) => isObject(entry) && isTimeOrNull(entry.completedAt),
@@ -80,15 +91,16 @@ const ENTRY_RULES = {
     && typeof entry.correct === 'boolean' && isTime(entry.at),
   reviews: (entry) => isObject(entry) && Number.isInteger(entry.step) && entry.step >= 0 && entry.step < GAPS.length
     && isDay(entry.due) && isDay(entry.last),
-  mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt),
-  mocks: (entry) => isObject(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt),
+  mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt)
+    && optional(listOfTexts)(entry.selected),
+  mocks: (entry) => isScore(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt)
+    && Object.entries(MOCK_FIELDS).every(([key, isValid]) => optional(isValid)(entry[key])),
   sessions: isObject,
   notes: (entry) => typeof entry === 'string',
   studyDays: isDay,
   readChanges: (entry) => typeof entry === 'string',
 };
 
-const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => typeof entry === 'string');
 /** An unfinished question set, see newSession() in quiz.js. */
 const isQuestionSet = (set) => listOfTexts(set.ids) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
   && listOfTexts(set.checked) && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && listOfTexts(answer.selected));
@@ -132,7 +144,7 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
-    || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !isObject(current.diagnostic?.byDomain))
+    || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !(isScore(current.diagnostic) && isTime(current.diagnostic.completedAt) && isByDomain(current.diagnostic.byDomain)))
     || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean' && isEntered(current.plan.entered)))
     || (current.daily !== null && !Array.isArray(current.daily?.done))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
@@ -260,7 +272,11 @@ export function createStore(storage, now = () => new Date()) {
       return replaceAll(this.readBackup(text));
     },
 
-    reset: () => replaceAll(emptyProgress()),
+    /** Deletes everything, also the copy of progress that could not be read. */
+    reset() {
+      try { storage?.removeItem(DAMAGED_KEY); } catch { /* the browser blocks its storage, so there is no copy */ }
+      return replaceAll(emptyProgress());
+    },
 
     /** The text of progress that could not be read, or null. */
     damagedText() {

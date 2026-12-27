@@ -30,11 +30,12 @@ test('the issue is assigned, and still created when the assignee is refused', as
   assert.deepEqual(calls[1].body.labels, ['exam-update']);
 });
 
-test('open issues come with their comments, without pull requests', async () => {
+test('open issues come with their comments, without pull requests and without texts of strangers', async () => {
+  const bot = { login: 'github-actions[bot]' };
   const { hub } = api(({ path }) => (path.includes('/comments')
-    ? [200, [{ body: 'second' }]]
-    : [200, [{ number: 1, title: 'A', body: 'first', html_url: 'u', comments: 1 }, { number: 2, pull_request: {} }]]));
-  assert.deepEqual(await hub.openIssues('exam-update'), [{ number: 1, url: 'u', title: 'A', texts: ['first', 'second'] }]);
+    ? [200, [{ body: 'second', user: bot }, { body: 'from the owner', user: { login: 'O' } }, { body: 'fake', user: { login: 'stranger' } }, { body: 'ghost', user: null }]]
+    : [200, [{ number: 1, title: 'A', body: 'first', html_url: 'u', comments: 4, user: bot }, { number: 2, pull_request: {}, user: bot }, { number: 3, title: 'B', body: 'fake', html_url: 'v', comments: 0, user: { login: 'stranger' } }]]));
+  assert.deepEqual(await hub.openIssues('exam-update'), [{ number: 1, url: 'u', title: 'A', texts: ['first', 'second', 'from the owner'] }]);
 });
 
 test('a failed call throws, so nothing is saved', async () => {

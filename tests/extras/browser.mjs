@@ -8,6 +8,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { PAGES } from '../../site/js/core/pages.js';
 import { realFiles } from '../helpers.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -17,11 +18,13 @@ if (shots) await mkdir(shots, { recursive: true });
 // The same site, but it can play a new deploy, a server problem or a dead connection.
 const site = createSiteServer();
 const changed = new Map(); // path -> (text) => text
+const failing = new Set(); // paths that answer with an error
 let mode = 'ok';
 const server = createServer(async (request, response) => {
   if (mode === 'broken') { response.writeHead(503).end('Service unavailable'); return; }
   if (mode === 'silent') return;
   const path = new URL(request.url, 'http://x').pathname.slice(BASE.length);
+  if (failing.has(path)) { response.writeHead(503).end(); return; }
   if (changed.has(path)) {
     const text = await readFile(new URL(`../../site/${path}`, import.meta.url), 'utf8');
     response.writeHead(200, { 'content-type': path.endsWith('.js') ? 'text/javascript' : 'application/json', 'cache-control': 'max-age=600' }).end(changed.get(path)(text));
@@ -251,7 +254,6 @@ await step('offline after one visit: every page opens, also ones never opened be
 
 await step('a data file opened in a tab does not replace the saved site', async () => {
   await page.goto(`${home}data/changelog.json`);
-  await page.waitForTimeout(300); // the copy is saved after the answer
   await page.context().setOffline(true);
   await page.goto(`${home}#/today`);
   await page.locator('main h1').waitFor();
@@ -268,13 +270,38 @@ await step('online, changed content shows at once', async () => {
 await step('a server problem or a silent connection shows the saved copy', async () => {
   mode = 'broken';
   await page.reload();
-  await page.getByRole('heading', { name: 'Bedrock CHANGED' }).waitFor();
+  await page.getByRole('heading', { name: 'Amazon Bedrock', exact: true }).waitFor();
   mode = 'silent';
   await page.goto('about:blank');
   await page.goto(`${home}#/services/S-bedrock`, { waitUntil: 'commit', timeout: 20000 });
-  await page.getByRole('heading', { name: 'Bedrock CHANGED' }).waitFor({ timeout: 25000 });
+  await page.getByRole('heading', { name: 'Amazon Bedrock', exact: true }).waitFor({ timeout: 25000 });
   mode = 'ok';
   server.closeAllConnections(); // the browser would wait for its unanswered requests
+});
+
+await step('a new deploy that is not saved completely leaves the old copy whole', async () => {
+  version('v2');
+  failing.add('icons/icon-512.png');
+  // The new version renames a function that the pages share.
+  const renamed = ['js/core/ui.js', ...PAGES.map(({ id }) => `js/pages/${id}.js`)];
+  for (const path of renamed) changed.set(path, (text) => text.replaceAll('pageHeader', 'newHeader'));
+  await page.goto('about:blank');
+  await page.goto(`${home}?sw=1#/today`);
+  await page.locator('main h1').waitFor();
+  await page.waitForTimeout(1000);
+  assert.equal(await page.locator('.state-error').count(), 0);
+  assert.ok((await cacheNames()).includes('aifc01-v1'));
+  await page.context().setOffline(true);
+  for (const hash of ['today', 'updates', 'progress']) {
+    const later = await page.context().newPage(); // a later visit, without the scripts in the memory of the first tab
+    await later.goto(`${home}#/${hash}`);
+    await later.locator('main h1').waitFor();
+    assert.equal(await later.locator('.state-error').count(), 0, hash);
+    await later.close();
+  }
+  await page.context().setOffline(false);
+  failing.clear();
+  for (const path of renamed) changed.delete(path);
 });
 
 await step('a new deploy replaces the old version', async () => {
