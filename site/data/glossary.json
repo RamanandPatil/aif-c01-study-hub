@@ -9,7 +9,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel04-bp02.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -81,7 +82,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agent-to-agent-protocols.html",
         "https://aws.amazon.com/blogs/machine-learning/build-composable-interoperable-multi-agent-systems-with-a2a-on-aws/"
       ],
       "lastVerified": "2026-12-26",
@@ -185,7 +186,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
+        "https://aws.amazon.com/ai/responsible-ai/resources/",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
       ],
       "lastVerified": "2026-12-26",
@@ -445,7 +446,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
         "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
       ],
       "lastVerified": "2026-12-26",
@@ -491,7 +492,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -520,7 +521,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -695,7 +696,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/monitoring.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -782,8 +783,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
-        "https://aws.amazon.com/what-is/large-language-model/"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1038,7 +1038,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/monitoring.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1082,8 +1082,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
-        "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1097,7 +1097,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-analyses.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1170,7 +1171,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1628,7 +1630,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-analyses.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1642,7 +1644,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1686,7 +1689,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1728,7 +1731,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1742,7 +1745,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/feature-engineering.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1756,8 +1759,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/prompt-engineering/",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1785,7 +1787,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1899,7 +1901,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -1987,8 +1989,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
-        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2031,7 +2033,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2046,7 +2048,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2132,8 +2135,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
-        "https://aws.amazon.com/what-is/prompt-engineering/"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2235,7 +2237,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-fine-tuning-instruction-based.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2321,8 +2323,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2422,7 +2423,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2494,7 +2495,8 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2781,7 +2783,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
         "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
       ],
       "lastVerified": "2026-12-26",
@@ -2825,7 +2827,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -2952,7 +2954,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/foundation-models/",
+        "https://aws.amazon.com/what-is/artificial-intelligence/",
         "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
       ],
       "lastVerified": "2026-12-26",
@@ -3009,7 +3011,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3051,7 +3053,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-semantic-robustness-evaluation.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3266,7 +3269,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-analyze.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3394,7 +3397,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3408,7 +3411,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3510,7 +3513,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-create.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3568,7 +3572,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/what-is/mlops/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/monitoring.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3666,7 +3670,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/"
+        "https://aws.amazon.com/blogs/machine-learning/responsible-ai-in-action-how-data-reply-red-teaming-supports-generative-ai-safety-on-aws/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3867,7 +3872,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -3881,7 +3886,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4164,7 +4169,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/prompt-engineering/"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4335,7 +4341,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp03-bp02.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4420,7 +4427,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/prompting-system-role.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
       ],
       "lastVerified": "2026-12-26",
@@ -4449,7 +4456,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4477,7 +4484,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/"
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4491,7 +4498,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/mlops/"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/introduction.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4519,7 +4526,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4575,7 +4582,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4633,7 +4640,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://aws.amazon.com/what-is/ai-agents/",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4691,7 +4698,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-toxicity-evaluation.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4762,7 +4769,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/blogs/big-data/data-governance-in-the-age-of-generative-ai/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
       ],
       "lastVerified": "2026-12-26",
@@ -4834,7 +4841,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4862,7 +4869,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-value.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-performance.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -4876,7 +4883,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lifecycle.html"
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/data-preprocessing.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
@@ -5002,7 +5009,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://aws.amazon.com/what-is/prompt-engineering/"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
       ],
       "lastVerified": "2026-12-26",
       "guideVersion": "1.2",

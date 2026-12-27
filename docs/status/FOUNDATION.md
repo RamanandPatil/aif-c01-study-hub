@@ -42,6 +42,20 @@ Found in AWS documentation on 2026-12-25. Check again before you write.
 | Rekognition | Streaming Video and Bulk Image Analysis are closed to new customers since 30 April 2026. Other features are not affected | [Link](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html) |
 | Amazon Q Business | Closed to new customers since 31 July 2026. AWS calls Amazon Quick its next step | [Link](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html) |
 
+Added later, checked on 2026-12-26:
+
+| Service | Change | Source |
+|---|---|---|
+| Amazon Kendra, SageMaker Model Monitor, Ground Truth, Augmented AI | Closed to new customers since 30 July 2026 | [Link](https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/) |
+| AWS Audit Manager, CloudTrail Lake | Closed to new customers | [Link](https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/) |
+| Amazon Quick | Now called AWS Quick. The exam guide still says Amazon Quick | [Link](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/) |
+| Nova Canvas, Nova Reel | End of life on 30 September 2026 | [Link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html) |
+| AWS Security Hub | Now two services: Security Hub collects findings, Security Hub CSPM checks best practices | [Link](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html) |
+| AWS Lambda | One invocation can run for 30 minutes (older material says 15) | [Link](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
+| Amazon DynamoDB | Has its own vector search | [Link](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html) |
+| Bedrock AgentCore | New parts: Harness, Registry, Optimization, Payments | [Link](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) |
+| Bedrock Legacy models | New customers cannot start with them. Existing customers may lose access after 15 days without use | [Link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html) |
+
 ## Requests
 
 None.

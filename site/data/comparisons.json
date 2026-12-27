@@ -1455,7 +1455,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+        "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
         "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
       ],
@@ -1524,7 +1525,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+            "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
             "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
           ],
@@ -1568,7 +1570,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+            "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
             "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
           ],
@@ -1612,7 +1615,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html",
+            "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-accuracy-evaluation.html",
+            "https://aws.amazon.com/blogs/machine-learning/detect-hallucinations-for-rag-based-systems/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
             "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
           ],
@@ -1665,7 +1669,8 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
         "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
         "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
@@ -1741,7 +1746,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
             "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
             "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
@@ -1786,7 +1792,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
             "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
             "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
@@ -1831,7 +1838,8 @@
           ],
           "status": "verified",
           "sourceUrls": [
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/common-attacks.html",
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html",
             "https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
             "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
@@ -2300,7 +2308,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/agentcore/faqs/",
         "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
       ],
       "lastVerified": "2026-12-26",
@@ -2370,7 +2378,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/bedrock/agentcore/faqs/",
             "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
           ],
           "lastVerified": "2026-12-26",
@@ -2415,7 +2423,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/bedrock/agentcore/faqs/",
             "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
           ],
           "lastVerified": "2026-12-26",
@@ -2460,7 +2468,7 @@
           "sourceUrls": [
             "https://aws.amazon.com/bedrock/agentcore/faqs/",
             "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/agentic-protocols.html",
+            "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/definitions.html",
             "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
           ],
           "lastVerified": "2026-12-26",
@@ -3988,9 +3996,10 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
         "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
-        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "OpenSearch Service, Aurora, RDS for PostgreSQL, Neptune for vectors",
       "columns": [
@@ -4057,9 +4066,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
             "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+            "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4101,9 +4111,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
             "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+            "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4123,7 +4134,7 @@
             {
               "id": "c",
               "text": "Amazon DynamoDB",
-              "explanation": "This is a key-value database for fast access with a known key."
+              "explanation": "This is a key-value database. It can search vectors, but it needs OpenSearch Service for full-text search."
             },
             {
               "id": "d",
@@ -4145,9 +4156,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
             "https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html",
-            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html"
+            "https://docs.aws.amazon.com/prescriptive-guidance/latest/choosing-an-aws-vector-database-for-rag-use-cases/vector-db-options.html",
+            "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",
@@ -4808,9 +4820,10 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
         "https://aws.amazon.com/what-is/prompt-engineering/",
-        "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+        "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-26",
       "guideVersion": "1.2",
       "title": "Zero-shot, single-shot, few-shot, chain-of-thought, prompt template",
       "columns": [
@@ -4883,9 +4896,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
             "https://aws.amazon.com/what-is/prompt-engineering/",
-            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4927,9 +4941,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
             "https://aws.amazon.com/what-is/prompt-engineering/",
-            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "scenario",
@@ -4971,9 +4986,10 @@
           "sourceUrls": [
             "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
             "https://aws.amazon.com/what-is/prompt-engineering/",
-            "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+            "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
+            "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
           ],
-          "lastVerified": "2026-12-25",
+          "lastVerified": "2026-12-26",
           "guideVersion": "1.2",
           "type": "multiple-choice",
           "style": "comparison",

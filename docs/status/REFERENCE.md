@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-26
 
+> **This page is a record of the work on that date.** The numbers and open points changed later. For the current counts run `npm run status`. The newest check of the reference content is in [REVIEW-REFERENCE.md](REVIEW-REFERENCE.md).
+
 ## Done
 
 | File | Count | Minimum |
@@ -46,7 +48,7 @@ No lab was run in a real AWS account. The steps come from AWS documentation.
 
 ## Facts not verified
 
-These items have the status `needs-review`:
+These items had the status `needs-review` on that date. AUDIT-C checked `LAB-03`, `LAB-04`, `LAB-08` and `LAB-10` later. Only the three glossary terms and `LAB-09` are still open:
 
 | Item | What could not be checked |
 |---|---|

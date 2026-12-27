@@ -89,8 +89,8 @@
       ],
       "costWarning": "You pay for input and output tokens of the model that you choose. Prices differ for each model, so open the Bedrock pricing page first and choose a small text model. Keep the answers short. Some Anthropic models need a one-time use case form.",
       "steps": [
-        "Open the Amazon Bedrock console. In the left menu, under **Test**, choose **Chat/Text playground**.",
-        "Choose **Select model**, then a provider and a small, low-price text model, and then **Apply**.",
+        "Open the Amazon Bedrock console. Open the playground for chat and text. It is in the left menu. Menu names can change.",
+        "Select a model: choose a provider and a small, low-price text model.",
         "Set the temperature to 0 and the maximum output length to about 200 tokens.",
         "Send this prompt three times: \"Write one slogan for a bicycle shop.\" Compare the answers.",
         "Set the temperature to the highest value and send it three times again. What is different?",
@@ -111,7 +111,7 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html",
-        "https://aws.amazon.com/what-is/prompt-engineering/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
         "https://aws.amazon.com/what-is/chain-of-thought-prompting/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html",
         "https://aws.amazon.com/bedrock/pricing/",
@@ -127,8 +127,8 @@
       ],
       "costWarning": "You pay for tokens, as in the playground lab. Few-shot prompts are longer, so they use more input tokens. Use a small model.",
       "steps": [
-        "Open the Amazon Bedrock console. In the left menu, under **Test**, choose **Chat/Text playground**.",
-        "Choose **Select model**, then a provider and a small, low-price text model, and then **Apply**.",
+        "Open the Amazon Bedrock console. Open the playground for chat and text. It is in the left menu. Menu names can change.",
+        "Select a model: choose a provider and a small, low-price text model.",
         "**Zero-shot**: \"Classify this message as BILLING, TECHNICAL or OTHER: My invoice shows the wrong address.\"",
         "**Few-shot**: write three solved examples first, one for each class, and then the same message. Check if the format of the answer is cleaner.",
         "**Direct question**: \"A shop sells pens at 3 for 40 rupees. I buy 12 pens and return 3. What do I pay in total?\"",

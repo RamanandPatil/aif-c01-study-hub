@@ -2,6 +2,8 @@
 
 The full requirement is in `docs/SPEC.md`. This file splits it into packages that threads can build at the same time without touching the same files.
 
+**Status, 26 December 2026:** all seven waves are merged. The packages below are a record of how the site was built. The file ownership still applies.
+
 # WAVES
 
 Start a wave only when the packages it depends on are merged to `main`. In the project conversation, type the command.
