@@ -553,6 +553,22 @@
       "back": "Approximate search is much faster with many vectors, but it can miss a few good results."
     },
     {
+      "id": "F-3.1.4-09",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "An application already uses MongoDB tools and now needs vector search. Which managed AWS database fits?",
+      "back": "Amazon DocumentDB. It supports MongoDB workloads and vector search."
+    },
+    {
       "id": "F-3.1.5-01",
       "objectiveIds": [
         "3.1.5"
@@ -660,6 +676,21 @@
       "kind": "scenario",
       "front": "A custom model runs on Provisioned Throughput, but nobody uses it at night. Do you still pay?",
       "back": "Yes. Billing is hourly until you delete the Provisioned Throughput."
+    },
+    {
+      "id": "F-3.1.5-08",
+      "objectiveIds": [
+        "3.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Order by typical cost, lowest first: fine-tuning, prompts with examples, pre-training, RAG.",
+      "back": "Prompts with examples, RAG, fine-tuning, pre-training. More change to the model usually means more cost."
     },
     {
       "id": "F-3.1.6-01",

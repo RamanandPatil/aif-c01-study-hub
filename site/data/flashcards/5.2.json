@@ -113,6 +113,22 @@
       "back": "No. It proves the controls of AWS. You must prove your own part."
     },
     {
+      "id": "F-5.2.1-08",
+      "objectiveIds": [
+        "5.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team wants to compare the design of its AI workload with AWS best practices. Which AWS tool guides the review?",
+      "back": "AWS Well-Architected Tool. It asks questions about the workload and tracks improvements."
+    },
+    {
       "id": "F-5.2.2-01",
       "objectiveIds": [
         "5.2.2"
@@ -206,6 +222,21 @@
       "kind": "difference",
       "front": "Monitoring or observation: what is the difference?",
       "back": "Monitoring: watch known values and warn. Observation: study logs, metrics and samples to understand why."
+    },
+    {
+      "id": "F-5.2.2-07",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "AI audit logs must be kept for seven years and are almost never read. Which storage has a very low cost?",
+      "back": "The Amazon S3 Glacier storage classes. They are made for archives."
     },
     {
       "id": "F-5.2.3-01",

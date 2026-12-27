@@ -876,6 +876,20 @@
       "meaning": "A way to compare two vectors by their direction. A small angle means a similar meaning. [BEYOND EXAM]"
     },
     {
+      "id": "G-cost-allocation-tag",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "Cost allocation tag",
+      "meaning": "A label (key and value) on an AWS resource. It lets you split the AWS bill, for example by project or team. [BEYOND EXAM]"
+    },
+    {
       "id": "G-cost-per-interaction",
       "objectiveIds": [
         "3.4.5"
@@ -2488,6 +2502,20 @@
       "meaning": "The time until the answer arrives."
     },
     {
+      "id": "G-latent-space",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "Latent space",
+      "meaning": "The compressed, mathematical form in which a model stores the features of its data. A variational autoencoder creates new content from it. [BEYOND EXAM]"
+    },
+    {
       "id": "G-least-privilege",
       "objectiveIds": [
         "5.1.1"
@@ -2934,6 +2962,20 @@
       "meaning": "A login with a second proof, such as a code from a phone. [BEYOND EXAM]"
     },
     {
+      "id": "G-multi-model-endpoint",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "Multi-model endpoint",
+      "meaning": "One Amazon SageMaker AI endpoint that hosts many models on shared servers. It lowers the hosting cost when there are many models. [BEYOND EXAM]"
+    },
+    {
       "id": "G-multilingual-model",
       "objectiveIds": [
         "3.1.1"
@@ -3148,6 +3190,21 @@
       "meaning": "A model that others trained and shared. You use it as it is, or adapt it."
     },
     {
+      "id": "G-opensearch-serverless",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "OpenSearch Serverless",
+      "meaning": "A way to run Amazon OpenSearch Service without managing capacity. It scales automatically and can also search vectors. [BEYOND EXAM]"
+    },
+    {
       "id": "G-operational-limit",
       "objectiveIds": [
         "1.2.6"
@@ -3304,6 +3361,20 @@
       "guideVersion": "1.2",
       "term": "Pipeline (ML)",
       "meaning": "All the steps from collecting data to watching the model in production, in a fixed order."
+    },
+    {
+      "id": "G-positional-encoding",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "Positional encoding",
+      "meaning": "Information about the place of each token in the text. A transformer needs it, because it does not read the tokens in order. [BEYOND EXAM]"
     },
     {
       "id": "G-pre-training",
@@ -3948,6 +4019,20 @@
       "guideVersion": "1.2",
       "term": "Robustness",
       "meaning": "Good results also with unusual or hostile input."
+    },
+    {
+      "id": "G-roc-curve",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "term": "ROC curve",
+      "meaning": "A graph of the true positive rate against the false positive rate for all thresholds of a classifier. AUC is the area under it. [BEYOND EXAM]"
     },
     {
       "id": "G-rouge",

@@ -112,6 +112,21 @@
       "back": "It turns a category into columns with 0 and 1."
     },
     {
+      "id": "F-1.3.1-08",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team has Apache Spark jobs that prepare a huge amount of training data. Which AWS service runs them on managed clusters?",
+      "back": "Amazon EMR. It runs open source big data tools such as Spark and Hive."
+    },
+    {
       "id": "F-1.3.2-01",
       "objectiveIds": [
         "1.3.2"
@@ -263,6 +278,36 @@
       "back": "Amazon SageMaker AI endpoints."
     },
     {
+      "id": "F-1.3.3-06",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "A team hosts its own model in containers. When does it choose Amazon EKS, and when Amazon ECS?",
+      "back": "EKS when it uses Kubernetes. ECS when it wants to run containers without Kubernetes."
+    },
+    {
+      "id": "F-1.3.3-07",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A team needs full control of the server and the operating system for its model. Which AWS service fits?",
+      "back": "Amazon EC2. It gives virtual servers, but the team must manage them."
+    },
+    {
       "id": "F-1.3.4-01",
       "objectiveIds": [
         "1.3.4"
@@ -339,6 +384,22 @@
       "kind": "scenario",
       "front": "A new customer reads a guide that recommends SageMaker Model Monitor. What is the problem?",
       "back": "It is closed to new customers. AWS suggests open source monitoring with MLflow and CloudWatch."
+    },
+    {
+      "id": "F-1.3.4-06",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html",
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A model needs weather data from another company. Which service of the exam list offers third-party data?",
+      "back": "AWS Data Exchange. It takes no new subscribers after 15 January 2027 and ends on 28 February 2028."
     },
     {
       "id": "F-1.3.5-01",
@@ -435,6 +496,21 @@
       "back": "Canary, to a small share of users. In a shadow deployment, users never see the new answers."
     },
     {
+      "id": "F-1.3.5-07",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "In MLOps, what is a repeatable process?",
+      "back": "The same code, data and settings give comparable results each time. Automated pipelines and version control make this possible."
+    },
+    {
       "id": "F-1.3.6-01",
       "objectiveIds": [
         "1.3.6"
@@ -525,6 +601,67 @@
       "kind": "definition",
       "front": "What does a confusion matrix show?",
       "back": "It compares predicted and actual values: true positives, false positives, true negatives and false negatives. Precision and recall are calculated from it."
+    },
+    {
+      "id": "F-1.3.6-07",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What does the F1 score show?",
+      "back": "The balance between precision and recall in one number. It is low when either of them is low."
+    },
+    {
+      "id": "F-1.3.6-08",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "F1 score or cost per user: which one is a business metric?",
+      "back": "Cost per user. F1 measures the quality of the predictions, not the effect on the business."
+    },
+    {
+      "id": "F-1.3.6-09",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "[BEYOND EXAM] What does AUC measure?",
+      "back": "How well a classifier separates two classes over all thresholds. 0.5 is like guessing, 1.0 is perfect."
+    },
+    {
+      "id": "F-1.3.6-10",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "[BEYOND EXAM] MAE or RMSE: which one punishes large errors more?",
+      "back": "RMSE. Both measure errors of predicted numbers, such as prices. MAE is the average size of the error."
     }
   ]
 }

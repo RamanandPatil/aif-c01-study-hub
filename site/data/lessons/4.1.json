@@ -1364,9 +1364,10 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
         "https://aws.amazon.com/blogs/enterprise-strategy/responsible-ai-best-practices-promoting-responsible-and-trustworthy-ai-systems/",
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raisp02-bp03.html",
-        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+        "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "title": "Qualities of a good dataset",
       "minutes": 12,
@@ -1466,7 +1467,7 @@
         {
           "service": "AWS Data Exchange",
           "listStatus": "in-scope",
-          "what": "Offers data from third-party providers.",
+          "what": "Offers data from third-party providers. No new subscribers after 15 January 2027, and AWS ends it on 28 February 2028.",
           "chooseWhen": "Your own data has gaps and you need more sources."
         },
         {

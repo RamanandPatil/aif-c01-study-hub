@@ -54,6 +54,7 @@ Added later, checked on 2026-12-26:
 | AWS Lambda | One invocation can run for 30 minutes (older material says 15) | [Link](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html) |
 | Amazon DynamoDB | Has its own vector search | [Link](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html) |
 | Bedrock AgentCore | New parts: Harness, Registry, Optimization, Payments | [Link](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) |
+| AWS Data Exchange | No new subscribers after 15 January 2027. Ends on 28 February 2028. The exam guide still lists it | [Link](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html) |
 | Bedrock Legacy models | New customers cannot start with them. Existing customers may lose access after 15 days without use | [Link](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html) |
 
 ## Requests

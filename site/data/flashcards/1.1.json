@@ -84,6 +84,36 @@
       "back": "A convolutional network (CNN) finds features in images. A recurrent network (RNN) reads sequences, such as words or time series, step by step."
     },
     {
+      "id": "F-1.1.1-06",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/neural-network/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "definition",
+      "front": "What is a neural network?",
+      "back": "Layers of connected nodes that learn patterns from data, loosely inspired by the brain. With many layers it is called deep learning."
+    },
+    {
+      "id": "F-1.1.1-07",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Computer vision or natural language processing (NLP): what does each one work with?",
+      "back": "Computer vision works with images and video. NLP works with human language, such as text."
+    },
+    {
       "id": "F-1.1.2-01",
       "objectiveIds": [
         "1.1.2"
@@ -316,6 +346,21 @@
       "kind": "scenario",
       "front": "JSON files have keys and nesting, but no strict table. What is this kind of data often called?",
       "back": "Semi-structured data."
+    },
+    {
+      "id": "F-1.1.4-06",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A company wants fast SQL reports on terabytes of structured data. Which AWS service fits?",
+      "back": "Amazon Redshift. It is a data warehouse for SQL analytics."
     },
     {
       "id": "F-1.1.5-01",

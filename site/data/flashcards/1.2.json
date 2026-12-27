@@ -419,6 +419,38 @@
       "back": "Amazon SageMaker AI. You can build, train and host your own model there."
     },
     {
+      "id": "F-1.2.5-06",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "which-service",
+      "front": "A shop needs its product texts in twelve languages. Which AWS service fits?",
+      "back": "Amazon Translate. It translates text from one language to another."
+    },
+    {
+      "id": "F-1.2.5-07",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+        "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "kind": "difference",
+      "front": "Amazon Textract or Amazon Rekognition: which one reads the fields of a scanned form?",
+      "back": "Textract. It extracts text, form fields and tables. Rekognition finds objects, faces and scenes in images."
+    },
+    {
       "id": "F-1.2.6-01",
       "objectiveIds": [
         "1.2.6"
