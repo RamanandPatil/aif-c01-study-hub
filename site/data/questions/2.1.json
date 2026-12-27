@@ -1547,6 +1547,91 @@
         "a"
       ],
       "clue": "The danger is a wrong action, so add a check before the action takes effect."
+    },
+    {
+      "id": "Q-2.1.6-07",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+        "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An agent sometimes needs a tool that calculates a delivery fee. The tool is a small piece of code that runs for less than one second, a few times per hour. The team wants no servers to manage. Where should the code run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On an Amazon EC2 instance that is always on",
+          "explanation": "This works, but the team must manage a server that has nothing to do for most of the time."
+        },
+        {
+          "id": "b",
+          "text": "In an Amazon Redshift data warehouse",
+          "explanation": "It analyzes large tables with SQL. It is not a place to run the tool of an agent."
+        },
+        {
+          "id": "c",
+          "text": "In an AWS Lambda function",
+          "explanation": "Lambda runs code only when it is called, and AWS manages the servers. AgentCore Gateway can offer such a function to agents as a tool."
+        },
+        {
+          "id": "d",
+          "text": "In the system prompt of the agent",
+          "explanation": "A prompt is text for the model. A model can also make mistakes in calculations, so the fee belongs in code."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Small piece of code\", a few calls and \"no servers to manage\"."
+    },
+    {
+      "id": "Q-2.1.6-08",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A custom agent saves each chat message under a session ID and reads the messages again by this ID. The team wants a serverless database with answers in a few milliseconds, also with millions of sessions. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "explanation": "It is a serverless key-value database. It reads items by a key, such as the session ID, in milliseconds."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "explanation": "It is made for SQL analysis of large tables, not for many small reads during a chat."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3 Glacier",
+          "explanation": "It is archive storage for data that is rarely read. The agent reads the messages all the time."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Neptune",
+          "explanation": "It is made to follow relationships in a graph. Here, one ID leads directly to the messages."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Reading \"by this ID\" is key-value access."
     }
   ]
 }

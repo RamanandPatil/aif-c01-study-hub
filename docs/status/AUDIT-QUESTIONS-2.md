@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-27
 
-Scope: all 1,006 active questions: 447 practice, 207 lesson checks, 20 diagnostic, 260 mock, 72 comparison.
+Scope: all 1,006 questions that were active at the start: 447 practice, 207 lesson checks, 20 diagnostic, 260 mock, 72 comparison.
 
 ## Result
 
@@ -28,6 +28,23 @@ No correct answer changed. No ID changed.
 | Wrong option reworded | Q-5.1.5-05 |
 | Question text made clearer | Q-2.3.3-03 |
 | Official page added | Q-2.3.1-01, M2-Q10 |
+
+## Added: 11 practice questions
+
+The coverage check found in-scope services that were never the correct answer in a practice question. The list was checked against all questions first. Practice now has 458 questions, and all questions together 1,017.
+
+| Service | Question |
+|---|---|
+| Amazon Redshift | Q-1.1.4-06 |
+| Amazon EMR | Q-1.3.1-06 |
+| SageMaker JumpStart | Q-1.3.2-06 |
+| Amazon ECS, Amazon EKS | Q-1.3.3-06, Q-1.3.3-07 |
+| AWS Lambda, Amazon DynamoDB | Q-2.1.6-07, Q-2.1.6-08 |
+| AWS Cost Explorer, Amazon CloudFront | Q-2.3.4-09, Q-2.3.4-10 |
+| Amazon RDS for PostgreSQL | Q-3.1.4-09 |
+| AWS KMS | Q-5.1.1-10 |
+
+Each one was solved again with shuffled options: one correct answer each. The facts were compared with AWS pages on 2026-12-27.
 
 ## AWS change found
 

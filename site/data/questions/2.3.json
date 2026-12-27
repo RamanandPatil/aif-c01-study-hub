@@ -1194,6 +1194,91 @@
         "a"
       ],
       "clue": "\"Chooses between a small and a large model\" is routing by request, not by location."
+    },
+    {
+      "id": "Q-2.3.4-09",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The AWS bill of a team rose in the last three months. The team wants to look back and see in charts which services caused the increase. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "explanation": "It warns when cost passes a limit that you set. Its main job is the alert, not the analysis of past months."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "explanation": "It records who did what in the account. It does not show costs in charts."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports about AWS. It does not know the bill of the team."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs over time and can group them by service, so the team sees where the increase comes from."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Look back\" and \"see in charts\" mean analysis. An alert would look at a limit."
+    },
+    {
+      "id": "Q-2.3.4-10",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A toy company creates product videos with a generative model and stores them in Amazon S3 in one Region. Customers on all continents watch the same videos, and those far away wait too long. What should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Bedrock batch inference",
+          "explanation": "It creates many outputs at a lower price. The videos exist already, and only the delivery is slow."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudFront",
+          "explanation": "It is a content delivery network. It keeps copies of the videos close to the viewers, so they load faster."
+        },
+        {
+          "id": "c",
+          "text": "Provisioned Throughput in Amazon Bedrock",
+          "explanation": "It buys model capacity. Watching a finished video does not call the model."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3. It does not deliver files faster."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The slow part is the delivery of finished files to viewers around the world."
     }
   ]
 }

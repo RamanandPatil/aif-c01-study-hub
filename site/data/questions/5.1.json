@@ -395,6 +395,49 @@
       "clue": "Least = as little as possible."
     },
     {
+      "id": "Q-5.1.1-10",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A research company stores training data in Amazon S3. An auditor asks for encryption with a key that the company controls, and for a log of each use of the key. Which service should create and manage the key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Key Management Service (AWS KMS)",
+          "explanation": "The company creates its own key there and decides who may use it. AWS CloudTrail logs each use."
+        },
+        {
+          "id": "b",
+          "text": "AWS Secrets Manager",
+          "explanation": "It stores secrets such as passwords and API keys. It is not the service that manages encryption keys for S3."
+        },
+        {
+          "id": "c",
+          "text": "AWS Identity and Access Management (IAM)",
+          "explanation": "It decides who may do what. It does not create encryption keys."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in S3. It does not encrypt the data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A key that the company controls\" for encryption at rest."
+    },
+    {
       "id": "Q-5.1.2-01",
       "objectiveIds": [
         "5.1.2"
