@@ -348,10 +348,24 @@ await step('another browser imports the file; a bad file changes nothing; reset 
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"a":') });
   await laptop.locator('.form-problem', { hasText: 'Nothing was changed' }).waitFor();
   await input.setInputFiles(backup);
-  await laptop.getByText('Replace the progress on this device?').waitFor();
-  await look(laptop, 'import-confirm');
+  await laptop.getByText('Import this progress?').waitFor();
   await button(laptop, 'Cancel').click();
   assert.equal(await saved(laptop), null);
+  // Work on the laptop first: now the file can be combined with it.
+  await laptop.evaluate(async () => {
+    const { store } = await import('./js/core/store.js');
+    const { completeLesson } = await import('./js/core/review.js');
+    store.update((p) => { completeLesson(p, '5.2.3'); p.notes['5.2'] = 'from the laptop'; });
+  });
+  await input.setInputFiles(backup);
+  await laptop.getByText('Combine the two, or replace').waitFor();
+  await look(laptop, 'import-confirm');
+  await button(laptop, 'Combine both').click();
+  await laptop.locator('#toast', { hasText: 'Combined. This device now has' }).waitFor();
+  const [both, phone] = [await saved(laptop), await saved(page)];
+  assert.deepEqual(both.attempts, phone.attempts);
+  assert.deepEqual(Object.keys(both.lessons).sort(), [...Object.keys(phone.lessons), '5.2.3'].sort());
+  assert.equal(both.notes['5.2'], 'from the laptop');
   await input.setInputFiles(backup);
   await button(laptop, 'Replace it').click();
   await laptop.locator('#toast', { hasText: 'Progress imported' }).waitFor();

@@ -118,8 +118,10 @@ function checkAgain() {
   clearTimeout(timer);
   if (!savedCopy) { wait = 1_000; return; }
   if (!navigator.onLine) return;
-  timer = setTimeout(() => { fetch('manifest.webmanifest').catch(() => {}); }, wait);
-  wait = Math.min(wait * 2, 60_000);
+  timer = setTimeout(() => {
+    wait = Math.min(wait * 2, 60_000); // here, because one page load sends many messages
+    fetch('manifest.webmanifest').catch(() => {});
+  }, wait);
 }
 window.addEventListener('offline', showConnection);
 window.addEventListener('online', () => { savedCopy = false; showConnection(); });
