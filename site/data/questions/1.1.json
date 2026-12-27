@@ -934,6 +934,48 @@
       "clue": "Remove every source that has fixed fields."
     },
     {
+      "id": "Q-1.1.4-06",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture chain collects ten years of sales tables from many systems. Analysts want to run SQL reports over all of this structured data in one place, before they choose the training data. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "explanation": "It reads single items by key very fast. It is not made for SQL reports over years of data."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "explanation": "It is a data warehouse. It is made for SQL analysis of large amounts of structured data."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Textract",
+          "explanation": "It gets text out of scanned documents. The sales data is in tables already."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ElastiCache",
+          "explanation": "It keeps data in memory for fast access. It is not a store for long-term analysis."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"SQL reports\" over \"structured data\" from many systems describes a data warehouse."
+    },
+    {
       "id": "Q-1.1.5-01",
       "objectiveIds": [
         "1.1.5"

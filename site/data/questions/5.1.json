@@ -56,7 +56,7 @@
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -81,7 +81,7 @@
         {
           "id": "d",
           "text": "A public endpoint that accepts calls without a login",
-          "explanation": "This removes access control."
+          "explanation": "This removes access control, so anybody could use the model at the cost of the company."
         }
       ],
       "correct": [
@@ -395,6 +395,49 @@
       "clue": "Least = as little as possible."
     },
     {
+      "id": "Q-5.1.1-10",
+      "objectiveIds": [
+        "5.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A research company stores training data in Amazon S3. An auditor asks for encryption with a key that the company controls, and for a log of each use of the key. Which service should create and manage the key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Key Management Service (AWS KMS)",
+          "explanation": "The company creates its own key there and decides who may use it. AWS CloudTrail logs each use."
+        },
+        {
+          "id": "b",
+          "text": "AWS Secrets Manager",
+          "explanation": "It stores secrets such as passwords and API keys. It is not the service that manages encryption keys for S3."
+        },
+        {
+          "id": "c",
+          "text": "AWS Identity and Access Management (IAM)",
+          "explanation": "It decides who may do what. It does not create encryption keys."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in S3. It does not encrypt the data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"A key that the company controls\" for encryption at rest."
+    },
+    {
       "id": "Q-5.1.2-01",
       "objectiveIds": [
         "5.1.2"
@@ -490,7 +533,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsec03-bp04.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -515,7 +558,7 @@
         {
           "id": "d",
           "text": "The invoices for the training servers",
-          "explanation": "They show cost, not content."
+          "explanation": "Invoices show what the training cost, not which data was used."
         }
       ],
       "correct": [
@@ -960,7 +1003,7 @@
         {
           "id": "d",
           "text": "A model card that lists the prices of all products",
-          "explanation": "A model card describes a model."
+          "explanation": "A model card describes a model. It does not check incoming records."
         }
       ],
       "correct": [
@@ -1589,7 +1632,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec01-bp03.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1618,8 +1661,8 @@
         },
         {
           "id": "e",
-          "text": "Give the model fewer documents that fit the question",
-          "explanation": "With less of the right information, the model guesses more."
+          "text": "Leave out documents that contain the needed facts",
+          "explanation": "The model then has fewer facts to work with, so it guesses more."
         }
       ],
       "correct": [

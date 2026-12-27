@@ -1415,6 +1415,50 @@
       "clue": "Relationships form a graph."
     },
     {
+      "id": "Q-3.1.4-09",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/vector-database-guide.html",
+        "https://aws.amazon.com/blogs/database/optimize-generative-ai-applications-with-pgvector-indexing-a-deep-dive-into-ivfflat-and-hnsw-techniques/",
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/database.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law firm runs PostgreSQL on its own server. The database holds case records and embeddings in a pgvector column. The firm wants a managed service on AWS that does backups and patches, and it wants to keep its SQL queries. Which target fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Neptune",
+          "explanation": "It is a graph database with other query languages. The SQL queries would have to be rewritten."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3 Glacier",
+          "explanation": "It is archive storage. It runs no database queries."
+        },
+        {
+          "id": "c",
+          "text": "Amazon RDS for PostgreSQL",
+          "explanation": "It is managed PostgreSQL and supports the pgvector extension, so tables, vectors and queries can stay as they are."
+        },
+        {
+          "id": "d",
+          "text": "Amazon DynamoDB",
+          "explanation": "It is a key-value and document database, not PostgreSQL. The tables and queries would have to change."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"PostgreSQL\", \"pgvector\" and \"managed\" together."
+    },
+    {
       "id": "Q-3.1.5-01",
       "objectiveIds": [
         "3.1.5"
@@ -1468,7 +1512,7 @@
         "https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/",
         "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1499,7 +1543,7 @@
       "correct": [
         "d"
       ],
-      "clue": "\"Six examples\" and \"almost no budget\" point to the lowest step of the ladder."
+      "clue": "\"Six example emails\" and \"almost no budget\" point to the lowest step of the ladder."
     },
     {
       "id": "Q-3.1.5-03",

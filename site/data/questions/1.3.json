@@ -222,6 +222,48 @@
       "clue": "Look for activities that change or create data."
     },
     {
+      "id": "Q-1.3.1-06",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/analytics.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A mobile network operator prepares training data from 400 TB of connection logs. Its engineers already have Apache Spark jobs for this and want to run them on managed clusters. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue DataBrew",
+          "explanation": "It is a visual tool for people who do not want to write code. The engineers have Spark jobs already."
+        },
+        {
+          "id": "b",
+          "text": "AWS Data Exchange",
+          "explanation": "It helps to get data from other companies. It does not process logs."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EMR",
+          "explanation": "It runs open source tools such as Apache Spark on managed clusters, for very large amounts of data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "explanation": "It finds meaning in text, such as sentiment. It does not run Spark jobs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "\"Apache Spark\" and \"managed clusters\" point to the big data platform."
+    },
+    {
       "id": "Q-1.3.2-01",
       "objectiveIds": [
         "1.3.2"
@@ -359,7 +401,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -390,7 +432,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Train a custom model\" is not always expensive. Look at the type and size of the task."
+      "clue": "Look at the type and size of the task: one prediction from a table, with 15 years of labeled records."
     },
     {
       "id": "Q-1.3.2-05",
@@ -440,6 +482,49 @@
         "b"
       ],
       "clue": "With self-hosting, there is no provider in the middle."
+    },
+    {
+      "id": "Q-1.3.2-06",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team wants to start from an open source, pre-trained image model. It wants to fine-tune the model with a few steps in SageMaker AI and deploy it on an instance that it chooses. Which offering fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SageMaker JumpStart",
+          "explanation": "It is a hub with pre-trained models. The team can fine-tune one and deploy it to its own endpoint."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SageMaker Model Cards",
+          "explanation": "They document a model, such as its purpose and risk. They offer no models to start from."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SageMaker Feature Store",
+          "explanation": "It stores model inputs for training and live use. It has no pre-trained models."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Rekognition",
+          "explanation": "It is a ready image service behind an API. The team cannot choose an open source model or an instance there."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A hub of pre-trained models, inside SageMaker AI, gives a quick start."
     },
     {
       "id": "Q-1.3.3-01",
@@ -663,6 +748,90 @@
         "b"
       ],
       "clue": "Look for work that disappears, not for control that is gained."
+    },
+    {
+      "id": "Q-1.3.3-06",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A small team has packed its own model into a Docker container. It wants AWS to start, scale and place the containers. Nobody in the team knows Kubernetes, and the team does not want to learn it. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EKS",
+          "explanation": "It also runs containers, but with Kubernetes. The team does not want to learn that."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EMR",
+          "explanation": "It runs big data tools such as Apache Spark. It is not a general service to host a model API."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Bedrock Guardrails",
+          "explanation": "It filters prompts and answers. It does not run containers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ECS",
+          "explanation": "It is the container service that AWS built itself. It runs Docker containers without Kubernetes."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Containers are needed, but \"nobody knows Kubernetes\"."
+    },
+    {
+      "id": "Q-1.3.3-07",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/containers.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "A bank hosts its own language model in containers. It uses standard Kubernetes tools in its data center, and it wants to use the same tools and settings on AWS. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ECS",
+          "explanation": "It runs containers too, but with its own way to describe and manage them. The Kubernetes settings would have to be rewritten."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EKS",
+          "explanation": "It runs standard Kubernetes on AWS, so the known tools and plugins still work."
+        },
+        {
+          "id": "c",
+          "text": "AWS Lambda",
+          "explanation": "It runs code for single events. It does not offer the Kubernetes tools of the bank."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lex",
+          "explanation": "It builds chatbots with voice and text. It does not host containers."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "\"Same tools\" as in an existing Kubernetes setup."
     },
     {
       "id": "Q-1.3.4-01",
@@ -895,7 +1064,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/mlops/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -910,17 +1079,17 @@
         {
           "id": "b",
           "text": "Version control for application code",
-          "explanation": "DevOps has this already."
+          "explanation": "Software teams use version control for code already. MLOps extends it to data and models."
         },
         {
           "id": "c",
           "text": "Automatic tests before each release",
-          "explanation": "DevOps has this already."
+          "explanation": "Automatic tests of code are a normal DevOps practice. MLOps also tests the quality of data and models."
         },
         {
           "id": "d",
           "text": "Monitoring of server errors and speed",
-          "explanation": "DevOps has this already."
+          "explanation": "DevOps teams watch errors and speed already. MLOps also watches the quality of predictions."
         }
       ],
       "correct": [
@@ -1067,7 +1236,7 @@
         "https://aws.amazon.com/what-is/mlops/",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-response",
       "style": "scenario",
@@ -1087,7 +1256,7 @@
         {
           "id": "c",
           "text": "Let each team keep its own notes in private files",
-          "explanation": "This is how knowledge gets lost."
+          "explanation": "Other teams cannot repeat work from private notes. The knowledge is lost when people leave."
         },
         {
           "id": "d",

@@ -626,7 +626,7 @@
         "https://aws.amazon.com/what-is/prompt-engineering/",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -646,7 +646,7 @@
         {
           "id": "c",
           "text": "Asking several unrelated questions at once",
-          "explanation": "This makes the task less clear."
+          "explanation": "Mixed questions make the task less clear, so parts of the answer can be missed."
         },
         {
           "id": "d",
@@ -935,7 +935,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
         "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/preprod-hardening.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -955,7 +955,7 @@
         {
           "id": "c",
           "text": "Poisoning",
-          "explanation": "No data source was changed."
+          "explanation": "Poisoning changes training data or a data source. Nobody did that here."
         },
         {
           "id": "d",
@@ -1336,7 +1336,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops03-bp01.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1367,7 +1367,7 @@
       "correct": [
         "b"
       ],
-      "clue": "\"Must not change until approved\" means that it needs something fixed."
+      "clue": "\"Must not change until a new text is approved\" means that the application needs something fixed."
     },
     {
       "id": "Q-3.2.5-04",

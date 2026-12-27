@@ -10,10 +10,11 @@
       ],
       "status": "verified",
       "sourceUrls": [
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html",
         "https://kiro.dev/",
         "https://kiro.dev/about/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -673,12 +674,12 @@
         "https://aws.amazon.com/bedrock/security-privacy-responsible-ai/",
         "https://aws.amazon.com/bedrock/faqs/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "Several AWS services process health data for a clinic. The clinic wants the traffic between its VPC and Amazon Bedrock to stay on the AWS network, without an internet gateway. What should it use?",
+      "stem": "A clinic uses Amazon Bedrock to process health data. It wants the traffic between its VPC and Amazon Bedrock to stay on the AWS network, without an internet gateway. What should it use?",
       "options": [
         {
           "id": "a",
@@ -704,7 +705,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Not over the public internet\" is a network requirement."
+      "clue": "\"Stay on the AWS network\" is a requirement for the network path, not for the content."
     },
     {
       "id": "Q-2.3.3-04",
@@ -895,7 +896,7 @@
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
         "https://aws.amazon.com/blogs/publicsector/how-and-when-to-deliver-ai-at-a-fixed-cost-with-aws/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "recall",
@@ -926,7 +927,7 @@
       "correct": [
         "a"
       ],
-      "clue": "Combine \"charged by the hour\" with \"low, irregular use\"."
+      "clue": "Provisioned Throughput is charged by the hour. Combine this with \"low, irregular use\"."
     },
     {
       "id": "Q-2.3.4-03",
@@ -981,7 +982,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/bedrock/service-tiers/"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1012,7 +1013,7 @@
       "correct": [
         "a"
       ],
-      "clue": "\"Lower price\", \"30 seconds more would be fine\" and \"without asynchronous jobs\" leave one option."
+      "clue": "\"Lower price\", \"30 seconds more would be fine\" and \"without changing to asynchronous jobs\" leave one option."
     },
     {
       "id": "Q-2.3.4-05",
@@ -1193,6 +1194,91 @@
         "a"
       ],
       "clue": "\"Chooses between a small and a large model\" is routing by request, not by location."
+    },
+    {
+      "id": "Q-2.3.4-09",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "The AWS bill of a team rose in the last three months. The team wants to look back and see in charts which services caused the increase. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "explanation": "It warns when cost passes a limit that you set. Its main job is the alert, not the analysis of past months."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "explanation": "It records who did what in the account. It does not show costs in charts."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports about AWS. It does not know the bill of the team."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost Explorer",
+          "explanation": "It shows costs over time and can group them by service, so the team sees where the increase comes from."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "\"Look back\" and \"see in charts\" mean analysis. An alert would look at a limit."
+    },
+    {
+      "id": "Q-2.3.4-10",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/networking-services.html"
+      ],
+      "lastVerified": "2026-12-27",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A toy company creates product videos with a generative model and stores them in Amazon S3 in one Region. Customers on all continents watch the same videos, and those far away wait too long. What should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Bedrock batch inference",
+          "explanation": "It creates many outputs at a lower price. The videos exist already, and only the delivery is slow."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudFront",
+          "explanation": "It is a content delivery network. It keeps copies of the videos close to the viewers, so they load faster."
+        },
+        {
+          "id": "c",
+          "text": "Provisioned Throughput in Amazon Bedrock",
+          "explanation": "It buys model capacity. Watching a finished video does not call the model."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Macie",
+          "explanation": "It finds sensitive data in Amazon S3. It does not deliver files faster."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The slow part is the delivery of finished files to viewers around the world."
     }
   ]
 }

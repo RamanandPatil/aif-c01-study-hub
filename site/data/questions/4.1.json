@@ -578,7 +578,7 @@
       "sourceUrls": [
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlsus05-bp02.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -603,7 +603,7 @@
         {
           "id": "d",
           "text": "Instances with the most idle capacity",
-          "explanation": "Idle capacity is waste."
+          "explanation": "Idle capacity uses energy and does no work, so it is waste."
         }
       ],
       "correct": [
@@ -1192,7 +1192,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1207,7 +1207,7 @@
         {
           "id": "b",
           "text": "Team A reduces the class imbalance, and Team B makes it larger",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the two teams. Copies of normal records make the big class even bigger, and new error records make the small class bigger."
         },
         {
           "id": "c",
@@ -1454,7 +1454,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/overfitting/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1479,7 +1479,7 @@
         {
           "id": "d",
           "text": "Report only the result on past repairs to the managers",
-          "explanation": "This hides the problem."
+          "explanation": "This hides the gap from the managers. The model still fails on new repairs."
         }
       ],
       "correct": [
@@ -1496,7 +1496,7 @@
       "sourceUrls": [
         "https://aws.amazon.com/what-is/overfitting/"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1516,7 +1516,7 @@
         {
           "id": "c",
           "text": "B has high bias, and C has high variance",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the two terms. Low error on known data and high error on new data is high variance. High error on both is high bias."
         },
         {
           "id": "d",
@@ -1540,7 +1540,7 @@
         "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-post-training-bias.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1565,7 +1565,7 @@
         {
           "id": "d",
           "text": "The model cannot be stored together with the image data",
-          "explanation": "Storage is not the topic."
+          "explanation": "The scenario says nothing about storage. It describes errors for one group."
         }
       ],
       "correct": [
@@ -1758,7 +1758,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html",
         "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "scenario",
@@ -1773,7 +1773,7 @@
         {
           "id": "b",
           "text": "Trust the test results from the time of the release",
-          "explanation": "They describe other customers."
+          "explanation": "The old tests describe other customers. The new users may get different results."
         },
         {
           "id": "c",
@@ -1801,7 +1801,7 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raidp02-bp03.html",
         "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
       ],
-      "lastVerified": "2026-12-25",
+      "lastVerified": "2026-12-27",
       "guideVersion": "1.2",
       "type": "multiple-choice",
       "style": "comparison",
@@ -1816,7 +1816,7 @@
         {
           "id": "b",
           "text": "1: subgroup analysis. 2: label quality analysis.",
-          "explanation": "This is the wrong way around."
+          "explanation": "This swaps the two methods. Wrong answers in the training data are a label problem, and weak results for one age group need a subgroup analysis."
         },
         {
           "id": "c",
