@@ -77,6 +77,7 @@ export async function render(root, { page }) {
       onclick() {
         resetPlace.replaceChildren(confirmBox('Delete all progress on this device?', h('div', {},
           h('p', {}, `You lose: ${summary(store.get())}. Your notes and settings go too.`),
+          store.damagedText() && h('p', {}, 'The copy that could not be read is deleted too. Download it first if you want to keep it.'),
           h('p', {}, 'You cannot undo this. Export first if you are not sure.')),
         'Delete everything', () => { store.reset(); redraw(); toast('All progress was deleted.'); root.querySelector('h1').focus(); },
         () => { resetPlace.replaceChildren(); resetButton.focus(); }));

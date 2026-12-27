@@ -1,5 +1,6 @@
 // Offline use. Online, every file comes from the network, so old content is never shown.
-// The saved copy is used only when the network fails.
+// The saved copy is used only when the network fails. It is written only by 'install', so it
+// always holds one complete version: single newer files in it could break its other pages.
 // deploy.yml replaces __BUILD_ID__ with the commit ID. Do not edit it by hand.
 const BUILD_ID = '__BUILD_ID__';
 const CACHE_NAME = `aifc01-${BUILD_ID}`;
@@ -164,8 +165,7 @@ async function tell(event, savedCopy) {
 
 async function networkFirst(event) {
   const { request } = event;
-  // Routes are hashes, so every page of the site is index.html. Any other address, such as a data
-  // file opened in a tab, keeps its own key, or it would replace the saved site.
+  // Routes are hashes, so every page of the site is index.html.
   const home = self.registration.scope;
   const [address] = request.url.split(/[?#]/);
   const key = address === home || address === `${home}index.html` ? home : request.url;
@@ -178,10 +178,6 @@ async function networkFirst(event) {
   // 'no-cache' asks the server, because GitHub Pages lets browsers keep files for 10 minutes.
   const online = fetch(request, { cache: 'no-cache' }).then(async (response) => {
     silent = false;
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(key, copy)).catch(() => {});
-    }
     // A missing file must look missing. A server problem is like being offline.
     const copy = response.status >= 500 ? await saved() : null;
     tell(event, Boolean(copy));

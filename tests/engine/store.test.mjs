@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { ProgressError, STORAGE_KEY, VERSION, createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
 import { addDays, dayString, daysBetween } from '../../site/js/core/dates.js';
 import { goalOf } from '../../site/js/core/review.js';
-import { memoryStorage } from '../helpers.mjs';
+import { scoreQuestions } from '../../site/js/core/scoring.js';
+import { newAttempt, submitAttempt } from '../../site/js/pages/mock.js';
+import { memoryStorage, question } from '../helpers.mjs';
 
 // Written by version 1 of the site. Never change it.
 const VERSION_1 = {
@@ -55,6 +57,8 @@ test('a version 1 backup can be imported', () => {
   assert.equal(store.get().notes['1.1'], 'my note');
 });
 
+const SCORE = { correct: 1, total: 2, percent: 50 };
+const MOCK = { ...SCORE, mockId: 'mock-1', submittedAt: '2026-12-20T10:00:00.000Z' };
 const bad = {
   'an attempt without a date': (p) => { p.attempts = [{ itemId: 'x', objectiveId: '1.1.1', correct: true }]; },
   'an attempt that is null': (p) => { p.attempts = [null]; },
@@ -68,7 +72,14 @@ const bad = {
   'a plan without a target choice': (p) => { p.plan = { startDate: '2027-01-01' }; },
   'wrong weekly hours': (p) => { p.settings.weeklyHours = 'many'; },
   'a wrong study day': (p) => { p.studyDays = [7]; },
-  'a mock without a date': (p) => { p.mocks = [{ mockId: 'mock-1' }]; },
+  'a mock without a date': (p) => { p.mocks = [{ ...SCORE, mockId: 'mock-1' }]; },
+  'a mock without a score': (p) => { p.mocks = [{ mockId: 'mock-1', submittedAt: '2026-12-20T10:00:00.000Z' }]; },
+  'a mock with a damaged domain': (p) => { p.mocks = [{ ...MOCK, byDomain: { 1: null } }]; },
+  'a mock with damaged answers': (p) => { p.mocks = [{ ...MOCK, answers: { 'M1-Q01': 7 } }]; },
+  'a mock with a damaged question list': (p) => { p.mocks = [{ ...MOCK, ids: 'x' }]; },
+  'a mistake with a damaged answer': (p) => { p.mistakes.x = { objectiveId: '1.1.1', addedAt: '2026-12-20T10:00:00.000Z', selected: {} }; },
+  'a diagnostic without a score': (p) => { p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', byDomain: {} }; },
+  'a diagnostic with a damaged domain': (p) => { p.diagnostic = { ...SCORE, completedAt: '2026-12-20T10:00:00.000Z', byDomain: { 1: {} } }; },
 };
 for (const [name, change] of Object.entries(bad)) {
   test(`import refuses ${name} and changes nothing`, () => {
@@ -150,6 +161,28 @@ test('damaged progress can be downloaded, and the warning ends after an import',
   assert.equal(store.problem, null);
   assert.equal(store.damagedText(), '{bad', 'the copy stays');
   assert.equal(createStore(memoryStorage()).damagedText(), null);
+});
+
+test('a reset also deletes the copy that could not be read', () => {
+  const storage = memoryStorage({ [STORAGE_KEY]: '{bad' });
+  const store = createStore(storage);
+  assert.equal(store.reset(), true);
+  assert.equal(store.damagedText(), null);
+  assert.equal(createStore(storage).problem, null);
+});
+
+test('a real mock and diagnostic result can be saved and imported', () => {
+  const questions = [question('M1-Q01', '1.1.1', 'One?'), question('M1-Q02', '2.1.1', 'Two?')];
+  const store = createStore(memoryStorage());
+  store.update((p) => {
+    p.mockInProgress = { ...newAttempt({ id: 'mock-1', minutes: 90, items: questions }), answers: { 'M1-Q01': ['b'] } };
+    submitAttempt(p, p.mockInProgress.startedAt, questions);
+    const { results, ...score } = scoreQuestions(questions, {});
+    p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', ...score };
+  });
+  const text = store.exportText();
+  assert.equal(createStore(memoryStorage()).importText(text), true);
+  assert.equal(JSON.parse(text).mocks[0].total, 2);
 });
 
 test('a damaged unfinished session is dropped, and everything else is kept', () => {

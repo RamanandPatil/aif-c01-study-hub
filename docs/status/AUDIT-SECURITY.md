@@ -1,0 +1,56 @@
+# AUDIT-SECURITY: status
+
+Last updated: 2026-12-27
+
+Security and architecture review of the site code, saved progress, offline copy, scripts, workflows, exam monitor and tests. It builds on `AUDIT-CODE.md`.
+
+## Fixed
+
+| Problem | Now |
+|---|---|
+| A damaged backup could be imported, and then the Mistakes, Progress or mock report page did not open. Found with 1,077 damaged files that the import accepted | The import checks mock results, mistakes and the diagnostic too, and refuses such a file. The same files give no error now |
+| After a deploy that was not saved completely, the offline copy could mix two versions, and pages did not open offline (reproduced in a test) | Only a complete download changes the offline copy |
+| Anyone can comment on a public issue. A stranger who copied the monitor's marker into a comment could stop the alert about an AWS change | Only texts of the monitor and the repo owner count |
+| The security policy of the page allowed inline styles, and images from `data:` and `blob:` | Only files of the site itself. A test keeps it strict and refuses unsafe calls such as `innerHTML` |
+| "Reset progress" kept the copy of unreadable progress | It deletes that copy too, and says so first |
+
+## Checked, no problem found
+
+- No key, token or private e-mail address in the files, and no known key format in the Git history.
+- No third-party code: no package, no outside script, no request to another host. The site has no login and no server.
+- Workflows: small permissions, no `pull_request_target`, no untrusted text in a shell command. Pull requests run read-only.
+- Content and notes are shown as text. Links must be `https`.
+- Actions come only from GitHub (`actions/*`) and use version tags. That is accepted: fixed commit IDs would need regular updates by hand.
+
+## Known limits
+
+- The `main` branch has no protection. This is a repo setting, so Ramanand decides.
+- All GitHub Pages sites of one account share one browser storage. Another project page under `ramanandpatil.github.io` could read or change the progress. Only an own domain separates them.
+- GitHub Pages cannot send security headers, so the policy is in `index.html`. It cannot forbid that another site shows this one in a frame.
+- The browser tests run only by hand, not on GitHub, because Playwright is a third-party package.
+
+## Not verified
+
+- GitHub settings for Actions and the Pages environment: a cloud session cannot read them.
+- Safari, Firefox, a real phone, and the changed files on the live site.
+- The first scheduled monitor run, due Monday 28 December 2026, 09:13 IST.
+
+## Ideas, most valuable first
+
+1. Protect `main` against force pushes and deletion. Do not require pull requests, because that blocks the monitor.
+2. Combine progress from two devices on import. Today a file replaces everything.
+3. Run the browser tests on every pull request (needs Playwright on GitHub).
+4. Run the link check every month, and open an issue for dead links.
+5. Warn in `npm run validate` when a source link is not on an approved host.
+6. Move the site to an own domain.
+
+## Where a references section fits
+
+`sourceList()` in `js/pages/quiz.js` already shows the sources of lessons, questions, comparisons and cheat sheets, from `sourceUrls`. Move it to `js/core/ui.js` and extend it there, so every page changes at once. Two points:
+
+- It shows bare addresses. Page titles, or sources for one section of a lesson, need a new optional field in `CONTENT_SCHEMA.md` and `validate.mjs`. Ramanand must approve that.
+- Its label says "AWS sources", but some links are not AWS, for example `www.appsflyer.com` and `www.business.qld.gov.au`. Show AWS links and other links apart.
+
+## Requests
+
+None.
