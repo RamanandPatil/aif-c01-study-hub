@@ -261,7 +261,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. |
+| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. Every plan has 4 mocks, and more when a result is too low for "Ready to book" and a new mock exists. The official AWS practice exam comes after mock 2. Each week shows about one optional lab, which is not part of the hours. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
@@ -380,7 +380,7 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 Show "Ready to book" only when all of these are true:
 
 - 3 new full mocks in a row at 90% or higher
-- No domain below 85% in any of those mocks
+- No domain below 85% when those 3 mocks are added together
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
 - I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots

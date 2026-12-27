@@ -56,6 +56,40 @@ Security and architecture review of the site code, saved progress, offline copy,
 - **Monthly link check:** `scripts/check-links.mjs`. Only a page that answers 404 or 410 three times counts as dead and opens an issue. When more than a quarter of the links cannot be opened, the run fails and reports nothing.
 - **Fixed on the way:** the message "No connection to the site" could stay for up to a minute after the connection was back, because each file of a page made the site wait longer.
 
+## Plan: more time for reviews
+
+The study plan review simulated every study day and found that reviews need more than the planned 20% of the time. `REVIEW_SHARE` is now 40%, about 103 hours in total. From 27 December 2026: 3 h a week ends 31 August 2027, 5 h ends 27 May, 6 h ends 3 May, 8 h ends 3 April. Saved progress version 5 moves a calculated target to match. A date that the learner chose stays.
+
+## Readiness: domains over 3 mocks together
+
+A mock has only about 9 questions in Domain 4 and in Domain 5. With 9, 2 mistakes gave 77% and failed the old rule of 85% in every mock. Ramanand decided on 27 December 2026 to add the last 3 mocks together: at most 4 mistakes in 27. The rule of 90% in each of the 3 mocks stays.
+
+## Plan: official exam after mock 2, labs, and reserve mocks
+
+Ramanand approved these on 27 December 2026.
+
+- The official AWS practice exam comes after mock 2, in the plan and in the next actions of a mock report.
+- Each week shows about one optional lab, once its lessons are done or planned. Labs take about 7 hours in all and are **not** in the hours of the plan, because the exam has no hands-on part.
+- Every plan has 4 mocks. A mock below 90%, or a domain below 85%, adds a new mock if one exists. So mocks 5 and 6 are a reserve and do not move the target date of a new learner.
+
+## All open requests, checked on 27 December 2026
+
+Every "Requests" section in `docs/status/` was read again. These are done, although their file still lists them:
+
+| From | Request | Result |
+|---|---|---|
+| AUDIT-QUESTIONS | Better source for F-4.1.5-05 | Done in PR 34 |
+| AUDIT-QUESTIONS-2 | End of AWS Data Exchange in `services.json` and `FOUNDATION.md` | Done in PR 34 |
+| COVERAGE-PLAN | 40% review time | Done, see above |
+| AUDIT-A | Glossary entries, such as CNN, RNN and Small language model | All exist |
+| REFERENCES | One blog link opened the Chinese AWS site | Now the English page, opened and checked |
+| AUDIT-LESSONS-CARDS, REVIEW-REFERENCE | Check the sources of the questions | Done in PR 29 and PR 33 |
+| CONTENT-D2, EXAM-UI, EXTRAS-UI, MOCKS-B, MONITOR, REFERENCE | Page and layout points | Done, see `AUDIT-SITE.md` |
+
+Still marked "Verify" on the site, because no AWS page settles them: three guide terms without a definition ("using multiple comments", "discovery", "task engineering"), card F-4.2.4-07 and the tab names in LAB-09. No question depends on them.
+
+The rule "Require deployments to succeed" on `main` blocks the exam monitor. A real run on 27 December 2026 was refused with "Missing successful active github-pages deployment". The rule must be off.
+
 ## Requests
 
 None.

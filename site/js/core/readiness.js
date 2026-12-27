@@ -2,13 +2,12 @@
 // Owner: EXAM-UI.
 
 import { countedAttempts, goalOf } from './review.js';
+import { percent } from './scoring.js';
 
 export const MOCKS_NEEDED = 3;
 export const MOCK_QUESTIONS = 65;
 export const MOCK_PASS = 90;
 export const DOMAIN_PASS = 85;
-/** `detail` names this many weak domains. `missing` has all of them. */
-export const SHOWN_POINTS = 3;
 
 /** The first full attempt of each mock, oldest first. Only these count. */
 export function firstAttempts(mocks) {
@@ -17,6 +16,33 @@ export function firstAttempts(mocks) {
     .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
     .filter((mock) => !seen.has(mock.mockId) && seen.add(mock.mockId))
     .filter((mock) => mock.total === MOCK_QUESTIONS);
+}
+
+/**
+ * The domains below the minimum when the mocks are added together. One mock has only about
+ * 9 questions in Domain 4 and in Domain 5: 2 mistakes there give 77%, too few to judge alone.
+ * A mock without saved numbers for a domain counts as not passed.
+ */
+function weakDomains(mocks) {
+  return mocks.length === 0 ? [] : [1, 2, 3, 4, 5].flatMap((domain) => {
+    const scores = mocks.map((mock) => mock.byDomain?.[domain]);
+    const unknown = scores.findIndex((score) => !Number.isFinite(score?.correct) || !(score.total > 0));
+    if (unknown >= 0) return [`D${domain}: no saved result in ${mockName(mocks[unknown])}`];
+    const sum = (key) => scores.reduce((all, score) => all + score[key], 0);
+    const [correct, total] = [sum('correct'), sum('total')];
+    return percent(correct, total) < DOMAIN_PASS ? [`D${domain}: ${percent(correct, total)}% (${correct} of ${total})`] : [];
+  });
+}
+
+/** 'mock-3' -> 'Mock exam 3' */
+const mockName = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
+
+/** The fewest new mocks that can still pass both mock checks: 3 for a new learner, 0 when they pass. */
+export function mocksStillNeeded(mocks) {
+  const recent = firstAttempts(mocks).slice(-MOCKS_NEEDED);
+  const row = recent.length - 1 - recent.findLastIndex((mock) => !(mock.percent >= MOCK_PASS));
+  if (row < MOCKS_NEEDED) return MOCKS_NEEDED - row;
+  return weakDomains(recent).length ? 1 : 0;
 }
 
 /** An unread exam change that is, or may be, live by the exam date. */
@@ -36,10 +62,7 @@ export function blockingChanges(changes, readChanges, examDate) {
 export function checkReadiness({ progress, objectiveIds, changes }) {
   const recent = firstAttempts(progress.mocks).slice(-MOCKS_NEEDED);
   const good = recent.filter((mock) => mock.percent >= MOCK_PASS).length;
-  const name = (mock) => mock.mockId.replace(/^mock-/, 'Mock exam ');
-  const weak = recent.flatMap((mock) => [1, 2, 3, 4, 5]
-    .filter((domain) => (mock.byDomain?.[domain]?.percent ?? 0) < DOMAIN_PASS)
-    .map((domain) => `${name(mock)}, D${domain}: ${mock.byDomain?.[domain]?.percent ?? 0}%`));
+  const weak = weakDomains(recent);
   const untouched = objectiveIds.filter((id) =>
     !progress.lessons[id]?.completedAt || countedAttempts(progress, id).length === 0);
   // A mistake on an objective that AWS removed can never be retested, so it must not block.
@@ -52,11 +75,11 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
     {
       id: 'mocks', label: '3 new full mocks in a row at 90% or higher', passed: enough && good === MOCKS_NEEDED,
       detail: enough ? `${good} of your last 3 first attempts reached 90%.` : `${recent.length} of 3 mocks taken.`,
-      missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${name(mock)}: ${mock.percent}%`),
+      missing: recent.filter((mock) => mock.percent < MOCK_PASS).map((mock) => `${mockName(mock)}: ${mock.percent}%`),
     },
     {
-      id: 'domains', label: 'No domain below 85% in those mocks', passed: enough && weak.length === 0,
-      detail: weak.length ? `Below 85%: ${weak.slice(0, SHOWN_POINTS).join('; ')}${weak.length > SHOWN_POINTS ? `; and ${weak.length - SHOWN_POINTS} more` : ''}.` : enough ? 'Every domain is at 85% or higher.' : `${recent.length} of 3 mocks taken.`,
+      id: 'domains', label: 'No domain below 85% in those 3 mocks together', passed: enough && weak.length === 0,
+      detail: [!enough && `${recent.length} of 3 mocks taken.`, weak.length > 0 && `Below 85%${enough ? '' : ' so far'}: ${weak.join('; ')}.`, enough && !weak.length && 'Every domain is at 85% or higher.'].filter(Boolean).join(' '),
       missing: weak,
     },
     {

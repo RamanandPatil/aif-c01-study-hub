@@ -9,6 +9,7 @@
 .page-plan .weeks > li { padding: 1rem 0 .25rem; border-bottom: 1px solid var(--rule); }
 .page-plan .weeks ul, .page-plan section ul { list-style: none; padding: 0; margin: 0; }
 .page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; align-items: center; min-height: var(--tap); }
+.page-plan .plan-lab a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .page-plan .plan-hours { color: var(--pencil-soft); }
 @media (min-width: 40rem) {
   .page-plan .goal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem 1rem; }

@@ -10,7 +10,7 @@ import { ID_PATTERNS, mainObjective } from './ids.js';
 import { isCorrect, shuffle } from './scoring.js';
 
 /** The study goal until the learner saves one. `days`: from start to target. A test checks that it fits the plan. */
-export const DEFAULT_GOAL = { weeklyHours: 3, days: 187 };
+export const DEFAULT_GOAL = { weeklyHours: 3, days: 247 };
 
 /**
  * The study goal: { startDate, weeklyHours, examDate, autoTarget, entered }. Read it here, not

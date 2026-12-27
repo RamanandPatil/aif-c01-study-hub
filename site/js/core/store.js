@@ -9,7 +9,7 @@ import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
 const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
-export const VERSION = 4;
+export const VERSION = 5;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -61,6 +61,19 @@ const MIGRATIONS = {
       ...old, plan: { ...old.plan, startDate: day },
       settings: old.plan.autoTarget && isDay(examDate) ? { ...old.settings, examDate: addDays(examDate, daysBetween(OLD_START, day)) } : old.settings,
     };
+  },
+  // 5 plans 40% of the time for reviews, not 20%. A calculated target moves to match: the same work now
+  // needs 0.8 / 0.6 of the days, without the spare week. A date that the learner chose never moves: there
+  // the calculated hours grow instead. Hours that the learner typed stay.
+  4: (old) => {
+    const { examDate, weeklyHours } = old.settings ?? {};
+    const startDate = old.plan?.startDate;
+    if (old.plan?.autoTarget === false && old.plan.entered?.keepHours === false && weeklyHours > 0) {
+      return { ...old, settings: { ...old.settings, weeklyHours: Math.min(Math.ceil((weeklyHours * 8) / 3) / 2, 80) } };
+    }
+    if (!old.plan?.autoTarget || !isDay(startDate) || !isDay(examDate)) return old;
+    const days = Math.ceil(((daysBetween(startDate, examDate) - 7) * 4) / 3) + 7;
+    return days > 7 ? { ...old, settings: { ...old.settings, examDate: addDays(startDate, days) } } : old;
   },
 };
 

@@ -9,13 +9,14 @@
 // keeps running while the page is closed, as in the real exam.
 import { active, indexSyllabus, loadMock, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
-import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS } from '../core/readiness.js';
+import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksStillNeeded } from '../core/readiness.js';
 import { recordAnswer } from '../core/review.js';
 import {
   answerState, clockText, isCorrect, mockDeadline, scoreQuestions, secondsLeft, shuffle, suggestReason,
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
+import { OUTSIDE_AFTER, OUTSIDE_EXAM_URL, PLANNED_MOCKS } from './plan.js';
 import { choice, choices, domainScores, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -104,7 +105,7 @@ export function mistakePattern(wrong) {
 }
 
 /** The three most useful next steps: [{ text, href, link }]. */
-export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
+export function nextActions({ attempt, wrong, objectives, nextMock = null, outsideNext = false }) {
   const actions = [];
   const missed = {};
   for (const { question } of wrong) missed[mainObjective(question)] = (missed[mainObjective(question)] ?? 0) + 1;
@@ -121,18 +122,22 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
     actions.push({ text: `Study ${worst[0]} ${title} again. You missed ${count(worst[1], 'question')} on it.`, href: `#/learn/${worst[0]}`, link: `Open lesson ${worst[0]}` });
   }
   if (domain && domain[1].percent < DOMAIN_PASS) {
-    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}%.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
+    actions.push({ text: `Practise D${domain[0]}, your lowest domain at ${domain[1].percent}%. You need ${DOMAIN_PASS}% over 3 mocks.`, href: `#/quiz/D${domain[0]}`, link: `Take a D${domain[0]} quiz` });
   }
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
   if (wrong.length) actions.push({ text: 'Retest your mistakes. Each needs one correct answer to a different question.', href: '#/mistakes', link: 'Open Mistakes' });
+  const outside = outsideNext && { text: 'Take the official practice exam on AWS Skill Builder before your next mock. It can show gaps that this site misses.', href: OUTSIDE_EXAM_URL, link: 'Open AWS Skill Builder' };
+  if (outside) actions.push(outside);
   if (nextMock) actions.push({ text: `Take ${mockTitle(`mock-${nextMock}`)} when your mistakes are fixed.`, href: `#/mock/${nextMock}`, link: `Open mock ${nextMock}` });
   actions.push(
     { text: 'See what is still missing before you book the exam.', href: '#/progress', link: 'Open Progress' },
     { text: 'Keep your memory fresh with the reviews that are due.', href: '#/today', link: 'Open Today' },
     { text: 'Take a mixed quiz, so that no topic fades.', href: '#/quiz', link: 'Open Quiz' },
   );
-  return actions.slice(0, 3);
+  const top = actions.slice(0, 3);
+  if (outside && !top.includes(outside)) top[2] = outside; // it has a fixed place in the plan, so it always shows
+  return top;
 }
 
 // --- Page ----------------------------------------------------------------------------------
@@ -368,7 +373,7 @@ function startPage(root, { number, file, onStart }) {
       h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
       h('li', {}, 'You can move freely, change answers and flag questions. Everything is saved after each tap.'),
       h('li', {}, 'A blank counts as wrong. There is no penalty for a guess.'),
-      !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain.`)),
+      !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain over your last 3 mocks.`)),
     ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat mock exam ${number}` : 'Start the exam')]));
 }
 
@@ -388,7 +393,10 @@ async function reportPage(root, { number, file, time, syllabus }) {
   const names = shortNames(syllabus);
   const counts = firstAttempts(store.get().mocks).includes(attempt);
   const taken = new Set(store.get().mocks.map((mock) => mock.mockId));
-  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`)) ?? null;
+  // Mocks after the planned ones are a reserve: suggest one only when it is needed.
+  const reserveNeeded = mocksStillNeeded(store.get().mocks) > 0;
+  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= PLANNED_MOCKS || reserveNeeded)) ?? null;
+  const outsideNext = taken.size >= OUTSIDE_AFTER && !store.get().outsideExamPassedAt;
   const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
   const missing = (attempt.total ?? questions.length) - questions.length;
   const summary = h('div', {});
@@ -404,8 +412,8 @@ async function reportPage(root, { number, file, time, syllabus }) {
         h('p', { class: 'soft' }, 'The site makes a first guess. Correct it below each wrong answer, because only you know the reason.'),
       ] : []),
       h('h2', {}, 'Your next three actions'),
-      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock }).map(({ text, href, link }) =>
-        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href }, link)))));
+      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock, outsideNext }).map(({ text, href, link }) =>
+        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href, rel: 'noopener' }, link)))));
   }
   drawSummary();
 
