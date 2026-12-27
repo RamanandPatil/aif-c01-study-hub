@@ -9,14 +9,14 @@
 // keeps running while the page is closed, as in the real exam.
 import { active, indexSyllabus, loadMock, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
-import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS } from '../core/readiness.js';
+import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksStillNeeded } from '../core/readiness.js';
 import { recordAnswer } from '../core/review.js';
 import {
   answerState, clockText, isCorrect, mockDeadline, scoreQuestions, secondsLeft, shuffle, suggestReason,
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
-import { OUTSIDE_AFTER, OUTSIDE_EXAM_URL } from './plan.js';
+import { OUTSIDE_AFTER, OUTSIDE_EXAM_URL, PLANNED_MOCKS } from './plan.js';
 import { choice, choices, domainScores, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -393,7 +393,9 @@ async function reportPage(root, { number, file, time, syllabus }) {
   const names = shortNames(syllabus);
   const counts = firstAttempts(store.get().mocks).includes(attempt);
   const taken = new Set(store.get().mocks.map((mock) => mock.mockId));
-  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`)) ?? null;
+  // Mocks after the planned ones are a reserve: suggest one only when it is needed.
+  const reserveNeeded = mocksStillNeeded(store.get().mocks) > 0;
+  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= PLANNED_MOCKS || reserveNeeded)) ?? null;
   const outsideNext = taken.size >= OUTSIDE_AFTER && !store.get().outsideExamPassedAt;
   const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
   const missing = (attempt.total ?? questions.length) - questions.length;
