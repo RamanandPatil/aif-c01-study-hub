@@ -127,14 +127,17 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null, outsi
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
   if (wrong.length) actions.push({ text: 'Retest your mistakes. Each needs one correct answer to a different question.', href: '#/mistakes', link: 'Open Mistakes' });
-  if (outsideNext) actions.push({ text: 'Take the official practice exam on AWS Skill Builder before your next mock. It can show gaps that this site misses.', href: OUTSIDE_EXAM_URL, link: 'Open AWS Skill Builder' });
+  const outside = outsideNext && { text: 'Take the official practice exam on AWS Skill Builder before your next mock. It can show gaps that this site misses.', href: OUTSIDE_EXAM_URL, link: 'Open AWS Skill Builder' };
+  if (outside) actions.push(outside);
   if (nextMock) actions.push({ text: `Take ${mockTitle(`mock-${nextMock}`)} when your mistakes are fixed.`, href: `#/mock/${nextMock}`, link: `Open mock ${nextMock}` });
   actions.push(
     { text: 'See what is still missing before you book the exam.', href: '#/progress', link: 'Open Progress' },
     { text: 'Keep your memory fresh with the reviews that are due.', href: '#/today', link: 'Open Today' },
     { text: 'Take a mixed quiz, so that no topic fades.', href: '#/quiz', link: 'Open Quiz' },
   );
-  return actions.slice(0, 3);
+  const top = actions.slice(0, 3);
+  if (outside && !top.includes(outside)) top[2] = outside; // it has a fixed place in the plan, so it always shows
+  return top;
 }
 
 // --- Page ----------------------------------------------------------------------------------

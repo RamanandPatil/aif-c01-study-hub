@@ -140,6 +140,12 @@ test('next actions: always three, and they fit the result', () => {
   const outside = nextActions({ attempt: {}, wrong: [], objectives, nextMock: 3, outsideNext: true });
   assert.match(outside[0].text, /official practice exam/);
   assert.match(outside[1].text, /Take Mock exam 3/);
+  for (const [right, wrong] of [[0, 65], [30, 20], [64, 1]]) {
+    const attempt = submit(running(right, wrong));
+    const list = nextActions({ attempt, wrong: wrongAnswers(attempt, mock.items), objectives, nextMock: 3, outsideNext: true });
+    assert.equal(list.length, 3);
+    assert.equal(list.filter(({ text }) => /official practice exam/.test(text)).length, 1, 'also with a weak domain and mistakes');
+  }
   assert.match(actions(0, 65)[0].href, /^#\/learn\/\d\.\d\.\d$/);
 });
 

@@ -52,6 +52,17 @@ test('version 3: a plan with the old default start moves to the day of the last 
   assert.deepEqual(upgrade({ startDate: '2027-01-01', autoTarget: true }, '2027-07-07', '2027-01-20T10:00:00.000Z'), ['2027-01-01', longer('2027-01-01', '2027-07-07'), 5], 'a plan that has started stays');
 });
 
+test('version 4: with a chosen date, calculated hours grow and typed hours stay', () => {
+  const upgrade = (weeklyHours, keepHours) => {
+    const plan = { startDate: '2026-12-26', autoTarget: false, entered: { hours: 3, date: '2027-04-01', keepHours } };
+    const after = normalize({ ...VERSION_1, version: 4, plan, settings: { examDate: '2027-04-01', weeklyHours, theme: 'dark' } });
+    assert.equal(after.settings.examDate, '2027-04-01');
+    assert.deepEqual(after.plan, plan);
+    return after.settings.weeklyHours;
+  };
+  assert.deepEqual([upgrade(6, false), upgrade(5, false), upgrade(0.5, false), upgrade(75, false), upgrade(6, true)], [8, 7, 1, 80, 6]);
+});
+
 test('version 4: a calculated target gets more time for reviews, a chosen date stays', () => {
   const upgrade = (autoTarget) => normalize({ ...VERSION_1, version: 4, plan: { startDate: '2026-12-26', autoTarget }, settings: { examDate: addDays('2026-12-26', 187), weeklyHours: 3, theme: 'dark' } }).settings.examDate;
   assert.equal(daysBetween('2026-12-26', upgrade(true)), 247, 'the same as a new plan');

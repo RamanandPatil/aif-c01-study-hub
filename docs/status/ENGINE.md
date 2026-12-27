@@ -27,7 +27,7 @@ Nothing in this package. Waiting for review.
 | New cards enter the reviews when their lesson is complete, at most 20 a day | Cards about topics I have not read are guesses |
 | The diagnostic runs once | The answers are easy to remember, so a second score means nothing |
 | The plan keeps the order of the exam guide. Domains below 50% in the diagnostic get 25% more time, from 80% they get 20% less | Every objective must be taught anyway for the readiness gate |
-| Plan estimates: 40 minutes for a lesson with its practice, 2.5 hours for a mock with its review, 20% of the time for daily reviews | My estimates, not AWS numbers. The page says so. Change `MINUTES` in `plan.js` |
+| Plan estimates: 40 minutes for a lesson with its practice, 2.5 hours for a mock with its review, 40% of the time for daily reviews (20% until 27 December 2026) | My estimates, not AWS numbers. The page says so. Change `MINUTES` in `plan.js` |
 | A calculated target date is saved, not calculated again every day | If it moved every day, the plan could never tell me that I am late |
 | Without a saved goal the plan starts today, and from the first day of study it starts on that day | A default start must not move forward each day while I am already studying |
 | A saved start of 1 January 2027 (the old default) moves to the day of the last change, once, if that day is earlier | Ramanand asked for the current date as default. The site cannot know if the date was typed or the default |

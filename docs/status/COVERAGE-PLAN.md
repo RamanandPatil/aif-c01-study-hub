@@ -30,11 +30,11 @@ Every study day was simulated with the real functions of the site. Assumptions: 
 
 | Finding | Effect | Action |
 |---|---|---|
-| Only 20% of the time is reserved for reviews | At the slower speed, 3 hours a week finish 42 to 46 of 69 lessons by the calculated date | Requested: 40%. About 103 hours in all, not 77 |
-| "No domain below 85%" is checked in each mock. D4 and D5 have only 9 questions, so 2 mistakes fail the check | A learner who knows 94% passes both mock checks in about 18% of cases. With the 3 mocks added together it is about 71% | Ramanand decides, because it is in the spec |
-| 4 mocks, and the last 3 must reach 90% | One bad result in mock 2, 3 or 4 can never be repaired | Suggested: mocks 5 and 6 as a reserve |
-| The official AWS practice exam comes after mock 4 | Blind spots of this site are found too late | Suggested: after mock 2 |
-| The 16 labs are not in the plan | Easy to forget | Suggested: one optional lab a week |
+| Only 20% of the time is reserved for reviews | At the slower speed, 3 hours a week finish 42 to 46 of 69 lessons by the calculated date | Done in PR 36: 40%. About 103 hours in all, not 77 |
+| "No domain below 85%" is checked in each mock. D4 and D5 have only 9 questions, so 2 mistakes fail the check | A learner who knows 94% passes both mock checks in about 18% of cases. With the 3 mocks added together it is about 71% | Done in PR 36: Ramanand chose the 3 mocks together |
+| 4 mocks, and the last 3 must reach 90% | One bad result in mock 2, 3 or 4 can never be repaired | Mocks 5 and 6 are in PR 37. The plan uses them as a reserve |
+| The official AWS practice exam comes after mock 4 | Blind spots of this site are found too late | Done in PR 36: after mock 2 |
+| The 16 labs are not in the plan | Easy to forget | Done in PR 36: one optional lab a week |
 
 Hours a week and the time needed at 40% for reviews: 3 hours = 247 days, 5 = 151, 6 = 127, 8 = 97.
 
@@ -42,7 +42,7 @@ What is good: the order of the lessons follows the guide, recall comes first eac
 
 ## Requests
 
-- `js/pages/plan.js`, `js/core/review.js`: `REVIEW_SHARE` 0.4 and a new `DEFAULT_GOAL.days`. Sent to the site code thread.
+None. All were done in PR 36.
 
 ## Not verified
 

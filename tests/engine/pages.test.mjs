@@ -191,6 +191,9 @@ test('plan: a poor mock adds a reserve mock, as long as there is one', () => {
   assert.deepEqual(planned(92, 92, 92), [4]);
   assert.deepEqual(planned(92, 70), free(3, 5));
   assert.deepEqual(planned(92, 92, 70), free(4, 6));
+  const missing = (...results) => planFor(84, 10, (p) => { p.mocks = results.map((percent, i) => fullMock(i + 1, percent)); }).mocksMissing;
+  const all = MOCK_NUMBERS.map(() => 92);
+  assert.deepEqual([missing(), missing(...all), missing(...all.with(-1, 70))], [0, 0, 3]);
 });
 
 test('plan: labs come one a week, after their lessons, and never in the last week', () => {

@@ -39,6 +39,7 @@ function workload({ objectives, progress, weeklyHours }) {
   const taken = new Set(progress.mocks.map((mock) => mock.mockId));
   const open = MOCK_NUMBERS.filter((n) => !taken.has(`mock-${n}`));
   const planned = open.slice(0, Math.max(open.filter((n) => n <= PLANNED_MOCKS).length, mocksStillNeeded(progress.mocks)));
+  const mocksMissing = Math.max(mocksStillNeeded(progress.mocks) - planned.length, 0);
   const mocks = planned.map((n) => ({ type: 'mock', href: `#/mock/${n}`, title: `Mock exam ${n}, and a review of every mistake`, minutes: MINUTES.mock }));
   const before = Math.max(OUTSIDE_AFTER - taken.size, 0);
   items.push(...mocks.slice(0, before));
@@ -49,7 +50,7 @@ function workload({ objectives, progress, weeklyHours }) {
   const needed = items.reduce((sum, item) => sum + item.minutes, 0);
   const perDay = (weeklyHours * 60 * (1 - REVIEW_SHARE)) / 7;
   const daysNeeded = Math.max(Math.ceil(needed / perDay), lessonsLeft ? Math.ceil(lessonMinutes / perDay) + MASTERY_DAYS : 0);
-  return { items, lessonsLeft, needed, perDay, daysNeeded };
+  return { items, lessonsLeft, needed, perDay, daysNeeded, mocksMissing };
 }
 
 /** The fewest whole hours a week that make the plan realistic in this many days. null: even 80 are not enough. */
@@ -112,6 +113,7 @@ function placeLabs(weeks, labs, progress) {
  * @param {{objectives: {id, title, domainId}[], progress: object, labs?: object[], today?: string}} input
  * @returns { weeks: [{ start, end, minutes, items: [{ type, id?, title, minutes }], labs }],
  *     left: items that do not fit, labsLeft: labs without a week,
+ *     mocksMissing: new mocks that "Ready to book" still needs, but that do not exist,
  *     started, realistic, neededHours, availableHours, hoursPerWeekNeeded (null: impossible), earliestDate, lessonsLeft }
  *   or { past: true } when the target date is not after today
  */
@@ -120,7 +122,7 @@ export function buildPlan({ objectives, progress, labs = [], today = dayString()
   const from = firstDay(startDate, today);
   const days = Math.min(daysBetween(from, examDate), MAX_DAYS); // study days: up to the day before the exam
   if (days < 1) return { weeks: [], left: [], realistic: false, past: true };
-  const { items, lessonsLeft, needed, perDay, daysNeeded } = workload({ objectives, progress, weeklyHours });
+  const { items, lessonsLeft, needed, perDay, daysNeeded, mocksMissing } = workload({ objectives, progress, weeklyHours });
   const available = perDay * days;
 
   // An item goes in the week in which it is finished.
@@ -137,7 +139,7 @@ export function buildPlan({ objectives, progress, labs = [], today = dayString()
     if (week) { week.items.push(item); week.minutes += item.minutes; } else left.push(item);
   }
   return {
-    weeks, left, labsLeft: placeLabs(weeks, labs, progress), lessonsLeft, started: startDate <= today,
+    weeks, left, mocksMissing, labsLeft: placeLabs(weeks, labs, progress), lessonsLeft, started: startDate <= today,
     realistic: daysNeeded <= days,
     tooLateForMastery: needed <= available && daysNeeded > days,
     neededHours: Math.ceil(needed / (1 - REVIEW_SHARE) / 60),
@@ -271,6 +273,7 @@ function planView(plan, progress, labs) {
       ? `The hours fit, but the lessons end less than ${MASTERY_DAYS} days before the exam. That is too late to prove that you remember them. Move the exam to ${longDay(plan.earliestDate)} or later${plan.hoursPerWeekNeeded ? `, or study about ${plan.hoursPerWeekNeeded} hours a week` : ''}.`
       : `This is not realistic. You need about ${plan.neededHours} hours and have about ${plan.availableHours}. ${plan.hoursPerWeekNeeded ? `Study about ${plan.hoursPerWeekNeeded} hours a week, or move` : 'Move'} the exam to ${longDay(plan.earliestDate)} or later.`);
   return h('div', {}, verdict,
+    plan.mocksMissing > 0 && notice('warning', `"Ready to book" needs ${plan.mocksMissing} more new ${plan.mocksMissing === 1 ? 'mock' : 'mocks'} than this site has. A repeated mock does not count, so a new one must be written first.`),
     !progress.diagnostic && h('p', {}, h('a', { href: '#/diagnostic' }, 'Take the diagnostic'), ' to give your weaker domains more time in this plan.'),
     progress.diagnostic && h('p', {}, 'Lessons in domains below 50% in your diagnostic get more time. Domains at 80% or higher get less.'),
     h('ol', { class: 'weeks' }, plan.weeks.map((week, i) => h('li', {},
@@ -286,11 +289,14 @@ function planView(plan, progress, labs) {
     h('details', { class: 'sources' }, h('summary', {}, 'How this is calculated'),
       h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official practice exam: ${hoursText(MINUTES.outsideExam)}. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time. A calculated target date also has one spare week. These are estimates, not AWS numbers.`),
       h('p', {}, `Every plan has ${PLANNED_MOCKS} mocks. When a result is too low for "Ready to book", the plan adds another mock, as long as there is a new one. The official practice exam comes after ${OUTSIDE_AFTER} mocks, so that you still have time to fix what it finds.`),
-      h('p', {}, `The labs are optional and not in these hours. All ${labs.length} together take about ${hoursText(labs.reduce((sum, lab) => sum + lab.minutes, 0))}. A lab leaves the plan when its clean-up list is ticked.`)));
+      labs.length > 0 && h('p', {}, `The labs are optional and not in these hours. All ${labs.length} together take about ${hoursText(labs.reduce((sum, lab) => sum + lab.minutes, 0))}. A lab leaves the plan when its clean-up list is ticked.`)));
 }
 
 export async function render(root, { page }) {
-  const [syllabus, labFile] = await Promise.all([loadSyllabus(), loadLabs()]);
+  const [syllabus, labFile] = await Promise.all([
+    loadSyllabus(),
+    loadLabs().catch((error) => { console.error(error); return { items: [] }; }), // optional, so the plan works without them
+  ]);
   const { objectives } = indexSyllabus(syllabus);
   const labs = active(labFile.items);
   const result = h('div', { class: 'plan' });
