@@ -187,6 +187,8 @@ async function networkFirst(event) {
     tell(event, Boolean(copy));
     return copy ?? response;
   });
+  // Avoid an unhandled rejection if `tooSlow` wins the race and `online` fails later.
+  online.catch(() => {});
   try {
     return await Promise.race([online, tooSlow]);
   } catch (error) {

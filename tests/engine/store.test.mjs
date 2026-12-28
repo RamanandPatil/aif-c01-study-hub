@@ -98,6 +98,9 @@ const bad = {
   'a mistake with a damaged answer': (p) => { p.mistakes.x = { objectiveId: '1.1.1', addedAt: '2026-12-20T10:00:00.000Z', selected: {} }; },
   'a diagnostic without a score': (p) => { p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', byDomain: {} }; },
   'a diagnostic with a damaged domain': (p) => { p.diagnostic = { ...SCORE, completedAt: '2026-12-20T10:00:00.000Z', byDomain: { 1: {} } }; },
+  'a wrong outside exam date': (p) => { p.outsideExamPassedAt = 'not-a-date'; },
+  'a daily record with a wrong day': (p) => { p.daily = { day: 'soon', done: [] }; },
+  'a daily record with non-text steps': (p) => { p.daily = { day: '2026-12-20', done: [42] }; },
 };
 for (const [name, change] of Object.entries(bad)) {
   test(`import refuses ${name} and changes nothing`, () => {
@@ -210,4 +213,14 @@ test('a damaged unfinished session is dropped, and everything else is kept', () 
   const bad = keep({ quiz: { ...good, index: 1 }, diagnostic: { ids: ['DG-01'] }, labs: { 'LAB-01': 3 }, memory: {}, final48: { done: 'x' } });
   assert.deepEqual(bad.sessions, {});
   assert.equal(bad.notes['1.1'], 'mine');
+});
+
+test('a damaged mockInProgress is dropped, and a valid one is kept', () => {
+  const valid = newAttempt({ id: 'mock-1', minutes: 90, items: [question('M1-Q01', '1.1.1', 'One?')] });
+  assert.deepEqual(normalize({ ...emptyProgress(), mockInProgress: valid }).mockInProgress, valid);
+  for (const damaged of ['bad', { mockId: 'mock-1' }, { ...valid, minutes: 0 }, { ...valid, answers: { 'M1-Q01': 'a' } }]) {
+    const result = normalize({ ...emptyProgress(), notes: { 1.1: 'mine' }, mockInProgress: damaged });
+    assert.equal(result.mockInProgress, null);
+    assert.equal(result.notes['1.1'], 'mine');
+  }
 });

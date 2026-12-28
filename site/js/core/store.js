@@ -115,6 +115,11 @@ const ENTRY_RULES = {
   readChanges: (entry) => typeof entry === 'string',
 };
 
+/** An unfinished mock exam, see runningAttempt() in mock.js. */
+const isMockInProgress = (attempt) => isObject(attempt) && typeof attempt.mockId === 'string' && isTime(attempt.startedAt)
+  && Number.isFinite(attempt.minutes) && attempt.minutes > 0 && listOfTexts(attempt.ids) && listOfTexts(attempt.flagged)
+  && isObject(attempt.answers) && Object.values(attempt.answers).every(listOfTexts);
+
 /** An unfinished question set, see newSession() in quiz.js. */
 const isQuestionSet = (set) => listOfTexts(set.ids) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
   && listOfTexts(set.checked) && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && listOfTexts(answer.selected));
@@ -155,12 +160,14 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(SESSION_RULES)) {
     if (current.sessions[key] && !isValid(current.sessions[key])) delete current.sessions[key];
   }
+  if (current.mockInProgress !== null && !isMockInProgress(current.mockInProgress)) current.mockInProgress = null;
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
-    || !isTimeOrNull(current.lastExportAt) || (current.diagnostic !== null && !(isScore(current.diagnostic) && isTime(current.diagnostic.completedAt) && isByDomain(current.diagnostic.byDomain)))
+    || !isTimeOrNull(current.lastExportAt) || !isTimeOrNull(current.outsideExamPassedAt)
+    || (current.diagnostic !== null && !(isScore(current.diagnostic) && isTime(current.diagnostic.completedAt) && isByDomain(current.diagnostic.byDomain)))
     || (current.plan !== null && !(isDay(current.plan?.startDate) && typeof current.plan.autoTarget === 'boolean' && isEntered(current.plan.entered)))
-    || (current.daily !== null && !Array.isArray(current.daily?.done))) {
+    || (current.daily !== null && !(isDay(current.daily?.day) && listOfTexts(current.daily?.done)))) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }
   return current;

@@ -397,7 +397,9 @@ async function reportPage(root, { number, file, time, syllabus }) {
   const reserveNeeded = mocksStillNeeded(store.get().mocks) > 0;
   const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= PLANNED_MOCKS || reserveNeeded)) ?? null;
   const outsideNext = taken.size >= OUTSIDE_AFTER && !store.get().outsideExamPassedAt;
-  const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
+  const seconds = attempt.startedAt
+    ? Math.max(0, Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000))
+    : null;
   const missing = (attempt.total ?? questions.length) - questions.length;
   const summary = h('div', {});
 
@@ -460,7 +462,7 @@ async function reportPage(root, { number, file, time, syllabus }) {
     h('p', { class: 'target' }, icon(attempt.percent >= MOCK_PASS ? 'check' : 'info'),
       h('span', {}, attempt.percent >= MOCK_PASS ? `You reached the ${MOCK_PASS}% target of this site.` : `The target of this site is ${MOCK_PASS}%.`,
         counts ? '' : ' This attempt does not count towards readiness, because only a full first attempt does.')),
-    h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`),
+    ...(seconds !== null ? [h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`)] : []),
     h('p', { class: 'soft' }, 'This is a raw percentage. AWS does not publish how marks become the scaled score of 100 to 1,000, so it is not converted.'),
     h('h2', {}, 'Score by domain'), domainScores(attempt.byDomain ?? {}, syllabus),
     summary,
