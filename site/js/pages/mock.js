@@ -158,7 +158,7 @@ function runExam(root, { items, onEnd }) {
   const questions = questionsOf({ ids }, items);
   const attempt = () => runningAttempt(store.get());
   const isMine = (progress) => runningAttempt(progress)?.startedAt === startedAt;
-  let index = Math.min(Math.max(Number(attempt().index) || 0, 0), questions.length - 1);
+  let index = Math.min(Math.max(Math.trunc(attempt().index) || 0, 0), questions.length - 1);
   let ended = false;
   let announced = Infinity;
 
@@ -347,8 +347,8 @@ async function listPage(root, page) {
         h('p', {}, past.length ? `First attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.${past.length > 1 ? ` ${count(past.length - 1, 'repeat')}.` : ''}`
           : file.complete ? 'Not taken yet.' : `Not ready yet: ${active(file.items).length} of ${MOCK_QUESTIONS} questions are written.`),
         h('div', { class: 'row' },
-          file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `Open mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
-          past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `See the last report of mock exam ${number}` }, 'Last report')));
+          file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `${past.length ? 'Repeat' : 'Open'} mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
+          past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of mock exam ${number}` }, 'Last report')));
     })),
     h('p', {}, h('a', { class: 'link-row', href: '#/progress' }, 'See your mock history and what is missing before you book')));
 }

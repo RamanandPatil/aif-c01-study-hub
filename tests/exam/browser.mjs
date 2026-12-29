@@ -186,6 +186,13 @@ async function learner() {
     assert.equal(Date.parse(last.submittedAt) - Date.parse(last.startedAt), 90 * 60_000);
   });
 
+  await step('links in the list are named after the text on them, so voice control finds them', async () => {
+    await go(page, '#/mock');
+    await page.getByRole('link', { name: 'Repeat mock exam 1' }).waitFor();
+    await page.getByRole('link', { name: 'Last report of mock exam 1' }).waitFor();
+    await page.getByRole('link', { name: 'Open mock exam 5' }).waitFor();
+  });
+
   await step('two tabs: a submit in one closes the exam in the other', async () => {
     await go(page, '#/mock/1');
     await page.getByText('A repeat does not count').waitFor();
@@ -218,6 +225,15 @@ async function learner() {
     await page.locator('.score', { hasText: '54 of 65' }).waitFor();
   });
 }
+
+const damagedPlace = () => step('a running exam with a damaged place still opens', async () => {
+  const page = await open();
+  await go(page, '#/mock/1');
+  await button(page, 'Start the exam').click();
+  await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.mockInProgress.index = 1.5; }); });
+  await page.reload();
+  await page.locator('h2', { hasText: 'Question 2 of 65' }).waitFor();
+});
 
 const darkTheme = ([size, viewport]) =>
   step(`dark theme, ${size}: ready to book, and an exam change to read`, async () => {
@@ -262,7 +278,7 @@ const darkTheme = ([size, viewport]) =>
   });
 
 // Independent browser contexts, so they run at the same time.
-await Promise.all([learner(), ...[['phone', { width: 380, height: 780 }], ['desktop', { width: 1280, height: 850 }]].map(darkTheme)]);
+await Promise.all([learner(), damagedPlace(), ...[['phone', { width: 380, height: 780 }], ['desktop', { width: 1280, height: 850 }]].map(darkTheme)]);
 
 await browser.close();
 server.close();
