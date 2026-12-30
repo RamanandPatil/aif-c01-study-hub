@@ -101,7 +101,11 @@ export async function render(root, { page, isCurrent }) {
         action: h('a', { class: 'button', href: '#/quiz' }, 'Take a quiz'),
       })]),
       ...(fixed.length ? [h('h2', { class: 'sheet-title' }, `Fixed (${fixed.length})`), ...fixed.map(entry)] : []));
-    if (moveFocus) { window.scrollTo(0, 0); root.querySelector('h1').focus({ preventScroll: true }); }
+    if (moveFocus) {
+      window.scrollTo(0, 0);
+      const heading = root.querySelector('h1');
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    }
   }
   await list();
 }

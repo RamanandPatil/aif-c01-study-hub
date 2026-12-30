@@ -78,12 +78,10 @@ export const loadQuestions = (taskId) => load(`questions/${taskId}.json`, hasLis
 // --- Exams ---
 export const MOCK_NUMBERS = [1, 2, 3, 4, 5, 6];
 export const loadMock = (number) => load(`mocks/mock-${number}.json`, hasList('items'));
-/** The free pretests of this site. They have the format of a mock, but never count towards readiness. */
-export const PRETEST_NUMBERS = [1, 2];
-export const loadPretest = (number) => load(`pretests/pretest-${number}.json`, hasList('items'));
-export const EXAM_IDS = [...MOCK_NUMBERS.map((n) => `mock-${n}`), ...PRETEST_NUMBERS.map((n) => `pretest-${n}`)];
-/** 'mock-1' or 'pretest-1' */
-export const loadExam = (id) => (id.startsWith('pretest-') ? loadPretest(id.slice(8)) : loadMock(id.slice(5)));
+/** Our own free versions of the two paid AWS tests: 1 is the pretest, 2 the practice exam. */
+export const FREE_TEST_NUMBERS = [1, 2];
+export const loadFreeTest = (number) => load(`pretests/pretest-${number}.json`, hasList('items'));
+export const loadDomainTest = (domain) => load(`domain-tests/domain-${domain}.json`, hasList('items'));
 export const loadDiagnostic = () => load('diagnostic.json', hasList('items'));
 
 // --- Reference ---

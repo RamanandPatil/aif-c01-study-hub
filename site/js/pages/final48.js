@@ -5,7 +5,7 @@ import { ID_PATTERNS, domainOf, mainObjective, taskOf } from '../core/ids.js';
 import { sourceList } from '../core/references.js';
 import { goalOf, strength } from '../core/review.js';
 import { store } from '../core/store.js';
-import { h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
+import { external, h, inline, notice, pageHeader, verifyBadge } from '../core/ui.js';
 import { linkList } from './compare.js';
 import { checklist } from './labs.js';
 import { loadForObjectives, reviewFlags, save } from './quiz.js';
@@ -73,9 +73,11 @@ export async function render(root, { page }) {
   const { tasks } = indexSyllabus(syllabus);
   const progress = store.get();
   const cardIds = weakestCardIds(progress.reviews);
-  const [flags, sheets, lessonFiles, cards] = await Promise.all([
-    reviewFlags(), loadCheatsheets(), Promise.all(tasks.map((task) => loadLessons(task.id))),
+  const [flags, sheets, lessonResults, cards] = await Promise.all([
+    reviewFlags(), loadCheatsheets(), Promise.allSettled(tasks.map((task) => loadLessons(task.id))),
     loadForObjectives(loadFlashcards, [...new Set(cardIds.map((id) => id.match(ID_PATTERNS.flashcard)[1]))])]);
+  const lessonFiles = lessonResults.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+  const failedLessons = lessonResults.length - lessonFiles.length;
   const { examDate } = goalOf(progress);
   const left = daysBetween(dayString(), examDate);
   const byId = new Map(cards.map((card) => [card.id, card]));
@@ -100,7 +102,7 @@ export async function render(root, { page }) {
     ...CHECKLISTS.map(([legend, entries]) => checklist(legend, entries.map(([id, content]) => ({ id, content })), done, tick(entries.map(([id]) => id)))),
     h('p', {}, 'AWS posts the result in your account within five business days. If you do not pass, you can try again after 14 days.'),
     h('p', {}, 'Rules checked on 26 December 2026. They can change, so read your booking email too. For an exam at home, also read the ',
-      h('a', { href: 'https://www.pearsonvue.com/us/en/aws/onvue.html', rel: 'noopener' }, 'Pearson VUE rules for online exams'), '.'),
+      external('https://www.pearsonvue.com/us/en/aws/onvue.html', 'Pearson VUE rules for online exams'), '.'),
     sourceList(SOURCES),
 
     h('h2', { class: 'group-title' }, 'Cheat sheets'),
@@ -108,6 +110,7 @@ export async function render(root, { page }) {
     h('a', { class: 'button button-quiet', href: '#/cheatsheets/all' }, 'Print all of them'),
 
     h('h2', { class: 'group-title' }, 'Top traps'),
+    failedLessons > 0 && notice('warning', `${failedLessons} lesson ${failedLessons === 1 ? 'file' : 'files'} could not load, so some traps are missing. Check your connection and reload.`),
     h('p', {}, `${traps.length} traps, shared out by exam weight. Your weak objectives come first.`),
     h('ul', { class: 'traps' }, traps.map(({ lesson, trap }) => h('li', {},
       h('p', {}, h('strong', {}, 'Trap: '), inline(trap.trap)), h('p', {}, h('strong', {}, 'Truth: '), inline(trap.truth)),

@@ -13,6 +13,20 @@
   <script src="js/core/theme-init.js"></script>
   <link rel="stylesheet" href="css/base.css">
   <script type="module" src="js/core/app.js"></script>
+  <link rel="modulepreload" href="js/core/data.js">
+  <link rel="modulepreload" href="js/core/dates.js">
+  <link rel="modulepreload" href="js/core/ids.js">
+  <link rel="modulepreload" href="js/core/insight.js">
+  <link rel="modulepreload" href="js/core/keep.js">
+  <link rel="modulepreload" href="js/core/merge.js">
+  <link rel="modulepreload" href="js/core/pages.js">
+  <link rel="modulepreload" href="js/core/references.js">
+  <link rel="modulepreload" href="js/core/review.js">
+  <link rel="modulepreload" href="js/core/router.js">
+  <link rel="modulepreload" href="js/core/scoring.js">
+  <link rel="modulepreload" href="js/core/store.js">
+  <link rel="modulepreload" href="js/core/ui.js">
+  <link rel="modulepreload" href="js/pages/quiz.js">
 </head>
 <body>
   <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
@@ -43,10 +57,12 @@
       <div id="notices" aria-live="polite"></div>
       <main id="main" tabindex="-1">
         <noscript><p>This site needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
+        <!-- The first page replaces this. It stays when the code cannot start, so nobody sees an empty page. -->
+        <p class="slow-start">Loading the site. If this does not go away, check your connection and reload the page. The site needs a current version of Chrome, Edge, Firefox or Safari.</p>
       </main>
       <footer class="footer">
         <p>Independent study project. Not affiliated with or endorsed by AWS.</p>
-        <p>All questions are original. Always check the <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html" rel="noopener">official exam guide</a>.</p>
+        <p>All questions are original. Always check the <a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html" class="external" target="_blank" rel="noopener">official exam guide<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
       </footer>
     </div>
   </div>

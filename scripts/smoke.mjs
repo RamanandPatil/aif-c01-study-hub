@@ -111,6 +111,23 @@ await scenario('menu, theme and search', async (page) => {
   await expectText(page, 'You searched for "bedrock"');
 });
 
+// Both study sites are on the same address, so they share one browser storage.
+await scenario('the progress and the offline copy of the CLF-C02 site stay unchanged', async (page) => {
+  const other = JSON.stringify({ version: 1, settings: { theme: 'dark' }, lessons: { '1.1.1': { completedAt: '2026-12-01T10:00:00.000Z' } } });
+  await page.goto(home);
+  await page.evaluate(async (text) => { localStorage.setItem('clfc02.progress', text); await (await caches.open('clfc02-test')).put('x', new Response('saved')); }, other);
+  await page.goto(`${home}?sw=1#/learn/1.1.1`);
+  // Not waitForFunction: it does not wait for an async function.
+  await page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise((done) => active.addEventListener('statechange', done)); });
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  const after = await page.evaluate(async () => ({
+    other: localStorage.getItem('clfc02.progress'), own: Object.keys(localStorage).sort(),
+    copy: await (await caches.match('x', { cacheName: 'clfc02-test' }))?.text(), caches: (await caches.keys()).length,
+  }));
+  if (after.other !== other || after.copy !== 'saved') throw new Error('data of the other site changed');
+  if (after.own.join() !== 'aifc01.progress,clfc02.progress' || after.caches !== 2) throw new Error(`unexpected storage names: ${after.own}, ${after.caches} caches`);
+});
+
 await browser.close();
 server.close();
 for (const text of problems) console.error(`PROBLEM  ${text}`);

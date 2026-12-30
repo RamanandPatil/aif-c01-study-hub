@@ -1,4 +1,4 @@
-@import url("quiz.css");
+@import url("plan.css");
 /* Styles for the settings page only. Start every selector with .page-settings */
 .page-settings section { margin-bottom: 2.5rem; }
 .page-settings section > h2 { padding-bottom: .25rem; border-bottom: 2px solid var(--ink); }

@@ -1,7 +1,9 @@
 // Starts the site: menu, theme, search box, notices, then the router.
 
+import { dayString } from './dates.js';
+import { askToKeep, decidesQuietly } from './keep.js';
 import { GROUPS, PAGES } from './pages.js';
-import { navigate, startRouter } from './router.js';
+import { navigate, parseHash, startRouter } from './router.js';
 import { store } from './store.js';
 import { h, notice } from './ui.js';
 
@@ -88,12 +90,15 @@ function showProblem() {
 store.subscribe(showProblem);
 showProblem();
 
-// Ask the browser not to delete the progress when the device runs low on space. Only after the
-// first change, because Firefox shows a question.
-const stopAsking = store.subscribe(() => {
-  stopAsking();
-  navigator.storage?.persist?.().catch(() => {});
-});
+// --- Ask the browser to keep the progress, as soon as there is some ---
+let asked = false;
+function keepProgress() {
+  if (asked || !decidesQuietly() || !store.get().updatedAt) return;
+  asked = true;
+  askToKeep();
+}
+store.subscribe(keepProgress);
+keepProgress();
 
 // --- No connection: say that this is the saved copy ---
 let savedCopy = false; // the service worker used its copy for the last file
@@ -115,19 +120,20 @@ navigator.serviceWorker?.addEventListener('message', ({ data }) => {
 let wait = 1_000;
 let timer = 0;
 function checkAgain() {
-  clearTimeout(timer);
-  if (!savedCopy) { wait = 1_000; return; }
-  if (!navigator.onLine) return;
+  if (!savedCopy) { clearTimeout(timer); timer = 0; wait = 1_000; return; }
+  // One page load sends a message for each file. Only a new try makes the wait longer, not each message.
+  if (!navigator.onLine || timer) return;
   timer = setTimeout(() => {
-    wait = Math.min(wait * 2, 60_000); // here, because one page load sends many messages
+    timer = 0;
+    wait = Math.min(wait * 2, 60_000);
     fetch('manifest.webmanifest').catch(() => {});
   }, wait);
 }
 window.addEventListener('offline', showConnection);
-window.addEventListener('online', () => { savedCopy = false; showConnection(); });
+window.addEventListener('online', () => { savedCopy = false; showConnection(); checkAgain(); });
 showConnection();
 
-startRouter({
+const router = startRouter({
   main,
   onChange({ page, query }) {
     setMenu(false); // also after the Back button
@@ -137,6 +143,33 @@ startRouter({
     }
     searchInput.value = page?.id === 'search' ? query.q ?? '' : '';
   },
+});
+
+// --- A tab or Home Screen app can stay open for days ---
+const HOUR = 3_600_000;
+let shownDay = dayString();
+let lastUpdateCheck = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (dayString() !== shownDay) {
+    shownDay = dayString();
+    // Only Today depends on the date alone. Another page may be in the middle of a quiz.
+    if (parseHash(location.hash).id === 'today') router.refresh();
+  }
+  if (Date.now() - lastUpdateCheck > HOUR) {
+    lastUpdateCheck = Date.now();
+    navigator.serviceWorker?.getRegistration().then((registration) => registration?.update()).catch(() => {});
+  }
+});
+
+/** The code of an open page stays old until a reload. The first service worker of a new visitor is no update. */
+let hadWorker = Boolean(navigator.serviceWorker?.controller);
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  if (hadWorker && !byId('new-version')) {
+    byId('notices').append(h('div', { id: 'new-version' }, notice('info', ['A new version of the site is ready. Your progress is saved. ',
+      h('button', { type: 'button', class: 'button button-quiet', onclick: () => location.reload() }, 'Reload')])));
+  }
+  hadWorker = true;
 });
 
 // The service worker is off on localhost, so you never test old files.

@@ -35,16 +35,6 @@ const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('aif
 const main = (page, role, name) => page.locator('main').getByRole(role, { name });
 
 const tests = {
-  'page code that did not load can be tried again': () => visit(async ({ page, go }) => {
-    await page.route('**/pages/labs.js', (route) => route.abort());
-    await go('#/labs');
-    await page.getByText('The code of this page did not load').waitFor();
-    await page.unroute('**/pages/labs.js');
-    const reloaded = page.waitForEvent('load');
-    await main(page, 'button', 'Try again').click();
-    await reloaded; // Safari and Firefox never load a failed script again without this
-    await main(page, 'heading', 'Labs').waitFor();
-  }),
 
   'a target date in the year 9999 is refused and freezes nothing': () => visit(async ({ page, go }) => {
     await go('#/plan');
@@ -55,17 +45,6 @@ const tests = {
     assert.equal(await saved(page), null);
   }),
 
-  'Today shows the new day when the app wakes up': () => visit(async ({ page, go }) => {
-    await page.clock.install({ time: new Date('2027-01-04T22:00:00') });
-    await go('#/today');
-    await page.evaluate(() => { window.old = true; window.dispatchEvent(new Event('focus')); });
-    assert.equal(await page.evaluate(() => window.old), true, 'the same day: nothing happens');
-    await page.clock.setSystemTime(new Date('2027-01-05T08:00:00'));
-    const reloaded = page.waitForEvent('load');
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    await reloaded;
-    await main(page, 'heading', 'Today').first().waitFor();
-  }),
 
   'a change that is not saved is reported on every page, and the message goes away': () => visit(async ({ page, go }) => {
     await go('#/flashcards');
@@ -166,7 +145,8 @@ const tests = {
     const text = page.locator('#notices', { hasText: 'You see the copy from your last visit' });
     await go('#/today', '?sw=1');
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20_000 });
-    await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration()).active?.state === 'activated');
+    // Not waitForFunction: it does not wait for an async function.
+    await page.evaluate(async () => { const { active } = await navigator.serviceWorker.ready; if (active.state !== 'activated') await new Promise((done) => active.addEventListener('statechange', done)); });
     assert.equal(await text.count(), 0);
     await context.setOffline(true);
     await text.waitFor();

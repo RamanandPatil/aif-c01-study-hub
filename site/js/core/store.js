@@ -4,13 +4,15 @@
 // VERSION and add one step to MIGRATIONS. Never edit an old step.
 
 import { addDays, dayString, daysBetween, isDay } from './dates.js';
+import { ID_PATTERNS } from './ids.js';
 import { mergeProgress } from './merge.js';
-import { isResult } from './official.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
 const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
-export const VERSION = 7;
+export const VERSION = 8;
+/** Only in backup files, never in the saved progress. The backup of another study site has the same form. */
+export const EXAM = 'AIF-C01';
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -22,23 +24,24 @@ export function emptyProgress() {
     plan: null,         // { startDate, autoTarget, entered? }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
-                        //   source: check | practice | diagnostic | mock | compare | beyond. A free pretest is a mock here
+                        //   source: check | practice | diagnostic | domain-test | mock | compare | beyond. A free pretest is a mock here
                         //   confidence: sure | unsure | guess | null
     reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
     mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
     diagnostic: null,   // { completedAt, correct, total, percent, byDomain }
-    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
+    sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic?, domain1? to domain5? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
-    mocks: [],          // mocks and free pretests: [{ mockId: 'mock-1' or 'pretest-1', startedAt, submittedAt, correct, total, percent, byDomain, answers, times? }]
-    mockInProgress: null, // { mockId, startedAt, answers, flagged, times? }. times: milliseconds for each question, see pace.js
-    minis: [],          // finished mini-mocks, with the fields of `mocks` and seenBefore. They never count towards readiness
-    miniInProgress: null, // like mockInProgress, see mini.js
+    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, seconds? }]
+                        //   mockId: mock-<n>, mini for a mini-mock, or pretest-1 and pretest-2 for the free tests
+                        //   seconds: { [questionId]: time on screen }. Missing in attempts from before version 6
+    mockInProgress: null, // { mockId, startedAt, answers, flagged, seconds? }
     notes: {},          // { [taskId]: text }
     studyDays: [],      // ['YYYY-MM-DD'], for the streak
     readChanges: [],    // [changeId]
     outsideExamPassedAt: null,
-    officialTests: { noSubscriptionAt: null, results: {} }, // see official.js
+    officialTests: {},  // { questionSet?: { day, correct }, pretest?: { day, percent }, practiceExam?: { day, passed, score? } }, see official.js
+    noSubscription: false, // true: the plan has the free tests of this site, and not the two paid ones of AWS
   };
 }
 
@@ -84,18 +87,54 @@ const MIGRATIONS = {
   5: (old) => old,
   // 7 adds `officialTests`, and two steps to the plan: 195 minutes of work, with 40% of the time for reviews.
   // As in step 4, a calculated target moves, and with a chosen date the calculated hours grow.
-  6: (old) => {
-    const { examDate, weeklyHours } = old.settings ?? {};
-    const startDate = old.plan?.startDate;
-    if (!old.plan || !isDay(startDate) || !isDay(examDate) || !(weeklyHours > 0)) return old;
-    const hours = 195 / 60 / 0.6;
-    if (old.plan.autoTarget) return { ...old, settings: { ...old.settings, examDate: addDays(examDate, Math.ceil((hours / weeklyHours) * 7)) } };
-    const today = isTime(old.updatedAt) ? dayString(new Date(old.updatedAt)) : dayString();
-    const days = daysBetween(startDate > today ? startDate : today, examDate);
-    if (old.plan.entered?.keepHours !== false || days < 7) return old;
-    return { ...old, settings: { ...old.settings, weeklyHours: Math.min(Math.ceil((weeklyHours + (hours * 7) / days) * 2) / 2, 80) } };
+  6: (old) => ({ ...old, settings: moreWork(old, 195) }),
+  // 8 saves the same things as the CLF-C02 study site. Mini-mocks are in `mocks`, the time for a question is in
+  // seconds, and an official result has a day. The plan also gets comparisons and domain tests: 345 minutes.
+  7: (old) => {
+    const { minis = [], miniInProgress = null, ...rest } = old;
+    const running = old.mockInProgress ?? miniInProgress;
+    return {
+      ...rest, ...officialFrom7(old.officialTests), settings: moreWork(old, 345),
+      mocks: Array.isArray(old.mocks) && Array.isArray(minis) ? [...old.mocks, ...minis].map(inSeconds) : old.mocks,
+      mockInProgress: running && inSeconds(running),
+    };
   },
 };
+
+/** The study goal after the plan got this many minutes of new work. A date that the learner chose never moves. */
+function moreWork({ plan, settings, updatedAt }, minutes) {
+  const { examDate, weeklyHours } = settings ?? {};
+  if (!plan || !isDay(plan.startDate) || !isDay(examDate) || !(weeklyHours > 0)) return settings;
+  const hours = minutes / 60 / 0.6;
+  if (plan.autoTarget) return { ...settings, examDate: addDays(examDate, Math.ceil((hours / weeklyHours) * 7)) };
+  const today = isTime(updatedAt) ? dayString(new Date(updatedAt)) : dayString();
+  const days = daysBetween(plan.startDate > today ? plan.startDate : today, examDate);
+  if (plan.entered?.keepHours !== false || days < 7) return settings;
+  return { ...settings, weeklyHours: Math.min(Math.ceil((weeklyHours + (hours * 7) / days) * 2) / 2, 80) };
+}
+
+/** An attempt with `seconds`, as in version 8. Without `times` the time was not measured, and it stays so. */
+function inSeconds(attempt) {
+  if (!isObject(attempt)) return attempt;
+  const { times, seenBefore, ...kept } = attempt;
+  return isTimes(times) ? { ...kept, seconds: Object.fromEntries(Object.entries(times).map(([id, ms]) => [id, Math.round(ms / 100) / 10])) } : kept;
+}
+
+/** The results of the official AWS tests as version 8 saves them. A test that this site does not know stays out. */
+function officialFrom7(saved) {
+  const results = isObject(saved?.results) ? saved.results : {};
+  const from = (id, pick) => {
+    const result = results[id];
+    return isObject(result) && isTime(result.at) ? { [id]: { day: dayString(new Date(result.at)), ...pick(result) } } : {};
+  };
+  return {
+    officialTests: {
+      ...from('questionSet', ({ correct }) => ({ correct })), ...from('pretest', ({ percent }) => ({ percent })),
+      ...from('practiceExam', ({ passed, score }) => ({ passed, ...(Number.isFinite(score) ? { score } : {}) })),
+    },
+    noSubscription: Boolean(saved?.noSubscriptionAt),
+  };
+}
 
 export class ProgressError extends Error {}
 
@@ -112,12 +151,12 @@ const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => ty
 /** A result of scoreQuestions() in scoring.js, and one of its domains. */
 const isScore = (score) => isObject(score) && [score.correct, score.total, score.percent].every(Number.isFinite);
 const isByDomain = (byDomain) => isObject(byDomain) && Object.values(byDomain).every(isScore);
-const isTimes = (times) => isObject(times) && Object.values(times).every((ms) => Number.isFinite(ms) && ms >= 0);
+const isTimes = (times) => isObject(times) && Object.values(times).every((time) => Number.isFinite(time) && time >= 0);
 /** Fields that an attempt can lack. When they are there, the report and Progress pages use them. */
 const MOCK_FIELDS = {
   startedAt: isTime, minutes: Number.isFinite, ids: listOfTexts, flagged: listOfTexts, reasons: isObject, byDomain: isByDomain,
   answers: (answers) => isObject(answers) && Object.values(answers).every(listOfTexts),
-  times: isTimes,
+  seconds: isTimes,
 };
 
 const isMock = (entry) => isScore(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt)
@@ -133,7 +172,6 @@ const ENTRY_RULES = {
   mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt)
     && optional(listOfTexts)(entry.selected),
   mocks: isMock,
-  minis: (entry) => isMock(entry) && isTime(entry.startedAt),
   sessions: isObject,
   notes: (entry) => typeof entry === 'string',
   studyDays: isDay,
@@ -148,10 +186,18 @@ const isMockInProgress = (attempt) => isObject(attempt) && typeof attempt.mockId
 /** An unfinished question set, see newSession() in quiz.js. */
 const isQuestionSet = (set) => listOfTexts(set.ids) && Number.isInteger(set.index) && set.index >= 0 && set.index < set.ids.length
   && listOfTexts(set.checked) && isObject(set.answers) && Object.values(set.answers).every((answer) => isObject(answer) && listOfTexts(answer.selected));
+
+const inRange = (value, low, high) => typeof value === 'number' && value >= low && value <= high;
+const OFFICIAL_RULES = {
+  questionSet: ({ correct }) => Number.isInteger(correct) && inRange(correct, 0, 20),
+  pretest: ({ percent }) => inRange(percent, 0, 100),
+  practiceExam: ({ passed, score }) => typeof passed === 'boolean' && (score === undefined || inRange(score, 100, 1000)),
+};
 /** A damaged session is dropped and not refused: it is only a bookmark, and the rest of the progress matters more. */
 const SESSION_RULES = {
   quiz: isQuestionSet,
   diagnostic: isQuestionSet,
+  domain1: isQuestionSet, domain2: isQuestionSet, domain3: isQuestionSet, domain4: isQuestionSet, domain5: isQuestionSet,
   labs: (labs) => Object.values(labs).every(listOfTexts),
   memory: ({ missed }) => listOfTexts(missed),
   final48: ({ done }) => listOfTexts(done),
@@ -185,16 +231,14 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(SESSION_RULES)) {
     if (current.sessions[key] && !isValid(current.sessions[key])) delete current.sessions[key];
   }
-  for (const key of ['mockInProgress', 'miniInProgress']) {
-    if (current[key] !== null && !isMockInProgress(current[key])) current[key] = null;
-    if (current[key]?.times !== undefined && !isTimes(current[key].times)) delete current[key].times; // the exam matters more
+  if (current.mockInProgress !== null && !isMockInProgress(current.mockInProgress)) current.mockInProgress = null;
+  if (current.mockInProgress?.seconds !== undefined && !isTimes(current.mockInProgress.seconds)) delete current.mockInProgress.seconds; // the exam matters more
+  for (const [key, isValid] of Object.entries(OFFICIAL_RULES)) {
+    const result = current.officialTests[key];
+    if (result !== undefined && !(isObject(result) && isDay(result.day) && isValid(result))) throw new ProgressError('The progress file is damaged: an entry in "officialTests" has the wrong form.');
   }
+  current.noSubscription = current.noSubscription === true;
   current.settings = { ...defaults.settings, ...current.settings };
-  current.officialTests = { ...defaults.officialTests, ...current.officialTests };
-  const { noSubscriptionAt, results } = current.officialTests;
-  if (!isTimeOrNull(noSubscriptionAt) || !isObject(results) || !Object.entries(results).every(([id, result]) => isResult(id, result))) {
-    throw new ProgressError('The progress file is damaged: a result of an official AWS test has the wrong form.');
-  }
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
     || !isTimeOrNull(current.lastExportAt) || !isTimeOrNull(current.outsideExamPassedAt)
@@ -204,6 +248,22 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
     throw new ProgressError('The progress file is damaged: a setting has the wrong form.');
   }
   return current;
+}
+
+/** False for a backup from before the mark existed, and for one from another study site. */
+export const isMarkedBackup = (text) => JSON.parse(text).exam === EXAM;
+
+const OTHER_EXAM = 'This backup is from another study site, not from this one.';
+
+/** Tasks in Domain 1 to 5 when backups got the `exam` mark. A backup without the mark has no other ones. */
+const UNMARKED_TASKS = [3, 3, 4, 2, 2];
+const isKnown = (id) => ID_PATTERNS.objective.test(id) && Number(id.split('.')[1]) <= UNMARKED_TASKS[id[0] - 1];
+
+/** Refuses an unmarked backup of another exam. It would replace all progress with objectives that mean something else. */
+function refuseOtherExam(progress) {
+  const ids = [...Object.keys(progress.lessons), ...[...progress.attempts, ...Object.values(progress.mistakes)].map((entry) => entry.objectiveId)];
+  const unknown = ids.find((id) => !isKnown(id));
+  if (unknown) throw new ProgressError(`${OTHER_EXAM} This exam has no objective "${unknown}".`);
 }
 
 const BLOCKED = 'This browser blocks saving, so your progress will be lost when you close the page.';
@@ -311,14 +371,18 @@ export function createStore(storage, now = () => new Date()) {
     /** The backup file as text. Also records the time, for the 7-day reminder. */
     exportText() {
       this.update((next) => { next.lastExportAt = now().toISOString(); });
-      return JSON.stringify(progress, null, 2);
+      return JSON.stringify({ exam: EXAM, ...progress }, null, 2);
     },
 
     /** Checks a backup file and returns its progress, without changing anything. Throws ProgressError. */
     readBackup(text) {
       let data;
       try { data = JSON.parse(text); } catch { throw new ProgressError('This file is not valid JSON.'); }
-      return normalize(data);
+      if (isObject(data) && data.exam !== undefined && data.exam !== EXAM) throw new ProgressError(OTHER_EXAM);
+      const backup = normalize(data);
+      if (backup.exam === undefined) refuseOtherExam(backup);
+      delete backup.exam;
+      return backup;
     },
 
     /** Replaces all progress. Throws ProgressError and changes nothing when the file is not valid. */

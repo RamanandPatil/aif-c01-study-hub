@@ -60,6 +60,21 @@ export function secondsLeft(attempt, now = Date.now()) {
 /** 5400 -> '90:00' */
 export const clockText = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+/** An exam gives about 83 seconds for each question. One that takes longer than this costs time for others. */
+export const SLOW_SECONDS = 120;
+
+/**
+ * The pace of an attempt: { median, slow: [{ id, seconds, right }], slowRight }, slowest first.
+ * null when the times were not measured.
+ */
+export function paceOfAttempt({ seconds }, results) {
+  const times = Object.entries(seconds ?? {}).filter(([id, value]) => id in results && value > 0).map(([id, value]) => ({ id, seconds: Math.round(value), right: results[id] }))
+    .sort((a, b) => b.seconds - a.seconds);
+  if (!times.length) return null;
+  const slow = times.filter((entry) => entry.seconds > SLOW_SECONDS);
+  return { median: times[Math.floor(times.length / 2)].seconds, slow, slowRight: slow.filter((entry) => entry.right).length };
+}
+
 /** 'empty' | 'part' (too few or too many options) | 'full' */
 export function answerState(question, selected = []) {
   if (!selected.length) return 'empty';

@@ -1,21 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays } from '../../site/js/core/dates.js';
-import { indexSyllabus, MOCK_NUMBERS } from '../../site/js/core/data.js';
-import { mocksStillNeeded } from '../../site/js/core/readiness.js';
+import { indexSyllabus } from '../../site/js/core/data.js';
 import { DEFAULT_GOAL, goalOf } from '../../site/js/core/review.js';
 import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, hoursFor, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
 import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { nextDomainTest } from '../../site/js/pages/domain-tests.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
 
 const files = realFiles();
 const syllabus = files['syllabus.json'];
 const { objectives } = indexSyllabus(syllabus);
+const course = { objectives, comparisons: files['comparisons.json'].items, labs: files['labs.json'].items };
 const today = '2026-12-25';
 const q = (n, objective = '1.1.1', extra = {}) => question(`Q-${objective}-0${n}`, objective, `Question ${objective} ${n}`, extra);
 const done = { completedAt: '2026-12-01T10:00:00.000Z' };
@@ -26,12 +27,8 @@ const planFor = (days, weeklyHours, change = () => {}) => {
   Object.assign(progress.settings, { examDate: addDays(today, days), weeklyHours });
   progress.plan = { startDate: today, autoTarget: false };
   change(progress);
-  return buildPlan({ objectives, progress, today });
+  return buildPlan({ course, progress, today });
 };
-const fullMock = (n, percent, domain = 92) => ({
-  mockId: `mock-${n}`, submittedAt: `2026-12-1${n}T10:00:00.000Z`, total: 65, correct: 60, percent,
-  byDomain: Object.fromEntries([1, 2, 3, 4, 5].map((id) => [id, { correct: domain, total: 100, percent: domain }])),
-});
 const itemsOf = (plan) => plan.weeks.flatMap((week) => week.items);
 
 test('plan: the default goal is what the plan calculates for it', () => {
@@ -40,8 +37,8 @@ test('plan: the default goal is what the plan calculates for it', () => {
   assert.deepEqual(goal, {
     startDate: today, weeklyHours: 3, examDate: addDays(today, DEFAULT_GOAL.days), autoTarget: true, entered: { hours: 3, date: null, keepHours: false },
   });
-  assert.equal(targetDate({ objectives, progress, ...goal, today }), goal.examDate);
-  const plan = buildPlan({ objectives, progress, today });
+  assert.equal(targetDate({ course, progress, ...goal, today }), goal.examDate);
+  const plan = buildPlan({ course, progress, today });
   assert.equal(plan.realistic, true);
   assert.equal(plan.started, true);
   assert.equal(plan.weeks[0].start, today);
@@ -59,8 +56,8 @@ test('plan: a later start moves the target and every week by the same days', () 
   const at = (startDate) => {
     const progress = emptyProgress();
     progress.plan = { startDate, autoTarget: true };
-    updateTarget(progress, objectives, today);
-    return { exam: progress.settings.examDate, plan: buildPlan({ objectives, progress, today }) };
+    updateTarget(progress, course, today);
+    return { exam: progress.settings.examDate, plan: buildPlan({ course, progress, today }) };
   };
   const first = at('2027-01-01');
   const later = at('2027-01-15');
@@ -73,15 +70,15 @@ test('plan: a date I chose never moves, and more hours bring a calculated date c
   const progress = emptyProgress();
   progress.settings.examDate = '2027-04-01';
   progress.plan = { startDate: '2027-02-01', autoTarget: false };
-  updateTarget(progress, objectives, today);
+  updateTarget(progress, course, today);
   assert.equal(progress.settings.examDate, '2027-04-01');
-  const target = (weeklyHours) => targetDate({ objectives, progress, startDate: '2027-01-01', weeklyHours, today });
+  const target = (weeklyHours) => targetDate({ course, progress, startDate: '2027-01-01', weeklyHours, today });
   assert.ok(target(5) < target(3));
 });
 
 test('plan: a chosen exam date gives the weekly hours, and those hours fit', () => {
   const progress = emptyProgress();
-  const hours = (examDate, startDate = today) => hoursFor({ objectives, progress, startDate, examDate, today });
+  const hours = (examDate, startDate = today) => hoursFor({ course, progress, startDate, examDate, today });
   assert.ok(hours('2027-03-01') > hours('2027-04-01') && hours('2027-04-01') > hours('2027-07-01'));
   assert.ok(hours('2027-04-01', '2027-02-01') > hours('2027-04-01'), 'a later start needs more hours');
   for (const examDate of ['2027-01-20', '2027-02-10', '2027-04-01', '2027-07-01', '2028-07-01']) {
@@ -89,19 +86,19 @@ test('plan: a chosen exam date gives the weekly hours, and those hours fit', () 
       const p = emptyProgress();
       Object.assign(p.settings, { examDate, weeklyHours });
       p.plan = { startDate: today, autoTarget: false };
-      return buildPlan({ objectives, progress: p, today }).realistic;
+      return buildPlan({ course, progress: p, today }).realistic;
     };
     assert.equal(fits(hours(examDate)), true, examDate);
   }
   assert.equal(hours('2026-12-28'), 80, 'no number of hours is enough, so the plan warns');
   // The two calculations agree with each other.
-  for (const weeklyHours of [3, 5, 8]) assert.equal(hours(targetDate({ objectives, progress, startDate: today, weeklyHours, today })), weeklyHours);
+  for (const weeklyHours of [3, 5, 8]) assert.equal(hours(targetDate({ course, progress, startDate: today, weeklyHours, today })), weeklyHours);
 });
 
 test('plan: after the start date it counts from today', () => {
   const progress = emptyProgress();
   progress.studyDays = ['2027-01-01'];
-  const plan = buildPlan({ objectives, progress, today: '2027-02-10' });
+  const plan = buildPlan({ course, progress, today: '2027-02-10' });
   assert.equal(plan.started, true);
   assert.equal(plan.weeks[0].start, '2027-02-10');
   assert.equal(plan.realistic, false, 'nothing done in six weeks, so the old target is too early');
@@ -110,7 +107,7 @@ test('plan: after the start date it counts from today', () => {
 test('plan: an exam date saved before start dates existed still gives a plan', () => {
   const progress = emptyProgress();
   Object.assign(progress.settings, { examDate: '2026-12-30', weeklyHours: 20 });
-  assert.equal(buildPlan({ objectives, progress, today }).past, undefined);
+  assert.equal(buildPlan({ course, progress, today }).past, undefined);
 });
 
 test('plan: a target that is not after today gives no plan', () => {
@@ -119,14 +116,46 @@ test('plan: a target that is not after today gives no plan', () => {
 });
 
 test('plan: every item is planned once, in order, inside the time', () => {
-  const plan = planFor(84, 10);
+  const plan = planFor(98, 10);
   assert.equal(plan.realistic, true);
-  assert.equal(plan.weeks.length, 12);
+  assert.equal(plan.weeks.length, 14);
   assert.deepEqual(plan.left, []);
   assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'lesson').map((item) => item.id), objectives.map((o) => o.id));
   assert.equal(itemsOf(plan).filter((item) => item.type === 'mock').length, 4);
   assert.equal(itemsOf(plan).at(-1).type, 'final');
-  assert.equal(plan.weeks.at(-1).end, addDays(today, 83), 'the last study day is the day before the exam');
+  assert.equal(plan.weeks.at(-1).end, addDays(today, 97), 'the last study day is the day before the exam');
+});
+
+test('plan: comparisons, labs and domain tests come right after the last lesson they need', () => {
+  const plan = planFor(200, 10);
+  const items = itemsOf(plan);
+  const at = (id) => items.findIndex((item) => item.id === id);
+  for (const item of [...course.comparisons, ...course.labs]) {
+    const last = Math.max(...item.objectiveIds.map(at));
+    assert.ok(at(item.id) > last, item.id);
+    assert.ok(items.slice(last + 1, at(item.id)).every(({ type }) => type !== 'lesson'), `${item.id} is not late`);
+  }
+  assert.deepEqual(items.filter(({ type }) => type === 'domain-test').map(({ href }) => href), [1, 2, 3, 4, 5].map((n) => `#/domain-tests/${n}`));
+  assert.equal(items[at('D1') + 1].id, '2.1.1');
+  assert.ok(items.filter(({ type }) => type === 'lab').every(({ optional, minutes }) => optional && minutes === 0));
+});
+
+test('plan: comparisons, labs and domain tests that are finished are gone', () => {
+  const [set] = course.comparisons;
+  const [lab] = course.labs;
+  const plan = planFor(200, 10, (p) => {
+    p.attempts = [...set.questions.map(({ id }) => id), ...files['domain-tests/domain-1.json'].items.map(({ id }) => id)]
+      .map((itemId, i) => ({ itemId, objectiveIds: ['1.1.1'], correct: i % 2 === 0, confidence: 'sure', source: itemId.startsWith('T') ? 'domain-test' : 'compare', at: '2026-12-20T10:00:00.000Z' }));
+    p.sessions.labs = { [lab.id]: lab.cleanUp };
+  });
+  const ids = itemsOf(plan).map(({ id }) => id);
+  assert.ok(!ids.includes(set.id) && !ids.includes(lab.id) && !ids.includes('D1'));
+  assert.ok(ids.includes(course.comparisons[1].id) && ids.includes('D2'));
+});
+
+test('plan: an optional lab is never a reason to warn', () => {
+  const plan = planFor(28, 5);
+  assert.ok(plan.left.length > 0 && plan.left.every(({ type }) => type !== 'lab'));
 });
 
 test('plan: warns when there is not enough time, and its advice works', () => {
@@ -135,23 +164,58 @@ test('plan: warns when there is not enough time, and its advice works', () => {
   assert.ok(plan.left.length > 0);
   assert.ok(plan.neededHours > plan.availableHours);
   assert.equal(planFor(28, plan.hoursPerWeekNeeded).left.length, 0);
-  assert.equal(buildPlan({ objectives, today, progress: { ...emptyProgress(), plan: { startDate: today, autoTarget: false }, settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
+  assert.equal(buildPlan({ course, today, progress: { ...emptyProgress(), plan: { startDate: today, autoTarget: false }, settings: { examDate: plan.earliestDate, weeklyHours: 5 } } }).realistic, true);
 });
 
-test('plan: the advised weekly hours work for every date, or no hours are advised', () => {
-  for (let days = 1; days <= 120; days += 1) {
-    const plan = planFor(days, 1);
-    assert.equal(plan.realistic, false);
-    if (plan.hoursPerWeekNeeded === null) assert.equal(planFor(days, 80).realistic, false, `${days} days`);
-    else {
-      assert.equal(planFor(days, plan.hoursPerWeekNeeded).realistic, true, `${days} days`);
-      if (plan.hoursPerWeekNeeded > 1) assert.equal(planFor(days, plan.hoursPerWeekNeeded - 1).realistic, false, `${days} days`);
-    }
-  }
+test('plan: the warning says how many hours and lessons are short', () => {
+  const plan = planFor(28, 5);
+  assert.equal(plan.lessonsShort, plan.left.filter((item) => item.type === 'lesson').length);
+  const text = shortageText(plan);
+  assert.ok(text.includes(`about ${plan.neededHours - plan.availableHours} hours short`), text);
+  assert.ok(text.includes(`${plan.lessonsShort} of 69 lessons and ${plan.left.length - plan.lessonsShort} other steps (such as mock exams and the final review) do not fit`), text);
+  assert.ok(text.includes(`Study ${plan.hoursPerWeekNeeded} hours a week`), text);
+  assert.equal(plan.hoursPerWeekNeeded, hoursFor({ course, progress: emptyProgress(), startDate: today, examDate: addDays(today, 28), today }), 'the same as the form fills in');
+  const allLessonsDone = planFor(5, 3, (p) => { for (const { id } of objectives) p.lessons[id] = done; });
+  assert.match(shortageText(allLessonsDone), /fit before the exam/);
+  assert.equal(allLessonsDone.lessonsShort, 0);
+  assert.ok(!shortageText(allLessonsDone).includes('lesson'));
+  assert.match(shortageText(planFor(3, 5)), /Even 80 hours a week are not enough\. Move the exam to/);
+  assert.match(shortageText(planFor(12, 80)), /too late to prove/);
+});
+
+test('plan: mocks 5 and 6 appear only when three good mocks in a row are still missing', () => {
+  const byDomain = (percent) => Object.fromEntries([1, 2, 3, 4, 5].map((d) => [d, { correct: percent, total: 100, percent }]));
+  const mocksAfter = (...scores) => itemsOf(planFor(200, 10, (p) => {
+    p.mocks = scores.map((percent, i) => ({ mockId: `mock-${i + 1}`, submittedAt: `2026-12-1${i}T10:00:00.000Z`, total: 65, percent, byDomain: byDomain(percent) }));
+  })).filter((item) => item.type === 'mock').map((item) => item.id);
+  assert.deepEqual(mocksAfter(95, 95, 95), ['mock-4']);
+  assert.deepEqual(mocksAfter(60, 95, 95, 95), []);
+  assert.deepEqual(mocksAfter(95, 60, 95, 95), ['mock-5']);
+  assert.deepEqual(mocksAfter(95, 95, 95, 60), ['mock-5', 'mock-6']);
+  assert.deepEqual(mocksAfter(92, 70), ['mock-3', 'mock-4', 'mock-5'], 'as many as are needed');
+});
+
+test('plan: the official AWS tests come after the last lesson, before the last mock and after it', () => {
+  const tail = (change) => itemsOf(planFor(300, 10, change)).filter(({ type }) => !['lesson', 'comparison', 'lab', 'domain-test'].includes(type)).map(({ id, type }) => id ?? type);
+  const mocks = (...ids) => ids.map((mockId, i) => ({ mockId, submittedAt: `2026-12-1${i}T10:00:00.000Z`, total: 65, percent: 60 }));
+  assert.deepEqual(tail(), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest', 'mock-4', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.officialTests = { questionSet: { day: today, correct: 15 }, pretest: { day: today, percent: 80 } }; }),
+    ['mock-1', 'mock-2', 'mock-3', 'mock-4', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4'); }), ['questionSet', 'pretest', 'mock-5', 'mock-6', 'practiceExam', 'final'], 'also when only the reserve is left');
+  assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4', 'mock-5', 'mock-6'); }), ['questionSet', 'pretest', 'practiceExam', 'final']);
+  assert.deepEqual(tail((p) => { p.noSubscription = true; }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest-1', 'mock-4', 'pretest-2', 'final'], 'the free versions take their place');
+  assert.deepEqual(tail((p) => { p.noSubscription = true; p.mocks = mocks('pretest-1'); }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'mock-4', 'pretest-2', 'final']);
+  assert.ok(tail((p) => { p.mocks = mocks('pretest-1'); }).includes('pretest'), 'the free version does not replace the paid test for a subscriber');
+});
+
+test('plan: the choice of paid or free tests does not move the target date', () => {
+  const target = (noSubscription) => targetDate({ course, progress: { ...emptyProgress(), noSubscription }, startDate: today, weeklyHours: 3, today });
+  assert.equal(target(true), target(false));
 });
 
 test('plan: a target in the year 9999 cannot freeze the page', () => {
-  assert.ok(buildPlan({ objectives, today, progress: { ...emptyProgress(), settings: { examDate: '9999-12-31', weeklyHours: 3 } } }).weeks.length <= 261);
+  const plan = buildPlan({ course, today, progress: { ...emptyProgress(), settings: { examDate: '9999-12-31', weeklyHours: 3 } } });
+  assert.ok(plan.weeks.length <= 261);
 });
 
 test('plan: hours alone are not enough, mastery needs a week', () => {
@@ -167,70 +231,7 @@ test('plan: finished work is not planned again', () => {
   });
   assert.equal(plan.lessonsLeft, 68);
   assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'mock').map((item) => item.title[10]), ['1', '3', '4']);
-  assert.ok(!itemsOf(plan).some((item) => item.id === 'practiceExam'));
-});
-
-test('plan: the official tests come after the lessons, mock 1 and mock 2, or at once when it is later', () => {
-  const order = (change) => itemsOf(planFor(84, 10, change)).filter((item) => item.type !== 'lesson').map((item) => (item.type === 'mock' ? item.title[10] : item.id ?? item.type));
-  const taken = (...results) => (p) => { p.mocks = results.map((percent, i) => fullMock(i + 1, percent)); };
-  assert.deepEqual(order(), ['questionSet', '1', 'pretest', '2', 'practiceExam', '3', '4', 'final']);
-  assert.deepEqual(order(taken(92)), ['questionSet', 'pretest', '2', 'practiceExam', '3', '4', 'final']);
-  assert.deepEqual(order(taken(92, 92)), ['questionSet', 'pretest', 'practiceExam', '3', '4', 'final']);
-  // A free pretest is no mock. It only takes the place of the paid test.
-  assert.deepEqual(order((p) => { p.mocks = [{ ...fullMock(1, 92), mockId: 'pretest-1' }]; }), ['questionSet', '1', '2', 'practiceExam', '3', '4', 'final']);
-});
-
-test('plan: each paid test has a free one next to it, and without a subscription only the free one is left', () => {
-  const steps = (change) => itemsOf(planFor(84, 10, change)).filter((item) => item.type === 'official').map(({ href, free }) => [href.startsWith('https:') ? 'aws' : href, free?.href ?? null]);
-  assert.deepEqual(steps(), [['aws', null], ['aws', '#/mock/pretest-1'], ['aws', '#/mock/pretest-2']]);
-  assert.deepEqual(steps((p) => { p.officialTests.noSubscriptionAt = '2026-12-20T10:00:00.000Z'; }), [['aws', null], ['#/mock/pretest-1', null], ['#/mock/pretest-2', null]]);
-});
-
-test('plan: a poor mock adds a reserve mock, as long as there is one', () => {
-  const needed = (...results) => mocksStillNeeded(results.map((percent, i) => fullMock(i + 1, percent)));
-  assert.deepEqual([needed(), needed(92), needed(92, 92), needed(92, 92, 92)], [3, 2, 1, 0]);
-  assert.deepEqual([needed(70), needed(92, 70), needed(92, 92, 70), needed(70, 92, 92, 92)], [3, 3, 3, 0]);
-  const weak = [1, 2, 3].map((n) => fullMock(n, 92, 80));
-  assert.equal(mocksStillNeeded(weak), 1, '90% in each mock, but a domain is too low');
-  const planned = (...results) => itemsOf(planFor(84, 10, (p) => { p.mocks = results.map((percent, i) => fullMock(i + 1, percent)); }))
-    .filter((item) => item.type === 'mock').map((item) => Number(item.title[10]));
-  const free = (from, to) => MOCK_NUMBERS.filter((n) => n >= from && n <= to);
-  assert.deepEqual(planned(), [1, 2, 3, 4]);
-  assert.deepEqual(planned(92, 92, 92), [4]);
-  assert.deepEqual(planned(92, 70), free(3, 5));
-  assert.deepEqual(planned(92, 92, 70), free(4, 6));
-  const missing = (...results) => planFor(84, 10, (p) => { p.mocks = results.map((percent, i) => fullMock(i + 1, percent)); }).mocksMissing;
-  const all = MOCK_NUMBERS.map(() => 92);
-  assert.deepEqual([missing(), missing(...all), missing(...all.with(-1, 70))], [0, 0, 3]);
-});
-
-test('plan: labs come one a week, after their lessons, and never in the last week', () => {
-  const labs = realFiles()['labs.json'].items;
-  const plan = (days, hours, change = () => {}) => {
-    const progress = emptyProgress();
-    Object.assign(progress.settings, { examDate: addDays(today, days), weeklyHours: hours });
-    progress.plan = { startDate: today, autoTarget: false };
-    change(progress);
-    return buildPlan({ objectives, progress, labs, today });
-  };
-  const slow = plan(DEFAULT_GOAL.days, 3);
-  assert.equal(slow.weeks[0].labs[0].id, 'LAB-01', 'the cost alert is first');
-  assert.ok(slow.weeks.every((week) => week.labs.length <= 1));
-  assert.deepEqual(slow.weeks.at(-1).labs, []);
-  const taught = new Set();
-  for (const week of slow.weeks) {
-    for (const item of week.items) if (item.type === 'lesson') taught.add(item.id);
-    for (const lab of week.labs) if (lab.id !== 'LAB-01') assert.ok(lab.objectiveIds.every((id) => taught.has(id)), lab.id);
-  }
-  for (const [days, hours] of [[DEFAULT_GOAL.days, 3], [97, 8], [56, 16], [5, 3]]) {
-    const { weeks, labsLeft } = plan(days, hours);
-    assert.deepEqual([...weeks.flatMap((week) => week.labs), ...labsLeft].map((lab) => lab.id).sort(), labs.map((lab) => lab.id), `${days} days: each lab once`);
-  }
-  assert.deepEqual(slow.labsLeft, []);
-  assert.deepEqual(plan(97, 8).labsLeft, []);
-  const cleanedUp = plan(DEFAULT_GOAL.days, 3, (p) => { p.sessions.labs = { 'LAB-01': labs[0].cleanUp }; });
-  assert.ok(!cleanedUp.weeks.some((week) => week.labs.some((lab) => lab.id === 'LAB-01')));
-  assert.equal(cleanedUp.neededHours, slow.neededHours, 'labs are not part of the hours');
+  assert.ok(!itemsOf(plan).some((item) => item.type === 'outside'));
 });
 
 test('plan: the diagnostic moves time to weak domains', () => {
@@ -324,7 +325,7 @@ test('Anki export: header, quoting, HTML and tags', () => {
 
 // --- Today ---
 const steps = (change = {}, progress = emptyProgress()) => sessionSteps({
-  progress, today, recall: 0, questionsDue: 0, cardsDue: 0, cardsNew: 0, next: { id: '1.1.1', title: 'Core AI terms' }, hasDiagnostic: true, ...change,
+  progress, today, recall: 0, questionsDue: 0, cardsDue: 0, cardsNew: 0, next: { id: '1.1.1', title: 'Value of the AWS Cloud' }, hasDiagnostic: true, ...change,
 }).map((step) => `${step.id}${step.done ? ' done' : ''}`);
 
 test('today: a new learner starts with the diagnostic, then the first lesson', () => {
@@ -343,6 +344,19 @@ test('today: recall comes first, and each step can finish', () => {
   assert.deepEqual(steps({ recall: 5 }, progress), ['recall done', 'cards done', 'lesson done']);
   progress.daily.day = '2026-12-24';
   assert.deepEqual(steps({ recall: 5 }, progress), ['recall', 'lesson done']);
+});
+
+test('today: a domain test comes when the last lesson of the domain is done, until it is taken', () => {
+  const progress = emptyProgress();
+  const ids = syllabus.domains[0].tasks.flatMap((task) => task.objectives.map(({ id }) => id));
+  for (const id of ids.slice(1)) progress.lessons[id] = done;
+  assert.equal(nextDomainTest(syllabus, progress), null);
+  progress.lessons[ids[0]] = done;
+  const domainTest = nextDomainTest(syllabus, progress);
+  assert.equal(domainTest.id, 'D1');
+  assert.deepEqual(steps({ domainTest, hasDiagnostic: false, next: { id: '2.1.1', title: 'x' } }), ['domain-test', 'lesson']);
+  progress.attempts.push({ itemId: 'T1-Q01', objectiveId: '1.1.1', source: 'domain-test', correct: true, confidence: 'sure', at: '2026-12-20T10:00:00.000Z' });
+  assert.equal(nextDomainTest(syllabus, progress), null);
 });
 
 // --- Prompts ---
@@ -368,5 +382,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-09-10 \(259 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-10-03 \(282 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });

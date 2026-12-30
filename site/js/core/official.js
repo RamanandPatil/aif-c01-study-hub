@@ -1,83 +1,62 @@
-// The official AWS practice tests, and the free test of this site next to each paid one.
-// Pure functions, no page code.
-//
-// progress.officialTests = { noSubscriptionAt: time or null, results: { [test id]: result } }
-//   question set: { correct, at }   pretest: { percent, at }   practice exam: { passed, score, at }
-// Only the result is saved, never a question of AWS. A result here is typed in by the learner.
+// The three official AWS tests on AWS Skill Builder, and the free versions that this site has
+// of the two paid ones. Pure functions. The results are typed in by the learner:
+//   progress.officialTests = { questionSet?: { day, correct }, pretest?: { day, percent }, practiceExam?: { day, passed, score? } }
+//   progress.noSubscription: true puts the free versions in the plan, and not the paid tests
 import { firstAttempts } from './readiness.js';
+import { percent } from './scoring.js';
 
 /** The AWS page with all three tests (read on 30 December 2026). The exam page of AWS links to it. */
-export const OFFICIAL_URL = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
+const SKILL_BUILDER = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
 export const QUESTION_SET_SIZE = 20;
-/** A pretest this many points below the mocks of this site is a warning. */
-export const GAP_WARNING = 10;
-/** The scaled score of AWS goes from 100 to 1,000. It is never turned into a percentage. */
-export const SCALED = { min: 100, max: 1000 };
+/** AWS: 700 of 100 to 1,000 is a pass. */
+export const PASS_SCORE = 700;
+/** From this many points below the mocks, the AWS result is a warning. */
+export const CLEAR_GAP = 10;
 
-/**
- * In the order of the plan. `afterMocks`: the step comes after this many mocks. `free`: the test of this
- * site that can take its place. The two paid tests are close together, so one month of subscription can cover both.
- */
+/** `free`: the mockId of our own version. `about` says when to take it. */
 export const OFFICIAL_TESTS = [
-  { id: 'questionSet', title: 'Official Practice Question Set', minutes: 45, afterMocks: 0, free: null },
-  { id: 'pretest', title: 'Official Pretest', minutes: 150, afterMocks: 1, free: 'pretest-1' },
-  { id: 'practiceExam', title: 'Official Practice Exam', minutes: 150, afterMocks: 2, free: 'pretest-2' },
+  {
+    id: 'questionSet', title: 'Practice question set', about: 'Free, with an AWS account. 20 questions. Take it after your last lesson.',
+    url: SKILL_BUILDER,
+  },
+  {
+    id: 'pretest', title: 'Pretest', about: 'Needs a paid AWS Skill Builder subscription. 65 questions in 90 minutes. Take it before your last mock.', free: 'pretest-1',
+    url: SKILL_BUILDER,
+  },
+  {
+    id: 'practiceExam', title: 'Practice exam', about: 'Needs the same subscription. 65 questions in 90 minutes. Take it after your last mock. A pass ticks the readiness check.', free: 'pretest-2',
+    url: SKILL_BUILDER,
+  },
 ];
 
-/** 'pretest-1' -> 'Free pretest 1' */
-export const pretestTitle = (id) => id.replace(/^pretest-/, 'Free pretest ');
-export const isPretest = (examId) => /^pretest-\d+$/.test(examId);
-export const isPaid = (test) => test.free !== null;
+/** Shown wherever a free version is offered, taken or marked. The wording is agreed: do not shorten it. */
+export const DISCLAIMER = 'This is not an official AWS test. It was built by the site owner with the help of AI, and it reflects our own opinion of what the exam covers. The real test can be different, and a good score here does not guarantee a pass.';
 
-const isTime = (value) => typeof value === 'string' && !Number.isNaN(Date.parse(value));
-const wholeIn = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
-const RESULT_RULES = {
-  questionSet: ({ correct }) => wholeIn(correct, 0, QUESTION_SET_SIZE),
-  pretest: ({ percent }) => Number.isFinite(percent) && percent >= 0 && percent <= 100,
-  practiceExam: ({ passed, score }) => typeof passed === 'boolean' && (score === null || wholeIn(score, SCALED.min, SCALED.max)),
-};
-/** For normalize() in store.js. A result of an unknown test comes from a newer page, so it is fine. */
-export const isResult = (id, result) => typeof result === 'object' && result !== null && isTime(result.at) && (RESULT_RULES[id]?.(result) ?? true);
-
-/** The step is finished: a result is saved, or the free test in its place was taken. */
-export function isDone(progress, test) {
-  if (progress.officialTests.results[test.id]) return true;
-  if (test.id === 'practiceExam' && progress.outsideExamPassedAt) return true;
-  return test.free !== null && progress.mocks.some((exam) => exam.mockId === test.free);
+/** Saves a result, or removes it with null. Call inside store.update(). Only a passed practice exam moves the readiness check. */
+export function setOfficialResult(progress, id, result) {
+  const before = progress.officialTests[id];
+  if (result) progress.officialTests[id] = result; else delete progress.officialTests[id];
+  if (id !== 'practiceExam') return;
+  if (result?.passed) progress.outsideExamPassedAt = new Date(`${result.day}T12:00:00`).toISOString();
+  else if (before?.passed) progress.outsideExamPassedAt = null;
 }
 
-/** The tests that are still open, in order. */
-export const openTests = (progress) => OFFICIAL_TESTS.filter((test) => !isDone(progress, test));
-
-/** The learner has no subscription, so only the free test is offered. */
-export const onlyFree = (progress, test) => isPaid(test) && Boolean(progress.officialTests.noSubscriptionAt);
+/** What the page and the text for Claude say about one result: { score, text }. */
+export function officialResult(id, result) {
+  if (id === 'questionSet') return { score: `${result.correct} of ${QUESTION_SET_SIZE}`, text: `${percent(result.correct, QUESTION_SET_SIZE)}%. 20 questions are a small sample, so read it as a hint.` };
+  if (id === 'pretest') return { score: `${result.percent}%`, text: '' };
+  return { score: result.passed ? 'Passed' : 'Not passed', text: result.score ? `Scaled score ${result.score} of 1,000.` : '' };
+}
 
 /**
- * Saves a result, or removes it with null. Call inside store.update().
- * A passed practice exam also ticks "Passed an outside practice exam". When that result changes, only a
- * tick that came from it goes away: one that the learner set by hand stays.
+ * The pretest next to the last mocks. Both are raw percentages, so they can be compared.
+ * @returns {{mocks: number, average: number, gap: number, warning: boolean} | null} null without a pretest or a mock
  */
-export function setResult(progress, id, result, now = new Date()) {
-  const { results } = progress.officialTests;
-  const old = results[id];
-  if (id === 'practiceExam' && old?.passed && progress.outsideExamPassedAt === old.at) progress.outsideExamPassedAt = null;
-  if (result === null) { delete results[id]; return; }
-  results[id] = { ...result, at: now.toISOString() };
-  if (id === 'practiceExam' && result.passed) progress.outsideExamPassedAt ??= results[id].at;
-}
-
-/** { pretest, mocks } when the official pretest is much lower than the last 3 mocks of this site, else null. */
-export function pretestGap(progress) {
-  const pretest = progress.officialTests.results.pretest?.percent;
-  const recent = firstAttempts(progress.mocks).slice(-3);
-  if (pretest === undefined || !recent.length) return null;
-  const mocks = Math.round(recent.reduce((sum, mock) => sum + mock.percent, 0) / recent.length);
-  return mocks - pretest >= GAP_WARNING ? { pretest, mocks } : null;
-}
-
-/** '16 of 20 correct' */
-export function resultText(id, result) {
-  if (id === 'questionSet') return `${result.correct} of ${QUESTION_SET_SIZE} correct`;
-  if (id === 'pretest') return `${result.percent}% correct`;
-  return `${result.passed ? 'Passed' : 'Not passed'}${result.score === null ? '' : `, scaled score ${result.score}`}`;
+export function comparePretest(progress) {
+  const own = firstAttempts(progress.mocks).slice(-3);
+  const { pretest } = progress.officialTests;
+  if (!pretest || !own.length) return null;
+  const average = Math.round(own.reduce((sum, mock) => sum + mock.percent, 0) / own.length);
+  const gap = Math.round(average - pretest.percent);
+  return { mocks: own.length, average, gap, warning: gap >= CLEAR_GAP };
 }

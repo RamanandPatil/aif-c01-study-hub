@@ -2,15 +2,16 @@
 import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, loadMonitorStatus, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
-import { beforeAndNow, confidenceReport } from '../core/insights.js';
+import { LEVELS, confidenceReport, domainTestScore, firstAnswersByDomain, sureButWrong } from '../core/insight.js';
+import { OFFICIAL_TESTS, officialResult } from '../core/official.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
-import { isPretest, OFFICIAL_TESTS, resultText } from '../core/official.js';
 import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
+import { nextDomainTest } from './domain-tests.js';
 import { todaysCards } from './flashcards.js';
-import { examSlug, mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
+import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
 import { longDay } from './plan.js';
 import { RECALL_COUNT, copyButton, dueQuestions, recallQuestions } from './quiz.js';
 
@@ -30,10 +31,11 @@ export async function nextLesson(tasks, progress) {
 }
 
 /**
- * The steps of today's session, in order: recall first, then reviews, then a new lesson.
+ * The steps of today's session, in order: recall first, then reviews, then a domain test
+ * when the lessons of a domain are complete, then a new lesson.
  * @returns {{id: string, label: string, detail: string, href: string, done: boolean}[]}
  */
-export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, cardsNew, next, hasDiagnostic }) {
+export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, cardsNew, next, hasDiagnostic, domainTest = null }) {
   const done = progress.daily?.day === today ? progress.daily.done : [];
   const lessonToday = Object.values(progress.lessons).some(({ completedAt }) => completedAt && dayString(new Date(completedAt)) === today);
   const steps = [];
@@ -52,6 +54,9 @@ export function sessionSteps({ progress, today, recall, questionsDue, cardsDue, 
   if (cards || done.includes('cards')) {
     steps.push({ id: 'cards', label: 'Review flashcards', detail: cards ? `${cardsDue} due, ${cardsNew} new` : 'Done', href: '#/flashcards?session=today', done: !cards });
   }
+  if (domainTest) {
+    steps.push({ id: 'domain-test', label: `Domain test ${domainTest.id}: ${domainTest.title}`, detail: '20 new questions. All lessons of this domain are complete', href: `#/domain-tests/${domainTest.id.slice(1)}`, done: false });
+  }
   if (next) steps.push({ id: 'lesson', label: `Lesson ${next.id}: ${next.title}`, detail: lessonToday ? 'You finished a lesson today. This is the next one.' : 'About 40 minutes with its check', href: `#/learn/${next.id}`, done: lessonToday });
   return steps;
 }
@@ -63,46 +68,52 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
   const objective = new Map(objectives.map((entry) => [entry.id, entry]));
   const openIds = Object.entries(progress.mistakes).filter(([, mistake]) => !mistake.resolvedAt);
   const states = objectives.map(({ id }) => mastery(progress, id));
-  const recent = new Map(beforeAndNow(progress, syllabus.domains).domains.map(({ id, now }) => [id, now]));
-  const { sure, tasks } = confidenceReport(progress.attempts, syllabus.domains.flatMap((domain) => domain.tasks));
-  const tooSure = tasks.filter((task) => task.wrong).slice(0, 10)
-    .map((task) => `- ${task.id} ${task.title}: ${task.wrong} of ${task.sure.total} (${task.objectives.map(([id]) => id).join(', ')})`);
   const domains = syllabus.domains.map((domain) => {
-    const now = recent.get(domain.id);
     const ids = objectives.filter((o) => o.domainId === domain.id).map((o) => o.id);
     const answers = progress.attempts.filter((a) => ids.includes(a.objectiveId) && !['beyond', 'diagnostic'].includes(a.source));
     const right = answers.filter((a) => a.correct).length;
     const guessed = answers.filter((a) => a.correct && a.confidence === 'guess').length;
     const first = progress.diagnostic?.byDomain[Number(domain.id.slice(1))];
-    return `- ${domain.id} ${domain.title} (${domain.weight}%): ${answers.length ? `${percent(right, answers.length)}% of ${answers.length} answers correct, ${guessed} of them guessed` : 'no answers yet'}; lessons ${ids.filter((id) => progress.lessons[id]?.completedAt).length} of ${ids.length}${first ? `; diagnostic ${first.correct} of ${first.total}` : ''}${now.total ? `; recent answers to new questions ${now.correct} of ${now.total}` : ''}`;
+    return `- ${domain.id} ${domain.title} (${domain.weight}%): ${answers.length ? `${percent(right, answers.length)}% of ${answers.length} answers correct, ${guessed} of them guessed` : 'no answers yet'}; lessons ${ids.filter((id) => progress.lessons[id]?.completedAt).length} of ${ids.length}${first ? `; diagnostic ${first.correct} of ${first.total}` : ''}`;
   });
   const weak = weakObjectives(progress, objectives.map((o) => o.id)).slice(0, 10)
     .map(({ id, strength }) => `- ${id} ${objective.get(id).title}: ${Math.round(strength * 100)}% strong in the last answers`);
+  const first = firstAnswersByDomain(progress.attempts);
+  const { levels } = confidenceReport(progress.attempts);
+  const sureWrong = sureButWrong(progress, objectives.map((o) => o.id)).slice(0, 10);
   const byObjective = {};
   for (const entry of openIds) (byObjective[entry[1].objectiveId] ??= []).push(entry);
   const mistakes = Object.entries(byObjective)
     .sort(([, a], [, b]) => b.length - a.length).slice(0, 10)
     .map(([id, list]) => `- ${id} ${objective.get(id)?.title ?? ''}: ${list.map(([item, m]) => `${item}${m.kind === 'guess' ? ' (guess)' : ''}`).join(', ')}`);
   const counted = new Set(firstAttempts(progress.mocks));
-  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : isPretest(m.mockId) ? ' (free pretest of the site, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
-  const { results } = progress.officialTests;
-  const official = OFFICIAL_TESTS.filter(({ id }) => results[id]).map(({ id, title }) => `- ${title}: ${resultText(id, results[id])}`);
+  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : m.mockId.startsWith('pretest-') ? ' (free test of this site, not by AWS, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My AIF-C01 progress on ${today}`,
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
-    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks), '', block('Official AWS tests', official), '', block('Mini-mocks (20 practice questions, do not count)', progress.minis.slice(-5).map((m) => `- ${m.submittedAt.slice(0, 10)}: ${m.percent}%`)),
+    '', block('Scores by domain', domains), '', block('First answers only, so without repeated questions', Object.entries(first).map(([d, s]) => `- D${d}: ${s.percent}% of ${s.total}`)),
+    '', block('Domain tests, first try', syllabus.domains.map((domain) => [domain, domainTestScore(progress.attempts, Number(domain.id.slice(1)))]).filter(([, s]) => s)
+      .map(([domain, s]) => `- ${domain.id}: ${s.first.correct} of ${s.first.total} (${s.first.percent}%)`)),
+    '', block('How often I was right', LEVELS.filter((level) => levels[level].total).map((level) => `- when I said ${level}: ${levels[level].percent}% of ${levels[level].total}`)),
+    '', block('Sure but wrong, not fixed yet', sureWrong.map(({ id, count: n }) => `- ${id} ${objective.get(id).title}: ${n}`)),
+    '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
+    '', block('Official AWS tests', OFFICIAL_TESTS.filter(({ id }) => progress.officialTests[id]).map(({ id, title }) => {
+      const { score, text } = officialResult(id, progress.officialTests[id]);
+      return `- ${title}, ${progress.officialTests[id].day}: ${score}${text ? `. ${text}` : ''}`;
+    })),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }
 
 function readinessBar(result) {
   const passed = result.gates.filter((gate) => gate.passed).length;
+  const checks = `${passed} of ${result.gates.length} checks passed.`;
   return h('section', {}, h('h2', {}, 'Readiness'),
     h('div', { class: 'gates', role: 'img', 'aria-label': `${passed} of ${result.gates.length} readiness checks passed` },
       [...result.gates].sort((a, b) => b.passed - a.passed).map((gate) => h('span', { class: gate.passed ? 'passed' : '' }))),
-    h('p', {}, result.ready ? 'All checks passed: ready to book.' : `${passed} of ${result.gates.length} checks passed. Not ready to book yet.`),
+    h('p', {}, result.ready ? 'All checks passed: ready to book.' : result.level === 'on-track' ? `You are on track. ${checks} Not ready to book yet.` : `${checks} Not ready to book yet.`),
     h('a', { class: 'link-row', href: '#/progress' }, 'See what is missing'));
 }
 
@@ -111,7 +122,7 @@ function mockNotice(running, ended) {
   const box = (title, text, href, label) => h('section', { class: 'state running-mock' }, h('h2', {}, title), h('p', {}, text), h('a', { class: 'button', href }, label));
   if (ended) return box(`${mockTitle(ended.mockId)} is over`, 'The time ran out while you were away, so your answers were submitted for you.', reportHash(ended), 'See the report');
   const end = new Date(mockDeadline(running)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, `#/mock/${examSlug(running.mockId)}`, 'Go back to the exam');
+  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, mockHash(running.mockId), 'Go back to the exam');
 }
 
 function awsCheck(status, today) {
@@ -135,13 +146,12 @@ export async function render(root, { page, isCurrent }) {
       return fallback;
     }
   };
-  const [endedMock, endedMini] = await Promise.all([safely(settleExpired(), null), safely(settleMini(), null)]);
-  const ended = endedMock ?? endedMini;
-  if (!isCurrent()) return undefined;
+  const ended = await safely(settleExpired(), null);
+  if (!isCurrent()) return;
   const progress = store.get();
   const today = dayString();
   const { startDate, examDate } = goalOf(progress);
-  const running = runningAttempt(progress) ?? progress.miniInProgress;
+  const running = runningAttempt(progress);
   const [recall, questions, cards, next, diagnostic, changelog, monitor] = await Promise.all([
     safely(recallQuestions(progress, today), []), safely(dueQuestions(progress, today), []),
     safely(todaysCards(progress, today), { due: [], fresh: [] }), safely(nextLesson(tasks, progress), null),
@@ -150,6 +160,7 @@ export async function render(root, { page, isCurrent }) {
   const steps = sessionSteps({
     progress, today, recall: recall.length, questionsDue: questions.length, cardsDue: cards.due.length, cardsNew: cards.fresh.length,
     next, hasDiagnostic: active(diagnostic.items).length > 0,
+    domainTest: nextDomainTest(syllabus, progress),
   });
   const open = steps.find((step) => !step.done);
   const started = progress.daily?.day === today || progress.studyDays.includes(today);
@@ -185,13 +196,4 @@ export async function render(root, { page, isCurrent }) {
     h('h2', { class: 'sheet-title' }, 'Your answer sheet'),
     h('p', {}, `One bubble for each of the ${objectives.length} objectives. A bubble fills in when you master its objective.`),
     answerSheet(syllabus, (id) => mastery(progress, id).state, { empty: 'not started', part: 'started', full: 'mastered' }));
-
-  // An installed app can wake up days later with this page still open. Load the new day, and the
-  // newest site. Without a connection or a saved copy a reload would only show a browser error.
-  const wake = () => {
-    if (!document.hidden && dayString() !== today && (navigator.onLine || navigator.serviceWorker?.controller)) location.reload();
-  };
-  document.addEventListener('visibilitychange', wake);
-  window.addEventListener('focus', wake);
-  return () => { document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); };
 }

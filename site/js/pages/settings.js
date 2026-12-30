@@ -1,18 +1,20 @@
 // Study goal, theme, and export, import or reset of progress.
-import { indexSyllabus, loadSyllabus } from '../core/data.js';
+import { loadSyllabus } from '../core/data.js';
 import { dayString } from '../core/dates.js';
+import { askToKeep, isKept } from '../core/keep.js';
 import { backupDue } from '../core/review.js';
-import { ProgressError, store } from '../core/store.js';
+import { ProgressError, isMarkedBackup, store } from '../core/store.js';
 import { h, notice, pageHeader, toast } from '../core/ui.js';
 import { download } from './flashcards.js';
-import { goalForm, updateTarget } from './plan.js';
+import { goalForm, loadCourse, updateTarget } from './plan.js';
 import { choices, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 
 const when = (time) => new Date(time).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const lessonsIn = (progress) => Object.values(progress.lessons).filter((lesson) => lesson.completedAt).length;
 const isEmpty = (progress) => [progress.lessons, progress.attempts, progress.reviews, progress.notes, progress.mocks].every((part) => Object.keys(part).length === 0);
-const summary = (progress) => `${lessonsIn(progress)} lessons done, ${progress.attempts.length} answers, ${Object.keys(progress.reviews).length} items in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
+const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const summary = (progress) => `${count(lessonsIn(progress), 'lesson')} done, ${count(progress.attempts.length, 'answer')}, ${count(Object.keys(progress.reviews).length, 'item')} in review, last changed ${progress.updatedAt ? when(progress.updatedAt) : 'never'}`;
 
 function exportButton(quiet = false) {
   return h('button', {
@@ -35,9 +37,23 @@ function confirmBox(title, text, actions, close) {
   return box;
 }
 
+/** Says if the browser promised to keep the data, with a button to ask for it. */
+function keepBox() {
+  const text = h('p', { role: 'status' });
+  const button = h('button', { type: 'button', class: 'button button-quiet', async onclick() { show(await askToKeep(), true); } }, 'Ask the browser to keep it');
+  function show(kept, answered = false) {
+    text.textContent = kept ? 'This browser agreed not to delete your progress to make space.'
+      : kept === null ? 'This browser cannot say if it keeps your progress. Export often.'
+        : `${answered ? 'The browser said no this time. ' : ''}This browser may delete your progress when the device is full. Export often.`;
+    button.hidden = kept !== false;
+  }
+  button.hidden = true;
+  isKept().then((kept) => show(kept));
+  return h('div', {}, text, h('div', { class: 'row' }, button));
+}
+
 export async function render(root, { page }) {
-  const syllabus = await loadSyllabus();
-  const { objectives } = indexSyllabus(syllabus);
+  const [syllabus, course] = await Promise.all([loadSyllabus(), loadCourse()]);
   const redraw = () => { root.replaceChildren(); draw(); };
 
   function draw() {
@@ -66,13 +82,14 @@ export async function render(root, { page }) {
             const saved = store.mergeText(text);
             // Another diagnostic changes the amount of work, as when it is taken here.
             const { plan, diagnostic } = store.get();
-            if (plan && diagnostic?.completedAt !== before) save((next) => updateTarget(next, objectives));
+            if (plan && diagnostic?.completedAt !== before) save((next) => updateTarget(next, course));
             finish(saved, `Combined. This device now has: ${summary(store.get())}.`);
           }];
           const empty = isEmpty(store.get());
           place.replaceChildren(confirmBox(empty ? 'Import this progress?' : 'Combine the two, or replace the progress on this device?', h('div', {},
             h('p', {}, h('strong', {}, 'In the file: '), `${summary(backup)}.`),
             h('p', {}, h('strong', {}, 'On this device: '), `${summary(store.get())}.`),
+            !isMarkedBackup(text) && notice('warning', 'This file does not say which exam it is for. Import it only if its name starts with "aif-c01-progress". A backup of another study site would mix up your progress here.'),
             empty ? null : [
               h('p', {}, h('strong', {}, 'Combine both: '), 'keeps the answers, lessons, reviews, notes and mock exams of both. Your study goal stays as it is here. Then export here and combine on the other device, so that both are the same.'),
               h('p', {}, h('strong', {}, 'Replace it: '), 'deletes what is on this device and uses only the file.')]),
@@ -104,13 +121,15 @@ export async function render(root, { page }) {
     heading.querySelector('h1').tabIndex = -1;
     root.append(heading,
       ...(store.problem ? [notice('warning', store.problem)] : []),
-      h('section', {}, h('h2', {}, 'Study goal'), goalForm(objectives, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
+      h('section', {}, h('h2', {}, 'Study goal'), goalForm(course, { onSaved: (saved) => { if (saved) toast('Saved. Your plan is up to date.'); } })),
       h('section', {}, h('h2', {}, 'Look'), theme),
       h('section', {}, h('h2', {}, 'Your progress'),
-        notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days. Safari can also delete it when you use Safari for 7 days without a visit here. To avoid that on an iPhone, add the site to the Home Screen and study there: it keeps its own progress, so export in Safari and import in the new app.'),
+        notice('info', 'Your progress is only in this browser on this device. If you clear the browser data, it is gone. Export it every 7 days.'),
         damaged && h('div', {}, notice('warning', 'This browser has a copy of progress that could not be read. Keep the file, because the text in it can perhaps be repaired.'),
           h('p', {}, h('button', { type: 'button', class: 'button button-quiet', onclick: () => download(`aif-c01-unreadable-${dayString()}.txt`, damaged, 'text/plain') }, 'Download the unreadable copy'))),
         backupDue(progress) && notice('warning', 'It is time for a new backup.'),
+        keepBox(),
+        h('p', {}, 'Safari can also delete the data of a site that you did not open for 7 days. This does not happen when you add the site to the Home Screen. The Home Screen app can start empty: export in Safari first, then import there.'),
         h('p', {}, progress.lastExportAt ? `Last export: ${when(progress.lastExportAt)}.` : 'You have not exported yet.'),
         h('div', { class: 'row' }, exportButton(), copyButton('Copy progress for Claude', () => progressText({ progress: store.get(), syllabus }))),
         h('div', { class: 'field' }, h('label', { for: 'import-file' }, 'Import a backup file'), file), problem, place),

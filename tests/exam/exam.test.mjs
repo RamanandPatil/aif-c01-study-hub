@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setResult } from '../../site/js/core/official.js';
 import { checkReadiness } from '../../site/js/core/readiness.js';
-import { answerState, clockText, secondsLeft, suggestReason } from '../../site/js/core/scoring.js';
+import { answerState, clockText, paceOfAttempt, secondsLeft, suggestReason } from '../../site/js/core/scoring.js';
 import { createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
-import { mistakePattern, newAttempt, nextActions, officialStep, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
+import { mistakePattern, MINI, newAttempt, nextActions, pickMini, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
 import { masteryGaps, streaks, weeklyScores } from '../../site/js/pages/progress.js';
 import { memoryStorage, question, realFiles } from '../helpers.mjs';
 import { testMock } from './fixture.mjs';
@@ -127,17 +126,6 @@ test('mistake pattern: first guess, and the learner has the last word', () => {
   assert.equal(after.misread, (before.misread ?? 0) + 1);
 });
 
-const progressAfterPretest = () => { const p = emptyProgress(); setResult(p, 'pretest', { percent: 80 }); return p; };
-
-test('the official test that is next: by the number of mocks, and the free one without a subscription', () => {
-  const next = (mocks, change = () => {}) => { const p = emptyProgress(); change(p); const step = officialStep(p, mocks); return step && [step.test.id, step.onlyFree]; };
-  assert.deepEqual([next(0), next(1), next(2)], [null, ['pretest', false], ['pretest', false]]);
-  assert.deepEqual(next(1, (p) => setResult(p, 'pretest', { percent: 80 })), null);
-  assert.deepEqual(next(2, (p) => { setResult(p, 'pretest', { percent: 80 }); p.officialTests.noSubscriptionAt = '2026-12-20T10:00:00.000Z'; }), ['practiceExam', true]);
-  const [free] = nextActions({ attempt: {}, wrong: [], objectives, officialNext: { ...officialStep(emptyProgress(), 1), onlyFree: true } });
-  assert.equal(free.href, '#/mock/pretest-1');
-});
-
 test('next actions: always three, and they fit the result', () => {
   const actions = (right, wrong, nextMock = 2) => {
     const attempt = submit(running(right, wrong));
@@ -149,15 +137,6 @@ test('next actions: always three, and they fit the result', () => {
   }
   assert.match(actions(30, 0)[0].text, /35 questions had no answer/);
   assert.match(actions(65, 0)[0].text, /Take Mock exam 2/);
-  const outside = nextActions({ attempt: {}, wrong: [], objectives, nextMock: 3, officialNext: officialStep(progressAfterPretest(), 2) });
-  assert.match(outside[0].text, /Official Practice Exam/);
-  assert.match(outside[1].text, /Take Mock exam 3/);
-  for (const [right, wrong] of [[0, 65], [30, 20], [64, 1]]) {
-    const attempt = submit(running(right, wrong));
-    const list = nextActions({ attempt, wrong: wrongAnswers(attempt, mock.items), objectives, nextMock: 3, officialNext: officialStep(progressAfterPretest(), 2) });
-    assert.equal(list.length, 3);
-    assert.equal(list.filter(({ text }) => /Official Practice Exam/.test(text)).length, 1, 'also with a weak domain and mistakes');
-  }
   assert.match(actions(0, 65)[0].href, /^#\/learn\/\d\.\d\.\d$/);
 });
 
@@ -168,9 +147,9 @@ test('readiness: three submitted mocks open the gates, and a broken entry never 
     progress.mockInProgress = { ...running(65, 0, file).mockInProgress };
     submit(progress, later(80), file);
   }
-  const gates = () => Object.fromEntries(checkReadiness({ progress, objectiveIds: ['1.1.1'], changes: [] }).gates.map((g) => [g.id, g]));
+  const gates = () => Object.fromEntries(checkReadiness({ progress, objectiveIds: [1, 2, 3, 4, 5].map((d) => `${d}.1.1`), changes: [] }).gates.map((g) => [g.id, g]));
   assert.equal(gates().mocks.passed && gates().domains.passed && gates().mistakes.passed, true);
-  assert.deepEqual(gates().coverage.missing, ['1.1.1'], 'tested by the mock, but the lesson is not done');
+  assert.deepEqual(gates().coverage.missing, [1, 2, 3, 4, 5].map((d) => `${d}.1.1`), 'tested by the mock, but the lesson is not done');
   progress.mocks[2] = { mockId: 'mock-3', submittedAt: progress.mocks[2].submittedAt, total: 65, percent: 95 };
   assert.equal(gates().domains.passed, false);
   assert.equal(gates().domains.missing.length, 5);
@@ -209,4 +188,37 @@ test('mastery gaps say what to do next', () => {
   progress.lessons['1.1.1'] = { completedAt: '2027-01-04T12:00:00.000Z' };
   assert.deepEqual(masteryGaps(progress, '1.1.1', '2027-01-05'), ['answer 5 more questions', 'answer one correctly on 11 Jan or later']);
   assert.match(masteryGaps(progress, '1.1.1', '2027-01-20')[1], /now/);
+});
+
+test('pace: slow questions first, and null when nothing was measured', () => {
+  assert.equal(paceOfAttempt({}, { a: true }), null);
+  assert.equal(paceOfAttempt({ seconds: {} }, { a: true }), null);
+  assert.deepEqual(paceOfAttempt({ seconds: { a: 30, b: 121, c: 300.4, gone: 900 } }, { a: true, b: true, c: false }),
+    { median: 121, slow: [{ id: 'c', seconds: 300, right: false }, { id: 'b', seconds: 121, right: true }], slowRight: 1 });
+});
+
+test('the times of a mock are saved with the result, and an old attempt has none', () => {
+  const progress = running(65);
+  progress.mockInProgress.seconds['M1-Q01'] = 42;
+  assert.equal(submit(progress).seconds['M1-Q01'], 42);
+  const old = running(65);
+  delete old.mockInProgress.seconds;
+  assert.equal(submit(old).seconds, undefined);
+  assert.deepEqual(normalize({ ...old, version: 4 }).mocks, old.mocks, 'a version 4 file keeps its mocks');
+});
+
+test('mini-mock: shares by domain, new questions first, never counts for readiness', () => {
+  const pool = [1, 2, 3, 4, 5].flatMap((d) => Array.from({ length: 12 }, (_, i) => ({ ...question(`Q-${d}.1.1-${String(i + 1).padStart(2, '0')}`), objectiveIds: [`${d}.1.1`] })));
+  const progress = emptyProgress();
+  progress.attempts = pool.filter((q) => !/-0[1-7]$/.test(q.id)).map((q) => ({ itemId: q.id, objectiveId: q.objectiveIds[0], source: 'practice', correct: true, confidence: 'sure', at: '2027-01-01T10:00:00.000Z' }));
+  const picked = pickMini(pool, { 1: 4, 2: 5, 3: 5, 4: 3, 5: 3 }, progress);
+  assert.deepEqual([1, 2, 3, 4, 5].map((d) => picked.filter((q) => q.objectiveIds[0].startsWith(`${d}.`)).length), [4, 5, 5, 3, 3]);
+  assert.ok(picked.every((q) => /-0[1-7]$/.test(q.id)), 'seen questions are not needed');
+  const file = { ...MINI, items: picked };
+  progress.mockInProgress = newAttempt(file, start);
+  assert.ok(runningAttempt(progress));
+  const result = submitAttempt(progress, start.toISOString(), picked, later(20));
+  assert.deepEqual([result.mockId, result.total], ['mini', 20]);
+  assert.equal(progress.attempts.at(-1).source, 'practice');
+  assert.match(checkReadiness({ progress, objectiveIds: ['1.1.1'], changes: [] }).gates[0].detail, /0 of 3/);
 });

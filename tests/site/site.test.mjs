@@ -9,7 +9,7 @@ const site = new URL('../../site/', import.meta.url);
 const read = (path) => readFile(new URL(path, site), 'utf8');
 
 test('every page has a code file with render() and a style file', async () => {
-  assert.equal(PAGES.length, 20);
+  assert.equal(PAGES.length, 21);
   assert.equal(new Set(PAGES.map((page) => page.id)).size, PAGES.length);
   for (const page of PAGES) {
     const module = await import(new URL(`js/pages/${page.id}.js`, site));
