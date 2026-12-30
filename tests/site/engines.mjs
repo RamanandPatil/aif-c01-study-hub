@@ -80,7 +80,7 @@ const ROUTES = [
   ...PAGES.map(({ id }) => `#/${id}`), ...tasks.flatMap(({ id }) => [`#/learn/${id}`, `#/notes/${id}`]),
   ...tasks.flatMap((task) => task.objectives.map(({ id }) => `#/learn/${id}`)),
   ...['services', 'comparisons', 'labs', 'beyond', 'cheatsheets'].flatMap((file) => ids(file).map((id) => `#/${file === 'comparisons' ? 'compare' : file}/${id}`)),
-  '#/cheatsheets/all', '#/mock/1', '#/search?q=lambda',
+  '#/cheatsheets/all', '#/mock/1', '#/search?q=bedrock',
 ];
 
 try {
@@ -177,7 +177,7 @@ try {
   await step('offline: an address that was never opened here', async () => {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
-    await open(`${home}?sw=1#/learn/4.3.8`);
+    await open(`${home}?sw=1#/learn/5.2.3`);
     return run(async () => {
       await until(() => document.querySelector('main .lesson'), 'the lesson');
       await until(() => document.querySelector('#notices .notice'), 'the offline message');

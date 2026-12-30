@@ -47,7 +47,7 @@ These parts of `CONFIDENCE.md` and `PRETESTS.md` are replaced by this file.
 
 ## Not verified
 
-- A real phone, Safari and Firefox.
+- A real phone. Safari and Firefox run on GitHub, on each pull request.
 
 ## Requests
 
