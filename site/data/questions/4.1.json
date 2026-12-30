@@ -1404,6 +1404,48 @@
       "clue": "A museum curator selects each item with care."
     },
     {
+      "id": "Q-4.1.5-08",
+      "objectiveIds": [
+        "4.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/data-exchange/latest/userguide/what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "A company has too little data about older customers, and it wants to get a suitable dataset from another organization. Which AWS service in the exam guide is made for finding and using data from other organizations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue Data Catalog",
+          "explanation": "It describes the datasets that a company already has."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "explanation": "It looks for sensitive data in Amazon S3."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "explanation": "It offers compliance reports and agreements, not datasets for ML."
+        },
+        {
+          "id": "d",
+          "text": "AWS Data Exchange",
+          "explanation": "It helps customers to share, find and use data from other organizations. AWS takes no new subscribers after 15 January 2027 and ends the service on 28 February 2028."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Data that comes from another organization."
+    },
+    {
       "id": "Q-4.1.6-01",
       "objectiveIds": [
         "4.1.6"

@@ -1459,6 +1459,48 @@
       "clue": "\"PostgreSQL\", \"pgvector\" and \"managed\" together."
     },
     {
+      "id": "Q-3.1.4-10",
+      "objectiveIds": [
+        "3.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/vector-search.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "Which AWS database stores JSON documents, is compatible with MongoDB and also offers vector search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DocumentDB",
+          "explanation": "It is a document database with MongoDB compatibility, and it can search vectors."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "explanation": "Redshift is a data warehouse for analysis with SQL."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Neptune",
+          "explanation": "Neptune is a graph database for connected data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon RDS for PostgreSQL",
+          "explanation": "It is a relational database. It can search vectors with pgvector, but it is not compatible with MongoDB."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The words \"document\" and \"MongoDB\" point to one name."
+    },
+    {
       "id": "Q-3.1.5-01",
       "objectiveIds": [
         "3.1.5"

@@ -664,6 +664,48 @@
       "clue": "A resident lives in a certain place."
     },
     {
+      "id": "Q-5.2.2-08",
+      "objectiveIds": [
+        "5.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company must keep old training data for seven years. It opens the data about once a year, and a wait of some hours is acceptable. Which storage keeps the cost LOWEST among these options?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon S3 Standard",
+          "explanation": "It is made for data that is used often, so the price for storage is higher."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon S3 Glacier archive storage class",
+          "explanation": "It is made for data that is rarely used. Storage is cheap, and a restore takes some time."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ElastiCache",
+          "explanation": "It keeps data in memory for very fast access. This is expensive for an archive."
+        },
+        {
+          "id": "d",
+          "text": "A vector index in Amazon OpenSearch Service",
+          "explanation": "It is made for searches that run all the time, not for an archive."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Rare access and a long wait is fine: archive."
+    },
+    {
       "id": "Q-5.2.3-01",
       "objectiveIds": [
         "5.2.3"
@@ -1011,6 +1053,48 @@
         "c"
       ],
       "clue": "Cadence means rhythm."
+    },
+    {
+      "id": "Q-5.2.3-09",
+      "objectiveIds": [
+        "5.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "recall",
+      "difficulty": "easy",
+      "stem": "What does the AWS Well-Architected Tool do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It builds the network and the servers of a workload automatically",
+          "explanation": "The tool reviews a design. It does not create resources."
+        },
+        {
+          "id": "b",
+          "text": "It scans container images for known software weaknesses",
+          "explanation": "This is a task for Amazon Inspector."
+        },
+        {
+          "id": "c",
+          "text": "It trains employees with videos and ends with an exam",
+          "explanation": "The tool is for reviews of workloads, not for courses."
+        },
+        {
+          "id": "d",
+          "text": "It guides a review of a workload against AWS best practices",
+          "explanation": "The team answers questions and gets a list of risks and improvements."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A review with questions, based on best practices."
     }
   ]
 }

@@ -1279,6 +1279,49 @@
         "b"
       ],
       "clue": "The slow part is the delivery of finished files to viewers around the world."
+    },
+    {
+      "id": "Q-2.3.4-11",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "https://aws.amazon.com/compare/budgets-and-cost-explorer/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "comparison",
+      "difficulty": "easy",
+      "stem": "What is the main difference between AWS Budgets and AWS Cost Explorer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Budgets lowers the price of tokens, and Cost Explorer raises the limits",
+          "explanation": "Neither service changes prices or service limits."
+        },
+        {
+          "id": "b",
+          "text": "Budgets works for Amazon Bedrock only, and Cost Explorer for Amazon EC2 only",
+          "explanation": "Both cover the costs of many AWS services."
+        },
+        {
+          "id": "c",
+          "text": "Budgets alerts you at a limit, and Cost Explorer analyzes past costs",
+          "explanation": "One warns you when actual or forecasted costs reach your limit. The other shows the costs in charts, so that you understand them."
+        },
+        {
+          "id": "d",
+          "text": "Budgets records API calls, and Cost Explorer checks the settings of resources",
+          "explanation": "These are the tasks of AWS CloudTrail and AWS Config."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One warns, the other explains."
     }
   ]
 }

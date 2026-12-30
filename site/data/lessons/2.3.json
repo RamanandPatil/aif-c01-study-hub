@@ -1075,9 +1075,10 @@
         "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html",
         "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
-        "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.2",
       "title": "Cost tradeoffs of AWS GenAI services",
       "minutes": 16,
@@ -1212,6 +1213,12 @@
           "listStatus": "in-scope",
           "what": "Cost Explorer shows and analyzes spending. Budgets warns you at a limit.",
           "chooseWhen": "Always, from the first day."
+        },
+        {
+          "service": "Amazon CloudFront",
+          "listStatus": "in-scope",
+          "what": "A content delivery network. It keeps copies of content close to users.",
+          "chooseWhen": "Users far away wait too long for the same images, videos or pages."
         }
       ],
       "tradeoffs": [
