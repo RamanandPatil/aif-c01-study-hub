@@ -399,7 +399,7 @@ Show "Ready to book" only when all of these are true:
 - No domain below 85% when those 3 mocks are added together
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
-- I have ticked "Passed an outside practice exam", or entered a passed official practice exam in Progress. Our own free pretests never count here. Ideally it is the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
+- I have ticked "Passed an outside practice exam", or entered a passed official practice exam in Progress. Our own free pretests never count here. So the plan asks for a full practice exam from another source when I do not buy the AWS subscription, or when I fail the official practice exam. Ideally it is the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
 - No unread exam change that affects my exam date
 
 If something is missing, show exactly what.

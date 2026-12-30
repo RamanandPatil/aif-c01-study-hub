@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realFiles } from '../helpers.mjs';
-import { describe, examGuideUrl, matchReferences } from '../../site/js/core/references.js';
+import { describe, examGuideUrl, matchReferences, termReferences } from '../../site/js/core/references.js';
 
 const files = realFiles();
 const contentUrls = new Set();
@@ -70,4 +70,19 @@ test('a section links a name only to the item that means exactly this', () => {
   assert.deepEqual(match('Bias', 'Amazon Bedrock', 'ARPU', 'Unknown'), [], 'another meaning, no AWS page, or not known');
   assert.deepEqual(match('AWS KMS'), [{ url: page('kms'), names: ['AWS KMS'] }], 'a page about the service beats an overview');
   assert.deepEqual(match('Precision [BEYOND EXAM]')[0].url, page('metrics'));
+});
+
+test('a term gets the page of its service, then a page about the term, then the main page of the term', () => {
+  const docs = 'https://docs.aws.amazon.com/';
+  const services = [{ name: 'Amazon Comprehend', sourceUrls: [`${docs}comprehend/latest/dg/what-is.html`] }];
+  const glossary = [
+    { term: 'Amazon Comprehend', sourceUrls: [`${docs}lexv2/latest/dg/what-is.html`] },
+    { term: 'Data quality', sourceUrls: [`${docs}databrew/latest/dg/what-is.html`, `${docs}glue/latest/dg/data-quality.html`] },
+    { term: 'Temperature', sourceUrls: [`${docs}bedrock/latest/userguide/inference-parameters.html`] },
+  ];
+  assert.deepEqual(termReferences(['Amazon Comprehend', 'Data quality', 'Temperature'], glossary, services), [
+    { url: services[0].sourceUrls[0], names: ['Amazon Comprehend'] },
+    { url: glossary[1].sourceUrls[1], names: ['Data quality'] },
+    { url: glossary[2].sourceUrls[0], names: ['Temperature'] },
+  ]);
 });

@@ -23,7 +23,7 @@ The site owner wants both study hubs to be identical in features, behavior and l
 |---|---|---|
 | Storage names start with `aifc01` | `clfc02` | Both sites share one browser storage |
 | Saved progress is version 8 | Version 7 | Each site had its own steps. Both save the same things |
-| AWS pages behind a glossary entry: all pages of the entry | Only the page of the service or about the term | Each rule fits the glossary of its site. The learner sees the same section |
+| The page for a term in a lesson: the service, then a page about the term, then the main page of the glossary entry | Without the last step | AWS explains many AI terms on a page with another name, such as "Temperature" on "Inference parameters". Without that step, 178 of 246 term links would be gone here |
 | The monitor saves on `main` | On the branch `monitor-results` | Not visible for the learner |
 
 ## Changed to match: the owner should confirm
@@ -66,11 +66,12 @@ Fixed here after the comparison:
 - `npm run validate` refuses content that names the CLF-C02 exam.
 - The Deploy and Validate workflows no longer keep the GitHub token after the checkout.
 
+## Points from the CLF-C02 hub, 2026-12-30
+
+- Plan: a learner who does not buy the AWS subscription, or who failed the AWS practice exam, now gets the step "A full practice exam from another source". Before, that learner could finish the plan and still see "Not ready to book yet". A calculated target date moves with this choice.
+- Lessons: see the row about terms in the table above.
+- README: names the test in Safari and Firefox.
+
 ## Requests
 
-For the CLF-C02 hub. None of them changes what a learner sees.
-
-- `README.md`: the steps for a learner miss the calculated target date and the domain tests, and the counts are old.
-- `CLAUDE.md`: the ID examples miss `T1-Q01`.
-- `monitor/lib/github.mjs`: trust only issues and comments of the owner and of the monitor, as here. Today a comment of any collaborator or bot counts.
-- `monitor/lib/site.mjs`: accept a short name for a service, such as "Amazon ECS", as here.
+None. The CLF-C02 hub closed the four earlier points in its PR 35.

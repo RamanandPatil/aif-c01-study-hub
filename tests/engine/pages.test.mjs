@@ -203,14 +203,17 @@ test('plan: the official AWS tests come after the last lesson, before the last m
     ['mock-1', 'mock-2', 'mock-3', 'mock-4', 'practiceExam', 'final']);
   assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4'); }), ['questionSet', 'pretest', 'mock-5', 'mock-6', 'practiceExam', 'final'], 'also when only the reserve is left');
   assert.deepEqual(tail((p) => { p.mocks = mocks('mock-1', 'mock-2', 'mock-3', 'mock-4', 'mock-5', 'mock-6'); }), ['questionSet', 'pretest', 'practiceExam', 'final']);
-  assert.deepEqual(tail((p) => { p.noSubscription = true; }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest-1', 'mock-4', 'pretest-2', 'final'], 'the free versions take their place');
-  assert.deepEqual(tail((p) => { p.noSubscription = true; p.mocks = mocks('pretest-1'); }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'mock-4', 'pretest-2', 'final']);
+  assert.deepEqual(tail((p) => { p.noSubscription = true; }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'pretest-1', 'mock-4', 'pretest-2', 'otherExam', 'final'], 'the free versions take their place, and "Ready to book" still needs an exam from another source');
+  assert.deepEqual(tail((p) => { p.noSubscription = true; p.outsideExamPassedAt = '2026-12-20T10:00:00.000Z'; }), ['mock-1', 'mock-2', 'mock-3', 'mock-4', 'final']);
+  const failed = tail((p) => { p.officialTests = { practiceExam: { day: today, passed: false } }; });
+  assert.deepEqual(failed.slice(-2), ['otherExam', 'final'], 'AWS repeats its questions, so after a fail it is another exam');
+  assert.deepEqual(tail((p) => { p.noSubscription = true; p.mocks = mocks('pretest-1'); }), ['questionSet', 'mock-1', 'mock-2', 'mock-3', 'mock-4', 'pretest-2', 'otherExam', 'final']);
   assert.ok(tail((p) => { p.mocks = mocks('pretest-1'); }).includes('pretest'), 'the free version does not replace the paid test for a subscriber');
 });
 
-test('plan: the choice of paid or free tests does not move the target date', () => {
+test('plan: the free tests need more time, because an exam from another source is added', () => {
   const target = (noSubscription) => targetDate({ course, progress: { ...emptyProgress(), noSubscription }, startDate: today, weeklyHours: 3, today });
-  assert.equal(target(true), target(false));
+  assert.ok(target(true) > target(false));
 });
 
 test('plan: a target in the year 9999 cannot freeze the page', () => {

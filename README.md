@@ -72,6 +72,7 @@ node tests/engine/browser.mjs    the first days of a learner
 node tests/exam/browser.mjs      a full mock exam
 node tests/site/shell.mjs        menu, theme and offline shell
 node tests/extras/browser.mjs    reference pages, printing, offline use
+node tests/site/engines.mjs firefox    every address in Firefox. Or: safari, on a Mac. GitHub runs both for each pull request
 ```
 
 ## How it is built
@@ -82,7 +83,7 @@ node tests/extras/browser.mjs    reference pages, printing, offline use
 | `site/data/` | All content, as JSON files |
 | `scripts/` | Checks and tools |
 | `monitor/` | The exam monitor: pages to watch, and the last saved text of each page |
-| `.github/workflows/` | Deploy, check of pull requests, exam monitor, link check |
+| `.github/workflows/` | Deploy, check of pull requests, exam monitor, link check, test in Safari and Firefox |
 | `tests/` | Tests |
 | `docs/` | [Specification](docs/SPEC.md), [work plan](docs/WORK_PLAN.md), [content format](docs/CONTENT_SCHEMA.md), status of each package |
 
