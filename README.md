@@ -15,6 +15,7 @@ It follows AWS exam guide version 1.2. A script checks the official AWS exam pag
 | Practice questions | More than 400 |
 | Mock exams of 65 questions, 90 minutes | 6 |
 | Free pretests of 65 questions, in place of the paid AWS tests | 2 |
+| Domain tests of 20 questions, one after each domain | 5 |
 | Diagnostic test | 20 questions |
 | Service pages, comparisons, glossary, cheat sheets, mnemonics, labs | See the Reference menu |
 
@@ -24,9 +25,10 @@ It follows AWS exam guide version 1.2. A script checks the official AWS exam pag
 
 1. Open **Plan**. It starts with today and 3 hours a week, and calculates a target date. Change the start date or the hours, and the target moves. Exam booked? Turn off **Calculate the target date for me** and enter the date: the page then calculates the weekly hours, and you can change them. Press **Save** to rebuild the plan.
 2. Open **Today** each study day and press **Start today's session**. The first session offers the diagnostic.
-3. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
-4. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
-5. Open **Settings** every week and press **Export progress**. That file is your only backup.
+3. After the last lesson of a domain, take its **Domain test**. The first try is the score.
+4. Take the first mock exam when all lessons are done. Only the first try of each mock counts.
+5. Open **Progress** to see what is missing before you book. In the last two days, use **Final 48 hours**.
+6. Open **Settings** every week and press **Export progress**. That file is your only backup.
 
 On a phone, use **Add to Home Screen** (iPhone, in the Share menu) or **Install app** (Android). After the first visit the site also works offline, and a message tells you when you see the saved copy.
 
@@ -68,6 +70,7 @@ node tests/site/browser.mjs      every address: phone, desktop, light, dark, key
 node tests/site/flows.mjs        content updates, running mock, exam changes, offline message
 node tests/engine/browser.mjs    the first days of a learner
 node tests/exam/browser.mjs      a full mock exam
+node tests/site/shell.mjs        menu, theme and offline shell
 node tests/extras/browser.mjs    reference pages, printing, offline use
 ```
 

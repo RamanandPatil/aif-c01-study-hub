@@ -22,7 +22,7 @@ Read first: `docs/SPEC.md` (requirement), your section of `docs/WORK_PLAN.md`, `
 
 ## Content
 
-- IDs: `L-1.1.1`, `C-1.1.1-01`, `F-1.1.1-01`, `Q-1.1.1-01`, `DG-01`, `M1-Q01`. The rest are in the schema. Never rename or reuse an ID. Set `"retired": true` instead of deleting.
+- IDs: `L-1.1.1`, `C-1.1.1-01`, `F-1.1.1-01`, `Q-1.1.1-01`, `DG-01`, `M1-Q01`, `T1-Q01`. The rest are in the schema. Never rename or reuse an ID. Set `"retired": true` instead of deleting.
 - Official AWS pages beat memory. Could not check a fact? Set `status` to `needs-review`. Never invent a service, limit, price or link.
 - Questions are original. Never name an option by its letter. Solve each one again with the answer hidden.
 - Objective 1.1.1 is the quality standard.

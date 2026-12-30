@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-1",
+  "complete": true,
+  "items": [
+    {
+      "id": "T1-Q01",
+      "objectiveIds": [
+        "1.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-artificial-intelligence-and-machine-learning/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A bank has three systems. System 1 sends calls to a team with if-then rules that employees wrote. System 2 learned from old data which customers will leave. System 3 gets the goal \"open an account for this customer\", plans the steps and does them. Which terms describe the three systems, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deep learning, rule-based AI, ML",
+          "explanation": "System 1 has no neural network, and system 2 has no written rules."
+        },
+        {
+          "id": "b",
+          "text": "ML, deep learning, generative AI",
+          "explanation": "System 1 did not learn anything, and system 3 acts instead of only creating content."
+        },
+        {
+          "id": "c",
+          "text": "Rule-based AI without ML, ML, agentic AI",
+          "explanation": "Written rules do not learn. System 2 learned from data. System 3 plans and acts towards a goal."
+        },
+        {
+          "id": "d",
+          "text": "Agentic AI, ML, rule-based AI without ML",
+          "explanation": "This has the first and the last system the wrong way round."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Who wrote the logic: people, data, or a goal with a plan?"
+    },
+    {
+      "id": "T1-Q02",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A filter checks a mailbox that has 60 spam messages. It marks 50 messages as spam. 45 of these 50 are really spam. What is the recall of the filter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25%",
+          "explanation": "This is the part of the spam that the filter missed: 15 of 60."
+        },
+        {
+          "id": "b",
+          "text": "83%",
+          "explanation": "This is 50 / 60. It also counts the 5 messages that were marked by mistake."
+        },
+        {
+          "id": "c",
+          "text": "75%",
+          "explanation": "Recall = found spam / all spam = 45 / 60 = 75%."
+        },
+        {
+          "id": "d",
+          "text": "90%",
+          "explanation": "This is the precision: 45 of the 50 marked messages are spam."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Recall looks at all real cases: how many of them were found?"
+    },
+    {
+      "id": "T1-Q03",
+      "objectiveIds": [
+        "1.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/model-execution-strategies.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A law firm has a contract that says that the AI model must run on servers that the firm controls. The firm also wants to change the program code that serves the model. Which way to use a model fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A self-hosted API with an open source model on Amazon EC2",
+          "explanation": "The firm controls the servers and the serving code. In return, it has more work."
+        },
+        {
+          "id": "b",
+          "text": "An application that sends requests to a model of a partner",
+          "explanation": "The partner controls the servers and the code in this case."
+        },
+        {
+          "id": "c",
+          "text": "A managed API of Amazon Bedrock with on-demand pricing",
+          "explanation": "AWS runs the model there. The firm cannot change the serving code."
+        },
+        {
+          "id": "d",
+          "text": "A business account for a public AI chat website",
+          "explanation": "The provider of the website controls everything about the model."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Control over servers and code: self-hosted."
+    },
+    {
+      "id": "T1-Q04",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "An app names plants from photos. It works well for photos taken in full sun, but it is often wrong for photos taken in the shade. All training photos were taken in full sun. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The photos are structured data, which models cannot read",
+          "explanation": "Photos are unstructured data, and computer vision models can read them."
+        },
+        {
+          "id": "b",
+          "text": "The model gets too many requests at the same time",
+          "explanation": "Too many requests make an app slow. They do not make one kind of photo wrong."
+        },
+        {
+          "id": "c",
+          "text": "The training data is biased towards one kind of photo",
+          "explanation": "The data does not show the real variety of photos, so the model learned only one part of it."
+        },
+        {
+          "id": "d",
+          "text": "The model uses labeled photos instead of unlabeled ones",
+          "explanation": "Labels are needed to learn plant names. They are not the problem here."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Good for one group of inputs and bad for another: look at the training data."
+    },
+    {
+      "id": "T1-Q05",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-drift.html",
+        "https://aws.amazon.com/sagemaker/ai/features/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A model predicts how many bikes a city will rent out each day. Two months ago, a new metro line opened. Since then, the predictions are often wrong. The servers work well, and nobody changed the model. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Re-train the model with data from after the opening",
+          "explanation": "The behaviour of people has changed, so the old patterns no longer fit. This is drift."
+        },
+        {
+          "id": "b",
+          "text": "Go back to the first version of the model from last year",
+          "explanation": "That version knows even less about the new situation."
+        },
+        {
+          "id": "c",
+          "text": "Add more servers, so that the model has more memory",
+          "explanation": "The servers are fine. More capacity does not change the quality of the predictions."
+        },
+        {
+          "id": "d",
+          "text": "Lower the number of requests that the model gets each day",
+          "explanation": "The load has no effect on how good the predictions are."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The world changed and the model did not: re-train."
+    },
+    {
+      "id": "T1-Q06",
+      "objectiveIds": [
+        "1.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost04-bp14.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A furniture shop adapts an open source image model with 900 labeled photos of its own products. The model then recognizes the products well. Why are 900 photos enough?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Image models always need less data than models for a table",
+          "explanation": "A small model for a table often needs less data than an image model that starts from zero."
+        },
+        {
+          "id": "b",
+          "text": "The model already learned general image features in its first training",
+          "explanation": "Pre-training on many images taught it edges, shapes and textures. The shop only adds the last step."
+        },
+        {
+          "id": "c",
+          "text": "The model gets the missing photos from other customers of AWS",
+          "explanation": "AWS does not share the data of customers for this. The model only knows its training data."
+        },
+        {
+          "id": "d",
+          "text": "Open source models do not need labeled data for a classification",
+          "explanation": "To learn the names of the products, the model needs photos with these names."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Start from a pre-trained model: most of the learning is already done."
+    },
+    {
+      "id": "T1-Q07",
+      "objectiveIds": [
+        "1.3.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/mlops/",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops02-bp05.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "To launch quickly, a team copied the code of a notebook to production by hand. There are no tests and no record of the data that was used. One year later, each small change takes weeks and often breaks something. What is this an example of?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data drift",
+          "explanation": "Drift means that the real data changes over time. Here the way of working is the problem."
+        },
+        {
+          "id": "b",
+          "text": "Model bias",
+          "explanation": "This is about systematic errors in the results. The story is about slow changes."
+        },
+        {
+          "id": "c",
+          "text": "Technical debt",
+          "explanation": "A quick solution at the start makes each later change slower and more expensive."
+        },
+        {
+          "id": "d",
+          "text": "Overfitting",
+          "explanation": "This is about a model that knows its training data too well."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Fast today, slow and expensive later: technical debt."
+    },
+    {
+      "id": "T1-Q08",
+      "objectiveIds": [
+        "1.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "An online shop shows recommendations on its start page. A model calculates them once every night for all customers, and the results go into a database. During the day, the website only reads this database. Which type of inference does the shop use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Serverless inference",
+          "explanation": "This is an endpoint that answers single requests. Here a nightly job does the work."
+        },
+        {
+          "id": "b",
+          "text": "Asynchronous inference",
+          "explanation": "This puts single requests in a queue. Here all customers are calculated in one job."
+        },
+        {
+          "id": "c",
+          "text": "Batch inference",
+          "explanation": "The model works through a full dataset in one job. The visitor later sees results that are already calculated."
+        },
+        {
+          "id": "d",
+          "text": "Real-time inference",
+          "explanation": "The website is fast, but it reads a database. The model gets no request from the visitor."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Ask when the model works, not when the user reads."
+    },
+    {
+      "id": "T1-Q09",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/challenges-of-inference-compared-to-training.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A vineyard has a finished model on its tractors. Every minute, the model gets a new photo and says whether the grapes are ripe. The model itself never changes. What is the model doing with each photo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Labeling",
+          "explanation": "Labeling adds the correct answer to example data, before the training."
+        },
+        {
+          "id": "b",
+          "text": "Training",
+          "explanation": "Training would change the model with example photos. Here the model stays the same."
+        },
+        {
+          "id": "c",
+          "text": "Fine-tuning",
+          "explanation": "Fine-tuning trains an existing model further, so the model would change."
+        },
+        {
+          "id": "d",
+          "text": "Inferencing",
+          "explanation": "A finished model gets new input and gives a result. That is inferencing."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A finished model, new input, a result: inferencing."
+    },
+    {
+      "id": "T1-Q10",
+      "objectiveIds": [
+        "1.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html",
+        "https://aws.amazon.com/what-is/artificial-intelligence/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A news agency receives 90,000 photos a day. Its three editors can add keywords to about 600 of them. A model now adds keywords to all photos within minutes. Which benefit of AI does this show best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decision support",
+          "explanation": "The model does the work itself. It does not prepare a decision for an editor."
+        },
+        {
+          "id": "b",
+          "text": "Explainability",
+          "explanation": "The story says nothing about why the model picks a keyword."
+        },
+        {
+          "id": "c",
+          "text": "Guaranteed accuracy",
+          "explanation": "A model gives predictions. Some of the keywords can be wrong."
+        },
+        {
+          "id": "d",
+          "text": "Scale",
+          "explanation": "The model handles a volume that the team could never process by hand."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Far more items than people can handle: scale."
+    },
+    {
+      "id": "T1-Q11",
+      "objectiveIds": [
+        "1.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "For the training, a team calculates the value \"purchases in the last 30 days\" with one script. The finished application calculates the same value with another program, and the results differ a little. The predictions in production are worse than in the test. Which SageMaker AI feature is made to avoid this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SageMaker Feature Store",
+          "explanation": "Training and inference read the same prepared values from one place. This avoids the difference, which is called training-serving skew."
+        },
+        {
+          "id": "b",
+          "text": "SageMaker Model Registry",
+          "explanation": "It keeps versions of models and their approval. It does not deliver input values."
+        },
+        {
+          "id": "c",
+          "text": "SageMaker JumpStart",
+          "explanation": "It offers ready models. It does not store the input values of your model."
+        },
+        {
+          "id": "d",
+          "text": "SageMaker Model Cards",
+          "explanation": "They document a model. They do not calculate or deliver data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "The same input values for training and for production: Feature Store."
+    },
+    {
+      "id": "T1-Q12",
+      "objectiveIds": [
+        "1.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company has five ideas for ML models. Which ideas need regression? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decide whether a parcel is damaged or not damaged",
+          "explanation": "The output is one of two known categories. That is classification."
+        },
+        {
+          "id": "b",
+          "text": "Find groups of shoppers that nobody has defined before",
+          "explanation": "The groups are not known at the start. That is clustering."
+        },
+        {
+          "id": "c",
+          "text": "Predict how many kilowatt hours a solar roof will produce tomorrow",
+          "explanation": "The output is a number, so this is regression."
+        },
+        {
+          "id": "d",
+          "text": "Predict in how many minutes a pizza will arrive",
+          "explanation": "The output is a number of minutes, so this is regression."
+        },
+        {
+          "id": "e",
+          "text": "Sort incoming letters by one of six known languages",
+          "explanation": "The output is one of six known categories. That is classification."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "clue": "The output is a number: regression."
+    },
+    {
+      "id": "T1-Q13",
+      "objectiveIds": [
+        "1.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/",
+        "https://aws.amazon.com/what-is/machine-learning/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum has 40,000 scanned letters as image files. For each letter, an expert has recorded the year when it was written. A model must learn to estimate the year from the image. How do you describe this training data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unstructured and unlabeled",
+          "explanation": "The images are unstructured, but the recorded year is a label."
+        },
+        {
+          "id": "b",
+          "text": "Structured and unlabeled",
+          "explanation": "Neither part fits: an image has no fixed fields, and the year is a label."
+        },
+        {
+          "id": "c",
+          "text": "Structured and labeled",
+          "explanation": "The data has labels, but an image is not a table with fixed fields."
+        },
+        {
+          "id": "d",
+          "text": "Unstructured and labeled",
+          "explanation": "Images have no fixed format of fields, and the year is the correct answer for each one."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Ask two separate questions: is there a fixed format, and is there a correct answer?"
+    },
+    {
+      "id": "T1-Q14",
+      "objectiveIds": [
+        "1.2.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlops01-bp02.html",
+        "https://aws.amazon.com/what-is/edge-inference/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A pump in a remote mine must stop within a few milliseconds when it is about to fail. A small device next to the pump reads four numbers from sensors. There is no internet connection. Which model fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A small traditional ML model that runs on the device",
+          "explanation": "Four numbers and a narrow prediction do not need a foundation model. On the device it is fast and works without a network."
+        },
+        {
+          "id": "b",
+          "text": "A large language model that is called through a managed API",
+          "explanation": "The mine has no internet connection, and a large model is slow and expensive for this task."
+        },
+        {
+          "id": "c",
+          "text": "A diffusion model that is fine-tuned with photos of the pump",
+          "explanation": "Diffusion models create images. The task is to predict a failure from numbers."
+        },
+        {
+          "id": "d",
+          "text": "A multi-modal foundation model that is hosted in a near AWS Region",
+          "explanation": "The device cannot reach a Region, and the input is only four numbers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "A few numbers, milliseconds and no network: a small model on the device."
+    },
+    {
+      "id": "T1-Q15",
+      "objectiveIds": [
+        "1.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/transcribe/features/",
+        "https://aws.amazon.com/what-is/agentic-ai/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A podcast company gets voice messages from its listeners. A new system turns each message into text. For a complaint, it then opens a ticket, finds a free time slot and books a callback, without a person. Which AI applications does the system combine? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fraud detection",
+          "explanation": "It looks for signs of dishonest behaviour. The messages are complaints."
+        },
+        {
+          "id": "b",
+          "text": "Agentic AI",
+          "explanation": "The system plans and does several steps with tools to reach a goal."
+        },
+        {
+          "id": "c",
+          "text": "Computer vision",
+          "explanation": "It works with images and video. The messages are sound."
+        },
+        {
+          "id": "d",
+          "text": "Speech recognition",
+          "explanation": "It turns spoken words into text."
+        },
+        {
+          "id": "e",
+          "text": "Forecasting",
+          "explanation": "It predicts future values from data over time. Nothing is predicted here."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Sound becomes text, and then a system acts by itself."
+    },
+    {
+      "id": "T1-Q16",
+      "objectiveIds": [
+        "1.3.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost01-bp01.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company spent 120,000 USD on an AI tool for its warehouse. In the same period, the tool brought a benefit of 180,000 USD. What is the return on investment (ROI)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "33%",
+          "explanation": "This divides the profit of 60,000 by the benefit. ROI divides it by the cost."
+        },
+        {
+          "id": "b",
+          "text": "50%",
+          "explanation": "ROI = (benefit - cost) / cost = (180,000 - 120,000) / 120,000 = 50%."
+        },
+        {
+          "id": "c",
+          "text": "67%",
+          "explanation": "This is cost / benefit."
+        },
+        {
+          "id": "d",
+          "text": "150%",
+          "explanation": "This is benefit / cost. You must first subtract the cost from the benefit."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Subtract the cost first, then divide by the cost."
+    },
+    {
+      "id": "T1-Q17",
+      "objectiveIds": [
+        "1.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/reinforcement-learning/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A heating system tries different settings in an office. It gains points when people are comfortable and loses points when it uses much energy. Over time, it finds better settings. Which type of learning is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unsupervised learning",
+          "explanation": "It finds groups or patterns in data. It does not learn from points for its actions."
+        },
+        {
+          "id": "b",
+          "text": "Reinforcement learning",
+          "explanation": "The system acts, gets rewards or penalties, and improves its choices."
+        },
+        {
+          "id": "c",
+          "text": "Supervised learning",
+          "explanation": "It needs examples with the correct answer. Here nobody gives the best setting."
+        },
+        {
+          "id": "d",
+          "text": "Transfer learning",
+          "explanation": "It reuses a trained model for a related task. The story does not have one."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Points for good and bad actions: reinforcement learning."
+    },
+    {
+      "id": "T1-Q18",
+      "objectiveIds": [
+        "1.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlcost02-bp01.html",
+        "https://docs.aws.amazon.com/machine-learning/latest/dg/when-to-use-machine-learning.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A town library gets about five reports of damaged books a month. A supplier offers a custom ML system that sorts these reports. It costs 60,000 USD and would save about two hours of work a month. What should the library do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train a larger model, so that it can also sort other reports",
+          "explanation": "A larger model costs even more, and nobody has asked for the other reports."
+        },
+        {
+          "id": "b",
+          "text": "Buy the system, because ML always gets cheaper with more use",
+          "explanation": "There are only five reports a month, so there is no large use that could pay back the price."
+        },
+        {
+          "id": "c",
+          "text": "Buy the system, because it guarantees a correct result each time",
+          "explanation": "A model gives predictions and no guarantee."
+        },
+        {
+          "id": "d",
+          "text": "Keep the manual process, because the cost is far higher than the benefit",
+          "explanation": "A cost-benefit analysis is clear here: two hours a month never pay back 60,000 USD."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Little work and a high price: compare the cost with the benefit first."
+    },
+    {
+      "id": "T1-Q19",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+        "https://aws.amazon.com/polly/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A museum has the texts of its exhibition in English. Visitors want to listen to them in Spanish and in Japanese. Which AWS services does the museum need, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Comprehend, then Amazon Polly",
+          "explanation": "Comprehend finds the meaning of a text, such as its topics. It does not translate."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Translate, then Amazon Polly",
+          "explanation": "Translate changes the language of the text, and Polly turns the new text into speech."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe, then Amazon Translate",
+          "explanation": "Transcribe turns speech into text. The museum already has text, and it needs speech at the end."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Polly, then Amazon Transcribe",
+          "explanation": "This makes English speech and turns it back into English text."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Follow the data: text in English, text in another language, speech."
+    },
+    {
+      "id": "T1-Q20",
+      "objectiveIds": [
+        "1.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/splits-leakage.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A model predicts if a customer will cancel next month. The training table also has the column \"date of the cancellation letter\". In the test, the model is right in 99% of the cases. In production, it is nearly useless. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The production servers calculate the numbers less exactly",
+          "explanation": "Servers do not turn 99% into a useless model."
+        },
+        {
+          "id": "b",
+          "text": "The model is too simple to find any pattern in the table",
+          "explanation": "A model that is too simple is weak in the test as well."
+        },
+        {
+          "id": "c",
+          "text": "The column tells the answer, and it is not known at the time of the prediction",
+          "explanation": "This is data leakage: the training used information from the future."
+        },
+        {
+          "id": "d",
+          "text": "The table has labels, which a prediction model must never use",
+          "explanation": "Supervised learning needs labels. The extra column is the problem."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Too good to be true: look for a column that knows the future."
+    }
+  ]
+}
