@@ -44,4 +44,4 @@ Tests: `tests/insights/*.test.mjs` run with `npm test`. `node tests/insights/bro
 
 ## Requests
 
-- `docs/SPEC.md` does not describe these four features yet. It is a shared file, so Ramanand decides.
+None. `docs/SPEC.md` describes the features under "Confidence features" (approved by Ramanand on 2026-12-30).
