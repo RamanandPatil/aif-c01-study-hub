@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
 import { addDays } from '../../site/js/core/dates.js';
 import { indexSyllabus } from '../../site/js/core/data.js';
 import { DEFAULT_GOAL, goalOf } from '../../site/js/core/review.js';
@@ -7,8 +8,8 @@ import { emptyProgress } from '../../site/js/core/store.js';
 import { ankiCsv, cardQueue } from '../../site/js/pages/flashcards.js';
 import { deeperPrompt, explainPrompt, redrawCheck, teachBackPrompt } from '../../site/js/pages/learn.js';
 import { chooseRetests } from '../../site/js/pages/mistakes.js';
-import { buildPlan, hoursFor, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
-import { buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
+import { buildPlan, hoursFor, quizLength, shortageText, targetDate, updateTarget } from '../../site/js/pages/plan.js';
+import { QUIZ_COUNTS, buildQuiz, challengePrompt, newSession, objectivesIn, seededRandom } from '../../site/js/pages/quiz.js';
 import { nextDomainTest } from '../../site/js/pages/domain-tests.js';
 import { progressText, sessionSteps } from '../../site/js/pages/today.js';
 import { question, realFiles } from '../helpers.mjs';
@@ -255,6 +256,12 @@ test('quiz: scopes', () => {
   assert.equal(objectivesIn(undefined, objectives, progress), null);
 });
 
+test('quiz: every length the plan can ask for is a choice on the quiz page', () => {
+  const lengths = new Set(Array.from({ length: 160 }, (_, i) => quizLength((i + 1) / 2)));
+  assert.deepEqual([...lengths].sort((a, b) => a - b), [10, 20, 30, 40]);
+  for (const length of lengths) assert.ok(QUIZ_COUNTS.includes(String(length)), `${length} questions`);
+});
+
 test('quiz: difficulty, count and older topics', () => {
   const pool = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => q(n, '1.1.1', { difficulty: n % 2 ? 'easy' : 'hard' }));
   const older = [1, 2, 3, 4, 5].map((n) => q(n, '2.1.1'));
@@ -370,6 +377,36 @@ test('prompts carry the topic, my text and the rules', () => {
   const text = challengePrompt(practice[0], ['b']);
   assert.match(text, /Q-1\.1\.1-01/);
   assert.ok(text.includes(practice[0].options[1].text));
+});
+
+test('the challenge prompt names this exam', () => {
+  const text = challengePrompt(q(1), ['b']);
+  assert.match(text, /studying for AWS AIF-C01 \(exam guide 1\.2\)/);
+});
+
+// The two study hubs share their code, so a text of the other one can be copied by mistake.
+// `npm run validate` checks the content files. Comments may name the other hub.
+test('no text in the site code names the other exam', async () => {
+  const site = new URL('../../site/', import.meta.url);
+  const paths = (await readdir(site, { recursive: true })).map((path) => path.replaceAll('\\', '/'))
+    .filter((path) => !path.startsWith('data/') && /\.(?:js|html|css|webmanifest)$/.test(path));
+  assert.ok(paths.includes('js/pages/quiz.js') && paths.includes('index.html'));
+  for (const path of paths) {
+    const code = (await readFile(new URL(path, site), 'utf8')).replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, '');
+    assert.doesNotMatch(code, /CLF-?C02|Cloud Practitioner/i, path);
+  }
+});
+
+test('progress text: a mock has the local day, also just after midnight in India', () => {
+  const zone = process.env.TZ;
+  process.env.TZ = 'Asia/Kolkata';
+  try {
+    const progress = emptyProgress();
+    progress.mocks.push({ mockId: 'mock-1', startedAt: '2026-12-24T19:00:00.000Z', submittedAt: '2026-12-24T20:00:00.000Z', correct: 52, total: 65, percent: 80 });
+    assert.match(progressText({ progress, syllabus, today }), /- mock-1, 2026-12-25: 80%/);
+  } finally {
+    if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone;
+  }
 });
 
 test('progress text: scores, weak objectives, mistakes, reviews and mocks', () => {

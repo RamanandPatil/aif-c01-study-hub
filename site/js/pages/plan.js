@@ -129,7 +129,7 @@ function timing(items, weeklyHours) {
 }
 
 /** The number of questions in the mixed quiz of a week: 10, 20 and so on, as the hours allow. */
-const quizLength = (weeklyHours) => Math.min(40, Math.max(10, Math.floor((weeklyHours * 60 * MIXED_SHARE) / QUIZ_MINUTES / 10) * 10));
+export const quizLength = (weeklyHours) => Math.min(40, Math.max(10, Math.floor((weeklyHours * 60 * MIXED_SHARE) / QUIZ_MINUTES / 10) * 10));
 
 /** The first day to study: the start date, or today when the start is in the past. */
 const firstDay = (startDate, today) => (startDate > today ? startDate : today);
