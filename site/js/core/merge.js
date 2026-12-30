@@ -1,7 +1,7 @@
 // Combines the progress of two devices. Pure functions, no page code.
 //
 // Nothing the learner did is lost, combining twice changes nothing, and both devices end with
-// the same answers, reviews, mistakes, mocks and notes, whichever one combines first.
+// the same answers, reviews, mistakes, mocks, mini-mocks and notes, whichever one combines first.
 
 /** Every key of both objects. `pick(a, b)` decides when both have it. */
 function combine(mine, other, pick) {
@@ -53,7 +53,9 @@ function mockResult(a, b) {
  */
 export function mergeProgress(mine, other) {
   const mocks = join(mine.mocks, other.mocks, (mock) => `${mock.mockId} ${mock.startedAt ?? mock.submittedAt}`, (mock) => mock.submittedAt, mockResult);
-  const running = mine.mockInProgress;
+  const minis = join(mine.minis, other.minis, (mini) => mini.startedAt, (mini) => mini.submittedAt, mockResult);
+  /** The running one of this device, unless the other device finished it. */
+  const stillRunning = (running, finished) => (running && finished.some((mock) => mock.mockId === running.mockId && mock.startedAt === running.startedAt) ? null : running);
   const hasGoal = mine.plan || mine.settings.examDate || mine.settings.weeklyHours;
   const sessions = { ...mine.sessions };
   const { labs, final48 } = other.sessions;
@@ -73,7 +75,9 @@ export function mergeProgress(mine, other) {
     daily: daily.length === 2 && daily[0].day === daily[1].day ? { ...daily[0], done: union(daily[0].done, daily[1].done) } : daily[0] ?? null,
     mocks,
     // A mock that runs on the other device is not copied: it would end here too, with fewer answers.
-    mockInProgress: running && mocks.some((mock) => mock.mockId === running.mockId && mock.startedAt === running.startedAt) ? null : running,
+    mockInProgress: stillRunning(mine.mockInProgress, mocks),
+    minis,
+    miniInProgress: stillRunning(mine.miniInProgress, minis),
     notes: combine(mine.notes, other.notes, note),
     studyDays: union(mine.studyDays, other.studyDays).sort(),
     readChanges: union(mine.readChanges, other.readChanges),

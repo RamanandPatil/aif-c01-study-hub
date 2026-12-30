@@ -1,13 +1,14 @@
 // Readiness gate, mastery map, scores over time, mock history and study streak.
 import { indexSyllabus, loadChangelog, loadSyllabus } from '../core/data.js';
 import { addDays, dayString, daysBetween } from '../core/dates.js';
+import { beforeAndNow, confidenceReport, CONFIDENCE_WINDOW, NOW_NEEDED, NOW_WINDOW, REAL_CHANGE, SURE_NEEDED, TRUST } from '../core/insights.js';
 import { checkReadiness, firstAttempts, MOCK_PASS } from '../core/readiness.js';
 import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
 import { OUTSIDE_EXAM_URL } from './plan.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
 import { choice, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
@@ -72,6 +73,76 @@ function columns(label, bars, line = null) {
     h('ol', { class: 'ticks' }, bars.map((bar) => h('li', {}, bar.tick))));
 }
 
+const ofTotal = ({ correct, total, percent: share }) => `${share}% (${correct} of ${total})`;
+const bar = (share, hollow = false) => h('span', { class: `bar${hollow ? ' hollow' : ''}`, 'aria-hidden': 'true' }, h('span', { style: `width:${share}%` }));
+
+/** The diagnostic next to the score of today, for each domain. */
+function beforeSection(progress, syllabus) {
+  const { before, now, domains } = beforeAndNow(progress, syllabus.domains);
+  const words = (change) => (change >= REAL_CHANGE ? `Up ${change} points` : change <= -REAL_CHANGE ? `Down ${-change} points` : 'About the same');
+  const section = h('section', { class: 'before' }, h('h2', {}, 'Before and now'));
+  if (before === null) {
+    section.append(h('p', {}, 'Take the diagnostic first. Then this part shows how far you have come in each domain. ', h('a', { href: '#/diagnostic' }, 'Open Diagnostic')));
+    if (domains.every((domain) => !domain.now.total)) return section;
+  } else {
+    section.append(h('p', {}, now === null
+      ? `You started at ${before}%. Your score of today for the whole exam appears when each domain has ${NOW_NEEDED} new answers.`
+      : h('span', {}, 'You started at ', h('strong', {}, `${before}%`), '. On new questions you are now at ', h('strong', {}, `${now}%`), ', weighted like the exam.')));
+  }
+  section.append(
+    h('ul', { class: 'domain-scores' }, domains.map(({ id, title, before: start, now: today, enough, change }) => h('li', {},
+      h('h3', {}, `${id} ${title}`),
+      change !== null && h('p', { class: `change${change >= REAL_CHANGE ? ' is-up' : ''}` }, change >= REAL_CHANGE && icon('check'), words(change)),
+      start && h('p', { class: 'pair' }, h('span', {}, 'Before'), h('span', { class: 'score-number' }, ofTotal(start))),
+      start && bar(start.percent, true),
+      h('p', { class: 'pair' }, h('span', {}, 'Now'), h('span', { class: 'score-number' }, enough ? ofTotal(today) : `${today.total} of ${NOW_NEEDED} new answers`)),
+      enough && bar(today.percent)))),
+    h('p', { class: 'soft' }, `Now: your last ${NOW_WINDOW} answers in each domain, from quizzes, comparisons and mocks. Only the first answer to each question counts, and the check inside a lesson does not, so you see what you know and not what you remember from the page. The diagnostic is short, so read it as a rough start.`));
+  return section;
+}
+
+const LEVELS = {
+  over: ['cross', 'Too sure'], check: ['alert', 'Be careful'], trust: ['check', 'You can trust it'], few: ['info', 'Too few answers to judge'],
+};
+const TOPICS_SHOWN = 5;
+
+/** How often "Sure" was right. First the tasks where it was wrong. */
+function confidenceSection(progress, tasks, titles) {
+  const { total, sure, unsure, guess, tasks: rows } = confidenceReport(progress.attempts, tasks);
+  const section = h('section', { class: 'confidence' }, h('h2', {}, 'Can you trust your "Sure"?'));
+  if (!total) {
+    section.append(h('p', {}, 'This appears after your first questions. Say honestly how sure you are: Sure, Unsure or Guess.'));
+    return section;
+  }
+  const level = ({ level: name }) => h('p', { class: `level is-${name}` }, icon(LEVELS[name][0]), LEVELS[name][1]);
+  const wrong = rows.filter((row) => row.wrong);
+  const trusted = rows.filter((row) => row.level === 'trust');
+  const topic = (row) => h('li', {},
+    h('h4', {}, `${row.id} ${row.title}`), level(row),
+    h('p', {}, `Sure, but wrong: ${row.wrong} of ${row.sure.total}.`),
+    h('ul', { class: 'plain' }, row.objectives.map(([id, n]) => h('li', {},
+      h('a', { class: 'link-row', href: `#/learn/${id}` }, `${id} ${titles.get(id) ?? ''}${n > 1 ? ` (${n} times)` : ''}`)))),
+    h('a', { class: 'link-row', href: `#/quiz/${row.id}` }, `Take a quiz on ${row.id}`));
+  const list = (items) => h('ul', { class: 'plain topics' }, items.map(topic));
+
+  section.append(
+    h('p', {}, sure.total < SURE_NEEDED ? `You said "Sure" ${count(sure.total, 'time')} so far. ${SURE_NEEDED} are needed to say more.`
+      : sure.percent >= TRUST ? `Yes. When you said "Sure", you were right ${sure.correct} of ${sure.total} times. In the exam, keep such an answer and move on.`
+        : `Not always. When you said "Sure", you were wrong ${sure.total - sure.correct} of ${sure.total} times. These are the mistakes that you do not see in the exam.`),
+    ...(unsure.total >= SURE_NEEDED && unsure.percent >= TRUST
+      ? [h('p', {}, `You know more than you think: your "Unsure" answers were right ${unsure.correct} of ${unsure.total} times.`)] : []),
+    h('ul', { class: 'domain-scores' }, [['Sure', sure], ['Unsure', unsure], ['Guess', guess]].filter(([, result]) => result.total).map(([name, result]) => h('li', {},
+      h('span', {}, name), h('span', { class: 'score-number' }, `${ofTotal(result)} right`), bar(result.percent)))),
+    h('h3', {}, 'Sure, but wrong'),
+    wrong.length ? list(wrong.slice(0, TOPICS_SHOWN)) : h('p', {}, 'None in your recent answers.'),
+    ...(wrong.length > TOPICS_SHOWN ? [h('details', {}, h('summary', {}, `Show ${count(wrong.length - TOPICS_SHOWN, 'more topic')}`), list(wrong.slice(TOPICS_SHOWN)))] : []),
+    h('h3', {}, 'Topics you can trust'),
+    trusted.length ? h('ul', { class: 'plain trusted' }, trusted.map((row) => h('li', {}, icon('check'), h('span', {}, `${row.id} ${row.title}: ${row.sure.correct} of ${row.sure.total}`))))
+      : h('p', {}, `None yet. A topic comes here with ${SURE_NEEDED} or more "Sure" answers and ${TRUST}% of them right.`),
+    h('p', { class: 'soft' }, `From your last ${CONFIDENCE_WINDOW} answers in each task, so a gap that you close leaves this list. Mocks do not ask how sure you are, so they are not in it.`));
+  return section;
+}
+
 function gateLinks(gate, { titles, changes, onRead }) {
   if (gate.passed) return null;
   if (gate.id === 'coverage') {
@@ -93,13 +164,14 @@ export async function render(root, { page, isCurrent }) {
   const [syllabus, changelog] = await Promise.all([loadSyllabus(), loadChangelog()]);
   const problems = [];
   // An exam whose time ran out while the page was closed counts now.
-  try { await settleExpired(); } catch (error) {
+  try { await Promise.all([settleExpired(), settleMini()]); } catch (error) {
     console.error(error);
     problems.push(`A finished mock exam could not be marked yet. ${error.userMessage ?? 'Open Mock exam to try again.'}`);
   }
   if (!isCurrent()) return;
   const { objectives } = indexSyllabus(syllabus);
   const titles = new Map(objectives.map(({ id, title }) => [id, title]));
+  const tasks = syllabus.domains.flatMap((domain) => domain.tasks);
   const today = dayString();
   const progress = store.get();
 
@@ -139,7 +211,7 @@ export async function render(root, { page, isCurrent }) {
   const states = new Map(objectives.map(({ id }) => [id, mastery(progress, id).state]));
   const total = (state) => [...states.values()].filter((entry) => entry === state).length;
   const streak = streaks(progress.studyDays, today);
-  const running = runningAttempt(progress);
+  const running = runningAttempt(progress) ?? progress.miniInProgress;
   const fact = (name, value, small) => h('div', {}, h('dt', {}, name), h('dd', {}, String(value), small && h('small', {}, ` ${small}`)));
 
   const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
@@ -159,10 +231,14 @@ export async function render(root, { page, isCurrent }) {
       fact('Study streak', streak.current, streak.current === 1 ? 'day' : 'days'),
       fact('Days studied', streak.total, streak.best > 1 ? `best row ${streak.best}` : '')),
     gateBox,
+    beforeSection(progress, syllabus),
+    confidenceSection(progress, tasks, titles),
     h('section', {},
       h('h2', {}, 'Scores over time'),
       mocks.length ? columns(`Mock exams, oldest first${mocks.length > COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
         : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
+      progress.minis.length > 0 && columns(`Mini-mocks, oldest first${progress.minis.length > COLUMNS ? `, last ${COLUMNS}` : ''}`,
+        progress.minis.slice(-COLUMNS).map((mini) => ({ percent: mini.percent, tick: shortDay(dayString(new Date(mini.submittedAt))), title: `${fullDay(dayString(new Date(mini.submittedAt)))}: ${mini.percent}%` })), MOCK_PASS),
       mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
       weeks.length ? columns(`Practice answers correct, by week${weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : ''}`,
         weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` })))

@@ -20,6 +20,25 @@
 .page-progress .is-open > .icon { color: var(--wrong); }
 .page-progress .gate-list h3, .page-progress .gate-list p { margin: 0; }
 
+/* Before and now, and confidence. An outline is the start, a filled bar is today. */
+.page-progress .before .domain-scores li { gap: 0 .75rem; margin-bottom: 1.25rem; }
+.page-progress .before h3, .page-progress .before li p { margin: 0; }
+.page-progress .before h3 { font-size: 1.0625rem; }
+.page-progress .pair { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .75rem; }
+.page-progress .change { display: flex; align-items: center; gap: .25rem; align-self: start; white-space: nowrap; line-height: 1.2; }
+.page-progress .is-up, .page-progress .is-trust > .icon, .page-progress .trusted .icon { color: var(--correct); }
+.page-progress .is-up { font-weight: 700; }
+.page-progress .bar.hollow { background: none; border: 1px solid var(--control); }
+.page-progress .bar.hollow span { background: var(--rule); }
+.page-progress .topics > li { padding: .75rem 0 .25rem; border-top: 1px solid var(--rule); }
+.page-progress .topics h4, .page-progress .topics p { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.page-progress .level, .page-progress .trusted li { display: flex; gap: .5rem; }
+.page-progress .level .icon, .page-progress .trusted .icon { flex: none; margin-top: .1em; }
+.page-progress .is-over > .icon { color: var(--wrong); }
+.page-progress .is-check > .icon { color: var(--warning); }
+.page-progress .trusted li { padding: .25rem 0; }
+.page-progress .confidence h3 { margin-top: 1.5rem; }
+
 /* One series, so one ink. Every column carries its value. */
 .page-progress .chart { margin: 1.25rem 0 1.5rem; max-width: 34rem; }
 .page-progress figcaption { font-weight: 700; }

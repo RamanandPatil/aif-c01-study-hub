@@ -2,13 +2,17 @@
 //   #/mock             all mocks
 //   #/mock/1           the start page, or the exam itself while it runs
 //   #/mock/1/<time>    the report of one attempt. <time> is its start in milliseconds
+//   #/mock/mini        the mini-mock, with the same three pages. Its rules are in core/mini.js
 //
 // The running exam lives in progress.mockInProgress:
-//   { mockId, startedAt, minutes, ids, seed, index, answers: {[id]: [optionId]}, flagged: [id] }
+//   { mockId, startedAt, minutes, ids, seed, index, answers: {[id]: [optionId]}, flagged: [id],
+//     times: {[id]: milliseconds} }
 // It is saved after every answer, so a refresh or a closed tab loses nothing. The clock
 // keeps running while the page is closed, as in the real exam.
-import { active, indexSyllabus, loadMock, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
+import { active, indexSyllabus, loadMock, loadQuestions, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { mainObjective } from '../core/ids.js';
+import { createStopwatch, paceReport, RUSHED_SECONDS, SLOW_FACTOR } from '../core/pace.js';
+import { MINI_ID, MINI_MINUTES, MINI_QUESTIONS, newMini, pickMini, submitMini } from '../core/mini.js';
 import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksStillNeeded } from '../core/readiness.js';
 import { recordAnswer } from '../core/review.js';
 import {
@@ -17,11 +21,13 @@ import {
 import { store } from '../core/store.js';
 import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
 import { OUTSIDE_AFTER, OUTSIDE_EXAM_URL, PLANNED_MOCKS } from './plan.js';
-import { choice, choices, domainScores, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
+import {
+  choice, choices, domainScores, findQuestions, loadForObjectives, questionReview, resultView, reviewFlags, save, seededRandom,
+} from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const showTime = (time) => new Date(time).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-export const mockTitle = (mockId) => mockId.replace(/^mock-/, 'Mock exam ');
+export const mockTitle = (mockId) => (mockId === MINI_ID ? 'Mini-mock' : mockId.replace(/^mock-/, 'Mock exam '));
 /** The link to the report of a saved attempt. */
 export const reportHash = (attempt) => `#/mock/${attempt.mockId.replace(/^mock-/, '')}/${Date.parse(attempt.startedAt)}`;
 
@@ -30,7 +36,7 @@ export const reportHash = (attempt) => `#/mock/${attempt.mockId.replace(/^mock-/
 export function newAttempt(mock, now = new Date()) {
   return {
     mockId: mock.id, startedAt: now.toISOString(), minutes: mock.minutes, ids: active(mock.items).map((q) => q.id),
-    seed: `${now.getTime()}-${Math.random()}`, index: 0, answers: {}, flagged: [],
+    seed: `${now.getTime()}-${Math.random()}`, index: 0, answers: {}, flagged: [], times: {},
   };
 }
 
@@ -78,6 +84,23 @@ export async function settleExpired() {
   const { items } = await loadMock(attempt.mockId.replace('mock-', ''));
   let result = null;
   save((progress) => { result = submitAttempt(progress, attempt.startedAt, items); });
+  return result;
+}
+
+/** Every question of a mini-mock. Without all of them it cannot be marked, so a file that fails is an error. */
+async function miniQuestions(attempt) {
+  const { found, errors } = await findQuestions(attempt.ids);
+  if (errors.length) throw errors[0];
+  return questionsOf(attempt, [...found.values()]);
+}
+
+/** Like settleExpired(), for the mini-mock. */
+export async function settleMini() {
+  const attempt = store.get().miniInProgress;
+  if (!attempt || secondsLeft(attempt) > 0) return null;
+  const items = await miniQuestions(attempt);
+  let result = null;
+  save((progress) => { result = submitMini(progress, attempt.startedAt, items); });
   return result;
 }
 
@@ -140,6 +163,27 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null, outsi
   return top;
 }
 
+/** Which questions took too long. `heading`: 'h2' or 'h3'. */
+function paceSection(pace, heading) {
+  const title = h(heading, {}, 'Your pace');
+  if (!pace) return [title, h('p', {}, 'The time for each question was not measured in this attempt. It is measured in every new one.')];
+  const { target, limit, slow, slowSeconds, slowRight, rushed, unopened, secondsLeft: left } = pace;
+  const top = slow.slice(0, SLOW_SHOWN);
+  return [title,
+    slow.length
+      ? h('p', {}, `${count(slow.length, 'question')} took longer than ${clockText(limit)} minutes, ${SLOW_FACTOR} times your share of ${clockText(target)}.${slow.length > 1 ? ` Together: ${clockText(slowSeconds)} minutes, and ${slowRight} of ${slow.length} right.` : ''}`)
+      : h('p', { class: 'target' }, icon('check'), h('span', {}, `No question took too long. The limit here is ${clockText(limit)} minutes, ${SLOW_FACTOR} times your share of ${clockText(target)}.`)),
+    slow.length > 0 && h('ul', { class: 'pattern' }, top.map((row) => h('li', {},
+      h('strong', {}, clockText(row.seconds)), ` question ${row.number}, ${row.right ? 'right' : 'wrong'}`))),
+    slow.length > top.length && h('p', {}, `These are the ${top.length} longest.`),
+    slow.length > 0 && h('p', {}, 'After 2 minutes choose your best answer, flag the question and go on. Come back when every question has an answer.'),
+    unopened > 0 && h('p', {}, `You never opened ${count(unopened, 'question')}. Each one is a mark you could have guessed.`),
+    rushed > 0 && h('p', {}, `${count(rushed, 'wrong answer')} took less than ${RUSHED_SECONDS} seconds. Read the last sentence of the question twice before you choose.`),
+    left >= 60 && h('p', {}, `You had ${clockText(left)} minutes left at the end.${pace.rows.every((row) => row.right) ? '' : ' Use them for the questions that you flagged.'}`),
+    h('p', { class: 'soft' }, 'This is the time that a question was on the screen, all visits together. It does not include the list of all questions, or a locked phone.'),
+  ];
+}
+
 // --- Page ----------------------------------------------------------------------------------
 
 const FLAG_PATH = 'M6 21V4M6 4.5h11l-2.5 4 2.5 4H6';
@@ -150,17 +194,23 @@ function flagIcon() {
   return svg;
 }
 
+const SLOW_SHOWN = 5;
 const ANNOUNCE = [30, 10, 5, 1]; // minutes left, for screen readers
 
+/** What runExam() needs to know: where the running attempt is saved, and how it is marked. */
+const FULL = { field: 'mockInProgress', submit: submitAttempt };
+const MINI = { field: 'miniInProgress', submit: submitMini };
+
 /** Runs the exam in `root`. Returns a function that stops the clock. */
-function runExam(root, { items, onEnd }) {
-  const { startedAt, ids, seed } = runningAttempt(store.get());
+function runExam(root, { items, onEnd, kind = FULL }) {
+  const attempt = () => store.get()[kind.field];
+  const { startedAt, ids, seed } = attempt();
   const questions = questionsOf({ ids }, items);
-  const attempt = () => runningAttempt(store.get());
-  const isMine = (progress) => runningAttempt(progress)?.startedAt === startedAt;
+  const isMine = (progress) => progress[kind.field]?.startedAt === startedAt;
   let index = Math.min(Math.max(Math.trunc(attempt().index) || 0, 0), questions.length - 1);
   let ended = false;
   let announced = Infinity;
+  const watch = createStopwatch();
 
   const time = h('span', { class: 'time', role: 'timer', 'aria-label': 'Time left' });
   const answered = h('span', { class: 'answered' });
@@ -173,9 +223,10 @@ function runExam(root, { items, onEnd }) {
 
   function end() {
     if (ended) return;
+    watch.tick(!document.hidden);
     ended = true;
     stop();
-    save((progress) => { submitAttempt(progress, startedAt, items); });
+    save((progress) => { if (isMine(progress)) watch.saveTo(progress[kind.field]); kind.submit(progress, startedAt, items); });
     onEnd(startedAt);
   }
 
@@ -183,8 +234,15 @@ function runExam(root, { items, onEnd }) {
   function keep(change) {
     if (ended) return;
     if (secondsLeft(attempt()) === 0) { end(); return; }
-    save((progress) => { if (isMine(progress)) change(progress.mockInProgress); });
+    watch.tick(!document.hidden);
+    save((progress) => { if (isMine(progress)) { watch.saveTo(progress[kind.field]); change(progress[kind.field]); } });
     if (!ended) showAnswered();
+  }
+
+  /** Saves the time of the question on the screen, before the page can close. */
+  function keepTime() {
+    watch.tick(!document.hidden);
+    if (!ended && watch.spent > 0 && secondsLeft(attempt()) > 0) keep(() => {});
   }
 
   function showAnswered() {
@@ -194,6 +252,7 @@ function runExam(root, { items, onEnd }) {
 
   function tick() {
     if (ended) return;
+    watch.tick(!document.hidden);
     const left = secondsLeft(attempt());
     time.textContent = clockText(left);
     time.classList.toggle('low', left <= 300);
@@ -221,6 +280,7 @@ function runExam(root, { items, onEnd }) {
   function draw(moveFocus) {
     const question = questions[index];
     const { answers, flagged } = attempt();
+    watch.show(question.id);
     const selected = answers[question.id] ?? [];
     const multiple = question.type === 'multiple-response';
     const last = index === questions.length - 1;
@@ -266,6 +326,8 @@ function runExam(root, { items, onEnd }) {
   /** The navigator: every question with its state, and the only place to submit. */
   function overview() {
     if (secondsLeft(attempt()) === 0) { end(); return; }
+    keepTime();
+    watch.show(null);
     const { answers, flagged } = attempt();
     overviewButton.hidden = true;
     const words = { empty: 'no answer', part: 'not finished', full: 'answered' };
@@ -305,9 +367,10 @@ function runExam(root, { items, onEnd }) {
 
   // A sleeping tab runs no timers, so look at the clock again the moment it wakes up.
   const timer = setInterval(tick, 500);
-  const wake = () => { if (!document.hidden) tick(); };
+  const wake = () => { if (document.hidden) keepTime(); else tick(); };
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('pageshow', wake);
+  window.addEventListener('pagehide', keepTime);
   window.addEventListener('focus', wake);
   const unsubscribe = store.subscribe((progress) => {
     if (!ended && !isMine(progress)) { ended = true; stop(); onEnd(startedAt); } // submitted or reset in another tab
@@ -316,13 +379,14 @@ function runExam(root, { items, onEnd }) {
     clearInterval(timer);
     document.removeEventListener('visibilitychange', wake);
     window.removeEventListener('pageshow', wake);
+    window.removeEventListener('pagehide', keepTime);
     window.removeEventListener('focus', wake);
     unsubscribe();
   }
   showAnswered();
   draw(false);
   tick();
-  return stop;
+  return () => { keepTime(); stop(); };
 }
 
 function runningNotice(running) {
@@ -330,15 +394,24 @@ function runningNotice(running) {
     h('a', { href: `#/mock/${running.mockId.replace('mock-', '')}` }, 'Go back to it'), '.'));
 }
 
+/** The one exam whose clock runs now, or null. Only one can run at a time. */
+const anyRunning = (progress) => runningAttempt(progress) ?? progress.miniInProgress;
+
 const attemptsOf = (progress, mockId) => progress.mocks.filter((mock) => mock.mockId === mockId)
   .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
 
 async function listPage(root, page) {
   const files = await Promise.allSettled(MOCK_NUMBERS.map(loadMock));
   const progress = store.get();
-  const running = runningAttempt(progress);
+  const running = anyRunning(progress);
+  const mini = progress.minis.at(-1);
   root.append(pageHeader(page.title, page.about), ...(running ? [runningNotice(running)] : []),
-    h('ul', { class: 'mocks' }, MOCK_NUMBERS.map((number, i) => {
+    h('ul', { class: 'mocks' }, h('li', {}, h('h2', {}, 'Mini-mock'),
+      h('p', {}, `${MINI_QUESTIONS} practice questions in ${MINI_MINUTES} minutes. It uses no question of a full mock. ${mini ? `Last score: ${mini.percent}% on ${showTime(mini.submittedAt)}.` : 'Not taken yet.'}`),
+      h('div', { class: 'row' },
+        h('a', { class: 'button', href: `#/mock/${MINI_ID}`, 'aria-label': 'Open the mini-mock' }, 'Open'),
+        mini && h('a', { class: 'button button-quiet', href: reportHash(mini), 'aria-label': 'Last report of the mini-mock' }, 'Last report'))),
+    MOCK_NUMBERS.map((number, i) => {
       const { status, value: file, reason } = files[i];
       const past = attemptsOf(progress, `mock-${number}`);
       const title = h('h2', {}, `Mock exam ${number}`);
@@ -355,7 +428,7 @@ async function listPage(root, page) {
 
 function startPage(root, { number, file, onStart }) {
   const past = attemptsOf(store.get(), file.id);
-  const running = runningAttempt(store.get());
+  const running = anyRunning(store.get());
   root.append(pageHeader(file.title),
     ...(running ? [runningNotice(running)] : []),
     ...(past.length ? [notice('info', h('span', {}, `You took this mock ${count(past.length, 'time')}. A repeat does not count towards readiness, because you remember the questions. `,
@@ -422,7 +495,9 @@ async function reportPage(root, { number, file, time, syllabus }) {
   const list = h('div', {});
   const right = (question) => isCorrect(question, attempt.answers?.[question.id]);
   const isFlagged = (question) => attempt.flagged?.includes(question.id) ?? false;
-  const filters = { wrong: (q) => !right(q), flagged: isFlagged, all: () => true };
+  const pace = paceReport(attempt, questions);
+  const slowIds = new Set(pace?.slow.map((row) => row.id));
+  const filters = { wrong: (q) => !right(q), flagged: isFlagged, slow: (q) => slowIds.has(q.id), all: () => true };
   const size = (filter) => questions.filter(filters[filter]).length;
   function reviewOf(question) {
     const selected = attempt.answers?.[question.id] ?? [];
@@ -447,12 +522,12 @@ async function reportPage(root, { number, file, time, syllabus }) {
         // 65 full explanations at once are slow on a phone, so each is built when it opens.
         ontoggle(event) { if (event.target === event.currentTarget && event.target.open && event.target.children.length === 1) event.target.append(reviewOf(question)); },
       }, h('summary', {}, icon(right(question) ? 'check' : 'cross'),
-        h('span', {}, `${i + 1}. ${label}${isFlagged(question) ? ', flagged' : ''}: `, inline(question.stem))));
+        h('span', {}, `${i + 1}. ${label}${isFlagged(question) ? ', flagged' : ''}${pace?.rows[i].seconds ? `, ${clockText(pace.rows[i].seconds)}` : ''}: `, inline(question.stem))));
     }));
     if (!list.children.length) list.append(h('p', {}, 'None.'));
   }
   const start = size('wrong') ? 'wrong' : 'all';
-  const filter = choices('Show', 'filter', [['wrong', `Wrong (${size('wrong')})`], ['flagged', `Flagged (${size('flagged')})`], ['all', `All (${size('all')})`]], start, 'choices-row');
+  const filter = choices('Show', 'filter', [['wrong', `Wrong (${size('wrong')})`], ['flagged', `Flagged (${size('flagged')})`], ...(slowIds.size ? [['slow', `Slow (${slowIds.size})`]] : []), ['all', `All (${size('all')})`]], start, 'choices-row');
   filter.addEventListener('change', (event) => drawList(event.target.value));
   drawList(start);
 
@@ -465,6 +540,7 @@ async function reportPage(root, { number, file, time, syllabus }) {
     ...(seconds !== null ? [h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`)] : []),
     h('p', { class: 'soft' }, 'This is a raw percentage. AWS does not publish how marks become the scaled score of 100 to 1,000, so it is not converted.'),
     h('h2', {}, 'Score by domain'), domainScores(attempt.byDomain ?? {}, syllabus),
+    h('section', {}, paceSection(pace, 'h2')),
     summary,
     h('h2', { class: 'explained-title' }, 'Every question explained'),
     ...(missing > 0 ? [notice('warning', `${count(missing, 'question')} of this attempt ${missing === 1 ? 'is' : 'are'} no longer on the site.`)] : []),
@@ -472,11 +548,113 @@ async function reportPage(root, { number, file, time, syllabus }) {
     h('p', {}, h('a', { class: 'link-row', href: '#/mock' }, 'Back to all mocks')));
 }
 
+// --- Mini-mock --------------------------------------------------------------------------------
+
+function miniStartPage(root, { syllabus, isCurrent, onStart }) {
+  const running = anyRunning(store.get());
+  const problem = h('p', { class: 'form-problem', role: 'alert' });
+  const start = h('button', {
+    type: 'button', class: 'button',
+    async onclick() {
+      start.disabled = true;
+      problem.textContent = '';
+      try {
+        const pool = await loadForObjectives(loadQuestions, indexSyllabus(syllabus).objectives.map(({ id }) => id));
+        if (!isCurrent()) return;
+        const questions = pickMini(pool, syllabus.domains, store.get().attempts);
+        save((progress) => { if (!anyRunning(progress)) progress.miniInProgress = newMini(questions, progress.attempts); });
+        await onStart();
+      } catch (error) {
+        console.error(error);
+        problem.textContent = error.userMessage ?? 'The mini-mock could not start. Try again.';
+      }
+      start.disabled = false;
+    },
+  }, 'Start the mini-mock');
+  root.append(pageHeader('Mini-mock', 'Practise the speed of the exam without using up a full mock.'),
+    ...(running ? [runningNotice(running)] : []),
+    h('ul', {},
+      h('li', {}, `${MINI_QUESTIONS} questions in ${MINI_MINUTES} minutes, split over the 5 domains like the exam. You see no feedback until the end.`),
+      h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
+      h('li', {}, 'The questions come from the practice set. New ones come first, then the ones you saw longest ago.'),
+      h('li', {}, 'It does not count as a mock for readiness. Wrong answers go to Mistakes, as in a quiz.'),
+      h('li', {}, 'Topics that you did not study yet are in it too, so it helps most when you have finished most lessons.')),
+    ...(running ? [] : [start, problem]));
+}
+
+/** One paragraph for each fact about the time and the questions of a mini-mock. */
+function miniFacts(attempt, minis) {
+  const seconds = Math.max(0, Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000));
+  const target = Math.round((attempt.minutes * 60) / attempt.total);
+  const scores = minis.filter((mini) => mini.submittedAt <= attempt.submittedAt).slice(-5).map((mini) => `${mini.percent}%`);
+  return [
+    h('p', {}, `Time used: ${clockText(seconds)} of ${clockText(attempt.minutes * 60)} minutes, about ${Math.round(seconds / attempt.total)} seconds for each question. The exam gives you about ${target}.`),
+    attempt.seenBefore > 0 && h('p', {}, `You saw ${attempt.seenBefore} of the ${attempt.total} questions before, so the score can be a little too high.`),
+    scores.length > 1 && h('p', {}, `Your last mini-mocks, oldest first: ${scores.join(', ')}.`),
+    h('p', { class: 'soft' }, `Aim for ${MOCK_PASS}%, as in a full mock. With ${attempt.total} questions one answer changes the score by ${Math.round(100 / attempt.total)} points, so look at several results. This score does not count towards readiness.`),
+  ];
+}
+
+async function miniReportPage(root, { time, syllabus }) {
+  const { minis } = store.get();
+  const attempt = minis.find((mini) => Date.parse(mini.startedAt) === time);
+  if (!attempt) {
+    root.append(pageHeader('Mini-mock'), emptyState({
+      title: 'This report is not on this device', message: 'Reports stay in the browser where you took the exam, unless you import a backup.',
+      action: h('a', { class: 'button', href: '#/mock' }, 'See all mocks'),
+    }));
+    return;
+  }
+  const [questions, flags] = await Promise.all([miniQuestions(attempt), reviewFlags()]);
+  const { correct, total, percent, byDomain, answers, seed } = attempt;
+  root.append(pageHeader('Mini-mock: report', `Taken on ${showTime(attempt.startedAt)}.`),
+    ...(attempt.timedOut ? [notice('info', 'The time ran out, so your answers were submitted for you.')] : []),
+    resultView({
+      questions, session: { seed }, answers: Object.fromEntries(questions.map(({ id }) => [id, { selected: answers[id] ?? [], confidence: null }])),
+      score: { correct, total, percent, byDomain, results: scoreQuestions(questions, answers).results },
+    }, {
+      title: 'Your result', syllabus, flags, message: [...miniFacts(attempt, minis), paceSection(paceReport(attempt, questions), 'h3')],
+      actions: [
+        h('a', { class: 'button', href: '#/mistakes' }, 'Open Mistakes'),
+        h('a', { class: 'button button-quiet', href: `#/mock/${MINI_ID}` }, 'Take another mini-mock'),
+        h('a', { class: 'button button-quiet', href: '#/mock' }, 'Back to all mocks'),
+      ],
+    }));
+}
+
 export async function render(root, { page, params, isCurrent }) {
   const open = (startedAt, mockId) => location.replace(reportHash({ mockId, startedAt })); // replace: Back must not reopen the exam
   const settled = await settleExpired();
   if (!isCurrent()) return undefined;
   if (settled && location.hash !== reportHash(settled)) { open(settled.startedAt, settled.mockId); return undefined; }
+
+  if (params[0] === MINI_ID) {
+    const [settledMini, syllabus] = await Promise.all([settleMini(), loadSyllabus()]);
+    if (!isCurrent()) return undefined;
+    if (settledMini && location.hash !== reportHash(settledMini)) { open(settledMini.startedAt, MINI_ID); return undefined; }
+    if (params[1]) { await miniReportPage(root, { time: Number(params[1]), syllabus }); return undefined; }
+    let stopMini = () => {};
+    const run = async () => {
+      const running = store.get().miniInProgress;
+      if (!running) { location.replace('#/mock'); return; } // another exam was started in another tab
+      const items = await miniQuestions(running);
+      if (!isCurrent()) return;
+      stopMini = runExam(root, {
+        items, kind: MINI,
+        onEnd(startedAt) {
+          if (store.get().minis.some((mini) => mini.startedAt === startedAt)) open(startedAt, MINI_ID); else location.replace('#/mock');
+        },
+      });
+    };
+    if (store.get().miniInProgress) await run();
+    else {
+      miniStartPage(root, {
+        syllabus, isCurrent,
+        async onStart() { await run(); window.scrollTo(0, 0); root.querySelector('.player h2')?.focus({ preventScroll: true }); },
+      });
+    }
+    return () => stopMini();
+  }
 
   if (!params.length) { await listPage(root, page); return undefined; }
   const number = MOCK_NUMBERS.find((n) => String(n) === params[0]);
@@ -505,7 +683,7 @@ export async function render(root, { page, params, isCurrent }) {
     startPage(root, {
       number, file,
       onStart() {
-        save((progress) => { if (!runningAttempt(progress)) progress.mockInProgress = newAttempt(file); });
+        save((progress) => { if (!anyRunning(progress)) progress.mockInProgress = newAttempt(file); });
         const mine = runningAttempt(store.get());
         if (mine?.mockId !== file.id) { location.replace('#/mock'); return; } // another mock was started in another tab
         exam();
