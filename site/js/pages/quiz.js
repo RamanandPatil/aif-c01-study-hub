@@ -126,12 +126,15 @@ export async function findQuestions(ids) {
   };
 }
 
+/** The choices for the number of questions. The plan links here with `count`, see quizLength() in plan.js. */
+export const QUIZ_COUNTS = ['5', '10', '20', '30', '40'];
+
 // --- Prompts --------------------------------------------------------------------------
 
 const textOf = (question, ids) => question.options.filter((o) => ids.includes(o.id)).map((o) => `- ${o.text}`).join('\n') || '- (no answer)';
 
 export function challengePrompt(question, selected) {
-  return `Challenge this answer. I am studying for AWS CLF-C02 (exam guide ${question.guideVersion}).
+  return `Challenge this answer. I am studying for AWS AIF-C01 (exam guide ${question.guideVersion}).
 
 Question ${question.id}, objective ${mainObjective(question)}:
 ${question.stem}
@@ -474,7 +477,7 @@ export async function render(root, { page, params, query, navigate, isCurrent })
       },
     },
     h('div', { class: 'field' }, h('label', { for: 'quiz-scope' }, 'Topic'), scope),
-    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], ['5', '20', '40'].includes(query.count) ? query.count : '10', 'choices-row'),
+    choices('Number of questions', 'count', QUIZ_COUNTS.map((n) => [n, n]), QUIZ_COUNTS.includes(query.count) ? query.count : '10', 'choices-row'),
     h('div', { class: 'field' }, h('label', { for: 'quiz-difficulty' }, 'Difficulty'),
       h('select', { name: 'difficulty', id: 'quiz-difficulty' }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]
         .map(([value, label]) => h('option', { value }, label)))),

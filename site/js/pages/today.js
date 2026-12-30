@@ -87,7 +87,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     .sort(([, a], [, b]) => b.length - a.length).slice(0, 10)
     .map(([id, list]) => `- ${id} ${objective.get(id)?.title ?? ''}: ${list.map(([item, m]) => `${item}${m.kind === 'guess' ? ' (guess)' : ''}`).join(', ')}`);
   const counted = new Set(firstAttempts(progress.mocks));
-  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : m.mockId.startsWith('pretest-') ? ' (free test of this site, not by AWS, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
+  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${dayString(new Date(m.submittedAt))}: ${m.percent}%${counted.has(m) ? '' : m.mockId === 'mini' ? ' (mini-mock, 20 questions)' : m.mockId.startsWith('pretest-') ? ' (free test of this site, not by AWS, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My AIF-C01 progress on ${today}`,
@@ -125,9 +125,9 @@ function mockNotice(running, ended) {
   return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, mockHash(running.mockId), 'Go back to the exam');
 }
 
-function awsCheck(status, today) {
+function awsCheck(status, siteVersion, today) {
   const day = status.lastSuccess ? dayString(new Date(status.lastSuccess)) : null;
-  const text = `This site follows exam guide ${status.guideVersion}.`;
+  const text = `This site follows exam guide ${siteVersion}.`;
   if (!day) return h('p', {}, `${text} The automatic AWS check has not run yet.`);
   const old = daysBetween(day, today) > CHECK_LIMIT_DAYS;
   return old ? notice('warning', `${text} The last successful AWS check was on ${longDay(day)}, more than ${CHECK_LIMIT_DAYS} days ago.`)
@@ -191,7 +191,7 @@ export async function render(root, { page, isCurrent }) {
       weak.length ? h('ul', { class: 'weak' }, weak.map(({ id }) => h('li', {}, h('a', { class: 'link-row', href: `#/quiz/${id}` }, `${id} ${objectives.find((o) => o.id === id).title}`))))
         : h('p', {}, progress.attempts.length ? 'None right now.' : 'They appear after you answer some questions.')),
     ...(changelog ? [readinessBar(checkReadiness({ progress, objectiveIds: objectives.map((o) => o.id), changes: changelog.entries }))] : []),
-    ...(monitor ? [h('section', {}, h('h2', {}, 'Exam updates'), awsCheck(monitor, today), h('a', { class: 'link-row', href: '#/updates' }, 'Open Updates'))] : []),
+    ...(monitor ? [h('section', {}, h('h2', {}, 'Exam updates'), awsCheck(monitor, syllabus.guideVersion, today), h('a', { class: 'link-row', href: '#/updates' }, 'Open Updates'))] : []),
     copyButton('Copy progress for Claude', () => progressText({ progress: store.get(), syllabus, reviewsDue: reviews })),
     h('h2', { class: 'sheet-title' }, 'Your answer sheet'),
     h('p', {}, `One bubble for each of the ${objectives.length} objectives. A bubble fills in when you master its objective.`),

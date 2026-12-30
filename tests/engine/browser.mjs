@@ -507,6 +507,21 @@ await step('a domain test: Today suggests it, it survives a refresh, and the fir
   assert.deepEqual([now.sessions.domain1, now.reviews], [undefined, {}]);
 });
 
+await step('the plan opens a mixed quiz of 30 questions with 30 selected', async () => {
+  const learner = await open();
+  await go(learner, '#/quiz/lessons?count=30');
+  assert.equal(await learner.locator('input[name=count]:checked').inputValue(), '30');
+  await look(learner, 'quiz-30');
+});
+
+await step('Today names the exam guide of this site, also when AWS has a newer one', async () => {
+  const reader = await open();
+  await reader.route('**/data/monitor-status.json', (route) => route.fulfill({ json: { ...files['monitor-status.json'], guideVersion: '9.9' } }));
+  await go(reader, '#/today');
+  await reader.getByText(`This site follows exam guide ${files['syllabus.json'].guideVersion}.`).waitFor();
+  assert.equal(await reader.getByText('9.9').count(), 0);
+});
+
 await step('missing content: lessons, quiz and one broken file on Today', async () => {
   const empty = await open();
   await go(empty, '#/learn/5.2.3');

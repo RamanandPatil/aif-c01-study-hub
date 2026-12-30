@@ -1465,7 +1465,7 @@
       ],
       "status": "verified",
       "sourceUrls": [
-        "https://docs.aws.amazon.com/documentdb/latest/developerguide/vector-search.html"
+        "https://docs.aws.amazon.com/documentdb/latest/devguide/vector-search.html"
       ],
       "lastVerified": "2026-12-30",
       "guideVersion": "1.2",
