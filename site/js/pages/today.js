@@ -2,6 +2,7 @@
 import { active, indexSyllabus, loadChangelog, loadDiagnostic, loadLessons, loadMonitorStatus, loadSyllabus } from '../core/data.js';
 import { dayString, daysBetween } from '../core/dates.js';
 import { mainObjective } from '../core/ids.js';
+import { beforeAndNow, confidenceReport } from '../core/insights.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
 import { mockDeadline, percent } from '../core/scoring.js';
@@ -61,13 +62,18 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
   const objective = new Map(objectives.map((entry) => [entry.id, entry]));
   const openIds = Object.entries(progress.mistakes).filter(([, mistake]) => !mistake.resolvedAt);
   const states = objectives.map(({ id }) => mastery(progress, id));
+  const recent = new Map(beforeAndNow(progress, syllabus.domains).domains.map(({ id, now }) => [id, now]));
+  const { sure, tasks } = confidenceReport(progress.attempts, syllabus.domains.flatMap((domain) => domain.tasks));
+  const tooSure = tasks.filter((task) => task.wrong).slice(0, 10)
+    .map((task) => `- ${task.id} ${task.title}: ${task.wrong} of ${task.sure.total} (${task.objectives.map(([id]) => id).join(', ')})`);
   const domains = syllabus.domains.map((domain) => {
+    const now = recent.get(domain.id);
     const ids = objectives.filter((o) => o.domainId === domain.id).map((o) => o.id);
     const answers = progress.attempts.filter((a) => ids.includes(a.objectiveId) && !['beyond', 'diagnostic'].includes(a.source));
     const right = answers.filter((a) => a.correct).length;
     const guessed = answers.filter((a) => a.correct && a.confidence === 'guess').length;
     const first = progress.diagnostic?.byDomain[Number(domain.id.slice(1))];
-    return `- ${domain.id} ${domain.title} (${domain.weight}%): ${answers.length ? `${percent(right, answers.length)}% of ${answers.length} answers correct, ${guessed} of them guessed` : 'no answers yet'}; lessons ${ids.filter((id) => progress.lessons[id]?.completedAt).length} of ${ids.length}${first ? `; diagnostic ${first.correct} of ${first.total}` : ''}`;
+    return `- ${domain.id} ${domain.title} (${domain.weight}%): ${answers.length ? `${percent(right, answers.length)}% of ${answers.length} answers correct, ${guessed} of them guessed` : 'no answers yet'}; lessons ${ids.filter((id) => progress.lessons[id]?.completedAt).length} of ${ids.length}${first ? `; diagnostic ${first.correct} of ${first.total}` : ''}${now.total ? `; recent answers to new questions ${now.correct} of ${now.total}` : ''}`;
   });
   const weak = weakObjectives(progress, objectives.map((o) => o.id)).slice(0, 10)
     .map(({ id, strength }) => `- ${id} ${objective.get(id).title}: ${Math.round(strength * 100)}% strong in the last answers`);
@@ -83,7 +89,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     'coach', '', `My AIF-C01 progress on ${today}`,
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
-    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
+    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }
