@@ -5,8 +5,6 @@
 import { firstAttempts } from './readiness.js';
 import { percent } from './scoring.js';
 
-/** The AWS page with all three tests (read on 30 December 2026). The exam page of AWS links to it. */
-const SKILL_BUILDER = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
 export const QUESTION_SET_SIZE = 20;
 /** AWS: 700 of 100 to 1,000 is a pass. */
 export const PASS_SCORE = 700;
@@ -17,15 +15,15 @@ export const CLEAR_GAP = 10;
 export const OFFICIAL_TESTS = [
   {
     id: 'questionSet', title: 'Practice question set', about: 'Free, with an AWS account. 20 questions. Take it after your last lesson.',
-    url: SKILL_BUILDER,
+    url: 'https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX',
   },
   {
     id: 'pretest', title: 'Pretest', about: 'Needs a paid AWS Skill Builder subscription. 65 questions in 90 minutes. Take it before your last mock.', free: 'pretest-1',
-    url: SKILL_BUILDER,
+    url: 'https://skillbuilder.aws/learn/W84113F8EE/official-pretest-aws-certified-ai-practitioner--aifc01--english/XWVNE9Z36F',
   },
   {
     id: 'practiceExam', title: 'Practice exam', about: 'Needs the same subscription. 65 questions in 90 minutes. Take it after your last mock. A pass ticks the readiness check.', free: 'pretest-2',
-    url: SKILL_BUILDER,
+    url: 'https://skillbuilder.aws/learn/PWGBM4E8ZM/official-practice-exam-aws-certified-ai-practitioner-aifc01--english/B1MF12M4GE',
   },
 ];
 

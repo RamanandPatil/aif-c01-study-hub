@@ -457,5 +457,11 @@ export function validateData(files, { today = dayString() } = {}) {
     if (longest / list.length > LONGEST_SHARE) warn(path, `the correct option is the longest one in ${longest} of ${list.length} questions. Aim for about 1 in 4`);
   }
 
+  // The CLF-C02 hub has the same code, so its content could be copied here by mistake.
+  const OTHER_EXAM = /\b(?:CLF-?C02|Cloud Practitioner)\b/i;
+  for (const [path, data] of Object.entries(files)) {
+    if (OTHER_EXAM.test(JSON.stringify(data))) error(path, 'mentions CLF-C02 or Cloud Practitioner, which is another exam');
+  }
+
   return { errors, warnings };
 }

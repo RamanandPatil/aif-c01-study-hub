@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { comparePage, highest, idsOfTask, pairObjectives } from './compare.mjs';
 import { checkPage, cleanPage, parseTasks, parseVersions } from './pages.mjs';
 import { brokenBody, issueTitle, raisedTitle, runReport, updateBody } from './report.mjs';
+import { mapGaps, siteDifferences, whatWasRead } from './site.mjs';
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; AIF-C01-Study-Hub-Monitor/1.0; checks for exam guide changes three times a week)';
 const TIMEOUT = 30_000;
@@ -53,8 +54,8 @@ export async function runMonitor({ root, fetch, github, now, sleep, dryRun = fal
     }
     return { problem };
   }
-  // Snapshots end with a newline in the file, but not in memory.
-  const saved = (source) => snapshots[source.id]?.replace(/\n$/, '');
+  // Snapshots end with a newline in the file, but not in memory. A Windows checkout can have CRLF.
+  const saved = (source) => snapshots[source.id]?.replace(/\r\n/g, '\n').replace(/\n$/, '');
   const results = new Map(await Promise.all(sources.map(async (source) => [source.id, await download(source)])));
 
   // --- 2. Confirm: download every changed page once more after a short wait. ---
@@ -222,6 +223,13 @@ export async function runMonitor({ root, fetch, github, now, sleep, dryRun = fal
   });
   if (newest && newest.version !== syllabus.guideVersion) notes.push(`**AWS is on guide version ${newest.version}. The site follows ${syllabus.guideVersion}.**`);
 
+  const cleanOf = (id) => results.get(id)?.clean;
+  const pages = { guide: cleanOf('guide'), domains: sources.filter((source) => source.type === 'domain').map((source) => cleanOf(source.id)), inScope: cleanOf('in-scope') };
+  const differences = siteDifferences(pages, { syllabus, objectiveMap: savedMap });
+  if (differences.length) notes.push(`**AWS is different from the site:** ${differences.join('; ')}.`);
+  const gaps = mapGaps(objectiveMap);
+  if (gaps.length) notes.push(`**\`monitor/objective-map.json\` has no objective for ${gaps.join('; ')}.** Fill it by hand when you update the site.`);
+
   if (!dryRun) {
     for (const [path, text] of writes) {
       await mkdir(dirname(join(root, path)), { recursive: true });
@@ -229,7 +237,7 @@ export async function runMonitor({ root, fetch, github, now, sleep, dryRun = fal
     }
   }
   const baselines = sources.filter((source) => good(source) && snapshots[source.id] === null).map((source) => source.title);
-  const text = runReport({ rows, updates, baselines, dryRun, notes });
+  const text = runReport({ rows, updates, baselines, dryRun, read: whatWasRead(pages), notes });
   log(text);
   return { exitCode, report: text, failed: rows.filter((row) => row.failedRuns > 0) };
 }

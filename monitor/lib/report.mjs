@@ -74,7 +74,7 @@ export const brokenBody = (rows, marker) => [
 ].join('\n\n');
 
 /** For the log and the summary page of the GitHub run. */
-export function runReport({ rows, updates, baselines, dryRun, notes }) {
+export function runReport({ rows, updates, baselines, dryRun, read, notes }) {
   const failed = rows.filter((row) => row.failedRuns > 0);
   const found = updates.length ? `${updates.length} changed.`
     : failed.length === rows.length ? 'Nothing could be compared.'
@@ -82,6 +82,7 @@ export function runReport({ rows, updates, baselines, dryRun, notes }) {
   const lines = [
     `## Exam monitor${dryRun ? ' (dry run: nothing was saved)' : ''}`,
     `${rows.length - failed.length} of ${rows.length} pages checked. ${found}`,
+    read,
   ];
   if (baselines.length) lines.push(`First snapshot of: ${baselines.join(', ')}. The next run compares with it.`);
   lines.push(...notes);

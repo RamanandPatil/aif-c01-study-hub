@@ -65,7 +65,9 @@ test('texts: results, titles and the disclaimer', () => {
   assert.deepEqual(OFFICIAL_TESTS.filter(({ free }) => free).map(({ free }) => mockTitle(free)), ['Free pretest', 'Free practice exam']);
   // The site owner approved exactly this text.
   assert.equal(DISCLAIMER, 'This is not an official AWS test. It was built by the site owner with the help of AI, and it reflects our own opinion of what the exam covers. The real test can be different, and a good score here does not guarantee a pass.');
-  assert.ok(OFFICIAL_TESTS.every(({ url }) => url.startsWith('https://skillbuilder.aws/')));
+  // Each test has its own page on AWS Skill Builder.
+  assert.ok(OFFICIAL_TESTS.every(({ url }) => /^https:\/\/skillbuilder\.aws\/learn\/.+aifc01/.test(url)));
+  assert.equal(new Set(OFFICIAL_TESTS.map(({ url }) => url)).size, 3);
 });
 
 test('saved results: old progress is upgraded, a backup keeps them, a damaged one is refused', () => {

@@ -21,13 +21,10 @@ The site owner wants both study hubs to be identical in features, behavior and l
 
 | This hub | CLF-C02 hub | Reason |
 |---|---|---|
-| Domain rule for "Ready to book": 85% over the last 3 mocks together | 85% in each of the 3 mocks | Chosen by the site owner. Domains 4 and 5 have only 9 questions in a mock |
-| Review time in the plan: 30% daily and 10% mixed quiz | 20% and 10% | Chosen by the site owner: 40% |
 | Storage names start with `aifc01` | `clfc02` | Both sites share one browser storage |
-| Import can combine two devices | Replace only | Dropping it would lose data |
-| Damaged progress is locked and repaired, stricter checks of backups | Simpler | Data safety |
-| A damaged place in a running mock is repaired | The page crashes | Bug fix |
-| Names of the mock buttons match the visible text | They do not | Voice control |
+| Saved progress is version 8 | Version 7 | Each site had its own steps. Both save the same things |
+| AWS pages behind a glossary entry: all pages of the entry | Only the page of the service or about the term | Each rule fits the glossary of its site. The learner sees the same section |
+| The monitor saves on `main` | On the branch `monitor-results` | Not visible for the learner |
 
 ## Changed to match: the owner should confirm
 
@@ -48,9 +45,32 @@ These parts of `CONFIDENCE.md` and `PRETESTS.md` are replaced by this file.
 ## Not verified
 
 - A real phone. Safari and Firefox run on GitHub, on each pull request.
+- The two paid AWS tests were not taken. Their public pages were read on 30 December 2026: 65 questions in 90 minutes each.
+
+## Final comparison, 2026-12-30
+
+The CLF-C02 hub made its changes in its PR 32, so both rules (85% over the last 3 mocks together, 40% review time) are now the same. This check compared both hubs as they were on `main` and live.
+
+| Check | Result |
+|---|---|
+| Code, file by file | Only content, exam names, counts and the points in the table above differ |
+| Text of every page in both sites, new learner, phone light and desktop dark | Same menus, headings, labels, buttons and messages |
+| Same again with a learner in the middle of the plan, phone | Same |
+| Browser tests of both hubs: engine, exam, extras, flows, shell | Same checks, all passed in both |
+
+Fixed here after the comparison:
+
+- Each official AWS test links to its own page on AWS Skill Builder. Before, all three opened one category page.
+- The monitor names every place where AWS and the site differ, and what it read.
+- The monitor finds short service names, such as "Comprehend", when it looks for lessons to check.
+- `npm run validate` refuses content that names the CLF-C02 exam.
+- The Deploy and Validate workflows no longer keep the GitHub token after the checkout.
 
 ## Requests
 
-Rules, decided by the site owner on 2026-12-30 for both hubs: 85% in each domain over the last 3 mocks together, and 40% review time in the plan (30% daily, 10% mixed quiz). This hub already has them. The CLF-C02 hub must change its two rules.
+For the CLF-C02 hub. None of them changes what a learner sees.
 
-For the CLF-C02 hub, to make it match: combine two devices on import, the lock and repair of damaged progress, stricter backup checks, the repair of a damaged place in a running mock, a limit of 5 years for plan dates (a year such as 9999 can freeze its page), matching button names, steps of Today that survive midnight, the stricter content security policy, the notice when the browser cannot save, the monthly link check, the browser tests in the Validate workflow.
+- `README.md`: the steps for a learner miss the calculated target date and the domain tests, and the counts are old.
+- `CLAUDE.md`: the ID examples miss `T1-Q01`.
+- `monitor/lib/github.mjs`: trust only issues and comments of the owner and of the monitor, as here. Today a comment of any collaborator or bot counts.
+- `monitor/lib/site.mjs`: accept a short name for a service, such as "Amazon ECS", as here.

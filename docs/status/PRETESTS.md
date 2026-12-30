@@ -33,5 +33,4 @@ Asked by the site owner on 30 December 2026: a free way for learners who do not 
 
 ## Not verified
 
-- The number of questions in the official AIF-C01 pretest. AWS does not show it on the public page.
 - The two official paid tests were not opened. The free pretests follow the exam guide and not those tests.
