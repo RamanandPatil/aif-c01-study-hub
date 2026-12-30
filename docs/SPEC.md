@@ -377,6 +377,15 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 - **Mixing:** after the first week, mix topics in every quiz.
 - **Mastery:** an objective is mastered when the lesson is complete, its last 5 answers are at least 90% correct with no guesses, and it has passed a review 7 or more days later.
 
+## Confidence features
+
+These show me what I can trust and what still needs work. None of them counts towards readiness.
+
+- **"Sure, but wrong" report (Progress page):** how often "Sure", "Unsure" and "Guess" were right, from my last 30 answers in each task. Topics where I was sure but wrong come first, each with links to its lessons and a quiz. Then the topics I can trust: at least 5 "Sure" answers, and 90% of them right. Below 80% means "Too sure".
+- **Before and now (Progress page):** my diagnostic score next to today's score, for each domain and in total, weighted like the exam. Today's score uses my last 20 answers in each domain. Only the first answer to each question counts, and lesson checks do not. It needs 10 answers in a domain. A change below 10 points shows as "About the same".
+- **Mini-mock (Mock exam page):** 20 practice questions in 28 minutes, split 4 / 5 / 5 / 3 / 3 by domain, with the same clock, navigator and flags as a full mock. New questions come first, then the ones seen longest ago, and the report says how many I saw before. Its answers count for Mistakes, reviews and mastery, like practice answers. Only one exam can run at a time.
+- **Pace (reports of mocks and mini-mocks):** the time each question was on the screen. The report lists the slow questions, which took more than 1.5 times their share (2:05 minutes in a full mock). It also counts wrong answers given in under 20 seconds, and questions I never opened. A full mock report has a "Slow" filter. Time with the page hidden or the phone locked does not count as thinking time, but the exam clock never stops.
+
 ## Readiness gate (shown on the Progress page)
 
 Show "Ready to book" only when all of these are true:
