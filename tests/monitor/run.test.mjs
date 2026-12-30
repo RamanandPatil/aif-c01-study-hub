@@ -311,3 +311,20 @@ test('each request has a timeout and a clear user agent', async (t) => {
     assert.ok(options.signal instanceof AbortSignal);
   }
 });
+
+test('the report says what was read, and where AWS and the site differ', async (t) => {
+  const world = await setup(t);
+  const { report } = await world.run({ dryRun: true });
+  assert.match(report, /Read: 5 weightings, \d+ tasks? with \d+ points/);
+  assert.match(report, /AWS is different from the site:/, 'the sample service list is shorter than the real one');
+  world.pages[url('aif-01-in-scope-services')] = '';
+  assert.match((await world.run({ dryRun: true })).report, /Not read: in-scope services\./);
+});
+
+test('snapshots with Windows line ends are not a change', async (t) => {
+  const world = await setup(t);
+  await world.run();
+  const path = join(world.root, 'monitor/snapshots/guide.txt');
+  await writeFile(path, (await readFile(path, 'utf8')).replaceAll('\n', '\r\n'));
+  assert.match((await world.run()).report, /No changes found/);
+});

@@ -161,3 +161,7 @@ test('every example in CONTENT_SCHEMA.md is valid', async () => {
   const kinds = Object.keys(realFiles()).filter((path) => !path.includes('/') && path !== 'syllabus.json');
   for (const path of [...kinds, 'lessons/1.1.json', 'flashcards/1.1.json', 'questions/1.1.json', 'mocks/mock-1.json', 'domain-tests/domain-1.json', 'pretests/pretest-1.json']) assert.ok(shown.has(path), `no example for ${path}`);
 });
+
+// Both hubs have the same code, so content could be copied from one to the other by mistake.
+breaks('content of the CLF-C02 hub', (f) => { first(f).stem = 'What does the CLF-C02 exam test?'; }, /another exam/);
+breaks('content that names the other exam', (f) => { lesson(f).memoryHook = 'Same as in the Cloud Practitioner exam.'; }, /another exam/);
