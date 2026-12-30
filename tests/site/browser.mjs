@@ -28,7 +28,7 @@ const ROUTES = [
   ...items('services').map((id) => `#/services/${id}`), ...items('comparisons').map((id) => `#/compare/${id}`),
   ...items('labs').map((id) => `#/labs/${id}`), ...items('beyond').map((id) => `#/beyond/${id}`),
   ...items('cheatsheets').map((id) => `#/cheatsheets/${id}`), '#/cheatsheets/all',
-  '#/mock/1', '#/mock/3', '#/mock/4', '#/flashcards/weak', '#/search?q=bedrock', '#/search?q=zzzz',
+  '#/mock/1', '#/mock/3', '#/mock/4', '#/mock/mini', '#/flashcards/weak', '#/search?q=bedrock', '#/search?q=zzzz',
 ];
 const MODES = {
   'phone-light': { viewport: { width: 380, height: 780 }, hasTouch: true, colorScheme: 'light' },

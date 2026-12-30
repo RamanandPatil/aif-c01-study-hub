@@ -106,6 +106,8 @@ const FILES = [
   'js/core/ids.js',
   'js/core/insights.js',
   'js/core/merge.js',
+  'js/core/mini.js',
+  'js/core/pace.js',
   'js/core/pages.js',
   'js/core/readiness.js',
   'js/core/references.js',

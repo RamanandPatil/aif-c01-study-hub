@@ -9,7 +9,7 @@ import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
 const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
-export const VERSION = 5;
+export const VERSION = 6;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -29,8 +29,10 @@ export function emptyProgress() {
     sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
-    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers }]
-    mockInProgress: null, // { mockId, startedAt, answers, flagged }
+    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, times? }]
+    mockInProgress: null, // { mockId, startedAt, answers, flagged, times? }. times: milliseconds for each question, see pace.js
+    minis: [],          // finished mini-mocks, with the fields of `mocks` and seenBefore. They never count towards readiness
+    miniInProgress: null, // like mockInProgress, see mini.js
     notes: {},          // { [taskId]: text }
     studyDays: [],      // ['YYYY-MM-DD'], for the streak
     readChanges: [],    // [changeId]
@@ -75,6 +77,9 @@ const MIGRATIONS = {
     const days = Math.ceil(((daysBetween(startDate, examDate) - 7) * 4) / 3) + 7;
     return days > 7 ? { ...old, settings: { ...old.settings, examDate: addDays(startDate, days) } } : old;
   },
+  // 6 adds the mini-mock: `minis` and `miniInProgress`, which start with their defaults. It also adds `times`
+  // to new attempts. Older ones, also a running one, stay without it: their time was not measured.
+  5: (old) => old,
 };
 
 export class ProgressError extends Error {}
@@ -92,11 +97,16 @@ const listOfTexts = (value) => Array.isArray(value) && value.every((entry) => ty
 /** A result of scoreQuestions() in scoring.js, and one of its domains. */
 const isScore = (score) => isObject(score) && [score.correct, score.total, score.percent].every(Number.isFinite);
 const isByDomain = (byDomain) => isObject(byDomain) && Object.values(byDomain).every(isScore);
+const isTimes = (times) => isObject(times) && Object.values(times).every((ms) => Number.isFinite(ms) && ms >= 0);
 /** Fields that an attempt can lack. When they are there, the report and Progress pages use them. */
 const MOCK_FIELDS = {
   startedAt: isTime, minutes: Number.isFinite, ids: listOfTexts, flagged: listOfTexts, reasons: isObject, byDomain: isByDomain,
   answers: (answers) => isObject(answers) && Object.values(answers).every(listOfTexts),
+  times: isTimes,
 };
+
+const isMock = (entry) => isScore(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt)
+  && Object.entries(MOCK_FIELDS).every(([key, isValid]) => optional(isValid)(entry[key]));
 
 /** What each entry must look like. Without this, one bad entry in an import could break every page. */
 const ENTRY_RULES = {
@@ -107,15 +117,15 @@ const ENTRY_RULES = {
     && isDay(entry.due) && isDay(entry.last),
   mistakes: (entry) => isObject(entry) && typeof entry.objectiveId === 'string' && isTime(entry.addedAt) && isTimeOrNull(entry.resolvedAt)
     && optional(listOfTexts)(entry.selected),
-  mocks: (entry) => isScore(entry) && typeof entry.mockId === 'string' && isTime(entry.submittedAt)
-    && Object.entries(MOCK_FIELDS).every(([key, isValid]) => optional(isValid)(entry[key])),
+  mocks: isMock,
+  minis: (entry) => isMock(entry) && isTime(entry.startedAt),
   sessions: isObject,
   notes: (entry) => typeof entry === 'string',
   studyDays: isDay,
   readChanges: (entry) => typeof entry === 'string',
 };
 
-/** An unfinished mock exam, see runningAttempt() in mock.js. */
+/** An unfinished mock exam or mini-mock, see runningAttempt() in mock.js. */
 const isMockInProgress = (attempt) => isObject(attempt) && typeof attempt.mockId === 'string' && isTime(attempt.startedAt)
   && Number.isFinite(attempt.minutes) && attempt.minutes > 0 && listOfTexts(attempt.ids) && listOfTexts(attempt.flagged)
   && isObject(attempt.answers) && Object.values(attempt.answers).every(listOfTexts);
@@ -160,7 +170,10 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
   for (const [key, isValid] of Object.entries(SESSION_RULES)) {
     if (current.sessions[key] && !isValid(current.sessions[key])) delete current.sessions[key];
   }
-  if (current.mockInProgress !== null && !isMockInProgress(current.mockInProgress)) current.mockInProgress = null;
+  for (const key of ['mockInProgress', 'miniInProgress']) {
+    if (current[key] !== null && !isMockInProgress(current[key])) current[key] = null;
+    if (current[key]?.times !== undefined && !isTimes(current[key].times)) delete current[key].times; // the exam matters more
+  }
   current.settings = { ...defaults.settings, ...current.settings };
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))

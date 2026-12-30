@@ -8,7 +8,7 @@ import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
 import { OUTSIDE_EXAM_URL } from './plan.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
 import { choice, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
@@ -164,7 +164,7 @@ export async function render(root, { page, isCurrent }) {
   const [syllabus, changelog] = await Promise.all([loadSyllabus(), loadChangelog()]);
   const problems = [];
   // An exam whose time ran out while the page was closed counts now.
-  try { await settleExpired(); } catch (error) {
+  try { await Promise.all([settleExpired(), settleMini()]); } catch (error) {
     console.error(error);
     problems.push(`A finished mock exam could not be marked yet. ${error.userMessage ?? 'Open Mock exam to try again.'}`);
   }
@@ -211,7 +211,7 @@ export async function render(root, { page, isCurrent }) {
   const states = new Map(objectives.map(({ id }) => [id, mastery(progress, id).state]));
   const total = (state) => [...states.values()].filter((entry) => entry === state).length;
   const streak = streaks(progress.studyDays, today);
-  const running = runningAttempt(progress);
+  const running = runningAttempt(progress) ?? progress.miniInProgress;
   const fact = (name, value, small) => h('div', {}, h('dt', {}, name), h('dd', {}, String(value), small && h('small', {}, ` ${small}`)));
 
   const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
@@ -237,6 +237,8 @@ export async function render(root, { page, isCurrent }) {
       h('h2', {}, 'Scores over time'),
       mocks.length ? columns(`Mock exams, oldest first${mocks.length > COLUMNS ? `, last ${COLUMNS}` : ''}`, mockBars, MOCK_PASS)
         : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
+      progress.minis.length > 0 && columns(`Mini-mocks, oldest first${progress.minis.length > COLUMNS ? `, last ${COLUMNS}` : ''}`,
+        progress.minis.slice(-COLUMNS).map((mini) => ({ percent: mini.percent, tick: shortDay(dayString(new Date(mini.submittedAt))), title: `${fullDay(dayString(new Date(mini.submittedAt)))}: ${mini.percent}%` })), MOCK_PASS),
       mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
       weeks.length ? columns(`Practice answers correct, by week${weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : ''}`,
         weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` })))

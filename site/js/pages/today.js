@@ -9,7 +9,7 @@ import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
 import { todaysCards } from './flashcards.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
 import { longDay } from './plan.js';
 import { RECALL_COUNT, copyButton, dueQuestions, recallQuestions } from './quiz.js';
 
@@ -89,7 +89,7 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     'coach', '', `My AIF-C01 progress on ${today}`,
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
-    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks),
+    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks), '', block('Mini-mocks (20 practice questions, do not count)', progress.minis.slice(-5).map((m) => `- ${m.submittedAt.slice(0, 10)}: ${m.percent}%`)),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }
@@ -132,12 +132,13 @@ export async function render(root, { page, isCurrent }) {
       return fallback;
     }
   };
-  const ended = await safely(settleExpired(), null);
+  const [endedMock, endedMini] = await Promise.all([safely(settleExpired(), null), safely(settleMini(), null)]);
+  const ended = endedMock ?? endedMini;
   if (!isCurrent()) return undefined;
   const progress = store.get();
   const today = dayString();
   const { startDate, examDate } = goalOf(progress);
-  const running = runningAttempt(progress);
+  const running = runningAttempt(progress) ?? progress.miniInProgress;
   const [recall, questions, cards, next, diagnostic, changelog, monitor] = await Promise.all([
     safely(recallQuestions(progress, today), []), safely(dueQuestions(progress, today), []),
     safely(todaysCards(progress, today), { due: [], fresh: [] }), safely(nextLesson(tasks, progress), null),
