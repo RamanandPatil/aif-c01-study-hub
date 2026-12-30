@@ -13,7 +13,8 @@ It follows AWS exam guide version 1.2. A script checks the official AWS exam pag
 | Lessons, one for each objective, with a 3-question check | 69 |
 | Flashcards with spaced review | More than 400 |
 | Practice questions | More than 400 |
-| Mock exams of 65 questions, 90 minutes | 4 |
+| Mock exams of 65 questions, 90 minutes | 6 |
+| Free pretests of 65 questions, in place of the paid AWS tests | 2 |
 | Diagnostic test | 20 questions |
 | Service pages, comparisons, glossary, cheat sheets, mnemonics, labs | See the Reference menu |
 

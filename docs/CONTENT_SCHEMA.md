@@ -40,6 +40,7 @@ An ID is permanent, because saved progress uses it. Never rename one, and never 
 | Practice question | `Q-<objective>-NN` | `Q-1.1.1-01` |
 | Diagnostic | `DG-NN` | `DG-01` |
 | Mock question | `M<mock>-QNN` | `M1-Q01` |
+| Free pretest question | `P<pretest>-QNN` | `P1-Q01` |
 | Service | `S-<name>`, from `syllabus.json` | `S-bedrock` |
 | Comparison | `CMP-<name>`, from `syllabus.json` | `CMP-inference-types` |
 | Comparison question | `CQ-<comparison name>-NN` | `CQ-inference-types-01` |
@@ -633,6 +634,8 @@ File: `questions/<task>.json`. At least 5 for each objective. Lesson checks, the
 ## Mocks
 
 File: `mocks/mock-<n>.json`. 65 questions split 13 / 16 / 18 / 9 / 9 by domain, in mixed order. Never reuse a question from anywhere else. The validator also rejects a question that is almost the same.
+
+The two free pretests are `pretests/pretest-<n>.json`, with the same format, size and split. Their `id` is `pretest-<n>`, and their questions start with `P<n>-`. They never count towards readiness.
 
 <!-- example: mocks/mock-1.json -->
 ```json

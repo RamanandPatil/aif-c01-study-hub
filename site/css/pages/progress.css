@@ -62,11 +62,11 @@
 .page-progress .sheet .sheet-domain { margin-bottom: 0; }
 
 /* Official AWS tests */
-.page-progress .official { scroll-margin-top: 5rem; }
 .page-progress .official li { padding: .875rem 0 .25rem; border-top: 1px solid var(--rule); }
 .page-progress .official li h3, .page-progress .official li p { margin: 0; }
 .page-progress .official li h3:focus { outline: none; }
 .page-progress .official ul { margin-top: 1rem; }
+.page-progress .official .notice { margin-top: 1rem; }
 .page-progress .official .result { display: flex; gap: .5rem; }
 .page-progress .official .result .icon { flex: none; margin-top: .1em; color: var(--correct); }
 .page-progress .official .link-inline { display: inline-flex; align-items: center; min-height: var(--tap); }

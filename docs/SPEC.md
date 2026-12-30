@@ -218,6 +218,7 @@ Drill these often:
 │       ├── flashcards/<task>.json
 │       ├── questions/<task>.json     practice questions only
 │       ├── mocks/mock-1.json ... mock-6.json
+│       ├── pretests/pretest-1.json, pretest-2.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
 │       ├── cheatsheets.json  mnemonics.json  labs.json  beyond.json
@@ -261,12 +262,12 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. Every plan has 4 mocks, and more when a result is too low for "Ready to book" and a new mock exists. The official AWS practice exam comes after mock 2. Each week shows about one optional lab, which is not part of the hours. |
+| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. Every plan has 4 mocks, and more when a result is too low for "Ready to book" and a new mock exists. The three official AWS tests are steps of the plan: the free question set after the lessons, the paid pretest after mock 1 and the paid practice exam after mock 2. Each paid test shows a free pretest of this site as the other option. With the tick "I do not want a paid subscription" only the free ones are left. Each week shows about one optional lab, which is not part of the hours. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
 | **Quiz** | Choose topic, number of questions, difficulty, and practice mode (feedback after each) or exam mode (feedback at the end). |
-| **Mock exam** | 65 questions, 90-minute timer, flag for review, question navigator, answers can be changed, auto-submit at time out, safe if I refresh the page. |
+| **Mock exam** | 65 questions, 90-minute timer, flag for review, question navigator, answers can be changed, auto-submit at time out, safe if I refresh the page. Also two free pretests of 65 questions, for learners who do not want to pay for the official AWS tests. They carry a disclaimer and never count towards readiness. |
 | **Compare** | Comparison tables for every set in "Commonly confused sets", each with the deciding clue and 3 test questions. |
 | **Services** | Every in-scope service: one-line purpose, when to use, when not to use, similar services, exam clue words. Search and filter. |
 | **Cheat sheets** | One printable page per domain, plus one for the whole exam. Print styles included. |
@@ -274,7 +275,7 @@ Several threads work on this repo at the same time, so the structure must preven
 | **Mistakes** | Every wrong or guessed answer with its fix. Retest with a different question on the same objective. |
 | **Labs** | Short hands-on exercises with a cost warning and clean-up steps. |
 | **Beyond** | Deeper topics, labelled **[BEYOND EXAM]**. Never used in mocks or readiness scores. |
-| **Progress** | Mastery map of all 69 objectives, scores over time, mock history, study streak, readiness gate checklist. |
+| **Progress** | Mastery map of all 69 objectives, scores over time, mock history, study streak, readiness gate checklist, and my results in the three official AWS tests. |
 | **Updates** | Exam guide version, date of the last check, detected changes, affected objectives, link to the GitHub issue. |
 | **Final 48 hours** | Top traps, all cheat sheets, my weakest cards, exam-day checklist. |
 | **Settings** | Start date, weekly hours, exam date (the same form as Plan), theme, export / import / reset progress. |
@@ -317,6 +318,7 @@ Make it installable on a phone and usable offline after the first visit. Fetch c
 | Flashcards | 4 per objective (276 or more) |
 | Practice questions | 5 per objective (345 or more) |
 | Mock exams | 6 x 65 = 390, never used anywhere else on the site |
+| Free pretests | 2 x 65 = 130, never used anywhere else on the site |
 | Diagnostic questions | 20 (4 / 5 / 5 / 3 / 3 by domain), never used anywhere else |
 | Service pages | Every in-scope service |
 | Comparisons | Every set in "Commonly confused sets" |
@@ -383,7 +385,7 @@ Show "Ready to book" only when all of these are true:
 - No domain below 85% when those 3 mocks are added together
 - Every objective taught and tested at least once
 - Every item in Mistakes answered correctly on a later retest
-- I have ticked "Passed an outside practice exam", ideally the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
+- I have ticked "Passed an outside practice exam", or entered a passed official practice exam in Progress. Our own free pretests never count here. Ideally it is the official one on AWS Skill Builder, because questions written by an AI can share its blind spots
 - No unread exam change that affects my exam date
 
 If something is missing, show exactly what.

@@ -178,8 +178,8 @@
         },
         {
           "id": "e",
-          "text": "Encrypt the trained model and give it to all customers",
-          "explanation": "Encryption protects the file, but the model could still repeat the details in an answer."
+          "text": "Encrypt the dataset with a key from AWS KMS and use it without changes",
+          "explanation": "Encryption protects the stored file, but the model would still learn the personal details."
         }
       ],
       "correct": [
@@ -222,8 +222,8 @@
         },
         {
           "id": "d",
-          "text": "A decision to publish the policy only after the first incident",
-          "explanation": "Employees need the rules before something happens."
+          "text": "A guardrail that blocks harmful content in the AI applications",
+          "explanation": "This controls prompts and responses. It does not keep a policy up to date."
         },
         {
           "id": "e",
@@ -336,7 +336,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A small company wants to summarize ordinary English emails. Three existing foundation models already produce good summaries in a test. An engineer suggests training an own model from the beginning for full control. What is the BEST recommendation?",
+      "stem": "A small company wants to summarize ordinary English emails. Three existing foundation models already produce good summaries in a test. An engineer suggests training a new model from the beginning for full control. What is the BEST recommendation?",
       "options": [
         {
           "id": "a",
@@ -345,7 +345,7 @@
         },
         {
           "id": "b",
-          "text": "Train an own model from the beginning",
+          "text": "Train a new model from the beginning",
           "explanation": "This costs far more, and the test shows no gap that it would close."
         },
         {
@@ -489,8 +489,8 @@
         },
         {
           "id": "e",
-          "text": "Hide the cost from the team until the end of the month",
-          "explanation": "This makes the problem larger."
+          "text": "Raise the temperature, so that the agent words its search in another way",
+          "explanation": "The agent would still not know when to stop, and its behavior would be harder to predict."
         }
       ],
       "correct": [
@@ -748,8 +748,8 @@
         },
         {
           "id": "c",
-          "text": "The account of the user is deleted from AWS Identity and Access Management (IAM).",
-          "explanation": "A guardrail evaluates content. It does not manage identities."
+          "text": "The user receives a response that the model wrote with a safer wording.",
+          "explanation": "The model does not answer a blocked prompt, so there is no response to change."
         },
         {
           "id": "d",
@@ -1001,8 +1001,8 @@
         },
         {
           "id": "b",
-          "text": "An instruction in the system prompt to forget old conversations",
-          "explanation": "The model does not control the files in Amazon S3."
+          "text": "S3 Versioning, so that the bucket keeps each older version",
+          "explanation": "This protects against accidental changes. It deletes nothing after one year."
         },
         {
           "id": "c",
@@ -1131,8 +1131,8 @@
       "options": [
         {
           "id": "a",
-          "text": "The names of the employees who will read the report",
-          "explanation": "Access to the report is a matter of permissions, not of the dataset."
+          "text": "A rating of each answer by an employee",
+          "explanation": "Ratings by people belong to a human evaluation. An automatic one calculates the scores."
         },
         {
           "id": "b",
@@ -1141,13 +1141,13 @@
         },
         {
           "id": "c",
-          "text": "The source code of the foundation model",
-          "explanation": "The evaluation calls the model. It does not need its code."
+          "text": "An embedding of each question",
+          "explanation": "Embeddings are used to search by meaning. This evaluation does not need them."
         },
         {
           "id": "d",
-          "text": "A photo of each person who asked a question",
-          "explanation": "This has no use for the evaluation and would be unnecessary personal data."
+          "text": "A system prompt for each question",
+          "explanation": "A system prompt gives the model instructions. It does not show whether an answer is correct."
         }
       ],
       "correct": [
@@ -1217,8 +1217,8 @@
       "options": [
         {
           "id": "a",
-          "text": "Publish only the name of the model and state that it makes no mistakes",
-          "explanation": "This gives no useful information, and no model is free of mistakes."
+          "text": "Publish the patient records after only the names are removed",
+          "explanation": "Other details, such as a rare illness and a date of birth, can still identify a person."
         },
         {
           "id": "b",
@@ -1368,7 +1368,7 @@
       "correct": [
         "a"
       ],
-      "clue": "Reports about AWS, and advice for the own account."
+      "clue": "Reports about AWS, and advice for the account of the company."
     },
     {
       "id": "P2-Q32",
@@ -1543,7 +1543,7 @@
         },
         {
           "id": "e",
-          "text": "The agent stores the password of each customer in its prompt.",
+          "text": "The agent reads its API keys from its system prompt.",
           "explanation": "Secrets do not belong in prompts, because they can appear in logs or outputs."
         }
       ],
@@ -1551,7 +1551,7 @@
         "a",
         "b"
       ],
-      "clue": "An own identity and only the needed rights."
+      "clue": "A separate identity and only the needed rights."
     },
     {
       "id": "P2-Q36",
@@ -1972,13 +1972,13 @@
         },
         {
           "id": "b",
-          "text": "A hallucination. The team should lower the temperature before it uses the file.",
-          "explanation": "A lower temperature does not remove harmful code from a file."
+          "text": "An exposure risk. The team should encrypt the file with its own key before its use.",
+          "explanation": "Encryption protects the file from other people. Harmful code inside it stays harmful."
         },
         {
           "id": "c",
-          "text": "A cost risk. The team should delete its budget alerts before it uses the file.",
-          "explanation": "Budget alerts are useful, and they have nothing to do with the origin of the file."
+          "text": "A prompt injection risk. The team should filter the prompts of users before their use.",
+          "explanation": "This is a useful control for user input, but it does not check a file from an unknown source."
         },
         {
           "id": "d",
@@ -2770,8 +2770,8 @@
         },
         {
           "id": "e",
-          "text": "Give all customers one shared account for the assistant",
-          "explanation": "The application could then no longer separate the rights of the customers."
+          "text": "Encrypt the vector database with a key from AWS KMS",
+          "explanation": "Encryption is useful, but the application itself can still read and show the data of every customer."
         }
       ],
       "correct": [
@@ -2800,7 +2800,7 @@
         {
           "id": "a",
           "text": "The assistant should have been trained from zero before the test.",
-          "explanation": "A test does not require an own model."
+          "explanation": "A test does not require a new model."
         },
         {
           "id": "b",
@@ -2809,8 +2809,8 @@
         },
         {
           "id": "c",
-          "text": "The volunteers should have seen the source code of the model.",
-          "explanation": "Users judge how useful the answers are. They do not need the code."
+          "text": "The assistant should have passed a public benchmark in the same week.",
+          "explanation": "A benchmark can add information, but it does not show what the later users need."
         },
         {
           "id": "d",

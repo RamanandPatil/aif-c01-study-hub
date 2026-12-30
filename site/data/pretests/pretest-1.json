@@ -1005,7 +1005,7 @@
         {
           "id": "d",
           "text": "The small model, because it meets the target with lower cost and latency",
-          "explanation": "The own test shows that the quality is enough. More size adds only cost and waiting time."
+          "explanation": "The test of the company shows that the quality is enough. More size adds only cost and waiting time."
         }
       ],
       "correct": [
@@ -1394,7 +1394,7 @@
         {
           "id": "d",
           "text": "People no longer need to evaluate the model with data from their own task.",
-          "explanation": "The own evaluation stays necessary for every model."
+          "explanation": "An evaluation with your own data stays necessary for every model."
         }
       ],
       "correct": [
