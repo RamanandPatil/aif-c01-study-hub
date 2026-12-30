@@ -51,4 +51,6 @@ These parts of `CONFIDENCE.md` and `PRETESTS.md` are replaced by this file.
 
 ## Requests
 
+Rules, decided by the site owner on 2026-12-30 for both hubs: 85% in each domain over the last 3 mocks together, and 40% review time in the plan (30% daily, 10% mixed quiz). This hub already has them. The CLF-C02 hub must change its two rules.
+
 For the CLF-C02 hub, to make it match: combine two devices on import, the lock and repair of damaged progress, stricter backup checks, the repair of a damaged place in a running mock, a limit of 5 years for plan dates (a year such as 9999 can freeze its page), matching button names, steps of Today that survive midnight, the stricter content security policy, the notice when the browser cannot save, the monthly link check, the browser tests in the Validate workflow.
