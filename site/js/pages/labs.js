@@ -22,7 +22,7 @@ export const labState = (lab, progress) => {
   const done = cleaned(lab, progress).length;
   return done === 0 ? 'none' : done === lab.cleanUp.length ? 'clean' : 'open';
 };
-export const isFree = (lab) => /^free\b/i.test(lab.costWarning);
+const isFree = (lab) => /^free\b/i.test(lab.costWarning);
 
 function tag(lab, progress) {
   const state = labState(lab, progress);

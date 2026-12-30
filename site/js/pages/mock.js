@@ -1,53 +1,79 @@
 // The mock exam: choose one, take it against the clock, then review it.
 //   #/mock             all mocks
 //   #/mock/1           the start page, or the exam itself while it runs
+//   #/mock/mini        a mini-mock: 20 practice questions in 28 minutes, new ones first
+//   #/mock/pretest-1   our free version of the AWS pretest. pretest-2: of the AWS practice exam
 //   #/mock/1/<time>    the report of one attempt. <time> is its start in milliseconds
-//   #/mock/pretest-1   a free pretest, with the same three pages. It never counts towards readiness
-//   #/mock/mini        the mini-mock, with the same three pages. Its rules are in core/mini.js
 //
 // The running exam lives in progress.mockInProgress:
 //   { mockId, startedAt, minutes, ids, seed, index, answers: {[id]: [optionId]}, flagged: [id],
-//     times: {[id]: milliseconds} }
+//     seconds: {[id]: time on screen} }
 // It is saved after every answer, so a refresh or a closed tab loses nothing. The clock
 // keeps running while the page is closed, as in the real exam.
-import { active, EXAM_IDS, indexSyllabus, loadExam, loadMock, loadPretest, loadQuestions, loadSyllabus, MOCK_NUMBERS, PRETEST_NUMBERS } from '../core/data.js';
-import { mainObjective } from '../core/ids.js';
-import { createStopwatch, paceReport, RUSHED_SECONDS, SLOW_FACTOR } from '../core/pace.js';
-import { MINI_ID, MINI_MINUTES, MINI_QUESTIONS, newMini, pickMini, submitMini } from '../core/mini.js';
-import { isPretest, OFFICIAL_URL, onlyFree, openTests, pretestTitle } from '../core/official.js';
-import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksStillNeeded } from '../core/readiness.js';
-import { recordAnswer } from '../core/review.js';
+import { active, FREE_TEST_NUMBERS, indexSyllabus, loadFreeTest, loadMock, loadQuestions, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
+import { domainOf, mainObjective } from '../core/ids.js';
+import { DISCLAIMER, OFFICIAL_TESTS } from '../core/official.js';
+import { DOMAIN_PASS, firstAttempts, MOCK_PASS, MOCK_QUESTIONS, mocksNeeded, mockTitle } from '../core/readiness.js';
+import { interleave, recordAnswer } from '../core/review.js';
 import {
-  answerState, clockText, isCorrect, mockDeadline, scoreQuestions, secondsLeft, shuffle, suggestReason,
+  answerState, clockText, isCorrect, mockDeadline, paceOfAttempt, scoreQuestions, secondsLeft, shuffle, SLOW_SECONDS, suggestReason,
 } from '../core/scoring.js';
 import { store } from '../core/store.js';
-import { clear, emptyState, h, icon, inline, notice, pageHeader } from '../core/ui.js';
-import { PLANNED_MOCKS } from './plan.js';
-import {
-  choice, choices, domainScores, findQuestions, loadForObjectives, questionReview, resultView, reviewFlags, save, seededRandom,
-} from './quiz.js';
+import { clear, emptyState, external, h, icon, inline, notice, pageHeader } from '../core/ui.js';
+import { MAIN_MOCKS } from './plan.js';
+import { choice, choices, domainScores, findQuestions, loadForObjectives, questionReview, reviewFlags, save, seededRandom } from './quiz.js';
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const showTime = (time) => new Date(time).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-export const mockTitle = (mockId) => (mockId === MINI_ID ? 'Mini-mock' : pretestTitle(mockId.replace(/^mock-/, 'Mock exam ')));
-/** 'mock-1' -> '1', 'pretest-1' -> 'pretest-1': the part of the address after #/mock/ */
-export const examSlug = (mockId) => mockId.replace(/^mock-/, '');
+export { mockTitle };
 /** The link to the report of a saved attempt. */
-export const reportHash = (attempt) => `#/mock/${examSlug(attempt.mockId)}/${Date.parse(attempt.startedAt)}`;
+export const reportHash = (attempt) => `#/mock/${attempt.mockId.replace(/^mock-/, '')}/${Date.parse(attempt.startedAt)}`;
+
+/** The page of a mock: '1', 'mini' or 'pretest-1'. */
+export const mockHash = (mockId) => `#/mock/${mockId.replace(/^mock-/, '')}`;
 
 // --- The attempt: no page code here -----------------------------------------------------
+
+/** A mini-mock has the pace of the exam: 90 minutes for 65 questions are 28 minutes for 20. */
+export const MINI = { id: 'mini', title: 'Mini-mock', minutes: 28 };
+
+/**
+ * The questions of a mini-mock: practice questions, never seen ones first, then the ones seen
+ * longest ago. It never takes a question of a full mock, so no first attempt is used up.
+ * @param quotas { [domain number]: how many }
+ */
+export function pickMini(pool, quotas, progress, random = Math.random) {
+  const last = {};
+  for (const { itemId, at } of progress.attempts) if (!(last[itemId] > at)) last[itemId] = at;
+  const picked = Object.entries(quotas).flatMap(([domain, count]) =>
+    shuffle(pool.filter((question) => domainOf(mainObjective(question)) === Number(domain)), random)
+      .sort((a, b) => (last[a.id] ?? '').localeCompare(last[b.id] ?? '')).slice(0, count));
+  return interleave(shuffle(picked, random));
+}
+
+/** Our own free version of an AWS test. It never counts towards readiness. */
+const isFree = (mockId) => FREE_TEST_NUMBERS.some((n) => mockId === `pretest-${n}`);
+
+/** The file of a mock. A mini-mock has no file: its questions are in the attempt. */
+async function fileOf({ mockId, ids }) {
+  if (isFree(mockId)) return loadFreeTest(mockId.replace('pretest-', ''));
+  if (mockId !== MINI.id) return loadMock(mockId.replace('mock-', ''));
+  const { found, errors } = await findQuestions(ids ?? []);
+  if (errors.length) throw errors[0];
+  return { ...MINI, complete: true, items: [...found.values()] };
+}
 
 export function newAttempt(mock, now = new Date()) {
   return {
     mockId: mock.id, startedAt: now.toISOString(), minutes: mock.minutes, ids: active(mock.items).map((q) => q.id),
-    seed: `${now.getTime()}-${Math.random()}`, index: 0, answers: {}, flagged: [], times: {},
+    seed: `${now.getTime()}-${Math.random()}`, index: 0, answers: {}, flagged: [], seconds: {},
   };
 }
 
 /** The running attempt, or null. A damaged one, for example from an edited backup, is null too. */
 export function runningAttempt(progress) {
   const attempt = progress.mockInProgress;
-  const usable = attempt && EXAM_IDS.includes(attempt.mockId) && !Number.isNaN(Date.parse(attempt.startedAt))
+  const usable = attempt && (attempt.mockId === MINI.id || isFree(attempt.mockId) || MOCK_NUMBERS.some((n) => attempt.mockId === `mock-${n}`)) && !Number.isNaN(Date.parse(attempt.startedAt))
     && attempt.minutes > 0 && Array.isArray(attempt.ids) && Array.isArray(attempt.flagged)
     && attempt.answers && Object.values(attempt.answers).every(Array.isArray);
   return usable ? attempt : null;
@@ -72,7 +98,7 @@ export function submitAttempt(progress, startedAt, items, now = new Date()) {
   const end = new Date(Math.min(Math.max(now.getTime(), Date.parse(startedAt)), deadline));
   const { correct, total, percent, byDomain } = scoreQuestions(questions, attempt.answers);
   for (const question of questions) {
-    recordAnswer(progress, { question, selected: attempt.answers[question.id] ?? [], confidence: null, source: 'mock' }, end);
+    recordAnswer(progress, { question, selected: attempt.answers[question.id] ?? [], confidence: null, source: attempt.mockId === MINI.id ? 'practice' : 'mock' }, end);
   }
   const { index, ...kept } = attempt;
   const result = { ...kept, submittedAt: end.toISOString(), timedOut: now.getTime() >= deadline, correct, total, percent, byDomain, reasons: {} };
@@ -85,26 +111,9 @@ export function submitAttempt(progress, startedAt, items, now = new Date()) {
 export async function settleExpired() {
   const attempt = runningAttempt(store.get());
   if (!attempt || secondsLeft(attempt) > 0) return null;
-  const { items } = await loadExam(attempt.mockId);
+  const { items } = await fileOf(attempt);
   let result = null;
   save((progress) => { result = submitAttempt(progress, attempt.startedAt, items); });
-  return result;
-}
-
-/** Every question of a mini-mock. Without all of them it cannot be marked, so a file that fails is an error. */
-async function miniQuestions(attempt) {
-  const { found, errors } = await findQuestions(attempt.ids);
-  if (errors.length) throw errors[0];
-  return questionsOf(attempt, [...found.values()]);
-}
-
-/** Like settleExpired(), for the mini-mock. */
-export async function settleMini() {
-  const attempt = store.get().miniInProgress;
-  if (!attempt || secondsLeft(attempt) > 0) return null;
-  const items = await miniQuestions(attempt);
-  let result = null;
-  save((progress) => { result = submitMini(progress, attempt.startedAt, items); });
   return result;
 }
 
@@ -114,8 +123,12 @@ export const REASONS = [
   ['gap', 'I did not know it'], ['misread', 'I misread the question'], ['confused', 'I confused two services or terms'], ['blank', 'I gave no answer'],
 ];
 
-/** 'Amazon Bedrock' -> 'Bedrock', so that it matches the short names used in options. */
-export const shortNames = (syllabus) => syllabus.inScopeServices.map((service) => service.name.replace(/^(Amazon|AWS) /, '').replace(/ \(.*\)$/, ''));
+/**
+ * The names that options use: 'Amazon Athena' -> 'Athena', and
+ * 'Amazon Simple Queue Service (Amazon SQS)' -> 'Simple Queue Service' and 'SQS'.
+ */
+export const shortNames = (syllabus) => syllabus.inScopeServices.flatMap(({ name }) =>
+  name.replace(/\)$/, '').split(' (').map((part) => part.replace(/^(Amazon|AWS) /, '')));
 
 /** Every wrong answer with its reason: what the learner chose, else the first guess of the site. */
 export function wrongAnswers(attempt, questions, serviceNames = []) {
@@ -131,20 +144,8 @@ export function mistakePattern(wrong) {
     .filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
 }
 
-/** The official AWS test that the plan has now: { test, onlyFree }, or null. `mocksTaken`: different mocks, not repeats. */
-export function officialStep(progress, mocksTaken) {
-  const test = openTests(progress).find(({ afterMocks }) => afterMocks > 0 && afterMocks <= mocksTaken);
-  return test ? { test, onlyFree: onlyFree(progress, test) } : null;
-}
-
-function officialAction({ test, onlyFree: free }) {
-  const own = pretestTitle(test.free);
-  if (free) return { text: `Take ${own} before your next mock. It takes the place of the paid ${test.title} of AWS in your plan.`, href: `#/mock/${test.free}`, link: `Open ${own}` };
-  return { text: `Take the ${test.title} on AWS Skill Builder before your next mock. It can show gaps that this site misses. It needs a paid subscription. ${own} of this site is the free way.`, href: OFFICIAL_URL, link: 'Open AWS Skill Builder' };
-}
-
 /** The three most useful next steps: [{ text, href, link }]. */
-export function nextActions({ attempt, wrong, objectives, nextMock = null, officialNext = null }) {
+export function nextActions({ attempt, wrong, objectives, nextMock = null }) {
   const actions = [];
   const missed = {};
   for (const { question } of wrong) missed[mainObjective(question)] = (missed[mainObjective(question)] ?? 0) + 1;
@@ -166,38 +167,13 @@ export function nextActions({ attempt, wrong, objectives, nextMock = null, offic
   if (n.confused >= 2) actions.push({ text: `You confused similar services or terms ${n.confused} times. Read what separates them.`, href: '#/compare', link: 'Open Compare' });
   if (n.misread >= 2) actions.push({ text: `You misread ${n.misread} questions. Read the last sentence first, and look for words such as MOST, LEAST and NOT.`, href: '#/quiz', link: 'Practise slowly' });
   if (wrong.length) actions.push({ text: 'Retest your mistakes. Each needs one correct answer to a different question.', href: '#/mistakes', link: 'Open Mistakes' });
-  const outside = officialNext && officialAction(officialNext);
-  if (outside) actions.push(outside);
   if (nextMock) actions.push({ text: `Take ${mockTitle(`mock-${nextMock}`)} when your mistakes are fixed.`, href: `#/mock/${nextMock}`, link: `Open mock ${nextMock}` });
   actions.push(
     { text: 'See what is still missing before you book the exam.', href: '#/progress', link: 'Open Progress' },
     { text: 'Keep your memory fresh with the reviews that are due.', href: '#/today', link: 'Open Today' },
     { text: 'Take a mixed quiz, so that no topic fades.', href: '#/quiz', link: 'Open Quiz' },
   );
-  const top = actions.slice(0, 3);
-  if (outside && !top.includes(outside)) top[2] = outside; // it has a fixed place in the plan, so it always shows
-  return top;
-}
-
-/** Which questions took too long. `heading`: 'h2' or 'h3'. */
-function paceSection(pace, heading) {
-  const title = h(heading, {}, 'Your pace');
-  if (!pace) return [title, h('p', {}, 'The time for each question was not measured in this attempt. It is measured in every new one.')];
-  const { target, limit, slow, slowSeconds, slowRight, rushed, unopened, secondsLeft: left } = pace;
-  const top = slow.slice(0, SLOW_SHOWN);
-  return [title,
-    slow.length
-      ? h('p', {}, `${count(slow.length, 'question')} took longer than ${clockText(limit)} minutes, ${SLOW_FACTOR} times your share of ${clockText(target)}.${slow.length > 1 ? ` Together: ${clockText(slowSeconds)} minutes, and ${slowRight} of ${slow.length} right.` : ''}`)
-      : h('p', { class: 'target' }, icon('check'), h('span', {}, `No question took too long. The limit here is ${clockText(limit)} minutes, ${SLOW_FACTOR} times your share of ${clockText(target)}.`)),
-    slow.length > 0 && h('ul', { class: 'pattern' }, top.map((row) => h('li', {},
-      h('strong', {}, clockText(row.seconds)), ` question ${row.number}, ${row.right ? 'right' : 'wrong'}`))),
-    slow.length > top.length && h('p', {}, `These are the ${top.length} longest.`),
-    slow.length > 0 && h('p', {}, 'After 2 minutes choose your best answer, flag the question and go on. Come back when every question has an answer.'),
-    unopened > 0 && h('p', {}, `You never opened ${count(unopened, 'question')}. Each one is a mark you could have guessed.`),
-    rushed > 0 && h('p', {}, `${count(rushed, 'wrong answer')} took less than ${RUSHED_SECONDS} seconds. Read the last sentence of the question twice before you choose.`),
-    left >= 60 && h('p', {}, `You had ${clockText(left)} minutes left at the end.${pace.rows.every((row) => row.right) ? '' : ' Use them for the questions that you flagged.'}`),
-    h('p', { class: 'soft' }, 'This is the time that a question was on the screen, all visits together. It does not include the list of all questions, or a locked phone.'),
-  ];
+  return actions.slice(0, 3);
 }
 
 // --- Page ----------------------------------------------------------------------------------
@@ -210,23 +186,33 @@ function flagIcon() {
   return svg;
 }
 
-const SLOW_SHOWN = 5;
 const ANNOUNCE = [30, 10, 5, 1]; // minutes left, for screen readers
 
-/** What runExam() needs to know: where the running attempt is saved, and how it is marked. */
-const FULL = { field: 'mockInProgress', submit: submitAttempt };
-const MINI = { field: 'miniInProgress', submit: submitMini };
-
 /** Runs the exam in `root`. Returns a function that stops the clock. */
-function runExam(root, { items, onEnd, kind = FULL }) {
-  const attempt = () => store.get()[kind.field];
-  const { startedAt, ids, seed } = attempt();
+function runExam(root, { items, onEnd }) {
+  const { startedAt, ids, seed } = runningAttempt(store.get());
   const questions = questionsOf({ ids }, items);
-  const isMine = (progress) => progress[kind.field]?.startedAt === startedAt;
-  let index = Math.min(Math.max(Math.trunc(attempt().index) || 0, 0), questions.length - 1);
+  const attempt = () => runningAttempt(store.get());
+  const isMine = (progress) => runningAttempt(progress)?.startedAt === startedAt;
+  let index = Math.min(Math.max(Math.trunc(Number(attempt().index)) || 0, 0), questions.length - 1); // a damaged place never stops the exam
   let ended = false;
   let announced = Infinity;
-  const watch = createStopwatch();
+
+  // Time on screen for each question. It is kept here, and saved together with the next change.
+  let since = null; // when the question on screen appeared, or came back
+  const spent = {};
+  function measure(goesOn) {
+    if (since !== null) spent[questions[index].id] = (spent[questions[index].id] ?? 0) + (Date.now() - since) / 1000;
+    since = goesOn && !document.hidden ? Date.now() : null;
+  }
+  /** Adds the measured time to the attempt. Call it inside a save. */
+  function addTimes(current) {
+    current.seconds ??= {};
+    for (const [id, seconds] of Object.entries(spent)) {
+      current.seconds[id] = Math.round(((current.seconds[id] ?? 0) + seconds) * 10) / 10;
+      delete spent[id];
+    }
+  }
 
   const time = h('span', { class: 'time', role: 'timer', 'aria-label': 'Time left' });
   const answered = h('span', { class: 'answered' });
@@ -239,37 +225,43 @@ function runExam(root, { items, onEnd, kind = FULL }) {
 
   function end() {
     if (ended) return;
-    watch.tick(!document.hidden);
     ended = true;
+    measure(false);
     stop();
-    save((progress) => { if (isMine(progress)) watch.saveTo(progress[kind.field]); kind.submit(progress, startedAt, items); });
+    save((progress) => {
+      if (isMine(progress)) addTimes(progress.mockInProgress);
+      submitAttempt(progress, startedAt, items);
+    });
     onEnd(startedAt);
   }
 
   /** Saves a change of the running attempt. After the deadline nothing can change. */
   function keep(change) {
     if (ended) return;
-    if (secondsLeft(attempt()) === 0) { end(); return; }
-    watch.tick(!document.hidden);
-    save((progress) => { if (isMine(progress)) { watch.saveTo(progress[kind.field]); change(progress[kind.field]); } });
+    const current = attempt();
+    if (!current) { ended = true; stop(); onEnd(startedAt); return; }
+    if (secondsLeft(current) === 0) { end(); return; }
+    measure(since !== null);
+    save((progress) => {
+      if (!isMine(progress)) return;
+      addTimes(progress.mockInProgress);
+      change(progress.mockInProgress);
+    });
     if (!ended) showAnswered();
   }
 
-  /** Saves the time of the question on the screen, before the page can close. */
-  function keepTime() {
-    watch.tick(!document.hidden);
-    if (!ended && watch.spent > 0 && secondsLeft(attempt()) > 0) keep(() => {});
-  }
-
   function showAnswered() {
-    const { answers } = attempt();
+    const current = attempt();
+    if (!current) return;
+    const { answers } = current;
     answered.textContent = `${questions.filter((q) => answerState(q, answers[q.id]) === 'full').length} of ${questions.length} answered`;
   }
 
   function tick() {
     if (ended) return;
-    watch.tick(!document.hidden);
-    const left = secondsLeft(attempt());
+    const current = attempt();
+    if (!current) { ended = true; stop(); onEnd(startedAt); return; }
+    const left = secondsLeft(current);
     time.textContent = clockText(left);
     time.classList.toggle('low', left <= 300);
     if (left === 0) { end(); return; }
@@ -288,6 +280,7 @@ function runExam(root, { items, onEnd, kind = FULL }) {
   }
 
   function go(next) {
+    measure(false);
     index = next;
     keep((current) => { current.index = next; });
     if (!ended) draw(true);
@@ -296,7 +289,6 @@ function runExam(root, { items, onEnd, kind = FULL }) {
   function draw(moveFocus) {
     const question = questions[index];
     const { answers, flagged } = attempt();
-    watch.show(question.id);
     const selected = answers[question.id] ?? [];
     const multiple = question.type === 'multiple-response';
     const last = index === questions.length - 1;
@@ -337,13 +329,16 @@ function runExam(root, { items, onEnd, kind = FULL }) {
       h('button', { type: 'submit', class: 'button' }, last ? 'Review and submit' : 'Next')),
     h('div', { class: 'row' }, flag));
     show(h('section', { class: 'player' }, heading, form), heading, moveFocus);
+    measure(true);
   }
 
   /** The navigator: every question with its state, and the only place to submit. */
   function overview() {
-    if (secondsLeft(attempt()) === 0) { end(); return; }
-    keepTime();
-    watch.show(null);
+    tick(); // ends the exam when the time is over or the attempt is gone
+    if (ended) return;
+    keep(() => {}); // saves the time on the question
+    if (ended) return;
+    since = null;
     const { answers, flagged } = attempt();
     overviewButton.hidden = true;
     const words = { empty: 'no answer', part: 'not finished', full: 'answered' };
@@ -383,10 +378,14 @@ function runExam(root, { items, onEnd, kind = FULL }) {
 
   // A sleeping tab runs no timers, so look at the clock again the moment it wakes up.
   const timer = setInterval(tick, 500);
-  const wake = () => { if (document.hidden) keepTime(); else tick(); };
+  const wake = () => { if (!document.hidden) tick(); };
+  const seen = () => { // a question is not on screen while the page is hidden
+    if (ended || !host.querySelector('.question')) return;
+    if (document.hidden) keep(() => {}); else measure(true);
+  };
+  document.addEventListener('visibilitychange', seen);
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('pageshow', wake);
-  window.addEventListener('pagehide', keepTime);
   window.addEventListener('focus', wake);
   const unsubscribe = store.subscribe((progress) => {
     if (!ended && !isMine(progress)) { ended = true; stop(); onEnd(startedAt); } // submitted or reset in another tab
@@ -394,74 +393,93 @@ function runExam(root, { items, onEnd, kind = FULL }) {
   function stop() {
     clearInterval(timer);
     document.removeEventListener('visibilitychange', wake);
+    document.removeEventListener('visibilitychange', seen);
     window.removeEventListener('pageshow', wake);
-    window.removeEventListener('pagehide', keepTime);
     window.removeEventListener('focus', wake);
     unsubscribe();
   }
   showAnswered();
   draw(false);
   tick();
-  return () => { keepTime(); stop(); };
+  return stop;
 }
 
 function runningNotice(running) {
   return notice('info', h('span', {}, `${mockTitle(running.mockId)} is running, with ${clockText(secondsLeft(running))} left. `,
-    h('a', { href: `#/mock/${examSlug(running.mockId)}` }, 'Go back to it'), '.'));
+    h('a', { href: mockHash(running.mockId) }, 'Go back to it'), '.'));
 }
 
-/** The one exam whose clock runs now, or null. Only one can run at a time. */
-const anyRunning = (progress) => runningAttempt(progress) ?? progress.miniInProgress;
+/** Where the time went, or a line that says it was not measured. */
+function paceSection(attempt, questions) {
+  const pace = paceOfAttempt(attempt, Object.fromEntries(questions.map((question) => [question.id, isCorrect(question, attempt.answers?.[question.id])])));
+  const heading = h('h2', {}, 'Your pace');
+  if (!pace) return [heading, h('p', {}, 'Not measured in this attempt.')];
+  const { median, slow, slowRight } = pace;
+  const byId = new Map(questions.map((question, i) => [question.id, { question, number: i + 1 }]));
+  return [heading,
+    h('p', {}, `Half of the questions took you ${clockText(median)} or less. The exam gives about 1:23 for each one.`),
+    slow.length ? h('p', {}, `${count(slow.length, 'question')} took longer than ${SLOW_SECONDS / 60} minutes, and you got ${slowRight} of them right. In the exam, choose your best answer after about 2 minutes, flag it and go on.`)
+      : h('p', {}, `No question took longer than ${SLOW_SECONDS / 60} minutes. Your pace fits the exam.`),
+    slow.length > 0 && h('ol', { class: 'slow' }, slow.slice(0, SHOWN_SLOW).map(({ id, seconds, right }) => h('li', {},
+      icon(right ? 'check' : 'cross'),
+      h('span', {}, h('strong', {}, clockText(seconds)), ` ${right ? 'Correct' : 'Wrong'}, question ${byId.get(id).number}: `, inline(byId.get(id).question.stem))))),
+    slow.length > SHOWN_SLOW && h('p', { class: 'soft' }, `And ${slow.length - SHOWN_SLOW} more. Every question below shows its time.`),
+  ].filter(Boolean);
+}
+const SHOWN_SLOW = 5;
 
 const attemptsOf = (progress, mockId) => progress.mocks.filter((mock) => mock.mockId === mockId)
   .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
 
-/** The site owner chose this wording (30 December 2026). Do not change it without their yes. */
-export const PRETEST_NOTICE = 'This is not an official AWS test. It was built by the site owner with the help of AI, and it reflects our own opinion of what the exam covers. The real test can be different, and a good score here does not guarantee a pass.';
-
 async function listPage(root, page) {
-  const [files, pretests] = await Promise.all([Promise.allSettled(MOCK_NUMBERS.map(loadMock)), Promise.allSettled(PRETEST_NUMBERS.map(loadPretest))]);
+  const files = await Promise.allSettled(MOCK_NUMBERS.map(loadMock));
   const progress = store.get();
-  const running = anyRunning(progress);
-  const mini = progress.minis.at(-1);
+  const running = runningAttempt(progress);
   root.append(pageHeader(page.title, page.about), ...(running ? [runningNotice(running)] : []),
-    h('ul', { class: 'mocks' }, h('li', {}, h('h2', {}, 'Mini-mock'),
-      h('p', {}, `${MINI_QUESTIONS} practice questions in ${MINI_MINUTES} minutes. It uses no question of a full mock. ${mini ? `Last score: ${mini.percent}% on ${showTime(mini.submittedAt)}.` : 'Not taken yet.'}`),
-      h('div', { class: 'row' },
-        h('a', { class: 'button', href: `#/mock/${MINI_ID}`, 'aria-label': 'Open the mini-mock' }, 'Open'),
-        mini && h('a', { class: 'button button-quiet', href: reportHash(mini), 'aria-label': 'Last report of the mini-mock' }, 'Last report'))),
-    MOCK_NUMBERS.map((number, i) => examRow(`mock-${number}`, files[i], progress))),
-    h('section', { 'aria-labelledby': 'pretests-title' },
-      h('h2', { id: 'pretests-title' }, 'Free pretests'),
-      h('p', {}, 'Two more full tests, for learners who do not want to pay for the official AWS pretest and the official AWS practice exam. All questions are new.'),
-      notice('info', PRETEST_NOTICE),
-      h('ul', { class: 'mocks' }, PRETEST_NUMBERS.map((number, i) => examRow(`pretest-${number}`, pretests[i], progress))),
-      h('p', {}, h('a', { class: 'link-row', href: '#/progress/official' }, 'See the official AWS tests, and enter your results'))),
+    h('ul', { class: 'mocks' }, MOCK_NUMBERS.map((number, i) => {
+      const { status, value: file, reason } = files[i];
+      const past = attemptsOf(progress, `mock-${number}`);
+      const title = h('h2', {}, `Mock exam ${number}`);
+      if (status === 'rejected') return h('li', {}, title, notice('warning', reason.userMessage ?? 'This mock could not load.'));
+      return h('li', {}, title,
+        h('p', {}, past.length ? `First attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.${past.length > 1 ? ` ${count(past.length - 1, 'repeat')}.` : ''}`
+          : file.complete ? 'Not taken yet.' : `Not ready yet: ${active(file.items).length} of ${MOCK_QUESTIONS} questions are written.`),
+        h('div', { class: 'row' },
+          file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${number}`, 'aria-label': `${past.length ? 'Repeat' : 'Open'} mock exam ${number}` }, past.length ? 'Repeat' : 'Open'),
+          past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of mock exam ${number}` }, 'Last report')));
+    })),
+    h('p', {}, 'Mock exams 5 and 6 are a reserve. You need them only when the first four do not give you three good results in a row.'),
+    freeSection(progress),
+    h('section', { class: 'mini' }, h('h2', {}, MINI.title),
+      h('p', {}, '20 practice questions in 28 minutes, at exam speed. Take it as often as you like: it never uses questions of a full mock, and it does not count towards readiness.'),
+      h('div', { class: 'row' }, h('a', { class: 'button button-quiet', href: mockHash(MINI.id) }, 'Open the mini-mock'))),
     h('p', {}, h('a', { class: 'link-row', href: '#/progress' }, 'See your mock history and what is missing before you book')));
 }
 
-/** One exam in the list: a mock or a free pretest. */
-function examRow(id, { status, value: file, reason }, progress) {
-  const past = attemptsOf(progress, id);
-  const name = mockTitle(id);
-  const spoken = isPretest(id) ? name.toLowerCase() : name.replace('Mock', 'mock');
-  const title = h(isPretest(id) ? 'h3' : 'h2', {}, name);
-  if (status === 'rejected') return h('li', {}, title, notice('warning', reason.userMessage ?? 'This mock could not load.'));
-  return h('li', {}, title,
-    h('p', {}, past.length ? `First attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.${past.length > 1 ? ` ${count(past.length - 1, 'repeat')}.` : ''}`
-      : file.complete ? 'Not taken yet.' : `Not ready yet: ${active(file.items).length} of ${MOCK_QUESTIONS} questions are written.`),
-    h('div', { class: 'row' },
-      file.complete && h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: `#/mock/${examSlug(id)}`, 'aria-label': `${past.length ? 'Repeat' : 'Open'} ${spoken}` }, past.length ? 'Repeat' : 'Open'),
-      past.length > 0 && past[0].startedAt && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of ${spoken}` }, 'Last report')));
+/** Each paid AWS test next to our free version, so that the learner can choose. */
+function freeSection(progress) {
+  return h('section', { class: 'free-tests' }, h('h2', {}, 'AWS pretest and practice exam, or our free versions'),
+    h('p', {}, 'AWS has two full tests for this exam. They need a paid AWS Skill Builder subscription. Without it, take the free versions that we built. You can also take both.'),
+    notice('warning', DISCLAIMER),
+    h('ul', { class: 'mocks' }, OFFICIAL_TESTS.filter(({ free }) => free).map(({ title, url, free }) => {
+      const past = attemptsOf(progress, free);
+      return h('li', {}, h('h3', {}, title),
+        h('p', {}, past.length ? `Free version, first attempt: ${past[0].percent}% on ${showTime(past[0].submittedAt)}.` : `${MOCK_QUESTIONS} questions in 90 minutes, in both versions.`),
+        h('div', { class: 'row' },
+          h('a', { class: `button${past.length ? ' button-quiet' : ''}`, href: mockHash(free) }, `${past.length ? 'Repeat' : 'Open'} the ${mockTitle(free).toLowerCase()}`),
+          past.length > 0 && h('a', { class: 'button button-quiet', href: reportHash(past.at(-1)), 'aria-label': `Last report of the ${mockTitle(free).toLowerCase()}` }, 'Last report'),
+          external(url, `Official ${title.toLowerCase()} on AWS (paid)`)));
+    })),
+    h('p', {}, h('a', { class: 'link-row', href: '#/progress/official' }, 'Enter an official result, or choose the free versions for your plan')));
 }
 
 function startPage(root, { file, onStart }) {
-  const free = isPretest(file.id);
+  const free = isFree(file.id);
   const past = attemptsOf(store.get(), file.id);
-  const running = anyRunning(store.get());
+  const running = runningAttempt(store.get());
   root.append(pageHeader(file.title),
     ...(running ? [runningNotice(running)] : []),
-    ...(past.length ? [notice('info', h('span', {}, `You took this ${free ? 'pretest' : 'mock'} ${count(past.length, 'time')}. ${free ? 'A repeat says little, because you remember the questions.' : 'A repeat does not count towards readiness, because you remember the questions.'} `,
+    ...(past.length ? [notice('info', h('span', {}, `You took this ${free ? 'test' : 'mock'} ${count(past.length, 'time')}. ${free ? 'The first score is the honest one' : 'A repeat does not count towards readiness'}, because you remember the questions. `,
       past.at(-1).startedAt && h('a', { href: reportHash(past.at(-1)) }, 'See the last report')))] : []));
   if (!file.complete || !active(file.items).length) {
     root.append(emptyState({
@@ -470,16 +488,49 @@ function startPage(root, { file, onStart }) {
     }));
     return;
   }
+  if (free) root.append(notice('warning', DISCLAIMER));
   root.append(
-    ...(free ? [notice('warning', PRETEST_NOTICE)] : []),
     h('ul', {},
       h('li', {}, `${count(active(file.items).length, 'question')} in ${file.minutes} minutes. You see no feedback until the end.`),
       h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
       h('li', {}, 'You can move freely, change answers and flag questions. Everything is saved after each tap.'),
       h('li', {}, 'A blank counts as wrong. There is no penalty for a guess.'),
-      free && h('li', {}, 'It does not count towards "Ready to book". It is a check with new questions, in place of a paid AWS test.'),
-      !free && !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain over your last 3 mocks.`)),
-    ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat ${free ? 'the pretest' : mockTitle(file.id).replace('Mock', 'mock')}` : free ? 'Start the pretest' : 'Start the exam')]));
+      free ? h('li', {}, 'The questions are used nowhere else on this site. The score does not count towards readiness.')
+        : !past.length && h('li', {}, `Only this first attempt counts towards readiness. The target is ${MOCK_PASS}%, and ${DOMAIN_PASS}% in each domain over your last 3 mocks.`)),
+    ...(running ? [] : [h('button', { type: 'button', class: 'button', onclick: onStart }, past.length ? `Repeat ${free ? 'the ' : ''}${mockTitle(file.id).toLowerCase()}` : 'Start the exam')]));
+}
+
+/** The start page of a mini-mock. The questions are chosen when it starts. */
+function miniPage(root, syllabus, onStart) {
+  const running = runningAttempt(store.get());
+  const past = attemptsOf(store.get(), MINI.id);
+  const status = h('p', { role: 'status' });
+  const quotas = Object.fromEntries(syllabus.domains.map((domain) => [domain.id.slice(1), domain.diagnosticQuestions]));
+  const total = Object.values(quotas).reduce((sum, n) => sum + n, 0);
+  const button = h('button', {
+    type: 'button', class: 'button',
+    async onclick() {
+      button.disabled = true;
+      status.textContent = 'Loading questions…';
+      try {
+        const pool = await loadForObjectives(loadQuestions, indexSyllabus(syllabus).objectives.map(({ id }) => id));
+        if (status.isConnected) onStart(pickMini(pool, quotas, store.get()));
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.userMessage ?? 'The mini-mock could not start. Try again.';
+        button.disabled = false;
+      }
+    },
+  }, 'Start the mini-mock');
+  root.append(...[pageHeader(MINI.title),
+    running && runningNotice(running),
+    h('ul', {},
+      h('li', {}, `${total} questions in ${MINI.minutes} minutes: the speed of the real exam, and the same share of each domain.`),
+      h('li', {}, 'They are practice questions from the whole exam, also from lessons you have not done. New ones come first.'),
+      h('li', {}, h('strong', {}, 'The clock never stops'), ', and you see no feedback until the end.'),
+      h('li', {}, 'It is training for speed. It does not count towards readiness, and no full mock is used up.')),
+    past.length > 0 && h('p', {}, `You took ${count(past.length, 'mini-mock')}. The last score: ${past.at(-1).percent}%. `, h('a', { href: reportHash(past.at(-1)) }, 'See the last report'), '.'),
+    !running && button, status].filter(Boolean));
 }
 
 async function reportPage(root, { file, time, syllabus }) {
@@ -497,14 +548,11 @@ async function reportPage(root, { file, time, syllabus }) {
   const { objectives } = indexSyllabus(syllabus);
   const names = shortNames(syllabus);
   const counts = firstAttempts(store.get().mocks).includes(attempt);
-  const taken = new Set(store.get().mocks.map((mock) => mock.mockId).filter((id) => !isPretest(id)));
-  // Mocks after the planned ones are a reserve: suggest one only when it is needed.
-  const reserveNeeded = mocksStillNeeded(store.get().mocks) > 0;
-  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= PLANNED_MOCKS || reserveNeeded)) ?? null;
-  const officialNext = officialStep(store.get(), taken.size);
-  const seconds = attempt.startedAt
-    ? Math.max(0, Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000))
-    : null;
+  const taken = new Set(store.get().mocks.map((mock) => mock.mockId));
+  // Mocks after the main ones are a reserve: suggest one only when it is needed.
+  const reserveNeeded = mocksNeeded(firstAttempts(store.get().mocks), syllabus.domains.map((domain) => Number(domain.id.slice(1)))) > 0;
+  const nextMock = MOCK_NUMBERS.find((n) => !taken.has(`mock-${n}`) && (n <= MAIN_MOCKS || reserveNeeded)) ?? null;
+  const seconds = Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000);
   const missing = (attempt.total ?? questions.length) - questions.length;
   const summary = h('div', {});
 
@@ -519,17 +567,15 @@ async function reportPage(root, { file, time, syllabus }) {
         h('p', { class: 'soft' }, 'The site makes a first guess. Correct it below each wrong answer, because only you know the reason.'),
       ] : []),
       h('h2', {}, 'Your next three actions'),
-      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock, officialNext }).map(({ text, href, link }) =>
-        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href, rel: 'noopener' }, link)))));
+      h('ol', { class: 'actions' }, nextActions({ attempt: now, wrong, objectives, nextMock }).map(({ text, href, link }) =>
+        h('li', {}, h('p', {}, text), h('a', { class: 'link-row', href }, link)))));
   }
   drawSummary();
 
   const list = h('div', {});
   const right = (question) => isCorrect(question, attempt.answers?.[question.id]);
   const isFlagged = (question) => attempt.flagged?.includes(question.id) ?? false;
-  const pace = paceReport(attempt, questions);
-  const slowIds = new Set(pace?.slow.map((row) => row.id));
-  const filters = { wrong: (q) => !right(q), flagged: isFlagged, slow: (q) => slowIds.has(q.id), all: () => true };
+  const filters = { wrong: (q) => !right(q), flagged: isFlagged, all: () => true };
   const size = (filter) => questions.filter(filters[filter]).length;
   function reviewOf(question) {
     const selected = attempt.answers?.[question.id] ?? [];
@@ -554,105 +600,31 @@ async function reportPage(root, { file, time, syllabus }) {
         // 65 full explanations at once are slow on a phone, so each is built when it opens.
         ontoggle(event) { if (event.target === event.currentTarget && event.target.open && event.target.children.length === 1) event.target.append(reviewOf(question)); },
       }, h('summary', {}, icon(right(question) ? 'check' : 'cross'),
-        h('span', {}, `${i + 1}. ${label}${isFlagged(question) ? ', flagged' : ''}${pace?.rows[i].seconds ? `, ${clockText(pace.rows[i].seconds)}` : ''}: `, inline(question.stem))));
+        h('span', {}, `${i + 1}. ${label}${attempt.seconds?.[question.id] ? `, ${clockText(Math.round(attempt.seconds[question.id]))}` : ''}${isFlagged(question) ? ', flagged' : ''}: `, inline(question.stem))));
     }));
     if (!list.children.length) list.append(h('p', {}, 'None.'));
   }
   const start = size('wrong') ? 'wrong' : 'all';
-  const filter = choices('Show', 'filter', [['wrong', `Wrong (${size('wrong')})`], ['flagged', `Flagged (${size('flagged')})`], ...(slowIds.size ? [['slow', `Slow (${slowIds.size})`]] : []), ['all', `All (${size('all')})`]], start, 'choices-row');
+  const filter = choices('Show', 'filter', [['wrong', `Wrong (${size('wrong')})`], ['flagged', `Flagged (${size('flagged')})`], ['all', `All (${size('all')})`]], start, 'choices-row');
   filter.addEventListener('change', (event) => drawList(event.target.value));
   drawList(start);
 
   root.append(pageHeader(`${file.title}: report`, `Taken on ${showTime(attempt.startedAt)}.`),
     ...(attempt.timedOut ? [notice('info', 'The time ran out, so your answers were submitted for you.')] : []),
-    ...(isPretest(file.id) ? [notice('info', PRETEST_NOTICE)] : []),
     h('p', { class: 'score' }, h('strong', {}, `${attempt.correct} of ${attempt.total}`), ` correct (${attempt.percent}%)`),
     h('p', { class: 'target' }, icon(attempt.percent >= MOCK_PASS ? 'check' : 'info'),
       h('span', {}, attempt.percent >= MOCK_PASS ? `You reached the ${MOCK_PASS}% target of this site.` : `The target of this site is ${MOCK_PASS}%.`,
-        counts ? '' : isPretest(file.id) ? ' A free pretest never counts towards readiness.' : ' This attempt does not count towards readiness, because only a full first attempt does.')),
-    ...(seconds !== null ? [h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`)] : []),
+        counts ? '' : isFree(file.id) ? ' The free tests do not count towards readiness.' : ' This attempt does not count towards readiness, because only a full first attempt does.')),
+    ...(isFree(file.id) ? [notice('warning', DISCLAIMER)] : []),
+    h('p', {}, `Time used: ${clockText(seconds)} of ${clockText((attempt.minutes ?? file.minutes) * 60)} minutes${questions.length ? `, about ${Math.round(seconds / questions.length)} seconds for each question` : ''}.`),
     h('p', { class: 'soft' }, 'This is a raw percentage. AWS does not publish how marks become the scaled score of 100 to 1,000, so it is not converted.'),
     h('h2', {}, 'Score by domain'), domainScores(attempt.byDomain ?? {}, syllabus),
-    h('section', {}, paceSection(pace, 'h2')),
+    ...paceSection(attempt, questions),
     summary,
     h('h2', { class: 'explained-title' }, 'Every question explained'),
     ...(missing > 0 ? [notice('warning', `${count(missing, 'question')} of this attempt ${missing === 1 ? 'is' : 'are'} no longer on the site.`)] : []),
     filter, list,
     h('p', {}, h('a', { class: 'link-row', href: '#/mock' }, 'Back to all mocks')));
-}
-
-// --- Mini-mock --------------------------------------------------------------------------------
-
-function miniStartPage(root, { syllabus, isCurrent, onStart }) {
-  const running = anyRunning(store.get());
-  const problem = h('p', { class: 'form-problem', role: 'alert' });
-  const start = h('button', {
-    type: 'button', class: 'button',
-    async onclick() {
-      start.disabled = true;
-      problem.textContent = '';
-      try {
-        const pool = await loadForObjectives(loadQuestions, indexSyllabus(syllabus).objectives.map(({ id }) => id));
-        if (!isCurrent()) return;
-        const questions = pickMini(pool, syllabus.domains, store.get().attempts);
-        save((progress) => { if (!anyRunning(progress)) progress.miniInProgress = newMini(questions, progress.attempts); });
-        await onStart();
-      } catch (error) {
-        console.error(error);
-        problem.textContent = error.userMessage ?? 'The mini-mock could not start. Try again.';
-      }
-      start.disabled = false;
-    },
-  }, 'Start the mini-mock');
-  root.append(pageHeader('Mini-mock', 'Practise the speed of the exam without using up a full mock.'),
-    ...(running ? [runningNotice(running)] : []),
-    h('ul', {},
-      h('li', {}, `${MINI_QUESTIONS} questions in ${MINI_MINUTES} minutes, split over the 5 domains like the exam. You see no feedback until the end.`),
-      h('li', {}, h('strong', {}, 'The clock never stops'), ', also when you lock the phone or close the page. At the end your answers are submitted for you.'),
-      h('li', {}, 'The questions come from the practice set. New ones come first, then the ones you saw longest ago.'),
-      h('li', {}, 'It does not count as a mock for readiness. Wrong answers go to Mistakes, as in a quiz.'),
-      h('li', {}, 'Topics that you did not study yet are in it too, so it helps most when you have finished most lessons.')),
-    ...(running ? [] : [start, problem]));
-}
-
-/** One paragraph for each fact about the time and the questions of a mini-mock. */
-function miniFacts(attempt, minis) {
-  const seconds = Math.max(0, Math.round((Date.parse(attempt.submittedAt) - Date.parse(attempt.startedAt)) / 1000));
-  const target = Math.round((attempt.minutes * 60) / attempt.total);
-  const scores = minis.filter((mini) => mini.submittedAt <= attempt.submittedAt).slice(-5).map((mini) => `${mini.percent}%`);
-  return [
-    h('p', {}, `Time used: ${clockText(seconds)} of ${clockText(attempt.minutes * 60)} minutes, about ${Math.round(seconds / attempt.total)} seconds for each question. The exam gives you about ${target}.`),
-    attempt.seenBefore > 0 && h('p', {}, `You saw ${attempt.seenBefore} of the ${attempt.total} questions before, so the score can be a little too high.`),
-    scores.length > 1 && h('p', {}, `Your last mini-mocks, oldest first: ${scores.join(', ')}.`),
-    h('p', { class: 'soft' }, `Aim for ${MOCK_PASS}%, as in a full mock. With ${attempt.total} questions one answer changes the score by ${Math.round(100 / attempt.total)} points, so look at several results. This score does not count towards readiness.`),
-  ];
-}
-
-async function miniReportPage(root, { time, syllabus }) {
-  const { minis } = store.get();
-  const attempt = minis.find((mini) => Date.parse(mini.startedAt) === time);
-  if (!attempt) {
-    root.append(pageHeader('Mini-mock'), emptyState({
-      title: 'This report is not on this device', message: 'Reports stay in the browser where you took the exam, unless you import a backup.',
-      action: h('a', { class: 'button', href: '#/mock' }, 'See all mocks'),
-    }));
-    return;
-  }
-  const [questions, flags] = await Promise.all([miniQuestions(attempt), reviewFlags()]);
-  const { correct, total, percent, byDomain, answers, seed } = attempt;
-  root.append(pageHeader('Mini-mock: report', `Taken on ${showTime(attempt.startedAt)}.`),
-    ...(attempt.timedOut ? [notice('info', 'The time ran out, so your answers were submitted for you.')] : []),
-    resultView({
-      questions, session: { seed }, answers: Object.fromEntries(questions.map(({ id }) => [id, { selected: answers[id] ?? [], confidence: null }])),
-      score: { correct, total, percent, byDomain, results: scoreQuestions(questions, answers).results },
-    }, {
-      title: 'Your result', syllabus, flags, message: [...miniFacts(attempt, minis), paceSection(paceReport(attempt, questions), 'h3')],
-      actions: [
-        h('a', { class: 'button', href: '#/mistakes' }, 'Open Mistakes'),
-        h('a', { class: 'button button-quiet', href: `#/mock/${MINI_ID}` }, 'Take another mini-mock'),
-        h('a', { class: 'button button-quiet', href: '#/mock' }, 'Back to all mocks'),
-      ],
-    }));
 }
 
 export async function render(root, { page, params, isCurrent }) {
@@ -661,44 +633,21 @@ export async function render(root, { page, params, isCurrent }) {
   if (!isCurrent()) return undefined;
   if (settled && location.hash !== reportHash(settled)) { open(settled.startedAt, settled.mockId); return undefined; }
 
-  if (params[0] === MINI_ID) {
-    const [settledMini, syllabus] = await Promise.all([settleMini(), loadSyllabus()]);
-    if (!isCurrent()) return undefined;
-    if (settledMini && location.hash !== reportHash(settledMini)) { open(settledMini.startedAt, MINI_ID); return undefined; }
-    if (params[1]) { await miniReportPage(root, { time: Number(params[1]), syllabus }); return undefined; }
-    let stopMini = () => {};
-    const run = async () => {
-      const running = store.get().miniInProgress;
-      if (!running) { location.replace('#/mock'); return; } // another exam was started in another tab
-      const items = await miniQuestions(running);
-      if (!isCurrent()) return;
-      stopMini = runExam(root, {
-        items, kind: MINI,
-        onEnd(startedAt) {
-          if (store.get().minis.some((mini) => mini.startedAt === startedAt)) open(startedAt, MINI_ID); else location.replace('#/mock');
-        },
-      });
-    };
-    if (store.get().miniInProgress) await run();
-    else {
-      miniStartPage(root, {
-        syllabus, isCurrent,
-        async onStart() { await run(); window.scrollTo(0, 0); root.querySelector('.player h2')?.focus({ preventScroll: true }); },
-      });
-    }
-    return () => stopMini();
-  }
-
   if (!params.length) { await listPage(root, page); return undefined; }
-  const examId = EXAM_IDS.find((id) => examSlug(id) === params[0]);
-  if (!examId) {
+  const mini = params[0] === MINI.id;
+  const number = MOCK_NUMBERS.find((n) => String(n) === params[0]);
+  const free = isFree(params[0]);
+  if (!number && !mini && !free) {
     root.append(emptyState({ title: 'There is no such mock', action: h('a', { class: 'button', href: '#/mock' }, 'See all mocks') }));
     root.prepend(h('h1', {}, page.title));
     return undefined;
   }
-  const [file, syllabus] = await Promise.all([loadExam(examId), loadSyllabus()]);
+  const time = params[1] ? Number(params[1]) : null;
+  const wanted = time === null ? runningAttempt(store.get()) : store.get().mocks.find((mock) => mock.mockId === MINI.id && Date.parse(mock.startedAt) === time);
+  const [file, syllabus] = await Promise.all([
+    mini ? fileOf({ mockId: MINI.id, ids: wanted?.mockId === MINI.id ? wanted.ids : [] }) : free ? fileOf({ mockId: params[0] }) : loadMock(number), loadSyllabus()]);
   if (!isCurrent()) return undefined;
-  if (params[1]) { await reportPage(root, { file, time: Number(params[1]), syllabus }); return undefined; }
+  if (time !== null) { await reportPage(root, { file, time, syllabus }); return undefined; }
 
   let stop = () => {};
   const exam = () => {
@@ -711,18 +660,19 @@ export async function render(root, { page, params, isCurrent }) {
     });
   };
   const running = runningAttempt(store.get());
+  const begin = () => {
+    save((progress) => { if (!runningAttempt(progress)) progress.mockInProgress = newAttempt(file); });
+    const mine = runningAttempt(store.get());
+    if (mine?.mockId !== file.id) { location.replace('#/mock'); return; } // another mock was started in another tab
+    exam();
+    window.scrollTo(0, 0);
+    root.querySelector('h2')?.focus({ preventScroll: true });
+  };
   if (running?.mockId === file.id && questionsOf(running, file.items).length) exam();
+  else if (mini) miniPage(root, syllabus, (questions) => { file.items = questions; begin(); });
   else {
     startPage(root, {
-      file,
-      onStart() {
-        save((progress) => { if (!anyRunning(progress)) progress.mockInProgress = newAttempt(file); });
-        const mine = runningAttempt(store.get());
-        if (mine?.mockId !== file.id) { location.replace('#/mock'); return; } // another mock was started in another tab
-        exam();
-        window.scrollTo(0, 0);
-        root.querySelector('h2')?.focus({ preventScroll: true });
-      },
+      file, onStart: begin,
     });
   }
   return () => stop();

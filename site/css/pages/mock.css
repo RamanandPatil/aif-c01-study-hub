@@ -46,6 +46,15 @@ html:has(.page-mock .exam-bar) { scroll-padding-top: 132px; }
 .page-mock .target .icon { margin-top: .2em; }
 .page-mock .pattern { list-style: none; padding: 0; }
 .page-mock .pattern strong { display: inline-block; min-width: 2.25rem; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.page-mock .slow { list-style: none; padding: 0; }
+.page-mock .slow li { display: flex; gap: .625rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.page-mock .slow .icon { flex: none; margin-top: .2em; }
 .page-mock .actions li { padding: .25rem 0 .25rem .25rem; }
 .page-mock .actions p { margin: 0; }
 @media (min-width: 60rem) { .page-mock .exam-bar { margin-inline: 0; padding-inline: 0; } }
+@media (forced-colors: active) {
+  .page-mock .navigator .bubble[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .page-mock .flag-button[aria-pressed="true"] { border: 3px solid Highlight; }
+}
+.page-mock .free-tests .row { align-items: center; margin-top: .5rem; }
+.page-mock .free-tests h3 { margin: 0; }

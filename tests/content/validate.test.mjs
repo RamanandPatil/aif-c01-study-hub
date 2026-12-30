@@ -28,18 +28,18 @@ test('the real content is valid', () => {
   assert.deepEqual(validateData(realFiles()).errors, []);
 });
 
-test('no mock question has the words of another question in a different order', () => {
+test('no test question has the words of another question in a different order', () => {
   const files = realFiles();
   const items = Object.entries(files).flatMap(([path, file]) => {
     if (path.startsWith('lessons/')) return file.items.flatMap((entry) => entry.check);
     if (path === 'comparisons.json') return file.items.flatMap((entry) => entry.questions);
-    return /^(questions|mocks)\/|^diagnostic/.test(path) ? file.items : [];
+    return /^(questions|mocks|pretests|domain-tests)\/|^diagnostic/.test(path) ? file.items : [];
   }).filter((item) => !item.retired);
   assert.ok(items.length > 1000);
   const words = (text) => [...new Set(text.toLowerCase().match(/[a-z0-9]+/g))].sort().join(' ');
   const seen = new Map();
   for (const { id, stem } of items) seen.set(words(stem), [...(seen.get(words(stem)) ?? []), id]);
-  assert.deepEqual([...seen.values()].filter((ids) => ids.length > 1 && ids.some((id) => id.startsWith('M'))), []);
+  assert.deepEqual([...seen.values()].filter((ids) => ids.length > 1 && ids.some((id) => /^[MPT]\d/.test(id))), []);
 });
 
 test('the syllabus has 5 domains, 14 tasks and 69 objectives', () => {
@@ -128,6 +128,12 @@ breaks('mock that changes one word of a practice question', (f) => {
 }, /almost the same/);
 breaks('mock question with the wrong mock number', (f) => { fullMock(f).items[0].id = 'M2-Q01'; }, /must start with M1-/);
 
+breaks('domain test question with the ID of another domain', (f) => { f['domain-tests/domain-1.json'].items[0].id = 'T2-Q77'; }, /must start with T1-/);
+breaks('domain test question about another domain', (f) => { f['domain-tests/domain-1.json'].items[0].objectiveIds = ['2.1.1']; }, /must belong to domain 1/);
+breaks('complete domain test that is too short', (f) => { f['domain-tests/domain-1.json'].items.pop(); f['domain-tests/domain-1.json'].complete = true; }, /needs 20 questions, found/);
+breaks('domain test that reuses a practice question', (f) => { f['domain-tests/domain-1.json'].items[0].stem = first(f).stem; }, /question text is the same/);
+breaks('free test with the wrong split', (f) => { f['pretests/pretest-1.json'].items.pop(); }, /questions by domain are/);
+
 breaks('in-scope service without an entry', (f) => { f['services.json'].items = f['services.json'].items.filter((item) => item.id !== 'S-bedrock'); }, /service S-bedrock \(Amazon Bedrock\) is missing/);
 breaks('missing comparison', (f) => { f['comparisons.json'].items = f['comparisons.json'].items.filter((item) => item.id !== 'CMP-ai-services'); }, /CMP-ai-services .* is missing/);
 
@@ -153,5 +159,5 @@ test('every example in CONTENT_SCHEMA.md is valid', async () => {
   assert.deepEqual(errorsOf(files), []);
   const shown = new Set(examples.map(([, path]) => path));
   const kinds = Object.keys(realFiles()).filter((path) => !path.includes('/') && path !== 'syllabus.json');
-  for (const path of [...kinds, 'lessons/1.1.json', 'flashcards/1.1.json', 'questions/1.1.json', 'mocks/mock-1.json']) assert.ok(shown.has(path), `no example for ${path}`);
+  for (const path of [...kinds, 'lessons/1.1.json', 'flashcards/1.1.json', 'questions/1.1.json', 'mocks/mock-1.json', 'domain-tests/domain-1.json', 'pretests/pretest-1.json']) assert.ok(shown.has(path), `no example for ${path}`);
 });

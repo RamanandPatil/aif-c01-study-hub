@@ -3,7 +3,7 @@
 
 import { ID_PATTERNS, domainOf, mainObjective, taskOf } from '../../site/js/core/ids.js';
 import { addDays, dayString, isDay } from '../../site/js/core/dates.js';
-import { MOCK_FILES, PRETEST_FILES, TASK_KINDS, activeItems, itemsOf, shortfalls } from './content.mjs';
+import { DOMAIN_TEST_FILES, DOMAIN_TEST_QUESTIONS, FREE_TEST_FILES, MOCK_FILES, TASK_KINDS, activeItems, itemsOf, shortfalls } from './content.mjs';
 
 const LETTER = /\b(?:[Oo]ption|[Aa]nswer|[Cc]hoice)s?\s+\(?[A-F]\b(?!')/;
 const NUMBER_WORDS = { 2: 'TWO', 3: 'THREE', 4: 'FOUR' };
@@ -288,8 +288,23 @@ export function validateData(files, { today = dayString() } = {}) {
     }
   }
   checkExams('mock', 'M', ID_PATTERNS.mock);
-  checkExams('pretest', 'P', ID_PATTERNS.pretest);
-  for (const path of [...MOCK_FILES, ...PRETEST_FILES]) if (!files[path]) error(path, 'the file is missing');
+  checkExams('pretest', 'P', ID_PATTERNS.freeTest);
+  for (const path of [...MOCK_FILES, ...FREE_TEST_FILES]) if (!files[path]) error(path, 'the file is missing');
+
+  for (const path of DOMAIN_TEST_FILES) {
+    const number = path.match(/domain-(\d)\.json$/)[1];
+    openFile(path).forEach((item, i) => {
+      const where = at(path, item, i);
+      uniqueId(where, item.id, ID_PATTERNS.domainTest);
+      if (item.id?.match?.(ID_PATTERNS.domainTest)?.[1] !== number) error(where, `the ID must start with T${number}-`);
+      if (ID_PATTERNS.objective.test(item.objectiveIds?.[0]) && domainOf(mainObjective(item)) !== Number(number)) error(where, `the main objective must belong to domain ${number}`);
+      checkQuestion(where, item, path, { mock: true });
+    });
+    if (files[path] && files[path].id !== `domain-${number}`) error(path, `"id" must be "domain-${number}"`);
+    const have = activeItems(files[path]).length;
+    if (files[path]?.complete && have !== DOMAIN_TEST_QUESTIONS) error(path, `a complete domain test needs ${DOMAIN_TEST_QUESTIONS} questions, found ${have}`);
+  }
+  for (const path of Object.keys(files)) if (path.startsWith('domain-tests/') && !DOMAIN_TEST_FILES.includes(path)) error(path, 'there is no such domain in the syllabus');
 
   openFile('diagnostic.json').forEach((item, i) => {
     const where = at('diagnostic.json', item, i);
@@ -326,7 +341,8 @@ export function validateData(files, { today = dayString() } = {}) {
     needTexts(where, item, 'clues');
     needTexts(where, item, 'similar', { min: 0 });
     for (const id of Array.isArray(item.similar) ? item.similar : []) {
-      if (!itemsOf(files['services.json']).some((s) => s.id === id) && !syllabus.inScopeServices.some((s) => s.id === id)) error(where, `similar service "${id}" does not exist`);
+      if (id === item.id) error(where, `similar service "${id}" refers to itself`);
+      else if (!activeItems(files['services.json']).some((s) => s.id === id) && !syllabus.inScopeServices.some((s) => s.id === id)) error(where, `similar service "${id}" does not exist`);
     }
     const official = syllabus.inScopeServices.some((service) => service.id === item.id);
     if (official !== (item.listStatus === 'in-scope')) error(where, `"listStatus" must be ${official ? 'in-scope' : 'legacy-or-unlisted'}, to match the syllabus`);

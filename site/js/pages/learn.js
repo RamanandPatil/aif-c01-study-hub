@@ -4,7 +4,7 @@ import { domainOf, mainObjective } from '../core/ids.js';
 import { describe, examGuideUrl, matchReferences, sectionReferences, sourceGroups } from '../core/references.js';
 import { completeLesson, mastery, pickQuestions } from '../core/review.js';
 import { store } from '../core/store.js';
-import { clear, emptyState, h, icon, inline, pageHeader, paragraphs, toast, verifyBadge } from '../core/ui.js';
+import { clear, emptyState, external, h, icon, inline, pageHeader, paragraphs, toast, verifyBadge } from '../core/ui.js';
 import { copyButton, loadForObjectives, newSession, playQuestions, resultView, reviewFlags } from './quiz.js';
 
 const STATES = { empty: 'Not started', part: 'Started', full: 'Mastered' };
@@ -64,7 +64,7 @@ function objectiveList(task, progress) {
 
 const examGuideLink = (id) => {
   const url = examGuideUrl(id);
-  return h('a', { class: 'link-row', href: url, rel: 'noopener', target: '_blank' }, `Official AWS ${describe(url).name.toLowerCase()}`);
+  return external(url, `Official AWS ${describe(url).name.toLowerCase()}`);
 };
 
 function renderList(root, page, syllabus) {

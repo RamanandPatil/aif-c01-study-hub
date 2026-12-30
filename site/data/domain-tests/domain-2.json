@@ -1,0 +1,893 @@
+{
+  "schemaVersion": 1,
+  "id": "domain-2",
+  "complete": true,
+  "items": [
+    {
+      "id": "T2-Q01",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company used a base model in Amazon Bedrock on demand. Now it creates a custom model with fine-tuning. Which costs are new for the company? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cost for the training of the custom model",
+          "explanation": "The training is charged, for example by the number of tokens that are processed."
+        },
+        {
+          "id": "b",
+          "text": "A fee for the return of the base model to AWS",
+          "explanation": "The base model stays available. There is no return."
+        },
+        {
+          "id": "c",
+          "text": "The purchase of the GPU servers for the training",
+          "explanation": "Bedrock is a managed service, so AWS owns the servers."
+        },
+        {
+          "id": "d",
+          "text": "A fee for each employee who reads the answers",
+          "explanation": "Bedrock does not charge for the readers of an answer."
+        },
+        {
+          "id": "e",
+          "text": "A monthly cost for storing the custom model",
+          "explanation": "A custom model is stored for you, and this has a price for each month."
+        }
+      ],
+      "correct": [
+        "a",
+        "e"
+      ],
+      "clue": "Your own model must be trained and stored."
+    },
+    {
+      "id": "T2-Q02",
+      "objectiveIds": [
+        "2.1.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-experimenting-context.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A user has written with an assistant for two hours. The full conversation is sent with each new message, and soon it will no longer fit into the context window. The early messages have decisions that are still important. What is the best approach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the temperature, so that the model remembers more",
+          "explanation": "Temperature changes the variety of the answers. It has nothing to do with memory."
+        },
+        {
+          "id": "b",
+          "text": "Delete the oldest messages without looking at them",
+          "explanation": "The important decisions from the start would be lost."
+        },
+        {
+          "id": "c",
+          "text": "Trust that the model remembers the messages by itself",
+          "explanation": "The model knows only what is in the request."
+        },
+        {
+          "id": "d",
+          "text": "Replace the old messages with a short summary of the important facts",
+          "explanation": "The decisions stay in the context, and the request becomes much shorter."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Keep the facts, drop the words: summarize."
+    },
+    {
+      "id": "T2-Q03",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/bedrock-or-sagemaker.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A team deployed an open model with Amazon SageMaker JumpStart for a demo. The demo was four weeks ago, and nobody has used the model since then. The bill still grows each day. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tokens of the demo are charged again on each day",
+          "explanation": "Tokens are not charged again. And here the team pays for instances."
+        },
+        {
+          "id": "b",
+          "text": "The provider of the open model charges a fee for each week",
+          "explanation": "An open model has no such weekly fee. The servers cause the cost."
+        },
+        {
+          "id": "c",
+          "text": "The endpoint still runs on instances that the team pays for",
+          "explanation": "A JumpStart model for real-time answers runs on instances. They cost money until the endpoint is deleted, also without requests."
+        },
+        {
+          "id": "d",
+          "text": "The model trains itself again each night with new data",
+          "explanation": "A deployed model does not train by itself."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Own endpoint: delete it after the demo."
+    },
+    {
+      "id": "T2-Q04",
+      "objectiveIds": [
+        "2.1.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/pricing/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A company pays 400 USD a month to summarize reports with a model, always on demand. A quarter of the reports are urgent. The rest can wait until the next day. In this example, batch inference costs 50% less for this model. What does a month cost, if the company uses batch wherever it can?",
+      "options": [
+        {
+          "id": "a",
+          "text": "250 USD",
+          "explanation": "Urgent: 100 USD stay on demand. The rest: 300 USD at half the price = 150 USD. Together 250 USD."
+        },
+        {
+          "id": "b",
+          "text": "200 USD",
+          "explanation": "This would need batch for all reports, but a quarter is urgent."
+        },
+        {
+          "id": "c",
+          "text": "350 USD",
+          "explanation": "This uses the lower price for only a quarter of the reports."
+        },
+        {
+          "id": "d",
+          "text": "300 USD",
+          "explanation": "This is the part that can wait, without the lower price and without the urgent part."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Split the work: what is urgent, and what can wait?"
+    },
+    {
+      "id": "T2-Q05",
+      "objectiveIds": [
+        "2.2.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "hard",
+      "stem": "A large language model rejects an application for a job. The company asks the model why, and it writes a convincing reason. The company wants to use this text as proof of how the decision was made. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The text is always wrong, because models cannot write reasons",
+          "explanation": "The text can be right. Nobody can be sure, and this is the problem."
+        },
+        {
+          "id": "b",
+          "text": "The model needs a higher temperature to show its real reason",
+          "explanation": "Temperature changes the variety of the text. It does not open the model."
+        },
+        {
+          "id": "c",
+          "text": "The model must be asked two times before the text is a proof",
+          "explanation": "The second text is also only generated text."
+        },
+        {
+          "id": "d",
+          "text": "The text can sound right without being the real reason",
+          "explanation": "Large models have low interpretability. The explanation is new generated text and no view into the model."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "A nice explanation is not a look inside."
+    },
+    {
+      "id": "T2-Q06",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/agentcore/faqs/",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/amazon-bedrock-agent-core.html",
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Developers built an AI agent with an open source SDK, and it works on a laptop. Now they need a managed AWS service that runs the agent for many users, keeps the sessions apart and offers memory and identity. Which service fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Quick",
+          "explanation": "It gives business users answers, dashboards and automation. It does not host agents of developers this way."
+        },
+        {
+          "id": "b",
+          "text": "Strands Agents",
+          "explanation": "This is an open source SDK to write an agent. The developers already have an agent."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Bedrock AgentCore",
+          "explanation": "It runs and operates agents from any framework, with session isolation, memory and identity."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SageMaker JumpStart",
+          "explanation": "It is a hub with ready models. It does not operate agents."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "The SDK writes the agent. AgentCore runs it."
+    },
+    {
+      "id": "T2-Q07",
+      "objectiveIds": [
+        "2.3.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "Four web developers want to launch a small app with AI texts in three weeks. They have no ML experience, and they cannot guess how many people will use the app. Which advantages of Amazon Bedrock help them most? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "They no longer need to test the app before the launch",
+          "explanation": "Testing stays the job of the team."
+        },
+        {
+          "id": "b",
+          "text": "They pay for the tokens that they use, without servers",
+          "explanation": "With unknown traffic, on-demand pricing follows the real use."
+        },
+        {
+          "id": "c",
+          "text": "They call ready foundation models through an API",
+          "explanation": "No model training and no ML team are needed, so the launch is faster."
+        },
+        {
+          "id": "d",
+          "text": "They get a guarantee that each generated text is true",
+          "explanation": "No service can promise this. The team must test the output."
+        },
+        {
+          "id": "e",
+          "text": "They get full access to the servers that run the models",
+          "explanation": "AWS manages the servers. This is why it is simple to use."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "clue": "Ready models and pay per use: a quick and cheap start."
+    },
+    {
+      "id": "T2-Q08",
+      "objectiveIds": [
+        "2.3.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/amazon-bedrock.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A team bought Provisioned Throughput in Amazon Bedrock for an internal tool. People use the tool for two hours a day. The bill is much higher than expected. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model is trained again at the end of each working day",
+          "explanation": "Using a model does not train it."
+        },
+        {
+          "id": "b",
+          "text": "The tokens of the input are counted two times by mistake",
+          "explanation": "The price of reserved capacity depends on time, not on the tokens."
+        },
+        {
+          "id": "c",
+          "text": "Each user of the tool needs a separate license for the model",
+          "explanation": "Bedrock does not charge for each user in this case."
+        },
+        {
+          "id": "d",
+          "text": "The capacity is paid for each hour, also when nobody uses it",
+          "explanation": "Provisioned Throughput reserves capacity. For two hours a day, on-demand pricing is often cheaper."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Reserved capacity costs money around the clock."
+    },
+    {
+      "id": "T2-Q09",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple",
+        "https://aws.amazon.com/blogs/machine-learning/multi-agent-collaboration-patterns-with-strands-agents-and-amazon-nova/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Four AI agents work on a market study. No agent is the leader. Each one can give the task to another agent when it thinks that this agent is better for the next step. Which multi-agent pattern is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Swarm",
+          "explanation": "The agents are equal and pass the work to each other by their own decision."
+        },
+        {
+          "id": "b",
+          "text": "Supervisor",
+          "explanation": "One leading agent splits the work and collects the results. Here no agent leads."
+        },
+        {
+          "id": "c",
+          "text": "Single agent",
+          "explanation": "One agent does all the work with its tools. Here there are four."
+        },
+        {
+          "id": "d",
+          "text": "Fixed workflow",
+          "explanation": "The order of the steps is defined before the start. Here the agents decide."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "No leader, free handover: swarm."
+    },
+    {
+      "id": "T2-Q10",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://advertising.amazon.com/library/guides/customer-acquisition",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A video service adds an AI assistant. The service wants to know if customers stay for more years and spend more money in total because of it. Which metric answers this question best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Click-through rate",
+          "explanation": "It shows how often people click on one link or ad."
+        },
+        {
+          "id": "b",
+          "text": "Customer lifetime value",
+          "explanation": "It estimates the value of a customer over the whole relationship."
+        },
+        {
+          "id": "c",
+          "text": "Monthly token usage",
+          "explanation": "It shows how much the assistant is used and helps to explain the cost."
+        },
+        {
+          "id": "d",
+          "text": "Average response time",
+          "explanation": "It is a technical metric for the speed of the assistant."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "The whole relationship with a customer: lifetime value."
+    },
+    {
+      "id": "T2-Q11",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A chatbot tells a user how to mix two household cleaners into a poisonous gas. No account was attacked, and no data was stolen. Which property of the system has failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data residency",
+          "explanation": "This is about the place of the data."
+        },
+        {
+          "id": "b",
+          "text": "Availability",
+          "explanation": "Availability means that the system can be used. It answered."
+        },
+        {
+          "id": "c",
+          "text": "Safety",
+          "explanation": "Safety means that the system does not produce harmful content."
+        },
+        {
+          "id": "d",
+          "text": "Security",
+          "explanation": "Security keeps attackers out and protects data. The story says that this worked."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Attackers and data: security. Harmful content: safety."
+    },
+    {
+      "id": "T2-Q12",
+      "objectiveIds": [
+        "2.2.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/bedrock/model-choice/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+        "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A company needs a model for a chat in Finnish. For legal reasons, the model must run in one AWS Region in Europe. The answers must start within one second. What is the best first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine-tune three models and compare their prices after that",
+          "explanation": "This costs time and money before it is clear that the models are allowed."
+        },
+        {
+          "id": "b",
+          "text": "Take the model with the highest score in a public benchmark",
+          "explanation": "A benchmark says nothing about Finnish in your chat or about the Region."
+        },
+        {
+          "id": "c",
+          "text": "Take the largest model, because it supports each language",
+          "explanation": "A larger model does not support every language, and it is often slower."
+        },
+        {
+          "id": "d",
+          "text": "Remove all models without Finnish or without that Region from the list",
+          "explanation": "These are hard limits. Only the models that are left are worth a test of quality and speed."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Hard limits first, then quality, speed and price."
+    },
+    {
+      "id": "T2-Q13",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+        "https://aws.amazon.com/what-is/large-language-model/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "recall",
+      "difficulty": "medium",
+      "stem": "Which statements about tokens are correct? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long word can be split into more than one token",
+          "explanation": "A token can be a word, a part of a word or a single sign."
+        },
+        {
+          "id": "b",
+          "text": "The answer of a model is made of tokens too",
+          "explanation": "A language model writes its answer token by token."
+        },
+        {
+          "id": "c",
+          "text": "Each language needs the same number of tokens for a text",
+          "explanation": "The number depends on the language and on the model."
+        },
+        {
+          "id": "d",
+          "text": "The number of tokens has no effect on the cost",
+          "explanation": "Many text models are charged for input and output tokens."
+        },
+        {
+          "id": "e",
+          "text": "One token is always exactly one word",
+          "explanation": "Many words need two or more tokens."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "clue": "Tokens are pieces of text, in the question and in the answer."
+    },
+    {
+      "id": "T2-Q14",
+      "objectiveIds": [
+        "2.2.4"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://www.appsflyer.com/glossary/arpu/",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A game has 6,000 users and earned 90,000 USD in October. In November, an AI feature suggests new levels. The game still has 6,000 users, and it earns 108,000 USD. Which business metric went from 15 USD to 18 USD?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return on investment",
+          "explanation": "This compares the benefit with the cost. The story does not give a cost."
+        },
+        {
+          "id": "b",
+          "text": "Average revenue per user",
+          "explanation": "Revenue / users: 90,000 / 6,000 = 15, and 108,000 / 6,000 = 18."
+        },
+        {
+          "id": "c",
+          "text": "Cost per interaction",
+          "explanation": "This is about what the company pays, not about what it earns."
+        },
+        {
+          "id": "d",
+          "text": "Conversion rate",
+          "explanation": "This is a percentage: the part of the visitors who buy something."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Revenue divided by users: ARPU."
+    },
+    {
+      "id": "T2-Q15",
+      "objectiveIds": [
+        "2.1.2"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A shop looks for good first projects with generative AI. Which tasks are a good fit? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the correct sales tax to each invoice",
+          "explanation": "A fixed formula with one exact result belongs in normal code."
+        },
+        {
+          "id": "b",
+          "text": "Write a first draft of product texts in the style of the brand",
+          "explanation": "This creates new text, and a person can check the draft."
+        },
+        {
+          "id": "c",
+          "text": "Check that each order number has exactly ten digits",
+          "explanation": "A simple rule does this faster, cheaper and without mistakes."
+        },
+        {
+          "id": "d",
+          "text": "Count how many items are left in the warehouse",
+          "explanation": "A database query gives the exact number."
+        },
+        {
+          "id": "e",
+          "text": "Turn the text of a long meeting into a short summary",
+          "explanation": "Summarization is flexible language work, a strength of LLMs."
+        }
+      ],
+      "correct": [
+        "b",
+        "e"
+      ],
+      "clue": "Flexible work with language: GenAI. One exact result: normal code."
+    },
+    {
+      "id": "T2-Q16",
+      "objectiveIds": [
+        "2.3.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/security/securing-generative-ai-data-compliance-and-privacy-considerations/",
+        "https://aws.amazon.com/bedrock/faqs/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/security.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "Amazon Bedrock is part of a compliance program that a hospital must follow. The manager says: \"Then our new chatbot on Bedrock is compliant too, and we have nothing to do.\" What is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hospital must still make its own application and its use of data compliant",
+          "explanation": "The compliance of AWS covers the service. The hospital is responsible for what it builds and for its data."
+        },
+        {
+          "id": "b",
+          "text": "The hospital must build its own data center to become compliant",
+          "explanation": "This is not needed. AWS services can be part of a compliant solution."
+        },
+        {
+          "id": "c",
+          "text": "The provider of the foundation model is responsible for the chatbot",
+          "explanation": "The provider made the model. The hospital built and runs the chatbot."
+        },
+        {
+          "id": "d",
+          "text": "The manager is right, because the compliance of AWS covers each application",
+          "explanation": "AWS covers the service itself and not the applications of its customers."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "AWS compliance helps you, but it does not do your part."
+    },
+    {
+      "id": "T2-Q17",
+      "objectiveIds": [
+        "2.1.6"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/blogs/big-data/build-a-data-foundation-for-agentic-ai-on-aws-from-lakehouse-to-mcp/",
+        "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A travel agent built with AI works well inside one conversation. But when a customer comes back after a month, the agent no longer knows that this customer always wants a window seat. What does the agent need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Long-term memory",
+          "explanation": "It keeps facts and preferences across different sessions."
+        },
+        {
+          "id": "b",
+          "text": "A longer maximum output",
+          "explanation": "This allows longer answers. It does not help to remember a customer."
+        },
+        {
+          "id": "c",
+          "text": "A higher temperature",
+          "explanation": "This makes answers more varied. It does not store anything."
+        },
+        {
+          "id": "d",
+          "text": "Short-term memory",
+          "explanation": "It keeps the current conversation. This already works."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Across sessions: long-term memory."
+    },
+    {
+      "id": "T2-Q18",
+      "objectiveIds": [
+        "2.2.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/generative-ai/",
+        "https://aws.amazon.com/what-is/foundation-models/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "In one company, marketing writes slogans with a foundation model, support sorts emails with it, and HR summarizes reports with it. It is the same model each time, and only the prompts are different. Which advantage of generative AI is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Determinism",
+          "explanation": "This means the same output each time. Generative AI does not promise that."
+        },
+        {
+          "id": "b",
+          "text": "Data residency",
+          "explanation": "This is about the place where data is stored and processed."
+        },
+        {
+          "id": "c",
+          "text": "Adaptability",
+          "explanation": "One model can do many different tasks, only with another prompt."
+        },
+        {
+          "id": "d",
+          "text": "Interpretability",
+          "explanation": "This means that you can see why a model gave an answer. For large models it is low."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "One model for many tasks: adaptability."
+    },
+    {
+      "id": "T2-Q19",
+      "objectiveIds": [
+        "2.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A shop turns each product text into a list of numbers. The lists for \"warm winter coat\" and \"thick jacket for the snow\" are very close to each other, although the words are different. What are these lists of numbers called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hyperparameters",
+          "explanation": "These are settings that people choose before a training."
+        },
+        {
+          "id": "b",
+          "text": "Prompts",
+          "explanation": "A prompt is the text that you send to a model."
+        },
+        {
+          "id": "c",
+          "text": "Tokens",
+          "explanation": "Tokens are the small pieces of text that a model reads and writes."
+        },
+        {
+          "id": "d",
+          "text": "Embeddings",
+          "explanation": "An embedding is a vector that carries the meaning. Texts with a similar meaning have vectors that are close."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Numbers that carry meaning, close for similar texts: embeddings."
+    },
+    {
+      "id": "T2-Q20",
+      "objectiveIds": [
+        "2.1.3"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lifecycle.html",
+        "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A travel company has chosen a foundation model, and it has adapted the model with its own examples. The manager wants to release it tomorrow, but nobody has measured the quality of the answers. Which step of the lifecycle is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pre-training",
+          "explanation": "The provider of the foundation model already did this."
+        },
+        {
+          "id": "b",
+          "text": "Evaluation",
+          "explanation": "The team must test the adapted model before the deployment."
+        },
+        {
+          "id": "c",
+          "text": "Data selection",
+          "explanation": "The company already chose its examples for the adaptation."
+        },
+        {
+          "id": "d",
+          "text": "Model selection",
+          "explanation": "The company already chose the model."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "After the tuning and before the release: evaluate."
+    }
+  ]
+}

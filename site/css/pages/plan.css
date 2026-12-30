@@ -1,21 +1,21 @@
 @import url("quiz.css");
-/* Styles for the plan page only. Start every selector with .page-plan */
-.page-plan .goal { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); }
+/* Styles for the plan page, plus the goal form shared with settings. */
+:is(.page-plan, .page-settings) .goal { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); }
 .page-plan .verdict { display: flex; gap: .625rem; }
 .page-plan .verdict .icon { margin-top: .2em; color: var(--correct); }
-.page-plan .goal-status { font-weight: 700; }
-.page-plan .goal-status:empty { display: none; }
+:is(.page-plan, .page-settings) .goal-status { font-weight: 700; }
+:is(.page-plan, .page-settings) .goal-status:empty { display: none; }
 .page-plan .weeks { list-style: none; padding: 0; }
 .page-plan .weeks > li { padding: 1rem 0 .25rem; border-bottom: 1px solid var(--rule); }
 .page-plan .weeks ul, .page-plan section ul { list-style: none; padding: 0; margin: 0; }
-.page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; align-items: center; min-height: var(--tap); }
-.page-plan .plan-lab a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.page-plan .plan-hours { color: var(--pencil-soft); }
+.page-plan .weeks ul a, .page-plan section ul a, .page-plan .plan-other { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: var(--tap); padding: .25rem 0; }
+.page-plan li a:has(.plan-note) { text-decoration: none; }
+.page-plan li a:has(.plan-note) > :first-child { text-decoration: underline; }
+.page-plan .plan-note { color: var(--pencil-soft); font-size: .875rem; }
+:is(.page-plan, .page-settings) .plan-hours { color: var(--pencil-soft); }
 @media (min-width: 40rem) {
-  .page-plan .goal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem 1rem; }
-  .page-plan .goal .field { margin: 0; }
-  .page-plan .goal-auto, .page-plan .goal .form-problem { grid-column: 1 / -1; }
-  .page-plan .goal .button { justify-self: start; }
+  :is(.page-plan, .page-settings) .goal { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem 1rem; }
+  :is(.page-plan, .page-settings) .goal .field { margin: 0; }
+  :is(.page-plan, .page-settings) .goal-auto, :is(.page-plan, .page-settings) .goal-warning, :is(.page-plan, .page-settings) .goal .form-problem { grid-column: 1 / -1; }
+  :is(.page-plan, .page-settings) .goal .button { justify-self: start; }
 }
-.page-plan .plan-free { display: block; color: var(--pencil-soft); }
-.page-plan .plan-free a, .page-plan a.plan-free { display: inline-flex; align-items: center; min-height: var(--tap); }

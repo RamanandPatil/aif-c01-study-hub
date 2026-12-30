@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-30
 
+> Partly replaced on 2026-12-30 by [MATCH-CLF.md](MATCH-CLF.md): the code files named here have new names.
+
 Four features that show the learner what to trust and what still needs work. Ramanand chose them on 2026-12-30.
 
 ## Done

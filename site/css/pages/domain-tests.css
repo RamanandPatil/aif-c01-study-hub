@@ -1,0 +1,6 @@
+@import url("quiz.css");
+/* Styles for the domain tests only. Start every selector with .page-domain-tests */
+.page-domain-tests .tests { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.page-domain-tests .tests > li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.page-domain-tests .tests h2, .page-domain-tests .tests p { margin: 0 0 .5rem; }
+.page-domain-tests .missed { list-style: none; margin: 0 0 1rem; padding: 0; }

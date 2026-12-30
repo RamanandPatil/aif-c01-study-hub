@@ -70,3 +70,9 @@
 .score-number { font-variant-numeric: tabular-nums; }
 .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--pencil); }
+
+/* Windows high contrast removes background colours, so a filled bubble looks empty. */
+@media (forced-colors: active) {
+  .choice input:checked::before, .meter .done, .meter .now, .bar span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .bar, .meter span { border: 1px solid CanvasText; }
+}

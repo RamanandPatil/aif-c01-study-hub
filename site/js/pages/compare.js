@@ -87,20 +87,27 @@ export async function render(root, { page, params }) {
     host.scrollIntoView();
   }
 
+  const focusHeading = () => {
+    const heading = root.querySelector('h1');
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  };
+
   if (params[0]) {
     const set = sets.find((entry) => entry.id === params[0]);
     if (!set) { notFound(root, page, params[0]); return; }
     const show = () => {
-      clear(host).append(
-        table(set),
+      const setQuestions = active(set.questions);
+      clear(host).append(...[
+        h('div', { class: 'table-scroll' }, table(set)),
         h('div', { class: 'deciding' }, h('h2', {}, 'The deciding clue'), h('p', {}, inline(set.decidingClue))),
-        h('div', { class: 'row' }, h('button', {
+        setQuestions.length > 0 && h('div', { class: 'row' }, h('button', {
           type: 'button', class: 'button',
-          onclick: () => test(pickQuestions(active(set.questions), set.questions.length, { progress: store.get() }),
-            h('button', { type: 'button', class: 'button', onclick: () => { show(); window.scrollTo(0, 0); } }, 'Back to the table')),
-        }, `Answer ${active(set.questions).length} questions`), resultTag(setResult(set, store.get()))),
-        ...itemFooter(set, flags).filter(Boolean),
-        pager(page, sets, set));
+          onclick: () => test(pickQuestions(setQuestions, setQuestions.length, { progress: store.get() }),
+            h('button', { type: 'button', class: 'button', onclick: () => { show(); window.scrollTo(0, 0); focusHeading(); } }, 'Back to the table')),
+        }, `Answer ${setQuestions.length} questions`), resultTag(setResult(set, store.get()))),
+        ...itemFooter(set, flags),
+        pager(page, sets, set),
+      ].filter(Boolean));
     };
     root.append(crumb(page, 'Table'), h('h1', {}, set.title), host);
     show();
@@ -111,13 +118,15 @@ export async function render(root, { page, params }) {
   if (!sets.length) { host.append(nothingYet()); return; }
   const list = () => {
     const progress = store.get();
-    clear(host).append(
-      h('button', {
+    const allQuestions = sets.flatMap((set) => active(set.questions));
+    clear(host).append(...[
+      allQuestions.length > 0 && h('button', {
         type: 'button', class: 'button',
-        onclick: () => test(pickQuestions(sets.flatMap((set) => active(set.questions)), DRILL_COUNT, { progress: store.get() }),
-          h('button', { type: 'button', class: 'button', onclick: () => { list(); window.scrollTo(0, 0); } }, 'Back to the list')),
-      }, `Mixed drill: ${DRILL_COUNT} questions`),
-      linkList(sets.map((set) => ({ href: `#/compare/${set.id}`, title: set.title, tag: resultTag(setResult(set, progress)) }))));
+        onclick: () => test(pickQuestions(allQuestions, DRILL_COUNT, { progress: store.get() }),
+          h('button', { type: 'button', class: 'button', onclick: () => { list(); window.scrollTo(0, 0); focusHeading(); } }, 'Back to the list')),
+      }, `Mixed drill: ${Math.min(DRILL_COUNT, allQuestions.length)} questions`),
+      linkList(sets.map((set) => ({ href: `#/compare/${set.id}`, title: set.title, tag: resultTag(setResult(set, progress)) }))),
+    ].filter(Boolean));
   };
   list();
 }

@@ -219,6 +219,7 @@ Drill these often:
 │       ├── questions/<task>.json     practice questions only
 │       ├── mocks/mock-1.json ... mock-6.json
 │       ├── pretests/pretest-1.json, pretest-2.json
+│       ├── domain-tests/domain-1.json ... domain-5.json
 │       ├── diagnostic.json
 │       ├── services.json  comparisons.json  glossary.json
 │       ├── cheatsheets.json  mnemonics.json  labs.json  beyond.json
@@ -253,7 +254,7 @@ Several threads work on this repo at the same time, so the structure must preven
 - The first thread registers **every** page in the router and menu, and creates a small working file for each page. Later threads only fill in their own page files.
 - Pages load only when opened. A page with no content yet shows "Coming soon" and never breaks the site.
 - Each lesson file has `"complete": true` or `false` for its task. Minimum amounts are enforced only when it is `true`.
-- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`.
+- Fixed ID patterns: lesson `L-1.1.1`, lesson check `C-1.1.1-01`, card `F-1.1.1-01`, practice question `Q-1.1.1-01`, diagnostic `DG-01`, mock `M1-Q01`, free pretest `P1-Q01`, domain test `T1-Q01`.
 - The offline cache version is created from the commit ID during deploy, so nobody edits it by hand.
 
 ## Pages and features
@@ -262,7 +263,7 @@ Several threads work on this repo at the same time, so the structure must preven
 |---|---|
 | **Today** (home) | Days to exam, reviews due now, next lesson, weakest objectives, readiness bar, date of the last AWS check. One big "Start today's session" button. |
 | **Diagnostic** | 20 questions weighted like the exam. Gives a starting score per domain and builds the study plan. |
-| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. Every plan has 4 mocks, and more when a result is too low for "Ready to book" and a new mock exists. The three official AWS tests are steps of the plan: the free question set after the lessons, the paid pretest after mock 1 and the paid practice exam after mock 2. Each paid test shows a free pretest of this site as the other option. With the tick "I do not want a paid subscription" only the free ones are left. Each week shows about one optional lab, which is not part of the hours. |
+| **Plan** | Week-by-week plan from my start date, weekly hours and exam date. The start is the current date and 3 hours a week, and I can edit both. The site calculates the target date, or I turn that off and enter my booked date: then it calculates the weekly hours, and I can edit them. Switching never overwrites values that I entered. Rebuilds when I save a change. Warns me if it is not realistic. Besides lessons it has comparisons, a domain test after the last lesson of each domain, and a weekly mixed quiz. Every plan has 4 mocks, and mocks 5 and 6 are a reserve for a result that is too low for "Ready to book". The three official AWS tests are steps of the plan: the free question set after the last lesson, the paid pretest before the last mock and the paid practice exam after it. With the tick "I will not buy the subscription" the free versions of this site take the place of the two paid tests. Each week shows about one optional lab, which is not part of the hours. |
 | **Learn** | Domain > task > objective. Full lessons in the LESSON FORMAT, with a 3-question check at the end. |
 | **Notes** | Short revision notes per task, with my own notes box (saved on the device). |
 | **Flashcards** | Flip cards with Again / Hard / Good / Easy. Filter by domain, task or weak areas. Export to Anki as CSV. |
@@ -319,6 +320,7 @@ Make it installable on a phone and usable offline after the first visit. Fetch c
 | Practice questions | 5 per objective (345 or more) |
 | Mock exams | 6 x 65 = 390, never used anywhere else on the site |
 | Free pretests | 2 x 65 = 130, never used anywhere else on the site |
+| Domain tests | 5 x 20 = 100, never used anywhere else on the site |
 | Diagnostic questions | 20 (4 / 5 / 5 / 3 / 3 by domain), never used anywhere else |
 | Service pages | Every in-scope service |
 | Comparisons | Every set in "Commonly confused sets" |
@@ -379,12 +381,15 @@ Questions also have: `type`, `difficulty`, `stem`, `options` (each with its own 
 
 ## Confidence features
 
-These show me what I can trust and what still needs work. None of them counts towards readiness.
+These show me what I can trust and what still needs work. None of them counts towards readiness. They work the same way in my CLF-C02 Study Hub.
 
-- **"Sure, but wrong" report (Progress page):** how often "Sure", "Unsure" and "Guess" were right, from my last 30 answers in each task. Topics where I was sure but wrong come first, each with links to its lessons and a quiz. Then the topics I can trust: at least 5 "Sure" answers, and 90% of them right. Below 80% means "Too sure".
-- **Before and now (Progress page):** my diagnostic score next to today's score, for each domain and in total, weighted like the exam. Today's score uses my last 20 answers in each domain. Only the first answer to each question counts, and lesson checks do not. It needs 10 answers in a domain. A change below 10 points shows as "About the same".
-- **Mini-mock (Mock exam page):** 20 practice questions in 28 minutes, split 4 / 5 / 5 / 3 / 3 by domain, with the same clock, navigator and flags as a full mock. New questions come first, then the ones seen longest ago, and the report says how many I saw before. Its answers count for Mistakes, reviews and mastery, like practice answers. Only one exam can run at a time.
-- **Pace (reports of mocks and mini-mocks):** the time each question was on the screen. The report lists the slow questions, which took more than 1.5 times their share (2:05 minutes in a full mock). It also counts wrong answers given in under 20 seconds, and questions I never opened. A full mock report has a "Slow" filter. Time with the page hidden or the phone locked does not count as thinking time, but the exam clock never stops.
+- **New and repeated questions apart (Progress page and quiz results):** the first answer to a question is the main score. A repeat may only test the memory of the question. Answers of the short check inside a lesson do not count.
+- **"Sure, but wrong" (Progress page):** topics with an answer that was sure and wrong come first, until a retest fixes it.
+- **Confidence report (Progress page):** how often "Sure", "Unsure" and "Guess" were right, from first answers only. A verdict appears after 20 answers. "Sure" should be right 90% of the time.
+- **Before and now (Progress page):** the diagnostic score of each domain next to the last 20 first answers after it.
+- **Domain tests (page Domain tests):** 20 questions for each domain that are used nowhere else. Today suggests a test when all lessons of the domain are complete, and it can be opened earlier. No clock, answers at the end, and Sure, Unsure or Guess is asked. The first try is the score. 80% or more: solid, go on. Less: repeat the missed topics first.
+- **Mini-mock (Mock exam page):** 20 practice questions in 28 minutes, split 4 / 5 / 5 / 3 / 3 by domain, never seen ones first. It never uses a question of a full mock. Only one exam can run at a time.
+- **Pace (in every mock report):** the time on screen of each question, and the questions that took longer than 2 minutes. Time with the page hidden or the phone locked does not count, but the exam clock never stops.
 
 ## Readiness gate (shown on the Progress page)
 
@@ -398,6 +403,13 @@ Show "Ready to book" only when all of these are true:
 - No unread exam change that affects my exam date
 
 If something is missing, show exactly what.
+
+**Level before it: "On track".** The page shows three levels: Learning, On track, Ready to book. "On track" needs:
+
+- The last 2 new mocks at 80% or higher
+- Every domain at 70% or higher in those two mocks together, because one mock has only 9 questions on Domain 4 and on Domain 5
+
+These numbers are targets of this site. AWS does not publish how raw marks become the scaled score.
 
 # EXAM UPDATE MONITOR
 

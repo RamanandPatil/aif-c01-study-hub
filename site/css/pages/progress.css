@@ -20,24 +20,20 @@
 .page-progress .is-open > .icon { color: var(--wrong); }
 .page-progress .gate-list h3, .page-progress .gate-list p { margin: 0; }
 
-/* Before and now, and confidence. An outline is the start, a filled bar is today. */
-.page-progress .before .domain-scores li { gap: 0 .75rem; margin-bottom: 1.25rem; }
-.page-progress .before h3, .page-progress .before li p { margin: 0; }
+.page-progress .readiness .gate-title { margin: 1.25rem 0 .5rem; }
+.page-progress .levels { display: flex; list-style: none; margin: .75rem 0 1rem; padding: 0; }
+.page-progress .levels li { position: relative; flex: 1; padding-top: 1.75rem; text-align: center; font-size: 1rem; line-height: 1.3; color: var(--pencil-soft); }
+.page-progress .levels li + li::before { content: ''; position: absolute; top: 9px; right: calc(50% + 16px); left: calc(-50% + 16px); border-top: 2px solid var(--control); }
+.page-progress .step-mark { position: absolute; top: 0; left: calc(50% - 12px); width: 24px; height: 20px; border: 2px solid var(--control); border-radius: 50%; background: var(--paper); }
+.page-progress .is-reached .step-mark, .page-progress .is-now .step-mark { background: var(--pencil); border-color: var(--pencil); }
+.page-progress .levels .is-now { font-weight: 700; color: var(--ink); }
+
+.page-progress .before li { padding: .75rem 0; border-top: 1px solid var(--rule); }
+.page-progress .before h3, .page-progress .before dl, .page-progress .before dd { margin: 0; }
 .page-progress .before h3 { font-size: 1.0625rem; }
-.page-progress .pair { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .75rem; }
-.page-progress .change { display: flex; align-items: center; gap: .25rem; align-self: start; white-space: nowrap; line-height: 1.2; }
-.page-progress .is-up, .page-progress .is-trust > .icon, .page-progress .trusted .icon { color: var(--correct); }
-.page-progress .is-up { font-weight: 700; }
-.page-progress .bar.hollow { background: none; border: 1px solid var(--control); }
-.page-progress .bar.hollow span { background: var(--rule); }
-.page-progress .topics > li { padding: .75rem 0 .25rem; border-top: 1px solid var(--rule); }
-.page-progress .topics h4, .page-progress .topics p { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
-.page-progress .level, .page-progress .trusted li { display: flex; gap: .5rem; }
-.page-progress .level .icon, .page-progress .trusted .icon { flex: none; margin-top: .1em; }
-.page-progress .is-over > .icon { color: var(--wrong); }
-.page-progress .is-check > .icon { color: var(--warning); }
-.page-progress .trusted li { padding: .25rem 0; }
-.page-progress .confidence h3 { margin-top: 1.5rem; }
+.page-progress .before dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.page-progress .before dt { font-size: .9375rem; color: var(--pencil-soft); }
+.page-progress .before strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 
 /* One series, so one ink. Every column carries its value. */
 .page-progress .chart { margin: 1.25rem 0 1.5rem; max-width: 34rem; }
@@ -60,15 +56,10 @@
 .page-progress .gaps li { padding-bottom: .5rem; }
 .page-progress .sheet { margin-top: 1rem; }
 .page-progress .sheet .sheet-domain { margin-bottom: 0; }
-
-/* Official AWS tests */
-.page-progress .official li { padding: .875rem 0 .25rem; border-top: 1px solid var(--rule); }
-.page-progress .official li h3, .page-progress .official li p { margin: 0; }
-.page-progress .official li h3:focus { outline: none; }
-.page-progress .official ul { margin-top: 1rem; }
-.page-progress .official .notice { margin-top: 1rem; }
-.page-progress .official .result { display: flex; gap: .5rem; }
-.page-progress .official .result .icon { flex: none; margin-top: .1em; color: var(--correct); }
-.page-progress .official .link-inline { display: inline-flex; align-items: center; min-height: var(--tap); }
-.page-progress .official .result-form { margin-top: .75rem; }
-.page-progress .official .field input { max-width: 10rem; }
+@media (forced-colors: active) { .page-progress .is-reached .step-mark, .page-progress .is-now .step-mark { forced-color-adjust: none; background: Highlight; border-color: Highlight; } .page-progress .column:not(.hollow) { forced-color-adjust: none; background: Highlight; border-color: Highlight; } }
+.page-progress .ring { flex: none; width: 1.5rem; height: 1.5rem; margin-top: .1em; border: 2px solid var(--control); border-radius: 50%; }
+.page-progress .official h2:focus { outline: none; }
+.page-progress .official .row { align-items: center; margin-top: .5rem; }
+.page-progress .official strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.page-progress .official .notice strong { font-size: inherit; }
+.page-progress .official-form { margin-top: .75rem; }

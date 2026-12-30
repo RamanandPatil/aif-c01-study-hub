@@ -20,6 +20,7 @@ const browser = await chromium.launch();
 const files = realFiles();
 const all = [
   ...files['diagnostic.json'].items,
+  ...files['domain-tests/domain-1.json'].items,
   ...Object.entries(files).filter(([path]) => path.startsWith('questions/')).flatMap(([, file]) => file.items),
   ...Object.entries(files).filter(([path]) => path.startsWith('lessons/')).flatMap(([, file]) => file.items.flatMap((lesson) => lesson.check)),
 ];
@@ -142,14 +143,67 @@ await step('the plan rebuilds when the date or the hours change, and warns', asy
   assert.equal((await saved(page)).plan.autoTarget, true, 'nothing is saved before Save');
   await look(page, 'plan-chosen-date');
   await hours.fill('5');
-  await page.locator('.notice-warning', { hasText: 'not realistic' }).waitFor();
+  const warning = page.locator('.goal .notice-warning');
+  await warning.filter({ hasText: /about \d+ hours short.* of 69 lessons .*do not fit/ }).waitFor();
+  const [, advised] = (await warning.innerText()).match(/Study ([\d.]+) hours a week/);
+  assert.equal(await page.locator('.verdict').count(), 0);
   await look(page, 'plan-warning');
+  await hours.fill(advised);
+  assert.equal(await warning.count(), 0, 'the advice in the warning works');
   await target.fill('2027-05-01');
   await hours.fill('8');
   await button(page, 'Save').click();
   await page.locator('.verdict', { hasText: 'This plan fits' }).waitFor();
   assert.deepEqual((await saved(page)).plan, { startDate: '2027-01-04', autoTarget: false, entered: { hours: 8, date: '2027-05-01', keepHours: true } });
   await look(page, 'plan');
+});
+
+await step('the form always starts today, and says when that changes the saved plan', async () => {
+  const later = await open();
+  const start = later.getByLabel('Start date');
+  const hours = later.getByLabel('Study hours per week');
+  const target = later.getByLabel('Target exam date');
+  const status = later.locator('.goal-status');
+  const warning = later.locator('.goal .notice-warning');
+  await go(later, '#/plan');
+  assert.equal(await status.innerText(), 'Target: ' + await target.evaluate((el) => new Date(`${el.value}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '.');
+  const first = await target.inputValue();
+  await button(later, 'Save').click();
+  await later.clock.setSystemTime(new Date('2027-01-24T09:00:00'));
+  await later.reload();
+  await later.locator('.weeks').waitFor();
+  assert.equal(await start.inputValue(), '2027-01-24');
+  assert.ok(await target.inputValue() > first, '20 days without study move the calculated target');
+  assert.match(await status.innerText(), /Not saved yet\. Your saved target is/);
+  assert.equal((await saved(later)).settings.examDate, first, 'nothing is saved before Save');
+  await look(later, 'plan-target-moved');
+
+  // My own date: the hours are filled in from today, and the warning is on Settings too.
+  await later.getByText('Calculate the target date for me').click();
+  await target.fill('2027-06-01');
+  const needed = Number(await hours.inputValue());
+  assert.match(await status.innerText(), new RegExp(`You need ${needed} hours a week from today to 1 June 2027`));
+  await button(later, 'Save').click();
+  await later.clock.setSystemTime(new Date('2027-03-24T09:00:00'));
+  await go(later, '#/settings');
+  await later.reload();
+  await start.waitFor();
+  assert.equal(await start.inputValue(), '2027-03-24');
+  assert.ok(Number(await hours.inputValue()) > needed, 'less time left needs more hours');
+  await hours.fill('3');
+  await warning.filter({ hasText: 'lessons' }).waitFor();
+  await look(later, 'settings-warning');
+  await button(later, 'Save').click();
+  await later.reload();
+  await warning.waitFor();
+  assert.equal(await hours.inputValue(), '3', 'hours that I chose stay, with the warning');
+
+  // A date that has passed.
+  await later.clock.setSystemTime(new Date('2027-06-02T09:00:00'));
+  await go(later, '#/plan');
+  await later.reload();
+  await later.getByText('Your target date is today or in the past').waitFor();
+  await later.context().close();
 });
 
 await step('switching the target calculation on and off keeps every value I entered', async () => {
@@ -165,7 +219,7 @@ await step('switching the target calculation on and off keeps every value I ente
     const goal = async () => [await start.inputValue(), await hours.inputValue(), await target.inputValue()];
     const box = early.getByText('Calculate the target date for me');
     const first = await goal();
-    assert.deepEqual(first, ['2026-12-26', '3', '2027-09-11'], 'the default: today, 3 hours');
+    assert.deepEqual(first, ['2026-12-26', '3', '2027-10-04'], 'the default: today, 3 hours');
     await box.click();
     assert.deepEqual(await goal(), first, 'nothing entered, nothing changed');
     await target.fill('2027-04-01');
@@ -347,8 +401,17 @@ await step('another browser imports the file; a bad file changes nothing; reset 
   const input = laptop.getByLabel('Import a backup file');
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"a":') });
   await laptop.locator('.form-problem', { hasText: 'Nothing was changed' }).waitFor();
+  // An old backup of the CLF-C02 site has the same form, but other objectives and no name of the exam.
+  const other = (lessons) => ({ name: 'clf-c02-progress.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 4, lessons })) });
+  await input.setInputFiles(other({ '3.8.1': { completedAt: '2026-12-01T10:00:00.000Z' } }));
+  await laptop.locator('.form-problem', { hasText: 'from another study site' }).waitFor();
+  await input.setInputFiles(other({ '1.1.1': { completedAt: '2026-12-01T10:00:00.000Z' } }));
+  await laptop.getByText('This file does not say which exam it is for').waitFor();
+  await look(laptop, 'import-other');
   await input.setInputFiles(backup);
+  await laptop.getByText('This file does not say which exam it is for').waitFor({ state: 'detached' });
   await laptop.getByText('Import this progress?').waitFor();
+  await look(laptop, 'import-confirm');
   await button(laptop, 'Cancel').click();
   assert.equal(await saved(laptop), null);
   // Work on the laptop first: now the file can be combined with it.
@@ -398,10 +461,56 @@ await step('keyboard only: a question can be answered', async () => {
   await keys.locator('.marked').waitFor();
 });
 
+await step('a domain test: Today suggests it, it survives a refresh, and the first try stays the score', async () => {
+  const tester = await open();
+  await go(tester, '#/today');
+  const lessons = files['syllabus.json'].domains[0].tasks.flatMap((task) => task.objectives.map(({ id }) => id));
+  await tester.evaluate(async (ids) => {
+    const { store } = await import('./js/core/store.js');
+    store.update((p) => { for (const id of ids) p.lessons[id] = { completedAt: new Date(Date.now() - 864e5).toISOString() }; });
+  }, lessons);
+  await tester.reload();
+  await tester.locator('.session a', { hasText: 'Domain test D1' }).first().waitFor();
+  await look(tester, 'today-domain-test');
+  await go(tester, '#/domain-tests');
+  await look(tester, 'domain-tests');
+  await link(tester, 'Open test 1').click();
+  await button(tester, 'Start the test').click();
+  const run = async (wrong) => {
+    for (let i = 0; i < 20; i += 1) {
+      await answer(tester, { right: i >= wrong });
+      await button(tester, i === 19 ? 'Finish' : 'Next question').click();
+      if (i === 4 && wrong) {
+        await tester.reload();
+        await button(tester, 'Continue at question 6').click();
+      }
+    }
+  };
+  await run(6);
+  await tester.locator('.score', { hasText: '14 of 20' }).waitFor();
+  await tester.getByText('Repeat the topics below first').waitFor();
+  assert.ok(await tester.locator('.missed a').count() >= 4);
+  await look(tester, 'domain-test-result');
+  await go(tester, '#/domain-tests');
+  await link(tester, 'Take test 1 again').click();
+  await button(tester, 'Take it again').click();
+  await run(0);
+  await tester.getByText('Your first try was 14 of 20 (70%)').waitFor();
+  await tester.getByText('Solid. You can go on').waitFor();
+  await go(tester, '#/progress');
+  await tester.locator('.domain-tests', { hasText: '14 of 20 (70%)' }).waitFor();
+  await go(tester, '#/domain-tests');
+  await tester.getByText('Last try: 20 of 20 (100%)').waitFor();
+  await go(tester, '#/domain-tests/7');
+  await tester.getByText('There is no test for this domain').waitFor();
+  const now = await saved(tester);
+  assert.deepEqual([now.sessions.domain1, now.reviews], [undefined, {}]);
+});
+
 await step('missing content: lessons, quiz and one broken file on Today', async () => {
   const empty = await open();
   await go(empty, '#/learn/5.2.3');
-  await empty.getByText(files['lessons/5.2.json'].items.length ? 'In one sentence' : 'This lesson is not written yet').first().waitFor();
+  await empty.getByText(files['lessons/5.2.json'].items.some((item) => item.id === 'L-5.2.3') ? 'In one sentence' : 'This lesson is not written yet').first().waitFor();
   await go(empty, '#/learn/9.9.9');
   await empty.getByText('No such lesson').waitFor();
   await go(empty, '#/flashcards?session=today');

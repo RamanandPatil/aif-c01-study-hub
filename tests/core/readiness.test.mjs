@@ -8,16 +8,17 @@ const mock = (n, day, overall = 92, domain = 90) => ({
   byDomain: Object.fromEntries([1, 2, 3, 4, 5].map((id) => [id, { correct: domain, total: 100, percent: domain }])),
 });
 
+const IDS = [1, 2, 3, 4, 5].map((domain) => `${domain}.1.1`);
 function readyProgress() {
   const progress = emptyProgress();
   progress.settings.examDate = '2027-01-20';
-  progress.lessons['1.1.1'] = { completedAt: '2026-12-01T10:00:00.000Z' };
-  progress.attempts = [{ itemId: 'Q-1.1.1-01', objectiveId: '1.1.1', source: 'practice', correct: true, confidence: 'sure', at: '2026-12-02T10:00:00.000Z' }];
+  for (const id of IDS) progress.lessons[id] = { completedAt: '2026-12-01T10:00:00.000Z' };
+  progress.attempts = IDS.map((id) => ({ itemId: `Q-${id}-01`, objectiveId: id, source: 'practice', correct: true, confidence: 'sure', at: '2026-12-02T10:00:00.000Z' }));
   progress.mocks = [mock(1, 10), mock(2, 12), mock(3, 14)];
   progress.outsideExamPassedAt = '2026-12-15T10:00:00.000Z';
   return progress;
 }
-const check = (progress, changes = [], objectiveIds = ['1.1.1']) => checkReadiness({ progress, objectiveIds, changes });
+const check = (progress, changes = [], objectiveIds = IDS) => checkReadiness({ progress, objectiveIds, changes });
 const failed = (result) => result.gates.filter((gate) => !gate.passed).map((gate) => gate.id);
 
 test('ready when every gate passes', () => {
@@ -70,7 +71,7 @@ test('the domain check names each weak domain with its numbers', () => {
   assert.deepEqual(gate(d4(8, 7, 7)).missing, ['D4: 81.4% (22 of 27)']);
   assert.equal(gate(d4(8, 7, 7)).detail, 'Below 85%: D4: 81.4% (22 of 27).');
   assert.equal(gate((p) => { p.mocks = [mock(1, 10, 92, 80)]; p.mocks[0].byDomain = { ...p.mocks[0].byDomain, 1: { correct: 9, total: 9, percent: 100 } }; }).detail,
-    '1 of 3 mocks taken. Below 85% so far: D2: 80% (80 of 100); D3: 80% (80 of 100); D4: 80% (80 of 100); D5: 80% (80 of 100).');
+    '1 of 3 mocks taken. Below 85% so far: D2: 80% (80 of 100); D3: 80% (80 of 100); D4: 80% (80 of 100); and 1 more.');
   assert.deepEqual(gate((p) => { delete p.mocks[1].byDomain[4]; }).missing, ['D4: no saved result in Mock exam 2']);
   assert.equal(gate((p) => { p.mocks = []; }).detail, '0 of 3 mocks taken.');
 });
@@ -88,4 +89,29 @@ test('only unread exam changes that can reach the exam date block', () => {
 
 test('an empty syllabus is never ready', () => {
   assert.equal(check(readyProgress(), [], []).ready, false);
+});
+
+test('says when the mocks that are left are not enough', () => {
+  const detail = (...mocks) => check({ ...emptyProgress(), mocks }).gates[0].detail;
+  assert.equal(detail(), '0 of 3 mocks taken.');
+  assert.equal(detail(mock(1, 10, 60)), '1 of 3 mocks taken.');
+  const three = [mock(1, 10), mock(2, 11), mock(3, 12, 60)];
+  assert.doesNotMatch(detail(...three), /new-mock/, 'mocks 4, 5 and 6 are enough');
+  assert.match(detail(...three, mock(4, 13, 60)), /You need 3 more in a row, and only 2 new mocks are left\. Type new-mock/);
+  assert.match(detail(...three, mock(4, 13), mock(5, 14, 60)), /need 3 more in a row, and only 1 new mock is left/);
+  assert.match(detail(...three, mock(4, 13), mock(5, 14), mock(6, 15, 60)), /no new mock is left/);
+  assert.doesNotMatch(detail(...three, mock(4, 13), mock(5, 14)), /new-mock/);
+});
+
+test('on track: the last two new mocks at 80%, and every domain at 70% in both together', () => {
+  const taken = (n, day, percent, right = 7, total = 8) => ({ ...mock(n, day, percent), byDomain: Object.fromEntries([1, 2, 3, 4, 5].map((id) => [id, { correct: right, total, percent: 0 }])) });
+  const level = (...mocks) => { const result = check({ ...emptyProgress(), mocks }); return [result.level, ...result.track.checks.map((c) => c.passed)]; };
+  assert.deepEqual(level(), ['learning', false, false]);
+  assert.deepEqual(level(taken(1, 10, 95)), ['learning', false, false]);
+  assert.deepEqual(level(taken(1, 10, 80), taken(2, 12, 81)), ['on-track', true, true]);
+  assert.deepEqual(level(taken(1, 10, 79.9), taken(2, 12, 90)), ['learning', false, true]);
+  assert.deepEqual(level(taken(1, 10, 60), taken(2, 12, 81), taken(3, 14, 81)), ['on-track', true, true], 'an old low score does not matter');
+  assert.deepEqual(level(taken(1, 10, 85, 5), taken(2, 12, 85, 7)), ['on-track', true, true], '5 and 7 of 8 are 75% together');
+  assert.deepEqual(level(taken(1, 10, 85, 5), taken(2, 12, 85, 6)), ['learning', true, false]);
+  assert.equal(check(readyProgress()).level, 'ready');
 });

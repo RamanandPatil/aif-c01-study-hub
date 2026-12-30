@@ -35,6 +35,6 @@
 @media (min-width: 60rem) {
   .page-compare:has(.compare-table) { max-width: 68rem; }
   .page-compare:has(.compare-table) :is(.deciding, .player) { max-width: 46rem; }
-  .page-compare .compare-table:is(.columns-5, .columns-7) { font-size: 1rem; }
-  .page-compare .compare-table:is(.columns-5, .columns-7) :is(th, td) { padding: .5rem; }
+  .page-compare .compare-table:is(.columns-5, .columns-6, .columns-7, .columns-8) { font-size: 1rem; }
+  .page-compare .compare-table:is(.columns-5, .columns-6, .columns-7, .columns-8) :is(th, td) { padding: .5rem; }
 }

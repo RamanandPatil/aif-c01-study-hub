@@ -1,5 +1,7 @@
 # PRETESTS: two free pretests and the official AWS tests
 
+> The place of the official tests in the plan was changed on 2026-12-30: see [MATCH-CLF.md](MATCH-CLF.md).
+
 Asked by the site owner on 30 December 2026: a free way for learners who do not want to pay for the two official AWS tests, and the official tests as steps of the plan, as in the CLF-C02 hub.
 
 ## Done

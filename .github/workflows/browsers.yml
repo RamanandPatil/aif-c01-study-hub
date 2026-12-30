@@ -1,0 +1,40 @@
+# Opens the site in real Safari and Firefox when its files change, or by hand.
+# Publishes nothing. The other browser tests use Chromium and run in Claude sessions.
+name: Browsers
+
+on:
+  pull_request:
+    paths: ['site/**', 'scripts/serve.mjs', 'tests/site/engines.mjs', '.github/workflows/browsers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: safari
+            os: macos-latest
+          - browser: firefox
+            os: ubuntu-latest
+    name: ${{ matrix.browser }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Allow the test to control Safari
+        if: matrix.browser == 'safari'
+        run: sudo safaridriver --enable
+      - run: node tests/site/engines.mjs ${{ matrix.browser }}

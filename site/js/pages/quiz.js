@@ -3,15 +3,16 @@
 // them with @import url("quiz.css"); as the first line of its own css file.
 
 import {
-  active, indexSyllabus, loadComparisons, loadDiagnostic, loadLessons, loadMock, loadPretest, loadQuestions, loadReviewFlags, loadSyllabus,
+  active, indexSyllabus, loadComparisons, loadDiagnostic, loadDomainTest, loadFreeTest, loadLessons, loadMock, loadQuestions, loadReviewFlags, loadSyllabus,
 } from '../core/data.js';
 import { dayString } from '../core/dates.js';
 import { ID_PATTERNS, mainObjective, taskOf } from '../core/ids.js';
+import { newQuestions } from '../core/insight.js';
 import {
   dueItems, goalOf, interleave, mixingStarted, olderObjectives, pickQuestions, recordAnswer, weakObjectives,
 } from '../core/review.js';
 import { sourceList } from '../core/references.js';
-import { isCorrect, scoreQuestions, shuffle } from '../core/scoring.js';
+import { isCorrect, percent, scoreQuestions, shuffle } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { clear, copyText, emptyState, h, icon, inline, notice, pageHeader, toast, verifyBadge } from '../core/ui.js';
 
@@ -100,7 +101,8 @@ const FILE_OF = [
   [ID_PATTERNS.check, (m) => `C${taskOf(m[1])}`, (m) => loadLessons(taskOf(m[1])).then((file) => file.items.flatMap((lesson) => lesson.check))],
   [ID_PATTERNS.diagnostic, () => 'DG', () => loadDiagnostic().then((file) => file.items)],
   [ID_PATTERNS.mock, (m) => `M${m[1]}`, (m) => loadMock(m[1]).then((file) => file.items)],
-  [ID_PATTERNS.pretest, (m) => `P${m[1]}`, (m) => loadPretest(m[1]).then((file) => file.items)],
+  [ID_PATTERNS.freeTest, (m) => `P${m[1]}`, (m) => loadFreeTest(m[1]).then((file) => file.items)],
+  [ID_PATTERNS.domainTest, (m) => `T${m[1]}`, (m) => loadDomainTest(m[1]).then((file) => file.items)],
   [ID_PATTERNS.comparisonQuestion, () => 'CQ', () => loadComparisons().then((file) => file.items.flatMap((set) => set.questions))],
 ];
 
@@ -129,7 +131,7 @@ export async function findQuestions(ids) {
 const textOf = (question, ids) => question.options.filter((o) => ids.includes(o.id)).map((o) => `- ${o.text}`).join('\n') || '- (no answer)';
 
 export function challengePrompt(question, selected) {
-  return `Challenge this answer. I am studying for AWS AIF-C01 (exam guide ${question.guideVersion}).
+  return `Challenge this answer. I am studying for AWS CLF-C02 (exam guide ${question.guideVersion}).
 
 Question ${question.id}, objective ${mainObjective(question)}:
 ${question.stem}
@@ -214,6 +216,7 @@ export function questionReview(question, { selected, confidence = null, seed = '
  *   result = { questions, session, answers: {[id]: {selected, confidence}}, score }
  */
 export function playQuestions(host, { questions, session, mode, source, flags = [], retests = {}, keep = () => {}, complete = () => {}, onFinish }) {
+  if (!questions.length) return;
   const answerOf = (question) => session.answers[question.id] ?? { selected: [], confidence: null };
   const result = () => {
     const selected = Object.fromEntries(questions.map((q) => [q.id, answerOf(q).selected]));
@@ -232,13 +235,13 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
     onFinish(outcome);
   }
 
-  function go(index) {
+  function go(index, message = '') {
     session.index = index;
     save((progress) => keep(progress, session));
-    draw(true);
+    draw(true, message);
   }
 
-  function draw(moveFocus) {
+  function draw(moveFocus, message = '') {
     const question = questions[session.index];
     const answer = answerOf(question);
     const checked = session.checked.includes(question.id);
@@ -246,7 +249,7 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
     const heading = h('h2', { class: 'question-count', tabindex: '-1' }, `Question ${session.index + 1} of ${questions.length}`);
     const bar = h('div', { class: 'meter', 'aria-hidden': 'true' }, questions.map((q, i) =>
       h('span', { class: i < session.index || session.checked.includes(q.id) ? 'done' : i === session.index ? 'now' : '' })));
-    const problem = h('p', { class: 'form-problem', role: 'alert' });
+    const problem = h('p', { class: 'form-problem', role: 'alert' }, message);
     const nextButton = (label) => h('button', { type: 'submit', class: 'button' }, label);
     let form;
 
@@ -282,11 +285,15 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
           }
           if (!last()) { go(session.index + 1); return; }
           const blank = questions.filter((q) => !answerOf(q).selected.length);
+          const wrongCount = questions.filter((q) => { const n = answerOf(q).selected.length; return n > 0 && n !== q.correct.length; });
           const unsaid = questions.findIndex((q) => answerOf(q).selected.length && !answerOf(q).confidence);
-          if (unsaid !== -1) { go(unsaid); return; }
-          if (blank.length && !form.dataset.warned) {
+          if (unsaid !== -1) { go(unsaid, 'Say how confident you are: Sure, Unsure or Guess.'); return; }
+          if ((blank.length || wrongCount.length) && !form.dataset.warned) {
             form.dataset.warned = 'yes';
-            problem.textContent = `${blank.length} ${blank.length === 1 ? 'question has' : 'questions have'} no answer (number ${blank.map((q) => questions.indexOf(q) + 1).join(', ')}). A blank counts as wrong. Go back to answer, or press Finish again.`;
+            const parts = [];
+            if (blank.length) parts.push(`${blank.length} ${blank.length === 1 ? 'question has' : 'questions have'} no answer (number ${blank.map((q) => questions.indexOf(q) + 1).join(', ')}). A blank counts as wrong.`);
+            if (wrongCount.length) parts.push(`${wrongCount.length} ${wrongCount.length === 1 ? 'question has' : 'questions have'} the wrong number of options chosen (number ${wrongCount.map((q) => questions.indexOf(q) + 1).join(', ')}).`);
+            problem.textContent = `${parts.join(' ')} Go back to fix, or press Finish again.`;
             return;
           }
           finish();
@@ -321,9 +328,12 @@ export function playQuestions(host, { questions, session, mode, source, flags = 
 export function resultView(result, { title = 'Result', syllabus, flags = [], actions = [], message = null }) {
   const { score, questions, answers, session } = result;
   const guesses = questions.filter((q) => score.results[q.id] && answers[q.id].confidence === 'guess').length;
+  const fresh = newQuestions(store.get().attempts, questions.map((q) => q.id));
+  const freshRight = fresh.filter((id) => score.results[id]).length;
   const heading = h('h2', { tabindex: '-1' }, title);
   const view = h('section', { class: 'result' }, heading,
     h('p', { class: 'score' }, h('strong', {}, `${score.correct} of ${score.total}`), ` correct (${score.percent}%)`),
+    fresh.length > 0 && fresh.length < questions.length && h('p', {}, `New to you: ${freshRight} of ${fresh.length} correct (${percent(freshRight, fresh.length)}%). You had seen the others before.`),
     guesses > 0 && h('p', {}, `${guesses} of the correct answers ${guesses === 1 ? 'was a guess, so it counts' : 'were guesses, so they count'} as weak.`),
     message,
     Object.keys(score.byDomain).length > 1 && domainScores(score.byDomain, syllabus),
@@ -464,7 +474,7 @@ export async function render(root, { page, params, query, navigate, isCurrent })
       },
     },
     h('div', { class: 'field' }, h('label', { for: 'quiz-scope' }, 'Topic'), scope),
-    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], '10', 'choices-row'),
+    choices('Number of questions', 'count', [['5', '5'], ['10', '10'], ['20', '20'], ['40', '40']], ['5', '20', '40'].includes(query.count) ? query.count : '10', 'choices-row'),
     h('div', { class: 'field' }, h('label', { for: 'quiz-difficulty' }, 'Difficulty'),
       h('select', { name: 'difficulty', id: 'quiz-difficulty' }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']]
         .map(([value, label]) => h('option', { value }, label)))),

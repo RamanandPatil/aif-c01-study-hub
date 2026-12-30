@@ -13,7 +13,7 @@ checked by the package that owns them. For the **quality** to match, read object
 2. [ID patterns](#id-patterns)
 3. [Fields on every item](#fields-on-every-item)
 4. [Lessons](#lessons), [Flashcards](#flashcards), [Questions](#questions)
-5. [Mocks](#mocks), [Diagnostic](#diagnostic)
+5. [Mocks](#mocks), [Free tests](#free-tests), [Domain tests](#domain-tests), [Diagnostic](#diagnostic)
 6. [Services](#services), [Comparisons](#comparisons), [Glossary](#glossary), [Cheat sheets](#cheat-sheets), [Mnemonics](#mnemonics), [Labs](#labs), [Beyond](#beyond)
 7. [Changelog](#changelog), [Review flags](#review-flags), [Monitor status](#monitor-status)
 8. [Syllabus](#syllabus)
@@ -40,7 +40,8 @@ An ID is permanent, because saved progress uses it. Never rename one, and never 
 | Practice question | `Q-<objective>-NN` | `Q-1.1.1-01` |
 | Diagnostic | `DG-NN` | `DG-01` |
 | Mock question | `M<mock>-QNN` | `M1-Q01` |
-| Free pretest question | `P<pretest>-QNN` | `P1-Q01` |
+| Free test question | `P<test>-QNN` | `P1-Q01` |
+| Domain test question | `T<domain>-QNN` | `T1-Q01` |
 | Service | `S-<name>`, from `syllabus.json` | `S-bedrock` |
 | Comparison | `CMP-<name>`, from `syllabus.json` | `CMP-inference-types` |
 | Comparison question | `CQ-<comparison name>-NN` | `CQ-inference-types-01` |
@@ -635,8 +636,6 @@ File: `questions/<task>.json`. At least 5 for each objective. Lesson checks, the
 
 File: `mocks/mock-<n>.json`. 65 questions split 13 / 16 / 18 / 9 / 9 by domain, in mixed order. Never reuse a question from anywhere else. The validator also rejects a question that is almost the same.
 
-The two free pretests are `pretests/pretest-<n>.json`, with the same format, size and split. Their `id` is `pretest-<n>`, and their questions start with `P<n>-`. They never count towards readiness.
-
 <!-- example: mocks/mock-1.json -->
 ```json
 {
@@ -687,6 +686,122 @@ The two free pretests are `pretests/pretest-<n>.json`, with the same format, siz
         "a"
       ],
       "clue": "The results are poor on the training records too."
+    }
+  ]
+}
+```
+
+## Free tests
+
+Files: `pretests/pretest-1.json` (our free version of the official AWS pretest) and `pretest-2.json` (of the official practice exam). Same format and same rules as a mock. The questions are our own and used nowhere else. They never count towards readiness, and the site always shows a disclaimer with them.
+
+<!-- example: pretests/pretest-1.json -->
+```json
+{
+  "schemaVersion": 1,
+  "id": "pretest-1",
+  "title": "Free pretest",
+  "minutes": 90,
+  "complete": false,
+  "items": [
+    {
+      "id": "P1-Q01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A ferry company tests a model with last year's trips, which the training used, and it is nearly perfect. With this week's trips it is often wrong. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model has a good fit.",
+          "explanation": "Then the new trips would also give good results."
+        },
+        {
+          "id": "b",
+          "text": "The model is overfitting.",
+          "explanation": "It learned the old trips by heart and does not work on new ones."
+        },
+        {
+          "id": "c",
+          "text": "The model is underfitting.",
+          "explanation": "Then the old trips would also give weak results."
+        },
+        {
+          "id": "d",
+          "text": "The model has low latency.",
+          "explanation": "Latency is the time to answer. The story is about wrong answers."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "clue": "Nearly perfect on old data, weak on new data."
+    }
+  ]
+}
+```
+
+## Domain tests
+
+Files: `domain-tests/domain-1.json` to `domain-5.json`. 20 questions each, used nowhere else. The ID starts with the domain: `T1-Q01`. The main objective must belong to that domain. The first try is the score, so replace a wrong question with a new ID and set `"retired": true` on the old one.
+
+<!-- example: domain-tests/domain-1.json -->
+```json
+{
+  "schemaVersion": 1,
+  "id": "domain-1",
+  "complete": false,
+  "items": [
+    {
+      "id": "T1-Q01",
+      "objectiveIds": [
+        "1.1.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://aws.amazon.com/what-is/overfitting/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "easy",
+      "stem": "A beekeeper trains a model with photos of healthy hives and photos of sick hives. The model works on photos it has never seen before. What is this result called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A good fit",
+          "explanation": "The model learned the general pattern and not only the examples."
+        },
+        {
+          "id": "b",
+          "text": "Overfitting",
+          "explanation": "An overfit model is good only on the training photos."
+        },
+        {
+          "id": "c",
+          "text": "Underfitting",
+          "explanation": "An underfit model is weak on all photos."
+        },
+        {
+          "id": "d",
+          "text": "Data leakage",
+          "explanation": "Nothing in the story says that the model saw the new photos earlier."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "It also works on new photos."
     }
   ]
 }

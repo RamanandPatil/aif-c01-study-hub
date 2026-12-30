@@ -210,15 +210,119 @@ async function learner() {
     await other.close();
   });
 
+  await step('mini-mock: 20 practice questions, a clock of 28 minutes, and the pace in the report', async () => {
+    const before = (await saved(page)).mocks.length;
+    await go(page, '#/mock/mini');
+    await look(page, 'mini-start');
+    await button(page, 'Start the mini-mock').click();
+    await page.locator('.question-count', { hasText: 'Question 1 of 20' }).waitFor();
+    assert.match(await page.locator('.time').innerText(), /^2[78]:/);
+    await page.clock.runFor(150_000);
+    await page.locator('.options .choice').first().click();
+    await button(page, 'Next').click();
+    await page.clock.runFor(20_000);
+    await page.reload();
+    await page.locator('.question-count', { hasText: 'Question 2 of 20' }).waitFor();
+    await button(page, 'All questions').click();
+    await page.clock.runFor(60_000); // the list of questions is not a question
+    await button(page, 'Submit exam').click();
+    await button(page, 'Submit now').click();
+    await page.locator('.score', { hasText: 'of 20' }).waitFor();
+    await page.getByText('1 question took longer than 2 minutes').waitFor();
+    await look(page, 'mini-report');
+    const { mocks, mockInProgress } = await saved(page);
+    assert.equal(mockInProgress, null);
+    assert.equal(mocks.length, before + 1);
+    const times = Object.values(mocks.at(-1).seconds);
+    assert.ok(times[0] >= 149 && times[0] < 160, `first question: ${times[0]} s`);
+    assert.ok(times.length <= 2 && (times[1] ?? 0) < 30, `second question: ${times[1]} s`);
+    await go(page, '#/mock');
+    await look(page, 'mock-list-with-mini');
+  });
+
+  await step('free pretest: disclaimer, attempt, report, and no effect on readiness', async () => {
+    const before = (await saved(page)).mocks.length;
+    await go(page, '#/mock');
+    await page.locator('.free-tests', { hasText: 'This is not an official AWS test.' }).waitFor();
+    await page.getByRole('link', { name: 'Open the free pretest' }).click();
+    await page.locator('main h1', { hasText: 'Free pretest' }).waitFor();
+    await page.getByText('This is not an official AWS test.').waitFor();
+    await look(page, 'free-start');
+    await button(page, 'Start the exam').click();
+    await page.locator('.question-count', { hasText: 'Question 1 of 65' }).waitFor();
+    await page.locator('.options .choice').first().click();
+    await page.reload();
+    await button(page, 'All questions').click();
+    await button(page, 'Submit exam').click();
+    await button(page, 'Submit now').click();
+    await page.getByText('The free tests do not count towards readiness.').waitFor();
+    await page.getByText('This is not an official AWS test.').waitFor();
+    await look(page, 'free-report', false);
+    const { mocks } = await saved(page);
+    assert.equal(mocks.length, before + 1);
+    assert.equal(mocks.at(-1).mockId, 'pretest-1');
+    await go(page, '#/mistakes'); // its questions are found again for a retest
+    assert.doesNotMatch(await page.locator('main').innerText(), /could not/);
+    await go(page, '#/mock');
+    await page.getByRole('link', { name: 'Repeat the free pretest' }).waitFor();
+    await look(page, 'mock-list-with-free');
+  });
+
+  await step('official tests: enter, refuse, correct and remove a result, and choose the free versions', async () => {
+    await go(page, '#/progress/official');
+    await page.locator('#official-title:focus').waitFor();
+    await look(page, 'official-empty');
+    const row = (id) => page.locator(`[data-test="${id}"]`);
+    await row('questionSet').getByRole('button').click();
+    await page.getByLabel('Correct answers, out of 20').fill('21');
+    await button(page, 'Save').click();
+    await page.getByText('Enter a whole number from 0 to 20.').waitFor();
+    await page.getByLabel('Correct answers, out of 20').fill('15');
+    await look(page, 'official-form');
+    await button(page, 'Save').click();
+    await row('questionSet').getByText('15 of 20').waitFor();
+    await row('pretest').getByRole('button').click();
+    await page.getByLabel('Your score in percent').fill('5');
+    await button(page, 'Save').click();
+    await page.getByText(/Your AWS score is \d+ points below your mocks here/).waitFor();
+    await row('practiceExam').getByRole('button').click();
+    await page.getByLabel('Not passed').check();
+    await page.getByLabel(/Scaled score/).fill('720');
+    await button(page, 'Save').click();
+    await page.getByText('AWS needs 700 for a pass.').waitFor();
+    await page.getByLabel('Passed', { exact: true }).check();
+    await button(page, 'Save').click();
+    await page.getByText('Ticked.').waitFor();
+    await look(page, 'official-full');
+    assert.deepEqual((await saved(page)).officialTests.practiceExam, { day: '2027-01-11', passed: true, score: 720 });
+    await row('practiceExam').getByRole('button').click();
+    await button(page, 'Remove').click();
+    await row('practiceExam').getByRole('button', { name: /Enter my result/ }).waitFor();
+    assert.equal((await saved(page)).outsideExamPassedAt, null);
+    await page.getByLabel(/I will not buy the subscription/).check();
+    await page.getByText(/free tests of this site do not count here/).waitFor();
+    await go(page, '#/plan');
+    await page.getByRole('link', { name: /Free practice exam/ }).waitFor();
+    assert.equal(await page.getByRole('link', { name: /Free pretest|Official AWS/ }).count(), 0, 'the pretest and the question set are done');
+    await look(page, 'plan-free');
+    await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.noSubscription = false; p.officialTests = {}; }); });
+    await go(page, '#/progress');
+    await go(page, '#/plan');
+    assert.equal(await page.getByRole('link', { name: /Official AWS/ }).count(), 3);
+    await look(page, 'plan-official');
+  });
+
   await step('progress: gate, outside exam, history, charts and map', async () => {
     await go(page, '#/progress');
     await page.locator('h2', { hasText: 'Not ready to book yet' }).waitFor();
-    assert.equal(await page.locator('.gate-list > li').count(), 6);
+    assert.equal(await page.locator('.readiness .gate-list:not(.track-list) > li').count(), 6);
+    assert.equal(await page.locator('.levels [aria-current]').innerText(), 'Learning');
+    assert.doesNotMatch(await page.locator('main').innerText(), /^(false|null|undefined)$/m);
     const box = page.getByLabel('I passed one');
     await box.check();
     await page.getByText('Ticked.').waitFor();
     assert.ok((await saved(page)).outsideExamPassedAt);
-    assert.equal(await page.locator('.column').count(), 4);
+    assert.equal(await page.locator('.column').count(), 5, '4 mocks, and the week of the mini-mock');
     assert.equal(await page.locator('.column.hollow').count(), 1);
     await look(page, 'progress');
     await page.getByRole('link', { name: /Open the report of Mock exam 1/ }).last().click();
@@ -233,6 +337,28 @@ const damagedPlace = () => step('a running exam with a damaged place still opens
   await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.mockInProgress.index = 1.5; }); });
   await page.reload();
   await page.locator('h2', { hasText: 'Question 2 of 65' }).waitFor();
+});
+
+const upgrade = () => step('progress of the version before: a mock that runs goes on, with its times', async () => {
+  const page = await open();
+  await go(page, '#/mock/1');
+  await button(page, 'Start the exam').click();
+  await page.locator('.options .choice').first().click();
+  await page.evaluate(() => {
+    const { noSubscription, officialTests, mockInProgress, ...old } = JSON.parse(localStorage.getItem('aifc01.progress'));
+    const { seconds, ...running } = mockInProgress;
+    const before = { ...old, version: 7, minis: [], miniInProgress: null, officialTests: { noSubscriptionAt: null, results: {} }, mockInProgress: { ...running, times: { [running.ids[0]]: 150_000 } } };
+    addEventListener('pagehide', () => localStorage.setItem('aifc01.progress', JSON.stringify(before)));
+  });
+  await page.reload();
+  await page.locator('.options input:checked').waitFor();
+  await page.clock.runFor(5000);
+  await button(page, 'All questions').click();
+  await button(page, 'Submit exam').click();
+  await button(page, 'Submit now').click();
+  await page.getByText('1 question took longer than 2 minutes').waitFor();
+  const progress = await saved(page);
+  assert.deepEqual([progress.version, progress.mocks.length, 'minis' in progress, 'times' in progress.mocks[0]], [8, 1, false, false]);
 });
 
 const darkTheme = ([size, viewport]) =>
@@ -260,7 +386,7 @@ const darkTheme = ([size, viewport]) =>
       });
     });
     await go(dark, '#/progress');
-    await dark.getByText('1 check is still open').waitFor();
+    await dark.getByText('1 still open').waitFor();
     await look(dark, `progress-dark-${size}-change`);
     await button(dark, 'I have read this').click();
     await dark.locator('h2:focus', { hasText: 'Ready to book' }).waitFor();
@@ -278,7 +404,7 @@ const darkTheme = ([size, viewport]) =>
   });
 
 // Independent browser contexts, so they run at the same time.
-await Promise.all([learner(), damagedPlace(), ...[['phone', { width: 380, height: 780 }], ['desktop', { width: 1280, height: 850 }]].map(darkTheme)]);
+await Promise.all([learner(), damagedPlace(), upgrade(), ...[['phone', { width: 380, height: 780 }], ['desktop', { width: 1280, height: 850 }]].map(darkTheme)]);
 
 await browser.close();
 server.close();

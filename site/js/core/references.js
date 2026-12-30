@@ -3,7 +3,7 @@
 // only addresses, so a name comes from the address. It names the guide and the topic,
 // and it is not always the exact title of the page.
 import { domainOf } from './ids.js';
-import { h } from './ui.js';
+import { external, h } from './ui.js';
 
 const GUIDE_URL = 'https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01';
 
@@ -219,7 +219,7 @@ export const examGuideUrl = (id) => `${GUIDE_URL}/ai-practitioner-01-domain${dom
 // --- Page parts --------------------------------------------------------------------------
 
 const entry = ({ url, name, from }, topics) => h('li', {},
-  h('a', { href: url, rel: 'noopener', target: '_blank' }, h('span', {}, topics && h('strong', {}, `${topics}: `), name)),
+  external(url, topics && h('strong', {}, `${topics}: `), name),
   h('small', {}, from));
 
 /** The lists only, AWS pages first. */

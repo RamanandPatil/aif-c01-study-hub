@@ -1,6 +1,7 @@
 // npm run serve. Serves site/ under /aif-c01-study-hub/, the same sub-path as
 // GitHub Pages, so a wrong absolute link breaks here and not only after a deploy.
-// Another port: PORT=3000 npm run serve
+// Another port: PORT=3000 npm run serve. Only this computer can open it. To test on a
+// phone in the same network: HOST=0.0.0.0 npm run serve
 
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -33,5 +34,5 @@ export function createSiteServer() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 8080);
-  createSiteServer().listen(port, () => console.log(`Open http://localhost:${port}${BASE}  (Ctrl+C to stop)`));
+  createSiteServer().listen(port, process.env.HOST ?? '127.0.0.1', () => console.log(`Open http://localhost:${port}${BASE}  (Ctrl+C to stop)`));
 }
