@@ -299,11 +299,14 @@ async function learner() {
     await button(page, 'Remove').click();
     await row('practiceExam').getByRole('button', { name: /Enter my result/ }).waitFor();
     assert.equal((await saved(page)).outsideExamPassedAt, null);
+    const before = (await saved(page)).settings.examDate;
     await page.getByLabel(/I will not buy the subscription/).check();
     await page.getByText(/free tests of this site do not count here/).waitFor();
+    assert.ok((await saved(page)).settings.examDate > before, 'the exam from another source moves the calculated target');
     await go(page, '#/plan');
     await page.getByRole('link', { name: /Free practice exam/ }).waitFor();
     assert.equal(await page.getByRole('link', { name: /Free pretest|Official AWS/ }).count(), 0, 'the pretest and the question set are done');
+    await page.getByRole('link', { name: /A full practice exam from another source/ }).waitFor();
     await look(page, 'plan-free');
     await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.noSubscription = false; p.officialTests = {}; }); });
     await go(page, '#/progress');

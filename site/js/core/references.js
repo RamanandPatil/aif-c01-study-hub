@@ -260,8 +260,18 @@ function namesOf(name) {
 // These pages describe many services. A page about one service is a better reference.
 const isGeneral = (url) => /\/aws-overview\/|\/decision-guides\/|\/whats-new\/|\/blogs\//.test(url);
 
+const wordsOf = (text) => plainName(text).split(' ').map((word) => word.replace(/s$/, ''));
+/** True when the name of the page, or of its guide, has every word of one of these names. */
+function isAbout(url, names) {
+  const { name, from } = describe(url);
+  const page = new Set(wordsOf(`${name} ${from}`));
+  return names.some((text) => wordsOf(text).every((word) => page.has(word)));
+}
+
 /**
- * AWS pages for the names in a section. One entry for each page, with the names it is for.
+ * AWS pages for the names in a section. A page about the name itself comes first. Without one it is the
+ * main page of the item: AWS explains many AI terms on a page with another name, such as "Temperature"
+ * on "Inference parameters". One entry for each page, with the names it is for.
  * @param names  what the lesson calls them
  * @param items  glossary terms or services with sourceUrls
  * @param nameOf (item) => its name
@@ -274,10 +284,19 @@ export function matchReferences(names, items, nameOf) {
   for (const name of names) {
     const item = known.get(plainName(name));
     const urls = (item?.sourceUrls ?? []).filter((url) => describe(url).aws);
-    const url = urls.find((candidate) => !isGeneral(candidate)) ?? urls[0];
+    const own = urls.filter((candidate) => !isGeneral(candidate));
+    const about = (candidate) => isAbout(candidate, [name, ...namesOf(nameOf(item))]);
+    const url = own.find(about) ?? own[0] ?? urls[0];
     if (url) pages.set(url, [...new Set([...(pages.get(url) ?? []), name])]);
   }
   return [...pages].map(([url, list]) => ({ url, names: list }));
+}
+
+/** The pages for the terms of a lesson: first the page of a service with this name, then the glossary. */
+export function termReferences(names, glossary, services) {
+  const found = matchReferences(names, services, (item) => item.name);
+  const done = new Set(found.flatMap((match) => match.names));
+  return [...found, ...matchReferences(names.filter((name) => !done.has(name)), glossary, (item) => item.term)];
 }
 
 /** The closed list under one section of a lesson. Null when no page fits. */

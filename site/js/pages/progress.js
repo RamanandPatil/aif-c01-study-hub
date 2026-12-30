@@ -9,6 +9,7 @@ import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, external, h, icon, notice, pageHeader } from '../core/ui.js';
 import { mockHash, mockTitle, reportHash, runningAttempt, settleExpired } from './mock.js';
+import { loadCourse, updateTarget } from './plan.js';
 import { choice, choices, copyButton, domainScores, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
@@ -173,13 +174,18 @@ function resultFields(id, saved) {
 /** The official AWS tests: links, results, and our free versions. `onChange` runs after each saved change. */
 function officialSection(onChange) {
   const box = h('section', { class: 'official' });
+  /** These choices change the amount of work, so a calculated target moves with them, as after the diagnostic. */
+  async function saveWithPlan(change) {
+    const course = await loadCourse().catch(() => null); // without it only the target waits, until the next Save on Plan
+    save((next) => { change(next); if (course) updateTarget(next, course); });
+  }
   function form(test) {
     const saved = store.get().officialTests[test.id];
     const { fields, read } = resultFields(test.id, saved);
     const day = h('input', { type: 'date', id: 'result-day', name: 'day', value: saved?.day ?? dayString(), max: dayString() });
     const problem = h('p', { class: 'form-problem', role: 'alert' });
-    const keep = (result) => {
-      save((progress) => setOfficialResult(progress, test.id, result));
+    const keep = async (result) => {
+      await saveWithPlan((progress) => setOfficialResult(progress, test.id, result));
       draw(null, test.id);
       onChange();
     };
@@ -224,9 +230,9 @@ function officialSection(onChange) {
       ...(compared?.warning ? [notice('warning', `Your AWS score is ${compared.gap} points below your mocks here. Trust the lower number, and study the topics that AWS marked wrong before you go on.`)] : []),
       choice({
         type: 'checkbox', name: 'noSubscription', value: 'yes', checked: progress.noSubscription,
-        onchange(event) {
+        async onchange(event) {
           const { checked } = event.target;
-          save((next) => { next.noSubscription = checked; });
+          await saveWithPlan((next) => { next.noSubscription = checked; });
           draw();
           onChange();
           box.querySelector('input[name="noSubscription"]').focus();

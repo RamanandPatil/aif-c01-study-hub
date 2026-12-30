@@ -49,7 +49,8 @@ function byLastLesson(items, objectives) {
 
 /**
  * The official AWS tests that are left, or our free versions for a learner without the paid
- * subscription. Nothing is left after a passed outside exam.
+ * subscription. Nothing is left after a passed outside exam. Until then "Ready to book" needs one,
+ * and our free version does not count, so the plan asks for an exam from another source.
  */
 function outsideSteps(progress) {
   const { officialTests, noSubscription, outsideExamPassedAt } = progress;
@@ -63,7 +64,11 @@ function outsideSteps(progress) {
   return {
     afterLessons: step('questionSet', MINUTES.questionSet, 'By AWS. Free, 20 questions'),
     beforeLastMock: step('pretest', MINUTES.outsideExam, 'By AWS. Needs a paid subscription. This site has a free version'),
-    afterMocks: step('practiceExam', MINUTES.outsideExam, 'By AWS. Needs a paid subscription. This site has a free version'),
+    afterMocks: [
+      ...step('practiceExam', MINUTES.outsideExam, 'By AWS. Needs a paid subscription. This site has a free version'),
+      ...(!outsideExamPassedAt && (noSubscription || officialTests.practiceExam)
+        ? [{ type: 'outside', id: 'otherExam', title: 'A full practice exam from another source', note: 'Not from this site. "Ready to book" needs a pass', href: '#/progress/official', minutes: MINUTES.outsideExam }] : []),
+    ],
   };
 }
 
@@ -377,7 +382,7 @@ function planView(plan, progress) {
     })),
     plan.left.length > 0 && h('section', {}, h('h2', {}, `Does not fit before the exam (${plan.left.length})`), h('ul', {}, plan.left.map(itemRow))),
     h('details', { class: 'sources' }, h('summary', {}, 'How this is calculated'),
-      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One comparison: ${MINUTES.comparison} minutes. One domain test with its review: ${MINUTES.domainTest} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official question set: ${MINUTES.questionSet} minutes. The pretest and the practice exam: ${hoursText(MINUTES.outsideExam)} each, from AWS or in our free version. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time, and the weekly mixed quiz ${MIXED_SHARE * 100}%. Labs are optional, so their time is not counted. Mock exams after number ${MAIN_MOCKS} are a reserve: they appear only when you still need good results in a row. A calculated target date also has one spare week. These are estimates, not AWS numbers.`)));
+      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One comparison: ${MINUTES.comparison} minutes. One domain test with its review: ${MINUTES.domainTest} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official question set: ${MINUTES.questionSet} minutes. The pretest and the practice exam: ${hoursText(MINUTES.outsideExam)} each, from AWS or in our free version. A full practice exam from another source, when you do not take or do not pass the one from AWS: ${hoursText(MINUTES.outsideExam)}. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time, and the weekly mixed quiz ${MIXED_SHARE * 100}%. Labs are optional, so their time is not counted. Mock exams after number ${MAIN_MOCKS} are a reserve: they appear only when you still need good results in a row. A calculated target date also has one spare week. These are estimates, not AWS numbers.`)));
 }
 
 export async function render(root, { page }) {

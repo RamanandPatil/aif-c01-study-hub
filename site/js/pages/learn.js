@@ -1,7 +1,7 @@
 // #/learn is the list, #/learn/1.1 one task, #/learn/1.1.1 one lesson with its check.
 import { active, indexSyllabus, loadGlossary, loadLessons, loadQuestions, loadServices, loadSyllabus } from '../core/data.js';
 import { domainOf, mainObjective } from '../core/ids.js';
-import { describe, examGuideUrl, matchReferences, sectionReferences, sourceGroups } from '../core/references.js';
+import { describe, examGuideUrl, matchReferences, sectionReferences, sourceGroups, termReferences } from '../core/references.js';
 import { completeLesson, mastery, pickQuestions } from '../core/review.js';
 import { store } from '../core/store.js';
 import { clear, emptyState, external, h, icon, inline, pageHeader, paragraphs, toast, verifyBadge } from '../core/ui.js';
@@ -99,7 +99,7 @@ async function sectionPages(lesson) {
   // The same word can mean something else in another domain, such as "agent".
   const sameDomain = glossary.filter((item) => item.objectiveIds.some((id) => domainOf(id) === domainOf(mainObjective(lesson))));
   return {
-    terms: matchReferences(lesson.terms.map((entry) => entry.term), sameDomain, (item) => item.term),
+    terms: termReferences(lesson.terms.map((entry) => entry.term), sameDomain, services),
     onAws: matchReferences(lesson.onAws.map((entry) => entry.service), services, (item) => item.name),
   };
 }
