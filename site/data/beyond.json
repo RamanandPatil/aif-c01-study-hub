@@ -649,14 +649,15 @@
       "status": "verified",
       "sourceUrls": [
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
         "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
       ],
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-30",
       "guideVersion": "1.2",
       "label": "[BEYOND EXAM]",
       "title": "Model providers and the life of a model in Amazon Bedrock",
       "summary": "Who makes the models, and what happens when a version gets old.",
-      "body": "Models in Bedrock come from Amazon (Nova, Titan embeddings) and from other companies, for example Anthropic (Claude), Meta (Llama), Mistral AI, Cohere, DeepSeek, OpenAI, Google, NVIDIA, Moonshot AI, MiniMax, Stability AI and AI21 Labs. The list changes often, so check the model page before you plan.\n\nA model version is **Active**, then **Legacy**, then at its **end of life**. The Legacy phase lasts at least 6 months. New customers cannot start with a Legacy version, and existing customers may lose access after 15 days without use. Nobody can buy new Provisioned Throughput for it, and the provider may raise the price in the last part of the phase. After the end of life, requests fail.\n\nWhat to do: write down the model version that you use, watch the dates, keep a test set, and test your prompts again with the new version before you change."
+      "body": "Models in Bedrock come from Amazon (Nova, Ergo, Titan embeddings) and from other companies, for example Anthropic (Claude), Meta (Llama), Mistral AI, Cohere, DeepSeek, OpenAI, Google, NVIDIA, Moonshot AI, MiniMax, Stability AI and AI21 Labs. The list changes often, so check the model page before you plan.\n\nA model version is **Active**, then **Legacy**, then at its **end of life**. The Legacy phase lasts at least 6 months for models that came to Bedrock before 7 September 2026. For newer models it is 6 months or 45 days, and the model card tells you which. New customers cannot start with a Legacy version, and existing customers may lose access after 15 days without use. Nobody can buy new Provisioned Throughput for it, and for older models the provider may raise the price in the last part of the phase. After the end of life, requests fail.\n\nWhat to do: write down the model version that you use, watch the dates, keep a test set, and test your prompts again with the new version before you change."
     },
     {
       "id": "BX-agent-memory-kinds",
@@ -880,6 +881,24 @@
       "title": "Special versions of services you know",
       "summary": "Medical text, medical speech, call centers, ML in SQL, and two data services.",
       "body": "An answer option can show a name that you never studied. Most of these names are a special version of a service that you know.\n\n**Amazon Comprehend Medical:** finds conditions, medicines and protected health information in clinical text.\n\n**Amazon Transcribe Medical:** turns medical speech into text, such as notes that a doctor dictates.\n\n**Amazon Transcribe Call Analytics:** turns call center audio into text and adds insight, such as the sentiment of the customer.\n\n**Amazon Redshift ML:** lets analysts use machine learning from inside the data warehouse.\n\n**Amazon MemoryDB:** a durable in-memory database that works with Valkey and Redis OSS. It can also search vectors.\n\n**Amazon DataZone:** a place to catalog, find, share and govern data across a company."
+    },
+    {
+      "id": "BX-reinvent-2026",
+      "objectiveIds": [
+        "2.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+        "https://aws.amazon.com/greenlight/",
+        "https://aws.amazon.com/data/context/"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "label": "[BEYOND EXAM]",
+      "title": "New AWS AI names from December 2026",
+      "summary": "Amazon Ergo, AWS Greenlight and AWS Context.",
+      "body": "AWS showed these names at its conference re:Invent in December 2026. They are newer than exam guide 1.2 and not in its service list. Know the names, but prefer the services from the list in an exam answer.\n\n**Amazon Ergo:** an open-weight model from Amazon for coding and agents. You can use it in Amazon Bedrock or download the weights. Amazon Nova is still the model family in the exam list.\n\n**AWS Greenlight (preview):** checks each tool call of an agent against rules that you approved. It uses automated reasoning, not a second model that guesses. The service in the exam guide for this job is Policy in AgentCore.\n\n**AWS Context:** gives agents shared knowledge about how a business works. It connects to the data where it is and shows where each answer comes from."
     }
   ]
 }

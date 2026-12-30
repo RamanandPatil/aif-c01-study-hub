@@ -1102,6 +1102,182 @@
       "clue": "Match one service to \"hold the conversation\" and one to \"written transcripts\"."
     },
     {
+      "id": "Q-1.2.5-06",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/rekognition/latest/dg/labels.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A city archive has 200,000 old photos without descriptions. Visitors want to type a word such as \"bridge\" or \"bicycle\" and see the photos that show it. The archive has no ML team. Which AWS service should create the search words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract",
+          "explanation": "Textract reads text, forms and tables in documents. Most of these photos contain no text."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "explanation": "Comprehend finds meaning in text. The input here is an image."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "explanation": "It finds objects and scenes in a photo and returns their names as labels."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Personalize",
+          "explanation": "Personalize recommends items based on the behavior of users. It does not look into a photo."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "clue": "Objects in photos need a ready computer vision service."
+    },
+    {
+      "id": "Q-1.2.5-07",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A dental practice wants a chat window on its website. The bot must ask for the treatment, the day and the name, and ask again if one of them is missing. Then it books the appointment. Which AWS service is built for this dialog?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex",
+          "explanation": "Lex recognizes what the user wants, asks for the missing values and manages the dialog."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Polly",
+          "explanation": "Polly only turns text into speech. It does not manage a dialog."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe",
+          "explanation": "Transcribe only turns speech into text. It asks no questions."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Translate",
+          "explanation": "Translate changes the language of a text. It does not collect values from a user."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "Collect fixed values in a conversation: a chatbot service."
+    },
+    {
+      "id": "Q-1.2.5-08",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/subtitles.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-response",
+      "style": "comparison",
+      "difficulty": "medium",
+      "stem": "Which pairs of task and AWS service are matched correctly? (Choose TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read an announcement aloud in a train station: Amazon Transcribe",
+          "explanation": "This is text to speech, a task for Amazon Polly."
+        },
+        {
+          "id": "b",
+          "text": "Get the rows of a table from a scanned delivery note: Amazon Textract",
+          "explanation": "Textract reads text, forms and tables in scanned documents."
+        },
+        {
+          "id": "c",
+          "text": "Suggest the next song to each listener: Amazon Rekognition",
+          "explanation": "Rekognition analyzes images and videos. Suggestions are a task for Amazon Personalize."
+        },
+        {
+          "id": "d",
+          "text": "Create the subtitle file of a recorded lecture: Amazon Transcribe",
+          "explanation": "Transcribe turns speech into text and can save it as a subtitle file."
+        },
+        {
+          "id": "e",
+          "text": "Show a web page in a second language: Amazon Lex",
+          "explanation": "This is a task for Amazon Translate. Lex builds chatbots."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "clue": "Ask for each pair: what goes in, and what comes out?"
+    },
+    {
+      "id": "Q-1.2.5-09",
+      "objectiveIds": [
+        "1.2.5"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ],
+      "lastVerified": "2026-12-30",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hospital wants to share thousands of English feedback texts with a university. Before that, names, addresses and phone numbers must be found and removed. The hospital wants a ready AI service that works on text. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "explanation": "Macie shows which objects in Amazon S3 contain sensitive data. It does not remove the details from the text."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Translate",
+          "explanation": "Translate changes the language. It would keep the personal details."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Personalize",
+          "explanation": "Personalize creates recommendations. The name has nothing to do with personal data in texts."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "explanation": "It finds personal details in text and can create a copy in which they are redacted."
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "clue": "Find and redact the details inside the text, not only report the file."
+    },
+    {
       "id": "Q-1.2.6-01",
       "objectiveIds": [
         "1.2.6"

@@ -359,7 +359,7 @@
       "type": "multiple-choice",
       "style": "scenario",
       "difficulty": "medium",
-      "stem": "A model predicts house prices with only one input, the number of rooms. It is right in 61% of the cases on the training data and in 60% on new data. What is the most likely problem?",
+      "stem": "A model predicts house prices with only one input, the number of rooms. On average, its prices are wrong by 38% on the training data and by 39% on new data. What is the most likely problem?",
       "options": [
         {
           "id": "a",
