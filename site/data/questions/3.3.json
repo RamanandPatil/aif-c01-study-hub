@@ -354,7 +354,50 @@
       "correct": [
         "b"
       ],
-      "clue": "Think of a classroom: one gives examples, one learns."
+      "clue": "Think of a classroom: one gives examples, one learns.",
+      "retired": true
+    },
+    {
+      "id": "Q-3.3.1-09",
+      "objectiveIds": [
+        "3.3.1"
+      ],
+      "status": "verified",
+      "sourceUrls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ],
+      "lastVerified": "2026-12-29",
+      "guideVersion": "1.2",
+      "type": "multiple-choice",
+      "style": "scenario",
+      "difficulty": "medium",
+      "stem": "A hotel group distilled a large model into a small one that sorts guest reviews. It works well and costs little. Now the legal team wants to use the same small model to analyze supplier contracts. Which advice is BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test it on contracts first, because it was tuned for another use case",
+          "explanation": "Distillation improves the small model for a specific use case. Good results with reviews say little about contracts."
+        },
+        {
+          "id": "b",
+          "text": "Use it at once, because it has all the skills of the large model",
+          "explanation": "The small model learned from answers about reviews. It did not receive every skill of the large model."
+        },
+        {
+          "id": "c",
+          "text": "Use it at once, because distilled models read new documents by themselves",
+          "explanation": "A model does not learn from new documents by itself. Reading current documents at request time needs a method such as RAG."
+        },
+        {
+          "id": "d",
+          "text": "Reject it, because a distilled model can never be trained for a new task",
+          "explanation": "Never is too strong. The team can customize a model again with data for the new task."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "clue": "\"Sorts guest reviews\" and \"analyze supplier contracts\" are two different use cases."
     },
     {
       "id": "Q-3.3.2-01",

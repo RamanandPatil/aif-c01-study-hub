@@ -28,6 +28,20 @@ test('the real content is valid', () => {
   assert.deepEqual(validateData(realFiles()).errors, []);
 });
 
+test('no mock question has the words of another question in a different order', () => {
+  const files = realFiles();
+  const items = Object.entries(files).flatMap(([path, file]) => {
+    if (path.startsWith('lessons/')) return file.items.flatMap((entry) => entry.check);
+    if (path === 'comparisons.json') return file.items.flatMap((entry) => entry.questions);
+    return /^(questions|mocks)\/|^diagnostic/.test(path) ? file.items : [];
+  }).filter((item) => !item.retired);
+  assert.ok(items.length > 1000);
+  const words = (text) => [...new Set(text.toLowerCase().match(/[a-z0-9]+/g))].sort().join(' ');
+  const seen = new Map();
+  for (const { id, stem } of items) seen.set(words(stem), [...(seen.get(words(stem)) ?? []), id]);
+  assert.deepEqual([...seen.values()].filter((ids) => ids.length > 1 && ids.some((id) => id.startsWith('M'))), []);
+});
+
 test('the syllabus has 5 domains, 14 tasks and 69 objectives', () => {
   const { domains, inScopeServices, confusedSets } = realFiles()['syllabus.json'];
   assert.deepEqual(domains.map((d) => d.tasks.map((t) => t.objectives.length)), [[5, 6, 6], [6, 4, 4], [6, 5, 3, 5], [7, 4], [5, 3]]);
