@@ -15,7 +15,7 @@ The site owner wants both study hubs to be identical in features, behavior and l
 | Domain tests | Page `#/domain-tests` and 5 files with 20 new questions each |
 | Official AWS tests | Question set after the last lesson, pretest before the last mock, practice exam after it |
 | Saved progress | Version 8. Older progress and backups are upgraded |
-| Tests | Same browser tests as the CLF-C02 hub, and a workflow for Safari and Firefox, started by hand |
+| Tests | Same browser tests as the CLF-C02 hub, and a workflow that opens the site in Safari and Firefox on each pull request |
 
 ## Decisions: what stays different, and why
 
