@@ -2,6 +2,7 @@
 // fits the start date, the target date, the weekly hours and the lessons that are left.
 import { active, indexSyllabus, loadLabs, loadSyllabus, MOCK_NUMBERS } from '../core/data.js';
 import { addDays, dayString, daysBetween, isDay } from '../core/dates.js';
+import { isPaid, OFFICIAL_URL, onlyFree, openTests, pretestTitle } from '../core/official.js';
 import { mocksStillNeeded } from '../core/readiness.js';
 import { goalOf } from '../core/review.js';
 import { store } from '../core/store.js';
@@ -10,13 +11,9 @@ import { isFree, labState } from './labs.js';
 import { choice, save } from './quiz.js';
 
 /** Minutes of work. Estimates: they are shown to the learner on the page. */
-export const MINUTES = { lesson: 40, mock: 150, outsideExam: 150, finalReview: 180 };
+export const MINUTES = { lesson: 40, mock: 150, finalReview: 180 };
 /** Mocks in every plan. The others are a reserve: the plan adds one when a result makes it necessary. */
 export const PLANNED_MOCKS = 4;
-/** The official practice exam comes after this many mocks, so that blind spots of this site show early. */
-export const OUTSIDE_AFTER = 2;
-/** The AWS page with the official practice material. The exam page of AWS links to it (read on 26 December 2026). */
-export const OUTSIDE_EXAM_URL = 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01';
 const REVIEW_SHARE = 0.4; // daily recall and card reviews. From a simulation of every study day, December 2026
 const MAX_HOURS = 80;     // a week
 const MAX_DAYS = 5 * 365; // a target like the year 9999 would freeze the page
@@ -29,6 +26,15 @@ export const paceOf = (percent) => (percent === undefined ? 1 : percent < 50 ? 1
 export const longDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const shortDay = (day) => new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
+const freeTest = (test) => ({ href: `#/mock/${test.free}`, title: `${pretestTitle(test.free)} of this site` });
+
+/** The step of an official AWS test. `free`: the test of this site that can take its place. */
+function officialItem(test, progress) {
+  const step = { type: 'official', id: test.id, minutes: test.minutes };
+  if (onlyFree(progress, test)) return { ...step, ...freeTest(test) };
+  return { ...step, href: OFFICIAL_URL, title: `${test.title} on AWS Skill Builder`, paid: isPaid(test), free: isPaid(test) ? freeTest(test) : null };
+}
+
 /** The work that is left, in order, and the days it takes. */
 function workload({ objectives, progress, weeklyHours }) {
   const items = objectives.filter(({ id }) => !progress.lessons[id]?.completedAt).map(({ id, title, domainId }) => ({
@@ -36,15 +42,18 @@ function workload({ objectives, progress, weeklyHours }) {
   }));
   const lessonsLeft = items.length;
   const lessonMinutes = items.reduce((sum, item) => sum + item.minutes, 0);
-  const taken = new Set(progress.mocks.map((mock) => mock.mockId));
+  const taken = new Set(progress.mocks.map((mock) => mock.mockId).filter((id) => id.startsWith('mock-'))); // not the free pretests
   const open = MOCK_NUMBERS.filter((n) => !taken.has(`mock-${n}`));
   const planned = open.slice(0, Math.max(open.filter((n) => n <= PLANNED_MOCKS).length, mocksStillNeeded(progress.mocks)));
   const mocksMissing = Math.max(mocksStillNeeded(progress.mocks) - planned.length, 0);
   const mocks = planned.map((n) => ({ type: 'mock', href: `#/mock/${n}`, title: `Mock exam ${n}, and a review of every mistake`, minutes: MINUTES.mock }));
-  const before = Math.max(OUTSIDE_AFTER - taken.size, 0);
-  items.push(...mocks.slice(0, before));
-  if (!progress.outsideExamPassedAt) items.push({ type: 'outside', href: OUTSIDE_EXAM_URL, title: 'Official practice exam on AWS Skill Builder', minutes: MINUTES.outsideExam });
-  items.push(...mocks.slice(before));
+  let placed = 0;
+  for (const test of openTests(progress)) {
+    const before = Math.max(test.afterMocks - taken.size, placed);
+    items.push(...mocks.slice(placed, before), officialItem(test, progress));
+    placed = before;
+  }
+  items.push(...mocks.slice(placed));
   items.push({ type: 'final', href: '#/final48', title: 'Final review: cheat sheets, weak areas, open mistakes', minutes: MINUTES.finalReview });
 
   const needed = items.reduce((sum, item) => sum + item.minutes, 0);
@@ -256,7 +265,11 @@ export function goalForm(objectives, { onSaved = () => {}, onChange = () => {} }
 
 function itemRow(item) {
   if (item.type === 'lesson') return h('li', {}, h('a', { href: `#/learn/${item.id}` }, `${item.id} ${item.title}`));
-  return h('li', {}, h('a', { class: 'plan-other', href: item.href, rel: item.type === 'outside' ? 'noopener' : null }, item.title));
+  const link = h('a', { class: 'plan-other', href: item.href, rel: item.href.startsWith('#') ? null : 'noopener' }, item.title);
+  if (item.type !== 'official' || item.href.startsWith('#')) return h('li', {}, link);
+  return h('li', {}, link, item.paid ? ' (paid subscription)' : ' (free)',
+    item.free && h('span', { class: 'plan-free' }, 'Or, without paying: ', h('a', { href: item.free.href }, item.free.title)),
+    h('a', { class: 'plan-free', href: '#/progress/official' }, 'Enter your result'));
 }
 
 const labRow = (lab) => h('p', { class: 'plan-lab' }, 'Optional lab: ', h('a', { href: `#/labs/${lab.id}` }, lab.title), `, ${lab.minutes} minutes. ${isFree(lab) ? 'Free.' : 'Can cost money.'}`);
@@ -287,8 +300,8 @@ function planView(plan, progress, labs) {
     plan.left.length > 0 && h('section', {}, h('h2', {}, `Does not fit before the exam (${plan.left.length})`), h('ul', {}, plan.left.map(itemRow))),
     plan.labsLeft.length > 0 && h('p', {}, `${plan.labsLeft.length === 1 ? 'One optional lab has' : `${plan.labsLeft.length} optional labs have`} no week in this plan. `, h('a', { href: '#/labs' }, 'Open Labs'), '.'),
     h('details', { class: 'sources' }, h('summary', {}, 'How this is calculated'),
-      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official practice exam: ${hoursText(MINUTES.outsideExam)}. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time. A calculated target date also has one spare week. These are estimates, not AWS numbers.`),
-      h('p', {}, `Every plan has ${PLANNED_MOCKS} mocks. When a result is too low for "Ready to book", the plan adds another mock, as long as there is a new one. The official practice exam comes after ${OUTSIDE_AFTER} mocks, so that you still have time to fix what it finds.`),
+      h('p', {}, `One lesson with its check, cards and practice questions: ${MINUTES.lesson} minutes. One mock with its review: ${hoursText(MINUTES.mock)}. The official question set: 45 minutes. The official pretest and the official practice exam, or our free test instead: 2.5 hours each. The final review: ${hoursText(MINUTES.finalReview)}. Daily reviews take ${REVIEW_SHARE * 100}% of your time. A calculated target date also has one spare week. These are estimates, not AWS numbers.`),
+      h('p', {}, `Every plan has ${PLANNED_MOCKS} mocks. When a result is too low for "Ready to book", the plan adds another mock, as long as there is a new one. The official AWS tests come after the lessons, after mock 1 and after mock 2, so that you still have time to fix what they find, and one month of subscription can cover both paid ones. A step leaves the plan when you enter its result in Progress, or when you finish the free test in its place.`),
       labs.length > 0 && h('p', {}, `The labs are optional and not in these hours. All ${labs.length} together take about ${hoursText(labs.reduce((sum, lab) => sum + lab.minutes, 0))}. A lab leaves the plan when its clean-up list is ticked.`)));
 }
 

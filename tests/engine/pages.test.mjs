@@ -167,15 +167,23 @@ test('plan: finished work is not planned again', () => {
   });
   assert.equal(plan.lessonsLeft, 68);
   assert.deepEqual(itemsOf(plan).filter((item) => item.type === 'mock').map((item) => item.title[10]), ['1', '3', '4']);
-  assert.ok(!itemsOf(plan).some((item) => item.type === 'outside'));
+  assert.ok(!itemsOf(plan).some((item) => item.id === 'practiceExam'));
 });
 
-test('plan: the official practice exam comes after mock 2, or first when 2 mocks are taken', () => {
-  const order = (change) => itemsOf(planFor(84, 10, change)).filter((item) => item.type !== 'lesson').map((item) => (item.type === 'mock' ? item.title[10] : item.type));
+test('plan: the official tests come after the lessons, mock 1 and mock 2, or at once when it is later', () => {
+  const order = (change) => itemsOf(planFor(84, 10, change)).filter((item) => item.type !== 'lesson').map((item) => (item.type === 'mock' ? item.title[10] : item.id ?? item.type));
   const taken = (...results) => (p) => { p.mocks = results.map((percent, i) => fullMock(i + 1, percent)); };
-  assert.deepEqual(order(), ['1', '2', 'outside', '3', '4', 'final']);
-  assert.deepEqual(order(taken(92)), ['2', 'outside', '3', '4', 'final']);
-  assert.deepEqual(order(taken(92, 92)), ['outside', '3', '4', 'final']);
+  assert.deepEqual(order(), ['questionSet', '1', 'pretest', '2', 'practiceExam', '3', '4', 'final']);
+  assert.deepEqual(order(taken(92)), ['questionSet', 'pretest', '2', 'practiceExam', '3', '4', 'final']);
+  assert.deepEqual(order(taken(92, 92)), ['questionSet', 'pretest', 'practiceExam', '3', '4', 'final']);
+  // A free pretest is no mock. It only takes the place of the paid test.
+  assert.deepEqual(order((p) => { p.mocks = [{ ...fullMock(1, 92), mockId: 'pretest-1' }]; }), ['questionSet', '1', '2', 'practiceExam', '3', '4', 'final']);
+});
+
+test('plan: each paid test has a free one next to it, and without a subscription only the free one is left', () => {
+  const steps = (change) => itemsOf(planFor(84, 10, change)).filter((item) => item.type === 'official').map(({ href, free }) => [href.startsWith('https:') ? 'aws' : href, free?.href ?? null]);
+  assert.deepEqual(steps(), [['aws', null], ['aws', '#/mock/pretest-1'], ['aws', '#/mock/pretest-2']]);
+  assert.deepEqual(steps((p) => { p.officialTests.noSubscriptionAt = '2026-12-20T10:00:00.000Z'; }), [['aws', null], ['#/mock/pretest-1', null], ['#/mock/pretest-2', null]]);
 });
 
 test('plan: a poor mock adds a reserve mock, as long as there is one', () => {
@@ -360,5 +368,5 @@ test('progress text: scores, weak objectives, mistakes, reviews and mocks', () =
   for (const part of ['30 days', '8 hours a week', 'Reviews due now: 3', '50% of 2 answers correct, 1 of them guessed', '1.1.1 Core AI terms: 0% strong', 'Open mistakes (1)', 'mock-1, 2026-12-21: 72.3% (D1 60%)']) {
     assert.ok(text.includes(part), part);
   }
-  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-08-29 \(247 days, calculated, not booked\)\. Study time: 3 hours a week/);
+  assert.match(progressText({ progress: emptyProgress(), syllabus, today }), /Plan start: 2026-12-25\. Exam target: 2027-09-10 \(259 days, calculated, not booked\)\. Study time: 3 hours a week/);
 });

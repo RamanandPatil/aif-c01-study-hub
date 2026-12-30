@@ -165,7 +165,7 @@ await step('switching the target calculation on and off keeps every value I ente
     const goal = async () => [await start.inputValue(), await hours.inputValue(), await target.inputValue()];
     const box = early.getByText('Calculate the target date for me');
     const first = await goal();
-    assert.deepEqual(first, ['2026-12-26', '3', '2027-08-30'], 'the default: today, 3 hours');
+    assert.deepEqual(first, ['2026-12-26', '3', '2027-09-11'], 'the default: today, 3 hours');
     await box.click();
     assert.deepEqual(await goal(), first, 'nothing entered, nothing changed');
     await target.fill('2027-04-01');

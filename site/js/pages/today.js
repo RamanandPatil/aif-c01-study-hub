@@ -5,11 +5,12 @@ import { mainObjective } from '../core/ids.js';
 import { beforeAndNow, confidenceReport } from '../core/insights.js';
 import { backupDue, goalOf, mastery, weakObjectives } from '../core/review.js';
 import { checkReadiness, firstAttempts } from '../core/readiness.js';
+import { isPretest, OFFICIAL_TESTS, resultText } from '../core/official.js';
 import { mockDeadline, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, h, icon, notice, pageHeader } from '../core/ui.js';
 import { todaysCards } from './flashcards.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
+import { examSlug, mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
 import { longDay } from './plan.js';
 import { RECALL_COUNT, copyButton, dueQuestions, recallQuestions } from './quiz.js';
 
@@ -83,13 +84,15 @@ export function progressText({ progress, syllabus, today = dayString(), reviewsD
     .sort(([, a], [, b]) => b.length - a.length).slice(0, 10)
     .map(([id, list]) => `- ${id} ${objective.get(id)?.title ?? ''}: ${list.map(([item, m]) => `${item}${m.kind === 'guess' ? ' (guess)' : ''}`).join(', ')}`);
   const counted = new Set(firstAttempts(progress.mocks));
-  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
+  const mocks = progress.mocks.map((m) => `- ${m.mockId}, ${m.submittedAt.slice(0, 10)}: ${m.percent}%${counted.has(m) ? '' : isPretest(m.mockId) ? ' (free pretest of the site, does not count)' : ' (repeat, does not count)'}${m.byDomain ? ` (${Object.entries(m.byDomain).map(([d, s]) => `D${d} ${s.percent}%`).join(', ')})` : ''}`);
+  const { results } = progress.officialTests;
+  const official = OFFICIAL_TESTS.filter(({ id }) => results[id]).map(({ id, title }) => `- ${title}: ${resultText(id, results[id])}`);
   const block = (title, lines) => `${title}\n${lines.length ? lines.join('\n') : '- none'}`;
   return [
     'coach', '', `My AIF-C01 progress on ${today}`,
     `Plan start: ${startDate}. Exam target: ${examDate} (${daysBetween(today, examDate)} days${autoTarget ? ', calculated, not booked' : ''}). Study time: ${weeklyHours} hours a week. Days studied: ${progress.studyDays.length}.`,
     `Mastered: ${states.filter((s) => s.state === 'full').length} of ${objectives.length}. Lessons done: ${states.filter((s) => s.lessonDone).length}.${reviewsDue === null ? '' : ` Reviews due now: ${reviewsDue}.`}`,
-    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks), '', block('Mini-mocks (20 practice questions, do not count)', progress.minis.slice(-5).map((m) => `- ${m.submittedAt.slice(0, 10)}: ${m.percent}%`)),
+    '', block('Scores by domain', domains), '', block('Weak objectives', weak), '', block(`Sure, but wrong (${sure.total - sure.correct} of ${sure.total} recent "Sure" answers)`, tooSure), '', block(`Open mistakes (${openIds.length})`, mistakes), '', block('Mock exams', mocks), '', block('Official AWS tests', official), '', block('Mini-mocks (20 practice questions, do not count)', progress.minis.slice(-5).map((m) => `- ${m.submittedAt.slice(0, 10)}: ${m.percent}%`)),
     '', 'Find the patterns and give me the next 3 actions.',
   ].join('\n');
 }
@@ -108,7 +111,7 @@ function mockNotice(running, ended) {
   const box = (title, text, href, label) => h('section', { class: 'state running-mock' }, h('h2', {}, title), h('p', {}, text), h('a', { class: 'button', href }, label));
   if (ended) return box(`${mockTitle(ended.mockId)} is over`, 'The time ran out while you were away, so your answers were submitted for you.', reportHash(ended), 'See the report');
   const end = new Date(mockDeadline(running)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, `#/mock/${running.mockId.replace('mock-', '')}`, 'Go back to the exam');
+  return box(`${mockTitle(running.mockId)} is running`, `The clock does not stop. The exam ends at ${end}.`, `#/mock/${examSlug(running.mockId)}`, 'Go back to the exam');
 }
 
 function awsCheck(status, today) {

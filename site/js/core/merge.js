@@ -82,5 +82,9 @@ export function mergeProgress(mine, other) {
     studyDays: union(mine.studyDays, other.studyDays).sort(),
     readChanges: union(mine.readChanges, other.readChanges),
     outsideExamPassedAt: earlier(mine.outsideExamPassedAt, other.outsideExamPassedAt),
+    officialTests: {
+      noSubscriptionAt: earlier(mine.officialTests.noSubscriptionAt, other.officialTests.noSubscriptionAt),
+      results: combine(mine.officialTests.results, other.officialTests.results, (a, b) => (a.at >= b.at ? a : b)), // the last correction counts
+    },
   });
 }
