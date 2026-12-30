@@ -29,6 +29,10 @@ The site owner wants both study hubs to be identical in features, behavior and l
 | A damaged place in a running mock is repaired | The page crashes | Bug fix |
 | Names of the mock buttons match the visible text | They do not | Voice control |
 
+## Changed to match: the owner should confirm
+
+The official AWS practice exam is now after the last mock, as in the CLF-C02 hub. Before, the owner had chosen after mock 2.
+
 ## Removed to match
 
 The "Slow" filter in mock reports, "rushed" and "never opened" counts, the chart and trend of mini-mocks, the report by task with trust levels, and the total of "Before and now". No saved answer is lost.
