@@ -12,6 +12,7 @@ export const ID_PATTERNS = {
   question: new RegExp(`^Q-(${objective})-\\d{2}$`),
   diagnostic: /^DG-\d{2}$/,
   mock: /^M(\d+)-Q\d{2}$/,
+  pretest: /^P(\d+)-Q\d{2}$/,
   service: new RegExp(`^S-${slug}$`),
   comparison: new RegExp(`^CMP-${slug}$`),
   comparisonQuestion: new RegExp(`^CQ-(${slug})-\\d{2}$`),

@@ -1,6 +1,6 @@
 // npm run status. Shows how much content exists against the minimum amounts.
 
-import { MINIMUM, MOCK_FILES, activeItems, countTasks, readData, table } from './lib/content.mjs';
+import { MINIMUM, MOCK_FILES, PRETEST_FILES, activeItems, countTasks, readData, table } from './lib/content.mjs';
 
 const { files, errors } = await readData();
 for (const text of errors) console.error(`ERROR    ${text}`);
@@ -28,7 +28,7 @@ console.log(table([
 const mockSize = syllabus.domains.reduce((total, domain) => total + domain.mockQuestions, 0);
 const diagnosticSize = syllabus.domains.reduce((total, domain) => total + domain.diagnosticQuestions, 0);
 const others = [
-  ...MOCK_FILES.map((path) => [path, mockSize]),
+  ...[...MOCK_FILES, ...PRETEST_FILES].map((path) => [path, mockSize]),
   ['diagnostic.json', diagnosticSize],
   ['services.json', syllabus.inScopeServices.length],
   ['comparisons.json', syllabus.confusedSets.length],

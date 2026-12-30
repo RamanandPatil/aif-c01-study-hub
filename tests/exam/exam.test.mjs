@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { setResult } from '../../site/js/core/official.js';
 import { checkReadiness } from '../../site/js/core/readiness.js';
 import { answerState, clockText, secondsLeft, suggestReason } from '../../site/js/core/scoring.js';
 import { createStore, emptyProgress, normalize } from '../../site/js/core/store.js';
-import { mistakePattern, newAttempt, nextActions, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
+import { mistakePattern, newAttempt, nextActions, officialStep, questionsOf, runningAttempt, shortNames, submitAttempt, wrongAnswers } from '../../site/js/pages/mock.js';
 import { masteryGaps, streaks, weeklyScores } from '../../site/js/pages/progress.js';
 import { memoryStorage, question, realFiles } from '../helpers.mjs';
 import { testMock } from './fixture.mjs';
@@ -126,6 +127,17 @@ test('mistake pattern: first guess, and the learner has the last word', () => {
   assert.equal(after.misread, (before.misread ?? 0) + 1);
 });
 
+const progressAfterPretest = () => { const p = emptyProgress(); setResult(p, 'pretest', { percent: 80 }); return p; };
+
+test('the official test that is next: by the number of mocks, and the free one without a subscription', () => {
+  const next = (mocks, change = () => {}) => { const p = emptyProgress(); change(p); const step = officialStep(p, mocks); return step && [step.test.id, step.onlyFree]; };
+  assert.deepEqual([next(0), next(1), next(2)], [null, ['pretest', false], ['pretest', false]]);
+  assert.deepEqual(next(1, (p) => setResult(p, 'pretest', { percent: 80 })), null);
+  assert.deepEqual(next(2, (p) => { setResult(p, 'pretest', { percent: 80 }); p.officialTests.noSubscriptionAt = '2026-12-20T10:00:00.000Z'; }), ['practiceExam', true]);
+  const [free] = nextActions({ attempt: {}, wrong: [], objectives, officialNext: { ...officialStep(emptyProgress(), 1), onlyFree: true } });
+  assert.equal(free.href, '#/mock/pretest-1');
+});
+
 test('next actions: always three, and they fit the result', () => {
   const actions = (right, wrong, nextMock = 2) => {
     const attempt = submit(running(right, wrong));
@@ -137,14 +149,14 @@ test('next actions: always three, and they fit the result', () => {
   }
   assert.match(actions(30, 0)[0].text, /35 questions had no answer/);
   assert.match(actions(65, 0)[0].text, /Take Mock exam 2/);
-  const outside = nextActions({ attempt: {}, wrong: [], objectives, nextMock: 3, outsideNext: true });
-  assert.match(outside[0].text, /official practice exam/);
+  const outside = nextActions({ attempt: {}, wrong: [], objectives, nextMock: 3, officialNext: officialStep(progressAfterPretest(), 2) });
+  assert.match(outside[0].text, /Official Practice Exam/);
   assert.match(outside[1].text, /Take Mock exam 3/);
   for (const [right, wrong] of [[0, 65], [30, 20], [64, 1]]) {
     const attempt = submit(running(right, wrong));
-    const list = nextActions({ attempt, wrong: wrongAnswers(attempt, mock.items), objectives, nextMock: 3, outsideNext: true });
+    const list = nextActions({ attempt, wrong: wrongAnswers(attempt, mock.items), objectives, nextMock: 3, officialNext: officialStep(progressAfterPretest(), 2) });
     assert.equal(list.length, 3);
-    assert.equal(list.filter(({ text }) => /official practice exam/.test(text)).length, 1, 'also with a weak domain and mistakes');
+    assert.equal(list.filter(({ text }) => /Official Practice Exam/.test(text)).length, 1, 'also with a weak domain and mistakes');
   }
   assert.match(actions(0, 65)[0].href, /^#\/learn\/\d\.\d\.\d$/);
 });

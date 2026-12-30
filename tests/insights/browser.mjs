@@ -204,7 +204,7 @@ const upgrade = () => step('progress of the version before: a mock that runs goe
   await button(page, 'Submit now').click();
   await page.getByText('was not measured in this attempt').waitFor();
   const progress = await saved(page);
-  assert.deepEqual([progress.version, progress.mocks.length, 'times' in progress.mocks[0], progress.minis.length], [6, 1, false, 0]);
+  assert.deepEqual([progress.version, progress.mocks.length, 'times' in progress.mocks[0], progress.minis.length], [7, 1, false, 0]);
 });
 
 const desktop = { viewport: { width: 1280, height: 850 }, hasTouch: false };

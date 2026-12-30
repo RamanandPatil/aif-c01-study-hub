@@ -7,8 +7,9 @@ import { countedAttempts, dueItems, goalOf, mastery } from '../core/review.js';
 import { clockText, percent } from '../core/scoring.js';
 import { store } from '../core/store.js';
 import { answerSheet, clear, h, icon, notice, pageHeader } from '../core/ui.js';
-import { OUTSIDE_EXAM_URL } from './plan.js';
-import { mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
+import { isPretest, OFFICIAL_URL } from '../core/official.js';
+import { examSlug, mockTitle, reportHash, runningAttempt, settleExpired, settleMini } from './mock.js';
+import { officialSection } from '../parts/official-tests.js';
 import { choice, copyButton, save } from './quiz.js';
 import { progressText } from './today.js';
 import { markRead } from './updates.js';
@@ -156,11 +157,11 @@ function gateLinks(gate, { titles, changes, onRead }) {
         h('button', { type: 'button', class: 'button button-quiet', onclick: () => onRead(change.id) }, 'I have read this'),
         h('a', { class: 'link-row', href: '#/updates' }, 'Open Updates')))));
   }
-  const [href, text] = { mocks: ['#/mock', 'Open Mock exam'], domains: ['#/mock', 'Open Mock exam'], mistakes: ['#/mistakes', 'Open Mistakes'], outside: [OUTSIDE_EXAM_URL, 'Open AWS Skill Builder'] }[gate.id] ?? [];
+  const [href, text] = { mocks: ['#/mock', 'Open Mock exam'], domains: ['#/mock', 'Open Mock exam'], mistakes: ['#/mistakes', 'Open Mistakes'], outside: [OFFICIAL_URL, 'Open AWS Skill Builder'] }[gate.id] ?? [];
   return href && h('a', { class: 'link-row', href, rel: 'noopener' }, text);
 }
 
-export async function render(root, { page, isCurrent }) {
+export async function render(root, { page, params, isCurrent }) {
   const [syllabus, changelog] = await Promise.all([loadSyllabus(), loadChangelog()]);
   const problems = [];
   // An exam whose time ran out while the page was closed counts now.
@@ -194,6 +195,7 @@ export async function render(root, { page, isCurrent }) {
               const passed = event.target.checked;
               save((next) => { next.outsideExamPassedAt = passed ? new Date().toISOString() : null; });
               drawGates('outside');
+              official.redraw();
             },
           }, 'I passed one'),
           gateLinks(gate, {
@@ -217,20 +219,24 @@ export async function render(root, { page, isCurrent }) {
   const mocks = [...progress.mocks].sort((a, b) => a.submittedAt.localeCompare(b.submittedAt));
   const counted = new Set(firstAttempts(progress.mocks));
   const mockBars = mocks.slice(-COLUMNS).map((mock) => ({
-    percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: `M${mock.mockId.replace('mock-', '')}`,
+    percent: mock.percent ?? 0, hollow: !counted.has(mock), tick: mockTitle(mock.mockId).replace(/^\D+/, isPretest(mock.mockId) ? 'P' : 'M'),
     title: `${mockTitle(mock.mockId)}, ${fullDay(dayString(new Date(mock.submittedAt)))}: ${mock.percent}%`,
   }));
   const weeks = weeklyScores(progress.attempts);
   const started = objectives.filter(({ id }) => states.get(id) === 'part');
 
+  // A saved result changes the check "Passed an outside practice exam" and the amount of work in the plan.
+  const official = officialSection({ objectives, onSaved: () => drawGates() });
+
   root.append(pageHeader(page.title, page.about),
     ...problems.map((text) => notice('warning', text)),
-    ...(running ? [notice('info', h('span', {}, `${mockTitle(running.mockId)} is running. `, h('a', { href: `#/mock/${running.mockId.replace('mock-', '')}` }, 'Go back to it'), '.'))] : []),
+    ...(running ? [notice('info', h('span', {}, `${mockTitle(running.mockId)} is running. `, h('a', { href: `#/mock/${examSlug(running.mockId)}` }, 'Go back to it'), '.'))] : []),
     h('dl', { class: 'facts' },
       fact('Mastered', total('full'), `of ${objectives.length}`),
       fact('Study streak', streak.current, streak.current === 1 ? 'day' : 'days'),
       fact('Days studied', streak.total, streak.best > 1 ? `best row ${streak.best}` : '')),
     gateBox,
+    official,
     beforeSection(progress, syllabus),
     confidenceSection(progress, tasks, titles),
     h('section', {},
@@ -239,7 +245,7 @@ export async function render(root, { page, isCurrent }) {
         : h('p', {}, 'Your mock scores appear here after the first mock exam.'),
       progress.minis.length > 0 && columns(`Mini-mocks, oldest first${progress.minis.length > COLUMNS ? `, last ${COLUMNS}` : ''}`,
         progress.minis.slice(-COLUMNS).map((mini) => ({ percent: mini.percent, tick: shortDay(dayString(new Date(mini.submittedAt))), title: `${fullDay(dayString(new Date(mini.submittedAt)))}: ${mini.percent}%` })), MOCK_PASS),
-      mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt, which counts. Outline: a repeat, which does not.'),
+      mockBars.some((bar) => bar.hollow) && h('p', { class: 'soft' }, 'Filled: a first attempt of a mock (M), which counts. Outline: a repeat or a free pretest (P), which does not.'),
       weeks.length ? columns(`Practice answers correct, by week${weeks.length === COLUMNS ? `, last ${COLUMNS} weeks with answers` : ''}`,
         weeks.map((week) => ({ percent: week.percent, tick: shortDay(week.week), title: `Week of ${fullDay(week.week)}: ${week.correct} of ${week.total} correct` })))
         : h('p', {}, 'Your weekly practice scores appear here after the first questions.')),
@@ -269,4 +275,5 @@ export async function render(root, { page, isCurrent }) {
     copyButton('Copy progress for Claude', () => progressText({
       progress: store.get(), syllabus, today, reviewsDue: dueItems(store.get().reviews, today, goalOf(store.get()).examDate).length,
     })));
+  if (params[0] === 'official') setTimeout(() => official.scrollIntoView()); // after the router has moved to the top
 }

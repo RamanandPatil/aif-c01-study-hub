@@ -5,11 +5,12 @@
 
 import { addDays, dayString, daysBetween, isDay } from './dates.js';
 import { mergeProgress } from './merge.js';
+import { isResult } from './official.js';
 import { GAPS } from './review.js';
 
 export const STORAGE_KEY = 'aifc01.progress';
 const DAMAGED_KEY = `${STORAGE_KEY}.damaged`;
-export const VERSION = 6;
+export const VERSION = 7;
 
 /** Dates ending in `At` are ISO timestamps. `examDate` and `due` are 'YYYY-MM-DD'. */
 export function emptyProgress() {
@@ -21,7 +22,7 @@ export function emptyProgress() {
     plan: null,         // { startDate, autoTarget, entered? }. null: the default goal. Read it with goalOf() in review.js
     lessons: {},        // { [objectiveId]: { completedAt } }
     attempts: [],       // [{ itemId, objectiveId, source, correct, confidence, at }]
-                        //   source: check | practice | diagnostic | mock | compare | beyond
+                        //   source: check | practice | diagnostic | mock | compare | beyond. A free pretest is a mock here
                         //   confidence: sure | unsure | guess | null
     reviews: {},        // { [itemId]: { step, due, last, lapses } }, see review.js
     mistakes: {},       // { [itemId]: { objectiveId, addedAt, resolvedAt, kind?: wrong | guess, selected? } }
@@ -29,7 +30,7 @@ export function emptyProgress() {
     sessions: {},       // unfinished question sets, so a refresh loses nothing: { quiz?, diagnostic? }.
                         // Also ticks and clues: { labs?: { [labId]: [text] }, memory?: { missed: [id] }, final48?: { done: [id] } }
     daily: null,        // { day, done: ['recall' | 'cards'] }, the steps of today's session
-    mocks: [],          // [{ mockId, startedAt, submittedAt, correct, total, percent, byDomain, answers, times? }]
+    mocks: [],          // mocks and free pretests: [{ mockId: 'mock-1' or 'pretest-1', startedAt, submittedAt, correct, total, percent, byDomain, answers, times? }]
     mockInProgress: null, // { mockId, startedAt, answers, flagged, times? }. times: milliseconds for each question, see pace.js
     minis: [],          // finished mini-mocks, with the fields of `mocks` and seenBefore. They never count towards readiness
     miniInProgress: null, // like mockInProgress, see mini.js
@@ -37,6 +38,7 @@ export function emptyProgress() {
     studyDays: [],      // ['YYYY-MM-DD'], for the streak
     readChanges: [],    // [changeId]
     outsideExamPassedAt: null,
+    officialTests: { noSubscriptionAt: null, results: {} }, // see official.js
   };
 }
 
@@ -80,6 +82,19 @@ const MIGRATIONS = {
   // 6 adds the mini-mock: `minis` and `miniInProgress`, which start with their defaults. It also adds `times`
   // to new attempts. Older ones, also a running one, stay without it: their time was not measured.
   5: (old) => old,
+  // 7 adds `officialTests`, and two steps to the plan: 195 minutes of work, with 40% of the time for reviews.
+  // As in step 4, a calculated target moves, and with a chosen date the calculated hours grow.
+  6: (old) => {
+    const { examDate, weeklyHours } = old.settings ?? {};
+    const startDate = old.plan?.startDate;
+    if (!old.plan || !isDay(startDate) || !isDay(examDate) || !(weeklyHours > 0)) return old;
+    const hours = 195 / 60 / 0.6;
+    if (old.plan.autoTarget) return { ...old, settings: { ...old.settings, examDate: addDays(examDate, Math.ceil((hours / weeklyHours) * 7)) } };
+    const today = isTime(old.updatedAt) ? dayString(new Date(old.updatedAt)) : dayString();
+    const days = daysBetween(startDate > today ? startDate : today, examDate);
+    if (old.plan.entered?.keepHours !== false || days < 7) return old;
+    return { ...old, settings: { ...old.settings, weeklyHours: Math.min(Math.ceil((weeklyHours + (hours * 7) / days) * 2) / 2, 80) } };
+  },
 };
 
 export class ProgressError extends Error {}
@@ -175,6 +190,11 @@ export function normalize(data, migrations = MIGRATIONS, version = VERSION) {
     if (current[key]?.times !== undefined && !isTimes(current[key].times)) delete current[key].times; // the exam matters more
   }
   current.settings = { ...defaults.settings, ...current.settings };
+  current.officialTests = { ...defaults.officialTests, ...current.officialTests };
+  const { noSubscriptionAt, results } = current.officialTests;
+  if (!isTimeOrNull(noSubscriptionAt) || !isObject(results) || !Object.entries(results).every(([id, result]) => isResult(id, result))) {
+    throw new ProgressError('The progress file is damaged: a result of an official AWS test has the wrong form.');
+  }
   const { examDate, weeklyHours } = current.settings;
   if ((examDate !== null && !isDay(examDate)) || (weeklyHours !== null && !(weeklyHours > 0))
     || !isTimeOrNull(current.lastExportAt) || !isTimeOrNull(current.outsideExamPassedAt)

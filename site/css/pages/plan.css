@@ -17,3 +17,5 @@
   .page-plan .goal-auto, .page-plan .goal .form-problem { grid-column: 1 / -1; }
   .page-plan .goal .button { justify-self: start; }
 }
+.page-plan .plan-free { display: block; color: var(--pencil-soft); }
+.page-plan .plan-free a, .page-plan a.plan-free { display: inline-flex; align-items: center; min-height: var(--tap); }

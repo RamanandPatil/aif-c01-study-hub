@@ -21,10 +21,10 @@ const VERSION_1 = {
 test('version 1 progress is upgraded and nothing is lost', () => {
   const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(VERSION_1) }));
   assert.equal(store.problem, null);
-  const { version, reviews, diagnostic, sessions, daily, plan, minis, miniInProgress, ...rest } = store.get();
+  const { version, reviews, diagnostic, sessions, daily, plan, minis, miniInProgress, officialTests, ...rest } = store.get();
   assert.equal(version, VERSION);
   assert.deepEqual(reviews, { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20', lapses: 0 } });
-  assert.deepEqual([diagnostic, sessions, daily, plan, minis, miniInProgress], [null, {}, null, null, [], null]);
+  assert.deepEqual([diagnostic, sessions, daily, plan, minis, miniInProgress, officialTests], [null, {}, null, null, [], null, { noSubscriptionAt: null, results: {} }]);
   const { version: _, reviews: __, ...before } = VERSION_1;
   assert.deepEqual(rest, before);
 });
@@ -39,7 +39,8 @@ test('version 2 progress keeps its exam date and hours', () => {
 });
 
 test('version 3: a plan with the old default start moves to the day of the last change', () => {
-  const longer = (start, end) => addDays(start, Math.ceil(((daysBetween(start, end) - 7) * 4) / 3) + 7); // version 5
+  // Version 5, then 8 days for the two new steps of version 7.
+  const longer = (start, end) => addDays(start, Math.ceil(((daysBetween(start, end) - 7) * 4) / 3) + 7 + 8);
   const upgrade = (plan, examDate, updatedAt = '2026-12-26T04:00:00.000Z') => {
     const { settings, plan: after } = normalize({ ...VERSION_1, version: 3, updatedAt, plan, settings: { examDate, weeklyHours: 5, theme: 'dark' } });
     return [after.startDate, settings.examDate, settings.weeklyHours];
@@ -60,13 +61,22 @@ test('version 4: with a chosen date, calculated hours grow and typed hours stay'
     assert.deepEqual(after.plan, plan);
     return after.settings.weeklyHours;
   };
-  assert.deepEqual([upgrade(6, false), upgrade(5, false), upgrade(0.5, false), upgrade(75, false), upgrade(6, true)], [8, 7, 1, 80, 6]);
+  assert.deepEqual([upgrade(6, false), upgrade(5, false), upgrade(0.5, false), upgrade(75, false), upgrade(6, true)], [8.5, 7.5, 1.5, 80, 6]);
 });
 
 test('version 4: a calculated target gets more time for reviews, a chosen date stays', () => {
   const upgrade = (autoTarget) => normalize({ ...VERSION_1, version: 4, plan: { startDate: '2026-12-26', autoTarget }, settings: { examDate: addDays('2026-12-26', 187), weeklyHours: 3, theme: 'dark' } }).settings.examDate;
-  assert.equal(daysBetween('2026-12-26', upgrade(true)), 247, 'the same as a new plan');
+  assert.equal(daysBetween('2026-12-26', upgrade(true)), 260, 'a new plan has 259 days: each step rounds up');
   assert.equal(daysBetween('2026-12-26', upgrade(false)), 187);
+});
+
+test('version 6: the new steps move a calculated target, and never a chosen date', () => {
+  const upgrade = (plan, weeklyHours = 3) => normalize({ ...VERSION_1, version: 6, plan, settings: { examDate: '2027-08-30', weeklyHours, theme: 'dark' } });
+  assert.equal(upgrade({ startDate: '2026-12-26', autoTarget: true }).settings.examDate, '2027-09-12');
+  const chosen = (keepHours) => upgrade({ startDate: '2026-12-26', autoTarget: false, entered: { hours: 3, date: '2027-08-30', keepHours } }).settings;
+  assert.deepEqual([chosen(true).examDate, chosen(true).weeklyHours], ['2027-08-30', 3]);
+  assert.deepEqual([chosen(false).examDate, chosen(false).weeklyHours], ['2027-08-30', 3.5]);
+  assert.equal(upgrade(null).plan, null);
 });
 
 test('a version 1 backup can be imported', () => {
@@ -98,6 +108,10 @@ const bad = {
   'a mistake with a damaged answer': (p) => { p.mistakes.x = { objectiveId: '1.1.1', addedAt: '2026-12-20T10:00:00.000Z', selected: {} }; },
   'a diagnostic without a score': (p) => { p.diagnostic = { completedAt: '2026-12-20T10:00:00.000Z', byDomain: {} }; },
   'a diagnostic with a damaged domain': (p) => { p.diagnostic = { ...SCORE, completedAt: '2026-12-20T10:00:00.000Z', byDomain: { 1: {} } }; },
+  'a wrong official result': (p) => { p.officialTests.results.questionSet = { correct: 21, at: '2026-12-20T10:00:00.000Z' }; },
+  'an official result without a date': (p) => { p.officialTests.results.pretest = { percent: 80 }; },
+  'official results that are a list': (p) => { p.officialTests.results = []; },
+  'a wrong subscription date': (p) => { p.officialTests.noSubscriptionAt = 'yes'; },
   'a wrong outside exam date': (p) => { p.outsideExamPassedAt = 'not-a-date'; },
   'a daily record with a wrong day': (p) => { p.daily = { day: 'soon', done: [] }; },
   'a daily record with non-text steps': (p) => { p.daily = { day: '2026-12-20', done: [42] }; },

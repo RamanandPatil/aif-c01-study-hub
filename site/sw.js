@@ -79,6 +79,8 @@ const FILES = [
   'data/mocks/mock-5.json',
   'data/mocks/mock-6.json',
   'data/monitor-status.json',
+  'data/pretests/pretest-1.json',
+  'data/pretests/pretest-2.json',
   'data/questions/1.1.json',
   'data/questions/1.2.json',
   'data/questions/1.3.json',
@@ -107,6 +109,7 @@ const FILES = [
   'js/core/insights.js',
   'js/core/merge.js',
   'js/core/mini.js',
+  'js/core/official.js',
   'js/core/pace.js',
   'js/core/pages.js',
   'js/core/readiness.js',
@@ -137,6 +140,7 @@ const FILES = [
   'js/pages/settings.js',
   'js/pages/today.js',
   'js/pages/updates.js',
+  'js/parts/official-tests.js',
   'manifest.webmanifest',
 ];
 

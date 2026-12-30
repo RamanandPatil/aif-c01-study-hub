@@ -9,10 +9,10 @@ export const MOCK_QUESTIONS = 65;
 export const MOCK_PASS = 90;
 export const DOMAIN_PASS = 85;
 
-/** The first full attempt of each mock, oldest first. Only these count. */
+/** The first full attempt of each mock, oldest first. Only these count. A free pretest is not a mock. */
 export function firstAttempts(mocks) {
   const seen = new Set();
-  return [...mocks]
+  return mocks.filter((mock) => mock.mockId.startsWith('mock-'))
     .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
     .filter((mock) => !seen.has(mock.mockId) && seen.add(mock.mockId))
     .filter((mock) => mock.total === MOCK_QUESTIONS);
@@ -94,7 +94,7 @@ export function checkReadiness({ progress, objectiveIds, changes }) {
     },
     {
       id: 'outside', label: 'Passed an outside practice exam', passed: Boolean(progress.outsideExamPassedAt),
-      detail: progress.outsideExamPassedAt ? 'Ticked.' : 'Take the official practice exam on AWS Skill Builder, then tick this.',
+      detail: progress.outsideExamPassedAt ? 'Ticked.' : 'Take the official practice exam on AWS Skill Builder, then tick this. The free pretests of this site do not count here.',
       missing: [],
     },
     {
