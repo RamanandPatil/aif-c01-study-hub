@@ -24,6 +24,13 @@ function review(a, b) {
   return (a.lapses ?? 0) >= (b.lapses ?? 0) ? a : b;
 }
 
+/** What was done on one day: the later day counts, and the same day is added together. `key` is the list. */
+function sameDay(a, b, key) {
+  if (!a || !b) return a ?? b;
+  if (a.day !== b.day) return a.day > b.day ? a : b;
+  return { ...a, [key]: union(a[key], b[key]) };
+}
+
 /** The newest mistake counts. It is fixed when one device fixed it after that. */
 function mistake(a, b) {
   const newest = a.addedAt >= b.addedAt ? a : b;
@@ -60,7 +67,6 @@ export function mergeProgress(mine, other) {
   const { labs, final48 } = other.sessions;
   if (labs) sessions.labs = combine(sessions.labs ?? {}, labs, union);
   if (final48) sessions.final48 = { done: union(sessions.final48?.done, final48.done) };
-  const daily = [mine.daily, other.daily].filter(Boolean).sort((a, b) => String(b.day).localeCompare(String(a.day)));
   return structuredClone({
     ...mine,
     settings: hasGoal ? mine.settings : { ...mine.settings, examDate: other.settings.examDate, weeklyHours: other.settings.weeklyHours },
@@ -71,7 +77,8 @@ export function mergeProgress(mine, other) {
     mistakes: combine(mine.mistakes, other.mistakes, mistake),
     diagnostic: [mine.diagnostic, other.diagnostic].filter(Boolean).sort((a, b) => b.completedAt.localeCompare(a.completedAt))[0] ?? null,
     sessions,
-    daily: daily.length === 2 && daily[0].day === daily[1].day ? { ...daily[0], done: union(daily[0].done, daily[1].done) } : daily[0] ?? null,
+    daily: sameDay(mine.daily, other.daily, 'done'),
+    newCards: sameDay(mine.newCards, other.newCards, 'ids'),
     mocks,
     // A mock that runs on the other device is not copied: it would end here too, with fewer answers.
     mockInProgress: finished ? null : running,

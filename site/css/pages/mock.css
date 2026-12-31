@@ -14,12 +14,12 @@ html:has(.page-mock .exam-bar) { scroll-padding-top: 132px; }
   margin: 0 calc(var(--gutter) * -1) 1.25rem; padding: .375rem var(--gutter); min-height: 58px; background: var(--paper); border-bottom: 1px solid var(--rule);
 }
 .page-mock .exam-bar p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; margin: 0; line-height: 1.3; }
-.page-mock .exam-bar .button { flex: none; }
-.page-mock .time { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.page-mock .exam-bar .button { font-size: min(1em, 20px); overflow-wrap: break-word; } /* very large text must not make this bar cover the question */
+.page-mock .time { font-size: min(1.5rem, 30px); font-weight: 700; font-variant-numeric: tabular-nums; }
 .page-mock .time.low { color: var(--wrong); }
-.page-mock .answered { font-size: 1rem; color: var(--pencil-soft); }
+.page-mock .answered { font-size: min(1rem, 20px); color: var(--pencil-soft); }
 .page-mock .chosen { color: var(--pencil-soft); }
-.page-mock .exam-moves .button { flex: 1; max-width: 14rem; }
+.page-mock .exam-moves .button { flex: 1; max-width: 14rem; overflow-wrap: break-word; }
 .page-mock .flag { width: 1.1em; height: 1.1em; }
 .page-mock .flag-button[aria-pressed="true"] { background: var(--warning-tint); color: var(--warning); border-color: var(--warning); }
 .page-mock .flag-button[aria-pressed="true"] .flag { fill: currentColor; }

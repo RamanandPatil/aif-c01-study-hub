@@ -8,6 +8,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { checkLargeText } from '../large-text.mjs';
 import { PAGES } from '../../site/js/core/pages.js';
 import { realFiles } from '../helpers.mjs';
 
@@ -65,6 +66,7 @@ async function look(page, name) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
 }
 const step = async (name, run) => { try { await run(); console.log(`ok   ${name}`); } catch (error) { problems.push(`${name}: ${error.message}`); console.log(`FAIL ${name}`); } };
@@ -142,6 +144,23 @@ add('references: a lesson opens without the glossary and the services list', asy
   assert.equal(await page.locator('.state-error').count(), 0);
   assert.equal(await page.locator('.lesson .sources').count(), 0);
   await page.context().close();
+});
+
+add('very large text fits on a phone', async () => {
+  const page = await open();
+  for (const hash of ['#/today', '#/learn', '#/progress', '#/compare', `#/compare/${files['comparisons.json'].items[0].id}`, '#/labs', '#/beyond', '#/final48', '#/search?q=bedrock']) {
+    await go(page, hash);
+    for (const size of [150, 175, 200]) {
+      const found = await page.evaluate((percent) => {
+        document.documentElement.style.fontSize = `${percent}%`;
+        document.documentElement.style.setProperty('--font', '"DejaVu Sans", Verdana, sans-serif'); // the widest letters: phones have different fonts
+        const [input, button] = ['#search-input', '#search-form button'].map((part) => document.querySelector(part).getBoundingClientRect());
+        return { sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, search: Math.abs(input.height - button.height), bar: document.querySelector('.topbar').offsetHeight };
+      }, size);
+      if (found.sideways > 0) problems.push(`${hash} with ${size}% text: scrolls sideways by ${found.sideways} px`);
+      if (found.search > 1 || found.bar > 58) problems.push(`${hash} with ${size}% text: the search box or the bar has the wrong height`);
+    }
+  }
 });
 
 add('compare: answer the questions of one set', async () => {

@@ -171,14 +171,15 @@ function resultFields(id, saved) {
   };
 }
 
+/** These choices change the amount of work, so a calculated target moves with them, as after the diagnostic. */
+async function saveWithPlan(change) {
+  const course = await loadCourse().catch(() => null); // without it only the target waits, until the next Save on Plan
+  save((next) => { change(next); if (course) updateTarget(next, course); });
+}
+
 /** The official AWS tests: links, results, and our free versions. `onChange` runs after each saved change. */
 function officialSection(onChange) {
   const box = h('section', { class: 'official' });
-  /** These choices change the amount of work, so a calculated target moves with them, as after the diagnostic. */
-  async function saveWithPlan(change) {
-    const course = await loadCourse().catch(() => null); // without it only the target waits, until the next Save on Plan
-    save((next) => { change(next); if (course) updateTarget(next, course); });
-  }
   function form(test) {
     const saved = store.get().officialTests[test.id];
     const { fields, read } = resultFields(test.id, saved);
@@ -300,9 +301,9 @@ export async function render(root, { page, params, isCurrent }) {
           gate.id === 'mocks' && gate.missing.length > 0 && h('p', {}, `Below ${MOCK_PASS}%: ${gate.missing.join('; ')}.`),
           gate.id === 'outside' && choice({
             type: 'checkbox', name: 'outside', value: 'yes', checked: gate.passed,
-            onchange(event) {
+            async onchange(event) {
               const passed = event.target.checked;
-              save((next) => { next.outsideExamPassedAt = passed ? new Date().toISOString() : null; });
+              await saveWithPlan((next) => { next.outsideExamPassedAt = passed ? new Date().toISOString() : null; });
               drawGates('outside');
             },
           }, 'I passed one'),

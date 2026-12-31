@@ -114,7 +114,7 @@ function readinessBar(result) {
     h('div', { class: 'gates', role: 'img', 'aria-label': `${passed} of ${result.gates.length} readiness checks passed` },
       [...result.gates].sort((a, b) => b.passed - a.passed).map((gate) => h('span', { class: gate.passed ? 'passed' : '' }))),
     h('p', {}, result.ready ? 'All checks passed: ready to book.' : result.level === 'on-track' ? `You are on track. ${checks} Not ready to book yet.` : `${checks} Not ready to book yet.`),
-    h('a', { class: 'link-row', href: '#/progress' }, 'See what is missing'));
+    h('a', { class: 'link-row', href: '#/progress' }, result.ready ? 'See the checks' : 'See what is missing'));
 }
 
 /** A running mock comes before everything else, because its clock never stops. */

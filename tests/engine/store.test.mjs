@@ -21,10 +21,10 @@ const VERSION_1 = {
 test('version 1 progress is upgraded and nothing is lost', () => {
   const store = createStore(memoryStorage({ [STORAGE_KEY]: JSON.stringify(VERSION_1) }));
   assert.equal(store.problem, null);
-  const { version, reviews, diagnostic, sessions, daily, plan, officialTests, noSubscription, ...rest } = store.get();
+  const { version, reviews, diagnostic, sessions, daily, newCards, plan, officialTests, noSubscription, ...rest } = store.get();
   assert.equal(version, VERSION);
   assert.deepEqual(reviews, { 'Q-1.1.1-01': { step: 0, due: '2026-12-21', last: '2026-12-20', lapses: 0 } });
-  assert.deepEqual([diagnostic, sessions, daily, plan, officialTests, noSubscription], [null, {}, null, null, {}, false]);
+  assert.deepEqual([diagnostic, sessions, daily, newCards, plan, officialTests, noSubscription], [null, {}, null, null, null, {}, false]);
   const { version: _, reviews: __, ...before } = VERSION_1;
   assert.deepEqual(rest, before);
 });
@@ -98,6 +98,17 @@ test('version 7: mini-mocks, times and official results keep their meaning', () 
   assert.equal(normalize({ ...emptyProgress(), noSubscription: 'yes' }).noSubscription, false);
 });
 
+test('version 8: the daily limit for new cards starts empty, and everything else stays', () => {
+  const { newCards: _, ...before } = {
+    ...emptyProgress(), version: 8, updatedAt: '2026-12-30T10:00:00.000Z',
+    plan: { startDate: '2026-12-30', autoTarget: true, entered: { hours: 3, date: null, keepHours: false } },
+    settings: { examDate: '2027-10-08', weeklyHours: 3, theme: 'dark' },
+    reviews: { 'F-1.1.1-01': { step: 1, due: '2027-01-02', last: '2026-12-30', lapses: 0 } },
+    daily: { day: '2026-12-30', done: ['cards'] }, notes: { '1.1': 'my note' },
+  };
+  assert.deepEqual(normalize(structuredClone(before)), { ...before, version: VERSION, newCards: null });
+});
+
 test('a version 1 backup can be imported', () => {
   const store = createStore(memoryStorage());
   assert.equal(store.importText(JSON.stringify(VERSION_1)), true);
@@ -132,6 +143,8 @@ const bad = {
   'official results that are a list': (p) => { p.officialTests = []; },
   'a wrong outside exam date': (p) => { p.outsideExamPassedAt = 'not-a-date'; },
   'a daily record with a wrong day': (p) => { p.daily = { day: 'soon', done: [] }; },
+  'new cards with a wrong day': (p) => { p.newCards = { day: 'soon', ids: [] }; },
+  'new cards that are not texts': (p) => { p.newCards = { day: '2026-12-20', ids: [42] }; },
   'a daily record with non-text steps': (p) => { p.daily = { day: '2026-12-20', done: [42] }; },
 };
 for (const [name, change] of Object.entries(bad)) {

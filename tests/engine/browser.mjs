@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
 import { realFiles } from '../helpers.mjs';
+import { checkLargeText } from '../large-text.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const shots = process.argv[2];
@@ -52,6 +53,7 @@ async function look(page, name) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   picture += 1;
   if (shots) await page.screenshot({ path: join(shots, `${String(picture).padStart(2, '0')}-${name}.png`), fullPage: true });
 }
@@ -298,6 +300,32 @@ await step('new cards: again repeats now, the keyboard works', async () => {
   await look(page, 'today-after-cards');
 });
 
+await step('20 new flashcards a day, also after a second session', async () => {
+  const cards = await open();
+  await go(cards, '#/settings');
+  await cards.evaluate(async () => {
+    const [{ store }, data] = await Promise.all([import('./js/core/store.js'), import('./js/core/data.js')]);
+    const { objectives } = data.indexSyllabus(await data.loadSyllabus());
+    store.update((p) => { for (const { id } of objectives.slice(0, 9)) p.lessons[id] = { completedAt: '2027-01-03T09:00:00.000Z' }; });
+  });
+  await go(cards, '#/today');
+  await cards.getByText('0 due, 20 new').waitFor();
+  await go(cards, '#/flashcards?session=today');
+  for (let i = 0; i < 12; i += 1) { await cards.keyboard.press('Space'); await cards.locator('.back').waitFor(); await cards.keyboard.press('3'); }
+  await go(cards, '#/today');
+  await cards.getByText('0 due, 8 new').waitFor();
+  await go(cards, '#/flashcards?session=today');
+  for (let i = 0; i < 8; i += 1) { await cards.keyboard.press('Space'); await cards.locator('.back').waitFor(); await cards.keyboard.press('3'); }
+  await cards.locator('h2', { hasText: 'All cards done' }).waitFor();
+  await go(cards, '#/today');
+  assert.match(await cards.locator('.session').innerText(), /Review flashcards\s+Done/);
+  await go(cards, '#/flashcards');
+  await button(cards, 'Start').click();
+  await cards.getByText('You have seen 20 new cards today').waitFor();
+  await look(cards, 'card-limit');
+  await cards.context().close();
+});
+
 await step('Mistakes: a retest with a different question fixes a mistake', async () => {
   await go(page, '#/mistakes');
   await look(page, 'mistakes');
@@ -312,6 +340,13 @@ await step('Mistakes: a retest with a different question fixes a mistake', async
   await page.getByText(hasRetest ? '1 of 1 mistakes fixed.' : '0 of 1 mistakes fixed.').waitFor();
 });
 
+await step('the mixed quiz opens with the number of questions that the plan promises', async () => {
+  for (const n of ['5', '10', '20', '30', '40']) {
+    await go(page, `#/quiz/lessons?count=${n}`);
+    assert.equal(await page.locator('input[name=count]:checked').inputValue(), n);
+  }
+});
+
 await step('a practice quiz can be left and continued', async () => {
   await go(page, '#/quiz/1.1.1');
   await look(page, 'quiz-setup');
@@ -320,6 +355,7 @@ await step('a practice quiz can be left and continued', async () => {
   await answer(page, { confidence: 'Guess' });
   await button(page, 'Check answer').click();
   await page.locator('.notice', { hasText: 'You guessed' }).waitFor();
+  await look(page, 'quiz-marked');
   await page.reload();
   await page.getByText('You have an unfinished quiz').waitFor();
   await look(page, 'quiz-unfinished');
@@ -331,6 +367,39 @@ await step('a practice quiz can be left and continued', async () => {
   await page.getByText('1 of the correct answers was a guess').waitFor();
   assert.equal((await saved(page)).sessions.quiz, undefined);
   await look(page, 'quiz-result');
+});
+
+await step('the menu link of the open page starts the page again, and loses no answer', async () => {
+  const menu = await open();
+  const tap = async (name) => { await menu.locator('#menu-button').click(); await menu.locator('#menu').getByRole('link', { name, exact: true }).click(); };
+  await go(menu, '#/diagnostic');
+  await button(menu, 'Start the diagnostic').click();
+  await answer(menu);
+  await button(menu, 'Next question').click();
+  await answer(menu);
+  const before = (await saved(menu)).sessions.diagnostic;
+  await menu.locator('#menu-button').click();
+  await look(menu, 'menu-open');
+  await menu.locator('#menu-button').click();
+  await tap('Diagnostic');
+  await button(menu, 'Continue at question 2').waitFor();
+  await look(menu, 'diagnostic-unfinished');
+  assert.equal(await menu.locator('#menu').isVisible(), false);
+  assert.equal(await menu.evaluate(() => document.activeElement.tagName), 'H1');
+  assert.deepEqual((await saved(menu)).sessions.diagnostic, before);
+  await button(menu, 'Continue at question 2').click();
+  assert.equal(await menu.locator('.options input:checked').count() > 0, true, 'an answer that was only chosen is still there');
+
+  await go(menu, '#/quiz');
+  await menu.locator('.choices-row').getByText('5', { exact: true }).click();
+  await button(menu, 'Start quiz').click();
+  await practice(menu, [{}, {}, {}, {}, {}]);
+  await menu.locator('.score').waitFor();
+  await tap('Quiz');
+  await button(menu, 'Start quiz').waitFor();
+  assert.equal(await menu.locator('.score').count(), 0);
+  assert.equal((await saved(menu)).attempts.length, 5);
+  await menu.context().close();
 });
 
 await step('exam mode gives no feedback until the end', async () => {
@@ -438,6 +507,7 @@ await step('another browser imports the file; a bad file changes nothing; reset 
     await look(laptop, `desktop-dark-${name.replace(/[/.]/g, '-')}`);
   }
   await button(laptop, 'Reset progress').click();
+  await look(laptop, 'reset-confirm');
   await button(laptop, 'Cancel').click();
   assert.notDeepEqual((await saved(laptop)).attempts, []);
   await button(laptop, 'Reset progress').click();
@@ -476,6 +546,7 @@ await step('a domain test: Today suggests it, it survives a refresh, and the fir
   await look(tester, 'domain-tests');
   await link(tester, 'Open test 1').click();
   await button(tester, 'Start the test').click();
+  await look(tester, 'domain-test-question');
   const run = async (wrong) => {
     for (let i = 0; i < 20; i += 1) {
       await answer(tester, { right: i >= wrong });
