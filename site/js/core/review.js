@@ -187,6 +187,10 @@ export function recordAnswer(progress, { question, selected, confidence = null, 
 /** Saves the grade of one flashcard. */
 export function recordCard(progress, cardId, grade, now = new Date()) {
   const today = dayString(now);
+  if (!progress.reviews[cardId]) {
+    if (progress.newCards?.day !== today) progress.newCards = { day: today, ids: [] };
+    progress.newCards.ids.push(cardId);
+  }
   progress.reviews[cardId] = applyReview(progress.reviews[cardId] ?? null, grade, { today, examDate: goalOf(progress, today).examDate });
   markStudied(progress, today);
 }

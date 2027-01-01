@@ -112,6 +112,6 @@ export function startRouter({ main, onChange = () => {} }) {
 
   window.addEventListener('hashchange', () => show({ moveFocus: true }));
   show({ moveFocus: false });
-  /** Draws the open page again, for example on a new day. */
-  return { refresh: () => show({ moveFocus: false }) };
+  /** Draws the open page again, for example on a new day. Pages save their work as it happens, so nothing is lost. */
+  return { refresh: ({ moveFocus = false } = {}) => show({ moveFocus }) };
 }

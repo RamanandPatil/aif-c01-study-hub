@@ -145,6 +145,16 @@ const router = startRouter({
   },
 });
 
+// --- A link to the open page changes no address, so no page would load. Start the page again ---
+for (const part of [menu, document.querySelector('.brand')]) {
+  part.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (link?.getAttribute('href') !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    router.refresh({ moveFocus: true });
+  });
+}
+
 // --- A tab or Home Screen app can stay open for days ---
 const HOUR = 3_600_000;
 let shownDay = dayString();

@@ -1,7 +1,8 @@
 @import url("quiz.css");
 /* Styles for the today page only. Start every selector with .page-today */
 .page-today section { margin-bottom: 2.25rem; }
-.page-today .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 1.75rem; border-block: 1px solid var(--rule); }
+/* 3 columns, and fewer with very large text. */
+.page-today .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(5.5rem, 30%), 1fr)); margin: 0 0 1.75rem; border-block: 1px solid var(--rule); }
 .page-today .facts > div { display: flex; flex-direction: column; padding: .75rem .5rem .75rem 0; }
 .page-today .facts dt { font-size: .9375rem; line-height: 1.3; color: var(--pencil-soft); }
 .page-today .facts dd { margin: auto 0 0; font-size: 1.75rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }

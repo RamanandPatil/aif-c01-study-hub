@@ -7,6 +7,7 @@ import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { BASE, createSiteServer } from '../../scripts/serve.mjs';
+import { checkLargeText } from '../large-text.mjs';
 import { testMock } from './fixture.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -47,6 +48,7 @@ async function look(page, name, fullPage = true) {
   }));
   if (found.sideways > 0) problems.push(`${name}: scrolls sideways by ${found.sideways} px`);
   for (const html of found.small) problems.push(`${name}: small tap target ${html}`);
+  await checkLargeText(page, name, problems);
   picture += 1;
   if (shots) await page.screenshot({ path: join(shots, `${String(picture).padStart(2, '0')}-${name}.png`), fullPage });
 }
@@ -325,6 +327,15 @@ async function learner() {
     await box.check();
     await page.getByText('Ticked.').waitFor();
     assert.ok((await saved(page)).outsideExamPassedAt);
+    // An exam that is passed is no longer planned, so a calculated target moves with the tick.
+    const target = async () => (await saved(page)).settings.examDate;
+    await page.evaluate(async () => { (await import('./js/core/store.js')).store.update((p) => { p.plan = { startDate: '2026-12-01', autoTarget: true, entered: { hours: 3, date: null, keepHours: false } }; p.settings.weeklyHours = 3; }); });
+    await box.uncheck();
+    await page.getByText('Ticked.').waitFor({ state: 'detached' });
+    const open = await target();
+    await box.check();
+    await page.getByText('Ticked.').waitFor();
+    assert.ok(await target() < open, `the target stayed at ${open}`);
     assert.equal(await page.locator('.column').count(), 5, '4 mocks, and the week of the mini-mock');
     assert.equal(await page.locator('.column.hollow').count(), 1);
     await look(page, 'progress');
@@ -361,7 +372,7 @@ const upgrade = () => step('progress of the version before: a mock that runs goe
   await button(page, 'Submit now').click();
   await page.getByText('1 question took longer than 2 minutes').waitFor();
   const progress = await saved(page);
-  assert.deepEqual([progress.version, progress.mocks.length, 'minis' in progress, 'times' in progress.mocks[0]], [8, 1, false, false]);
+  assert.deepEqual([progress.version, progress.mocks.length, 'minis' in progress, 'times' in progress.mocks[0]], [9, 1, false, false]);
 });
 
 const darkTheme = ([size, viewport]) =>
@@ -388,12 +399,18 @@ const darkTheme = ([size, viewport]) =>
         }));
       });
     });
+    await go(dark, '#/today');
+    await dark.reload();
+    await dark.getByRole('link', { name: 'See what is missing' }).waitFor();
     await go(dark, '#/progress');
     await dark.getByText('1 still open').waitFor();
     await look(dark, `progress-dark-${size}-change`);
     await button(dark, 'I have read this').click();
     await dark.locator('h2:focus', { hasText: 'Ready to book' }).waitFor();
     await look(dark, `progress-dark-${size}-ready`);
+    await go(dark, '#/today');
+    await dark.getByRole('link', { name: 'See the checks' }).waitFor();
+    assert.equal(await dark.getByText('See what is missing').count(), 0);
     await go(dark, '#/mock/2');
     await button(dark, 'Repeat mock exam 2').click();
     await dark.locator('.options .choice').first().click();

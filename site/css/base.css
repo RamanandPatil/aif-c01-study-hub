@@ -99,14 +99,15 @@ h1:focus, main:focus { outline: none; }
   display: flex; align-items: center; gap: .25rem;
   min-height: 56px; padding: 6px 8px;
   background: var(--paper); border-bottom: 2px solid var(--ink);
+  font-size: min(1em, 22px); /* very large text: the bar keeps its height, and the search box its shape */
 }
 .brand {
-  display: flex; align-items: center; min-height: var(--tap); padding: 0 .5rem;
+  display: flex; align-items: center; min-height: var(--tap); padding: 0 min(.5rem, 8px);
   color: var(--pencil); font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .brand span { display: none; }
 .searchbox { flex: 1; display: flex; justify-content: flex-end; min-width: 0; }
-.searchbox input { flex: 1; min-width: 0; max-width: 22rem; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+.searchbox input { flex: 1; min-width: 0; padding: 0 min(.875rem, 14px); max-width: 22rem; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
 .searchbox .icon-button { border: 1px solid var(--control); border-radius: 0 var(--radius) var(--radius) 0; }
 
 .menu {
@@ -115,7 +116,8 @@ h1:focus, main:focus { outline: none; }
   overflow-y: auto; overscroll-behavior: contain;
   padding: 1rem var(--gutter) 2rem; background: var(--paper);
 }
-.menu-open .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+/* 2 columns, and 1 with very large text. */
+.menu-open .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(8.5rem, 34%), 1fr)); gap: 1rem; align-content: start; overflow-wrap: anywhere; }
 .menu-open { overflow: hidden; }
 .menu h2 { margin: 0 0 .25rem; padding: 0 .75rem; font-size: .9375rem; color: var(--pencil-soft); font-weight: 400; }
 .menu ul { list-style: none; margin: 0; padding: 0; }
@@ -127,7 +129,9 @@ h1:focus, main:focus { outline: none; }
 .menu a[aria-current] { background: var(--ink); color: var(--on-ink); font-weight: 700; }
 
 .content { padding: 1.5rem var(--gutter) 2rem; min-width: 0; }
-main { min-height: 60vh; }
+/* A long word breaks when the text is very large. In a table, columns keep room for whole words. */
+main { min-height: 60vh; overflow-wrap: anywhere; }
+main :is(th, td) { overflow-wrap: break-word; }
 .page { max-width: 46rem; }
 .footer {
   max-width: 46rem; margin-top: 3rem; padding-top: 1rem;
@@ -204,6 +208,7 @@ input[type="checkbox"], input[type="radio"] { min-height: 0; width: 1.25rem; hei
   border-radius: var(--radius); background: var(--tint);
 }
 .notice .icon { margin-top: .2em; }
+.notice > :last-child { min-width: 0; }
 .notice strong + p { display: inline; }
 .notice-warning { background: var(--warning-tint); }
 .notice-warning strong, .notice-warning .icon { color: var(--warning); }

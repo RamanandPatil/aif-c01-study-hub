@@ -12,12 +12,16 @@ import { choices, loadForObjectives, objectivesIn, reviewFlags, save, scopeOptio
 export const NEW_CARDS_A_DAY = 20;
 const GRADES = [['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']];
 
-/** Cards that are due (oldest first), then new cards, up to `newLimit`. */
+/** How many cards were new today, in all sessions together. */
+const newToday = (progress, today) => (progress.newCards?.day === today ? progress.newCards.ids.length : 0);
+
+/** Cards that are due (oldest first), then new cards, up to `newLimit` a day. */
 export function cardQueue(cards, progress, { today = dayString(), newLimit = NEW_CARDS_A_DAY } = {}) {
   const byId = new Map(cards.map((card) => [card.id, card]));
   const due = dueItems(progress.reviews, today, goalOf(progress).examDate).map((id) => byId.get(id)).filter(Boolean);
   const fresh = cards.filter((card) => !progress.reviews[card.id]);
-  return { due, fresh: fresh.slice(0, newLimit), newLeft: Math.max(0, fresh.length - newLimit) };
+  const limit = Math.max(0, newLimit - newToday(progress, today));
+  return { due, fresh: fresh.slice(0, limit), newLeft: Math.max(0, fresh.length - limit) };
 }
 
 /** Everything for today: due cards of any topic, and new cards of finished lessons. */
@@ -164,9 +168,12 @@ export async function render(root, { page, params, query, isCurrent }) {
         const cards = await chosen();
         if (!isCurrent()) return;
         const { due, fresh } = cardQueue(cards, store.get(), { today });
+        const limitReached = newToday(store.get(), today) >= NEW_CARDS_A_DAY;
         const list = which === 'all' && select.value !== 'today' ? interleave(shuffle(cards)) : [...due, ...fresh];
         if (list.length) study(list, select.value === 'today');
-        else if (!cards.length) {
+        else if (limitReached && (cards.length || select.value === 'today')) {
+          status.textContent = `Nothing is due. You have seen ${NEW_CARDS_A_DAY} new cards today, so other new cards wait until tomorrow.${select.value === 'today' ? '' : ' Choose "All cards" to practise anyway.'}`;
+        } else if (!cards.length) {
           status.textContent = select.value === 'today' ? 'Nothing is due. Finish a lesson to add its cards, or choose a topic.'
             : select.value === 'weak' ? 'You have no weak areas yet, or they have no cards.' : 'There are no cards for this topic yet.';
         } else status.textContent = 'Nothing is due in this topic. Choose "All cards" to practise anyway.';

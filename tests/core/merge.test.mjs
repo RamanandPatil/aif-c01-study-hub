@@ -48,9 +48,17 @@ test('combining keeps the work of both devices', () => {
   assert.deepEqual(both.studyDays, ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05']);
   assert.deepEqual(both.sessions, { labs: { 'LAB-01': ['a', 'b'], 'LAB-02': ['c'] }, final48: { done: ['x', 'y'] } });
   assert.deepEqual(both.daily, { day: '2027-01-04', done: ['recall', 'cards'] });
+  assert.deepEqual(both.newCards, { day: '2027-01-03', ids: ['F-1.1.1-01'] }, 'the same card on both devices is one new card');
   assert.equal(both.reviews['F-1.1.1-01'].step, 0, 'the same day: the harder grade');
   assert.equal(both.reviews[Q[0].id].last, '2027-01-05', 'the last review');
   assert.doesNotThrow(() => normalize(both));
+});
+
+test('new cards of the same day are added together, and an older day is dropped', () => {
+  const device = (id, day) => progress((p) => { recordCard(p, id, 'good', at(day)); });
+  assert.deepEqual(mergeProgress(device('F-1.1.1-01', 3), device('F-1.1.1-02', 3)).newCards, { day: '2027-01-03', ids: ['F-1.1.1-01', 'F-1.1.1-02'] });
+  assert.deepEqual(mergeProgress(device('F-1.1.1-01', 3), device('F-1.1.1-02', 4)).newCards, { day: '2027-01-04', ids: ['F-1.1.1-02'] });
+  assert.deepEqual(mergeProgress(emptyProgress(), device('F-1.1.1-02', 4)).newCards, { day: '2027-01-04', ids: ['F-1.1.1-02'] });
 });
 
 test('a mistake is fixed only by an answer after it', () => {
